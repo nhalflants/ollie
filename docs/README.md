@@ -13,7 +13,7 @@ Lamp (working title) is an iOS app for reading the Bible one verse at a time in 
 | [`research/mobbin-references.md`](research/mobbin-references.md) | UI references from Mobbin (TikTok, Duolingo, Matter, Headspace, Finch…) with links, what was adopted and what was rejected. | When looking for the source of a pattern or more inspiration. |
 | [`research/avatar-evaluation.md`](research/avatar-evaluation.md) | Should the app have an avatar/mascot? Risks in a religious context, scored options, decision (olive tree, no character). | Before proposing any character, persona or AI voice. |
 | [`research/redesign-report/index.html`](research/redesign-report/index.html) | The original HTML report with interactive feed prototype and 8 phone mockups. Frames from the reference app's screen recording in `assets/frames/`. Also published as a private artifact: https://claude.ai/artifact/XA3B6aZXeB2sbr1T5T4y6N | To see what the key screens look like. |
-| [`../jnd.json`](../jnd.json) | Bible text data: French J. N. Darby translation (public domain), 31,167 verses, `{meta, verses:[{code, book, chapter, verse, text}]}`. Canonical book codes (GEN…REV) used across all docs. | When working with Bible text, references or book codes. |
+| [`../data/jnd.json`](../data/jnd.json) | Bible text data: French J. N. Darby translation (public domain), 31,167 verses, `{meta, verses:[{code, book, chapter, verse, text}]}`. Canonical book codes (GEN…REV) used across all docs. | When working with Bible text, references or book codes. |
 
 ## Source of truth
 

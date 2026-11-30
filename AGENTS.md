@@ -39,3 +39,25 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Before you do anything
+
+1. Read [`docs/README.md`](docs/README.md) — the index of every document, with when to read each.
+2. Then read only the documents relevant to your task:
+   - Copy, product decisions, anything user-facing → `docs/brand/foundations.md`
+   - UI, components, colors, type, motion, haptics, sound → `docs/brand/design-system.md`
+   - Behaviour, scope, acceptance criteria → `docs/product/features.md` (feature IDs F1–F15)
+   - Background and rationale → `docs/research/`
+
+## Rules that override convenience
+
+- Use semantic design tokens from `docs/brand/design-system.md`; don't hard-code colors.
+- Book references use the 3-letter codes from `data/jnd.json` (`GEN` … `REV`), e.g. `JHN.3.16`.
+
+## Data
+
+- `data/jnd.json` (8 MB): `{ meta, verses: [{ code, book, chapter, verse, text }] }`, French J. N. Darby, public domain, 31,167 verses. Load it with a streaming or one-shot JSON parser; don't paste it into context.
+
+## Keeping docs current
+
+When you change behaviour or design, update the matching document in the same change, bump its `updated:` front-matter date, and add any new file to the map in `docs/README.md`.

@@ -1,56 +1,51 @@
-# Welcome to your Expo app 👋
+# Lamp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an [Expo](https://expo.dev) mobile app for reading the whole Bible one verse at a time, in a calm full-screen feed that uses the scrolling habit people already have. "Lamp" is a working title (Psalm 119:105).
 
-## Get started
+**Status:** first build. Design system, tab navigation and the Read feed (F3) for Genesis, with a basic Selah at the end of each chapter. Today and Discover are placeholders.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start --ios       # opens in Expo Go on the iOS Simulator
+npx tsc --noEmit           # typecheck
+npx expo lint              # lint
+npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Repository layout
 
-### Other setup steps
+```
+.
+├── README.md                 ← you are here
+├── AGENTS.md                 ← instructions for AI coding agents
+├── CLAUDE.md                 ← points Claude Code to AGENTS.md
+├── app.json                  ← Expo config
+├── data/jnd.json             ← Bible text: French J. N. Darby (public domain), whole Bible
+├── scripts/build-bible.mjs   ← splits data/jnd.json into one small JSON per book
+├── src/
+│   ├── app/                  ← routes only (Expo Router)
+│   │   ├── _layout.tsx       ← root stack: fonts, theme, gestures
+│   │   └── (tabs)/           ← native tabs: today/ · index (Read) · discover/
+│   ├── theme/                ← design tokens: colors, scenes, typography, spacing, motion
+│   ├── components/           ← shared primitives: ThemedText, GlassSurface, Pill, Button, Card, SceneBackground
+│   ├── features/
+│   │   ├── bible/            ← book loading, scene resolution, on-device reading state
+│   │   └── read/             ← the verse feed: slides, Selah, top bar, rail, progress thread
+│   └── data/                 ← bundled data: bible/GEN.json, scenes.json
+└── docs/
+    ├── README.md             ← documentation index: every file, what it does, when to read it
+    ├── brand/
+    │   ├── foundations.md    ← why, motivation, how we treat people, voice
+    │   └── design-system.md  ← look, motion, sound, components (§13.1: where each lives in code)
+    ├── product/
+    │   └── features.md       ← what the app does, screen by screen; roadmap
+    └── research/
+        ├── scroll-the-bible-teardown.md
+        ├── mobbin-references.md
+        ├── avatar-evaluation.md
+        └── redesign-report/  ← HTML report with mockups + reference frames
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Start with [`docs/README.md`](docs/README.md).

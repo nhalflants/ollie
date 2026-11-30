@@ -135,7 +135,7 @@ Stars (`cosmos`): 6–12 static points, 1–1.4 pt, white at 35–60% opacity. W
 
 ### 3.3 Overrides
 
-Overrides live in a data file (`scenes.json`, to be created with the app), keyed by `BOOK.chapter` or `BOOK.chapter.verse`:
+Overrides live in a data file (`src/data/scenes.json`), keyed by `BOOK.chapter` or `BOOK.chapter.verse`:
 
 ```json
 {
@@ -417,6 +417,19 @@ The growth symbol (see `docs/research/avatar-evaluation.md` for why it's a tree 
 - Share cards: `ImageRenderer` on a `ShareCanvas` view at 1080 × 1920 px.
 
 ---
+
+### 13.1 Expo implementation (current app)
+
+The app is built with Expo SDK 58 / React Native, not SwiftUI. The sections above stay the spec; this is where each part lives and where the Expo build deviates.
+
+| Spec | Lives in | Notes |
+|---|---|---|
+| Color, scenes, type, spacing, radius, motion tokens | `src/theme/` (`import { colors, type, spacing } from "@/theme"`) | Dark values only for now (light mode not built). Never hard-code a color outside `src/theme/`. |
+| Text styles | `ThemedText` (`src/components/themed-text.tsx`) with a `variant` | Fonts bundled via `@expo-google-fonts`: EB Garamond 400/400i/500, Fraunces 500/600. `display.xl` uses Fraunces 600 (650 isn't a static weight). SF Mono via `ui-monospace`. |
+| `glass` elevation, `Pill`, buttons | `GlassSurface`, `Pill`, `Button`, `PressableScale` in `src/components/` | Liquid Glass (`expo-glass-effect`) on iOS 26+, translucent fill + hairline stroke otherwise. |
+| Scenes | `SceneBackground` (`src/components/scene-background.tsx`) | CSS `backgroundImage` gradients; one layer behind the feed that cross-fades. No grain texture yet. |
+| `TabBar` §7.6 | `expo-router/native-tabs` | **Deviation:** the native iOS tab bar (Liquid Glass on iOS 26) instead of a custom capsule. Hidden with the rest of the chrome. |
+| Feed components §7.1–7.5, `SelahScreen` §7.8 | `src/features/read/` | Paging `FlatList`; motion via Reanimated 4, gestures via Gesture Handler 3, haptics via `expo-haptics`. |
 
 ## 14. Do / Don't
 

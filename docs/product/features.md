@@ -180,15 +180,20 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Reading progress rules:**
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
-- A chapter counts as **finished** when ≥ 80% of its verses are read and the Selah screen is reached.
+- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the Selah reached".)* The Selah reflects this honestly: a full ring with a check only when finished, otherwise "{n} versets lus sur {total}".
 - Progress is stored per verse (bitset per chapter) on device.
 
 **Pacing:**
 - Poetry books (`dusk` scene) get a 10% slower reveal and slightly larger line height (+2 pt), to slow the thumb.
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
+**Implementation status (2026-11-30, Genesis only):**
+- Built: paging feed, scene resolution + 600 ms cross-fade, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, basic Selah for chapters 1–49 (stats, prompt card without text field, up next, the two equal buttons).
+- Not yet: context cards (F4), Selah after a book's last chapter and the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, parallax, internal scroll for very long verses, VoiceOver "Verses" rotor, deep links.
+- Swiping back from verse 1 lands on the Selah first and then hops to the previous verse (no Selah going backwards); a seamless skip is a later refinement.
+
 **Content & data:**
-- Bible text from bundled JSON (see F11). The repo's first source is `jnd.json` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).
+- Bible text from bundled JSON (see F11). The repo's first source is `data/jnd.json`, split per book into `src/data/bible/{BOOK}.json` by `scripts/build-bible.mjs` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).
 - Scene mapping: book defaults (design-system §3.2) + `scenes.json` overrides.
 - Highlighted words: `highlights.json` (editorial; max 2 words per verse; optional; MVP target ≈ 1,000 key verses).
 

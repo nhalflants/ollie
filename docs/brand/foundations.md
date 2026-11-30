@@ -167,4 +167,4 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 ### Language
 
 - First bundled translation in the repo: **French, J. N. Darby (1885), public domain** (`jnd.json` at repo root). UI copy must be written so it localises cleanly into French and English at minimum.
-- In French, use *tu* or *vous* consistently (decision pending; default proposal: *tu*, warm and current, matching the audience).
+- In French, use *tu* consistently: warm and current, matching the audience. *(Decided 2026-11-30: the app's UI copy is French first, to match the bundled Darby text.)*
