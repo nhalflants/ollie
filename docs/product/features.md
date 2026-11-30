@@ -1,0 +1,550 @@
+---
+title: Lamp — Product Features
+status: draft v1
+updated: 2026-11-30
+owner: product
+read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
+related:
+  - docs/brand/foundations.md     # principles every feature must respect
+  - docs/brand/design-system.md   # components, motion, haptics, sound referenced below
+  - docs/research/redesign-report/index.html   # mockups of the key screens
+---
+
+# Lamp — Product Features
+
+Contents
+
+- [0. Scope and release plan](#0-scope-and-release-plan)
+- [1. Information architecture](#1-information-architecture)
+- **MVP features**
+  - [F1 Onboarding](#f1-onboarding)
+  - [F2 Today](#f2-today)
+  - [F3 Read — the verse feed](#f3-read--the-verse-feed)
+  - [F4 Context cards](#f4-context-cards)
+  - [F5 Study sheet](#f5-study-sheet)
+  - [F6 Selah — chapter end](#f6-selah--chapter-end)
+  - [F7 Chapter picker and reading map](#f7-chapter-picker-and-reading-map)
+  - [F8 Daily bread and the olive tree](#f8-daily-bread-and-the-olive-tree)
+  - [F9 Discover — search, start here, saved](#f9-discover--search-start-here-saved)
+  - [F10 Share cards](#f10-share-cards)
+  - [F11 Translations and language](#f11-translations-and-language)
+  - [F12 Notifications and widgets](#f12-notifications-and-widgets)
+  - [F13 Settings](#f13-settings)
+  - [F14 Lamp+ (paywall)](#f14-lamp-paywall)
+  - [F15 Data, offline, privacy and analytics](#f15-data-offline-privacy-and-analytics)
+- [Post-MVP roadmap](#post-mvp-roadmap)
+- [Open questions](#open-questions)
+
+Each MVP feature follows the same template: **Purpose · Entry points · Layout · Behaviour · Content & data · States · Copy · Analytics · Acceptance criteria**. Component names (e.g. `VerseSlide`) refer to `docs/brand/design-system.md` §7.
+
+---
+
+## 0. Scope and release plan
+
+| Release | Theme | Contents |
+|---|---|---|
+| **MVP (1.0)** | Beat the reference app on its own feed | F1–F15 below. Single-player, offline-first, no account needed. |
+| **1.1** | Together | Reading groups, grove, Amen counts and presence, audio narration + auto-scroll, reading plans (incl. seasonal), ambient soundscapes. |
+| **1.2** | Differentiate | Doomscroll prompt (Screen Time API), prayer wall, Year in the Word, more translations and languages. |
+| **Later** | Expand | iPad, Apple Watch, CarPlay audio, Android, family mode, church partners. |
+
+**MVP success criteria** (measured over the first 8 weeks):
+- Day-7 retention ≥ 35%, day-30 ≥ 18%.
+- ≥ 3 Selah days per week for retained users (north-star, see foundations §1).
+- ≥ 60% of sessions that finish a chapter end on the Selah screen rather than backgrounding mid-chapter.
+- Novelty test (see F3): feed with scenes + context cards beats a plain-feed control on chapters finished per session.
+
+---
+
+## 1. Information architecture
+
+```
+Tab bar (floating glass)
+├── Today            F2   — daily home, entry to growth (F8)
+├── Read             F3   — the verse feed (default tab after onboarding)
+│    ├── Context cards     F4 (inline in feed)
+│    ├── Study sheet       F5 (long-press)
+│    ├── Selah             F6 (end of chapter)
+│    ├── Chapter picker    F7 (top bar)
+│    └── Share sheet       F10 (rail)
+└── Discover         F9   — search, start here, saved
+Modal / pushed
+├── Onboarding       F1   (first launch only)
+├── Growth           F8   (from Today)
+├── Settings         F13  (from Today, gear)
+└── Lamp+            F14  (from locked study chips, Settings)
+Outside the app
+└── Widgets + notification  F12
+```
+
+- **Default launch tab:** Read, resumed at the last verse. Exception: on the first launch of the day, open Today if the user enabled "Start my day on Today" (Settings, default off).
+- **State restoration:** the app always reopens at the exact verse and scroll position; Study sheet and Selah are not restored (the slide is).
+- The 1.1 **Together** tab is added to the right of Discover.
+
+---
+
+## F1 Onboarding
+
+**Purpose:** get a new user to their first verse in under 30 seconds, learn why they came, and set one gentle daily cue. No account.
+
+**Entry points:** first launch only. Can be replayed from Settings → "Replay welcome".
+
+**Screens (5 steps, progress dots at top, "Skip" on steps 2–5):**
+
+1. **Welcome** — `cosmos` scene, app mark, Genesis 1:1 fades in as a live `VerseSlide` preview. Headline (`display.m`): "Scripture, one verse at a time." Button: "Begin".
+2. **Why are you here?** — multi-select chips (max 3): "I want to read the Bible regularly" · "I'm new to faith" · "I want less social media" · "I want to understand it better" · "I'm looking for peace". Used to personalise Start-here suggestions and notification copy; stored on device.
+3. **Choose your Bible** — language + translation list (F11). Default pre-selected from device language. Each row shows the translation name, year, and a one-line sample (John 3:16).
+4. **Where to start** — 3 recommended cards based on step 2, e.g. "Gospel of John · 21 chapters · meet Jesus", "Psalms · prayers for every feeling", "Genesis · the beginning". Plus "Start at the very beginning" and "Choose a book…". Selecting a card sets the resume point.
+5. **A daily moment** — time picker (default 08:00) for one daily reminder; "Remind me" triggers the iOS notification permission prompt; "Not now" skips. Small text: "One gentle reminder a day. Never more."
+
+Then: transition into Read at the chosen verse, with a one-time coach overlay (3 hints, each dismissed by doing it): "Swipe up for the next verse" · "Double-tap to say Amen" · "Press and hold to understand a verse".
+
+**Behaviour:**
+- Skipping any step uses defaults (device language translation, start at John 1, no reminder).
+- No sign-in screen. Sign in with Apple is offered later, only in Settings or when a feature needs it (1.1 groups).
+- No paywall during onboarding. The first Lamp+ offer can appear no earlier than the 3rd Selah (F14).
+
+**States:** offline is fine (all onboarding content is bundled).
+
+**Copy:** see foundations §4 ("Welcome. Let's start with one verse.").
+
+**Analytics:** `onboarding_step_viewed{step}`, `onboarding_reason_selected{reasons[]}`, `onboarding_translation_selected{id}`, `onboarding_start_point{book,chapter}`, `notification_permission_result{granted}`, `onboarding_completed{duration_s,skipped_steps}`.
+
+**Acceptance criteria:**
+- [ ] A user who taps "Begin" then "Skip" reaches a verse in ≤ 2 taps.
+- [ ] Median time from first launch to first verse < 30 s in testing.
+- [ ] Coach hints never reappear once each gesture has been performed.
+- [ ] Denying notification permission shows no error and no repeated prompt.
+
+---
+
+## F2 Today
+
+**Purpose:** a calm, one-screen daily home: today's verse, where you left off, your growth. Nothing to scroll.
+
+**Entry points:** Today tab; tapping the daily notification (opens Today, then the verse of the day on tap).
+
+**Layout (top → bottom), `bg.app`:**
+1. **Header** — date + liturgical season when relevant (`ui.caption`, e.g. "Monday, 30 Nov · Advent"), greeting (`display.m`: "Good morning" / "Good afternoon" / "Good evening"). Right: mini olive tree (30 pt, current stage) → Growth (F8); gear → Settings (F13).
+2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
+3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
+4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
+5. *(1.1)* Plan card and Group card, as in the mockup.
+
+**Behaviour:**
+- Verse of the day is the same for all users on a given date (editorial calendar, 366 entries, follows church seasons: Advent, Christmas, Lent, Holy Week, Easter, Pentecost). Bundled, so it works offline.
+- Greeting changes at 05:00 / 12:00 / 18:00 local.
+- If the user hasn't read today, the Continue card's subtitle reads "Pick up where you left off" — never "You haven't read today".
+
+**States:** first day (no history): Continue card shows the start point from onboarding; week dots show only today as a ring.
+
+**Analytics:** `today_viewed`, `votd_opened`, `votd_shared`, `continue_tapped`, `growth_opened_from_today`.
+
+**Acceptance criteria:**
+- [ ] The whole screen fits without scrolling on iPhone SE (3rd gen) at default text size.
+- [ ] Verse of the day renders offline and changes at local midnight.
+- [ ] Opening VOTD from Today and swiping back via the pill returns to the exact previous resume verse.
+
+---
+
+## F3 Read — the verse feed
+
+**Purpose:** the core experience. The whole Bible as a full-screen vertical feed, one verse per screen, on scenes that follow the text.
+
+**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`lamp://read/JHN.3.16`).
+
+**Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: Amen, Reflect, Share, Study) · `TabBar`.
+
+**Behaviour:**
+
+| Gesture / control | Result |
+|---|---|
+| Swipe up / down | Next / previous slide, snap paging (`spring.page`), selection haptic on settle (toggleable) |
+| Double-tap verse | Toggle Amen (saved privately in MVP); `spring.pop` + glow + soft haptic |
+| Long-press verse (0.35 s) | Opens Study sheet (F5) |
+| Single tap verse | Toggle chrome (hide/show top bar, rail, thread, tab bar) |
+| Tap **Amen** | Same as double-tap |
+| Tap **Reflect** | Opens a small sheet with a text field: "What stays with you?" Saves a private reflection on this verse (Discover → Saved). In 1.1 this becomes comments within groups. |
+| Tap **Share** | Share card editor (F10) |
+| Tap **Study** | Study sheet (F5) |
+| Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
+| Tap chapter pill | Chapter picker (F7) |
+| Swipe up on last verse | Selah (F6), then next chapter |
+| Swipe down on first verse of a chapter | Last verse of the previous chapter (no Selah going backwards) |
+
+**Feed composition (per chapter):**
+`[v1][v2][v3] … [context card] … [vN] [Selah]`
+- Context cards inserted per F4 rules.
+- Scenes resolved per design-system §3 (verse override → chapter override → book default), cross-fading on change.
+- Book transitions: after the Selah of a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
+
+**Reading progress rules:**
+- A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
+- A chapter counts as **finished** when ≥ 80% of its verses are read and the Selah screen is reached.
+- Progress is stored per verse (bitset per chapter) on device.
+
+**Pacing:**
+- Poetry books (`dusk` scene) get a 10% slower reveal and slightly larger line height (+2 pt), to slow the thumb.
+- **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
+
+**Content & data:**
+- Bible text from bundled JSON (see F11). The repo's first source is `jnd.json` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).
+- Scene mapping: book defaults (design-system §3.2) + `scenes.json` overrides.
+- Highlighted words: `highlights.json` (editorial; max 2 words per verse; optional; MVP target ≈ 1,000 key verses).
+
+**States:**
+- Very long verse → internal scroll (design-system §7.1).
+- Empty verse in source (some versifications) → skip the slide, keep numbering.
+- Detour mode (from VOTD/search/chip) → "Back to {resume}" pill under the top bar for the whole detour; reading during a detour **does** count as progress but does not move the main resume point unless the user taps "Continue from here".
+
+**Experiment (novelty test, launch week):** 50/50 split — A: scenes + context cards; B: single `ink` scene, no context cards. Primary metric: chapters finished per session; secondary: day-7 retention.
+
+**Analytics:** `verse_viewed{ref,scene}` (sampled 10%), `amen_toggled{ref,on}`, `reflect_saved{ref,len}`, `chrome_toggled`, `scrub_used`, `chapter_finished{ref,duration_s,verses_read}`, `pause_nudge_shown/choice`, `detour_started{source}`.
+
+**Acceptance criteria:**
+- [ ] Paging holds 60 fps on iPhone 12 and newer; scene cross-fade never drops frames below 55 fps.
+- [ ] Cold launch to resumed verse < 1.0 s on iPhone 13 (text is local).
+- [ ] Works fully offline (text, scenes, context cards, highlights).
+- [ ] VoiceOver: "Verses" rotor moves between verses; each slide reads text + reference.
+- [ ] Resume point survives app kill, OS update and translation switch (mapped by book/chapter/verse).
+
+---
+
+## F4 Context cards
+
+**Purpose:** variable reward that teaches. Short, beautiful cards between verses that make the next swipe worth it.
+
+**Entry points:** inline in the feed (F3).
+
+**Layout:** `ContextCard` on `parchment` scene (design-system §7.2).
+
+**Card types and content spec:**
+
+| Type | Eyebrow | Body | Example |
+|---|---|---|---|
+| `wordStudy` | "WORD STUDY · HEBREW/GREEK" | Original word (script + transliteration + gloss), 2–3 sentences, 1–3 refs | Gen 1:3 — אוֹר *’ôr*, light |
+| `didYouKnow` | "DID YOU KNOW · {BOOK CH}" | Title + 2–3 sentences | "Jesus wept" is the shortest verse in most English Bibles |
+| `context` | "CONTEXT · HISTORY / CULTURE" | 2–4 sentences on customs, places, politics | What a shepherd's rod and staff were for |
+| `map` | "WHERE · {PLACE}" | Static map image + caption | The route of the Exodus |
+| `person` | "WHO · {NAME}" | Who they are, where else they appear | Nicodemus (John 3, 7, 19) |
+| `crossRef` | "ECHO" | "This verse echoes…" + the echoed verse quoted | John 1:1 ↔ Genesis 1:1 |
+
+**Rules:** 1 card every 6–10 verses; never twice in a row; never in the first 3 or last 2 verses of a chapter; never the same card twice for a user; chapters without editorial cards show none (no filler).
+
+**Behaviour:** reference chips jump to the referenced verse in detour mode. Cards can be saved (bookmark in the top-right of the card) and shared as text.
+
+**Content & data:** `context_cards.json`, keyed by `BOOK.chapter`, each with an `after_verse` hint. Editorial pipeline: AI-assisted drafts → theological review → copy edit (voice rules) → localisation. MVP target: cards for the 10 most-read books (JHN, PSA, GEN, MAT, LUK, MRK, ROM, PRO, ACT, EXO), ~600 cards.
+
+**Analytics:** `context_card_viewed{id,type}`, `context_card_dwell{id,ms}`, `context_card_chip_tapped{id,ref}`, `context_card_saved{id}`.
+
+**Acceptance criteria:**
+- [ ] Insertion rules hold across all MVP chapters (automated test over the full dataset).
+- [ ] Every card has sources recorded in data (not necessarily displayed) and a reviewer ID.
+- [ ] Hebrew renders RTL with correct vowel points; Greek polytonic renders correctly.
+
+---
+
+## F5 Study sheet
+
+**Purpose:** depth on demand. Understand a verse in seconds without leaving the feed.
+
+**Entry points:** long-press a verse; rail **Study** button; search result "Study" action.
+
+**Layout:** `StudySheet` (design-system §7.7). The verse dims and shifts above the sheet.
+
+**Tabs (chips):**
+
+| Chip | Content | Tier |
+|---|---|---|
+| **Simply** | The verse in plain modern language (2–3 sentences) + "In short: …" one-liner | Free |
+| **Original word** | 1–2 key words: script, transliteration, Strong's number, range of meaning, how it's used elsewhere | Lamp+ (3 free/day) |
+| **Context** | Who wrote it, to whom, when, what's happening, cultural notes | Lamp+ (3 free/day) |
+| **Cross-refs** | 3–6 related verses, each quoted with one line on the connection; tap to open in detour | Free |
+
+**Follow-up questions:** 2–3 suggestions per verse (pre-generated, reviewed). Tapping shows the pre-written answer. Free-text questions are **not** in MVP (no live AI generation; see open questions).
+
+**Source footer:** always visible: lexicons/commentaries used + "AI-assisted, reviewed by our editorial team" + stance line where interpretation differs ("Christians read this in different ways; here are the main views.").
+
+**Behaviour:** sheet opens at 64% detent, drag to large. Switching chips keeps scroll position per chip. "Copy" and "Share" in the sheet header. Free-tier counter is per day, resets at local midnight; when exhausted, locked chips show the Lamp+ sheet (F14) with an honest message.
+
+**Content & data:** `study/{BOOK}.json`, pre-generated per verse for MVP books, reviewed. Not available verses show only Simply + Cross-refs with "Deeper study for this book is coming."
+
+**States:** loading (if fetched later from CDN) → skeleton lines 300 ms min; offline + not cached → "Study notes need a connection the first time. They'll be saved for offline after." + Retry.
+
+**Analytics:** `study_opened{ref,source}`, `study_chip_viewed{chip}`, `study_followup_tapped{q_id}`, `study_locked_hit{chip}`, `study_copied/shared`.
+
+**Acceptance criteria:**
+- [ ] Opens in < 150 ms from long-press for bundled books.
+- [ ] Every answer displays a source footer; no answer speaks in the first person as God or a biblical figure (content lint rule).
+- [ ] Free counter cannot be bypassed by reinstalling within the same day (Keychain-stored counter).
+
+---
+
+## F6 Selah — chapter end
+
+**Purpose:** closure, reflection and a genuine stopping point. The anti-doomscroll moment.
+
+**Entry points:** swiping past the last verse of a chapter.
+
+**Layout:** `SelahScreen` (design-system §7.8): completion ring → "Selah" → stats → reflection card → "Up next" card → **Continue to {next}** + **I'm done for today** (equal size).
+
+**Behaviour:**
+- Ring animation + success haptic + optional chime (design-system §8–10).
+- Stats: chapter name, verses read, minutes spent (rounded, min 1).
+- **Reflection prompt:** one editorial prompt per chapter (fallback: rotating generic prompts like "What stayed with you?"). Inline text field; saved privately with the chapter reference. Optional — leaving it empty is fine.
+- **Up next:** one-line teaser of the next chapter (editorial; fallback: the next chapter's first verse).
+- "Continue" → book intro slide (if new book) or first verse of next chapter.
+- "I'm done for today" → a calm closing state on the same scene: "See you tomorrow." with the user's tree growing a leaf (F8), then returns to Today after 2 s or on tap. Does **not** close the app.
+- First ever Selah shows a one-time explainer: "Selah is a Hebrew word found in the Psalms. It likely marked a pause to reflect."
+- Marks the day as a **Selah day** (north-star) and counts toward Daily bread (F8).
+
+**Analytics:** `selah_viewed{ref}`, `selah_reflection_saved{len}`, `selah_choice{continue|done}`, `selah_backgrounded` (left without choosing).
+
+**Acceptance criteria:**
+- [ ] Both buttons have identical size and hit area; neither is pre-selected or auto-triggered.
+- [ ] Never shown when navigating backwards or scrubbing.
+- [ ] Reflection text persists offline and appears in Discover → Saved.
+
+---
+
+## F7 Chapter picker and reading map
+
+**Purpose:** go anywhere quickly and see progress across the whole Bible.
+
+**Entry points:** chapter pill in Read top bar; Discover → "All books".
+
+**Layout:** sheet at `.large`.
+- Segmented control: **Old Testament · New Testament**.
+- Book list grouped by genre (Torah, History, Wisdom & Poetry, Prophets, Gospels, Acts, Letters, Revelation), each row: book name, chapter count, progress bar (chapters finished / total), check mark when complete.
+- Tapping a book expands a chapter grid (6 columns, 44 pt cells): finished = `olive.500` fill + check; partially read = ring with partial fill; current = gold ring.
+- Search field at top filters books (accent-insensitive: "genese" finds "Genèse").
+
+**Behaviour:** tapping a chapter jumps the feed to verse 1 (or the first unread verse if partially read — with a small choice: "Start at verse 1" / "Continue at verse 12"). Long-press a chapter → "Mark as read" / "Mark as unread".
+
+**Acceptance criteria:**
+- [ ] Any chapter reachable in ≤ 3 taps from Read.
+- [ ] Progress state matches F3 reading rules exactly.
+
+---
+
+## F8 Daily bread and the olive tree
+
+**Purpose:** a habit loop with grace. Show consistency and growth without guilt.
+
+**Entry points:** Today header tree and week row; after "I'm done for today" in Selah.
+
+**Rules:**
+- A **reading day** = at least 1 chapter finished (F3 definition) **or** 10 verses read, in the user's local day (05:00–04:59 to respect late readers).
+- **Daily bread** = consecutive reading days, where **one rest day per calendar week** (Mon–Sun) is automatically forgiven. The user can optionally pin their rest day (default: Sunday-agnostic, the first missed day of the week).
+- Missing more than the rest day **pauses** the count: the number resets to 0 for the *current* run, but the tree **never loses leaves**, and "Longest run" and "Total days in the Word" are kept and shown with equal prominence.
+- No paid freezes, ever.
+
+**Growth screen layout (`olive` scene):**
+1. Eyebrow "DAILY BREAD" + `StreakNumber` + "days in the Word".
+2. The olive tree (design-system §11) at current stage, the newest leaf highlighted on first open after reading.
+3. Psalm 1:3 caption.
+4. `WeekDots` for the current week (done / rest / today / upcoming).
+5. Stats row: Total days in the Word · Chapters finished · Books finished · Longest run.
+6. Info card: "Sabbath rest is built in. One day a week off never breaks your daily bread."
+7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or Amens.
+
+**Tree growth:** +1 leaf per finished chapter (max 1 visible leaf added per day), new branch per finished book, olives from 100 days; stage thresholds in design-system §11.
+
+**Copy examples:** "23 days in the Word." · "Welcome back. Your tree kept every leaf." · Milestone: "30 days. Like a tree planted by the rivers of water."
+
+**Analytics:** `growth_viewed`, `reading_day_recorded{type}`, `rest_day_applied`, `run_paused{length}`, `milestone_reached{id}`.
+
+**Acceptance criteria:**
+- [ ] No string anywhere in the app uses loss framing (lint list in foundations §4).
+- [ ] Time-zone change and DST do not create or delete reading days.
+- [ ] Tree state is deterministic from reading history (re-derivable after reinstall with sync).
+
+---
+
+## F9 Discover — search, start here, saved
+
+**Purpose:** find a verse, find a starting point, find what you saved.
+
+**Entry points:** Discover tab.
+
+**Layout (top → bottom):**
+1. **Search field** (sticky): "Search a word, verse or reference".
+2. **Start here** — horizontal cards (scene-backed): "Meet Jesus — Gospel of John", "Prayers for every feeling — Psalms", "The beginning — Genesis 1–3", "Wisdom for today — Proverbs", "Why the cross — Romans 5–8", "Peace when anxious" (a curated verse collection, ~15 verses). Order personalised by onboarding reasons.
+3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short Selah at the end.)
+4. **Saved** — segmented: **Amen** (verses you Amen'd) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect and Selah, newest first, with reference). Each item opens in detour mode.
+5. **All books** → Chapter picker (F7).
+
+**Search behaviour:**
+- Reference parsing first: "jn 3 16", "Jean 3:16", "Ps 23", "1 Co 13" → jump directly (localised book name and abbreviation table per language).
+- Otherwise full-text search across the active translation, accent- and case-insensitive, with simple stemming for FR/EN; results grouped by book with counts, each result shows the verse with the match highlighted in `gold`; tap → detour; swipe-left action "Study".
+- On-device index (SQLite FTS5) built at first launch per installed translation (< 3 s, background).
+- Empty state: recent searches + suggestions ("love", "peace", "Psaume 23").
+- No results: "No verses found for "{query}". Try a shorter word or a reference like John 3:16."
+
+**Analytics:** `search_performed{type: ref|text, results_count}` (no query text logged), `start_here_opened{id}`, `topic_opened{id}`, `saved_item_opened{kind}`.
+
+**Acceptance criteria:**
+- [ ] Reference queries in FR and EN resolve for all 66 books, including numbered books and common abbreviations.
+- [ ] Full-text results return in < 200 ms for single-word queries on iPhone 12.
+- [ ] Search queries are never sent off device.
+
+---
+
+## F10 Share cards
+
+**Purpose:** let readers share a verse beautifully — Lamp's organic growth loop.
+
+**Entry points:** rail **Share**; long-press VOTD; Study sheet header; Saved items.
+
+**Layout:** full-screen editor: 9:16 preview of the verse on its scene (`ShareCanvas`), scene picker row (current scene + `dawn`, `cosmos`, `water`, `parchment`, `dusk`), toggle "Show reference" (on, locked on — Scripture is always shared with its reference), toggle "Show translation", buttons **Save image** and **Share** (system share sheet; Instagram Stories via its URL scheme when installed).
+
+**Rules:** watermark "read on Lamp" (small, 60% opacity, bottom center) — can't be removed in free tier; Lamp+ can hide it. Text is always the exact translation text. Long verses auto-size; verses > 400 characters offer "Share as text" instead.
+
+**Analytics:** `share_opened{source}`, `share_completed{destination,scene}` (destination when known), `share_saved_image`.
+
+**Acceptance criteria:**
+- [ ] Rendered image is 1080 × 1920 px, text crisp, contrast AAA.
+- [ ] Translation copyright/attribution line added automatically when the translation requires it.
+
+---
+
+## F11 Translations and language
+
+**Purpose:** read in your language, in a translation you trust.
+
+**MVP translations (bundled, public domain):**
+- **French — J. N. Darby (JND, 1885)** — already in the repo as `jnd.json` (source: only.bible; attribution "Bibles et Publications Chrétiennes"; subheadings and footnotes removed).
+- **English — one public-domain modern translation** (Berean Standard Bible or World English Bible) **+ KJV**. Decision pending (open question 1).
+- Further FR option to evaluate: Louis Segond 1910 (public domain).
+
+**Behaviour:**
+- Settings → Bible: choose translation; switching keeps the same book/chapter/verse (versification mapping table for differences between traditions, e.g. Psalm numbering).
+- Optional **Compare** in Study sheet header: shows the verse in the other installed translations (MVP: installed ones only).
+- App UI language follows iOS language (FR, EN in MVP); Bible translation is independent of UI language.
+
+**Data format (normalised, all translations):** one JSON array of `{code, book, chapter, verse, text}` per translation plus `meta` (id, title, language, rights, attribution) — exactly the shape of `jnd.json`. Book `code`s use the 3-letter USFM-style codes found in `jnd.json` (GEN … REV) as the canonical key across the app (scenes, cards, study, progress).
+
+**Acceptance criteria:**
+- [ ] Translation switch preserves resume point and progress.
+- [ ] Attribution from `meta.rights` shown in Settings → Bible → About this translation.
+
+---
+
+## F12 Notifications and widgets
+
+**Notification (MVP: exactly one type):** daily reminder at the user's chosen time.
+- Content: the day's VOTD opening words + invitation, e.g. title "Psalm 23 is waiting", body "The LORD is my shepherd…". Copy varies across a reviewed pool of ~30 templates; never loss-framed.
+- Skipped automatically if the user already had a reading day today.
+- Tapping opens Today (VOTD highlighted).
+
+**Widgets (WidgetKit):**
+| Widget | Sizes | Content | Tap |
+|---|---|---|---|
+| Verse of the day | Small, Medium, Lock screen (rectangular) | Verse + reference on its scene (lock screen: text only) | Opens VOTD in Read |
+| Continue reading | Small, Lock screen (circular) | Book + chapter + progress ring | Opens resume point |
+| Daily bread | Small | Tree stage + days count + week dots | Opens Growth |
+
+Widgets refresh at local midnight and after each reading session (App Group shared container).
+
+**Acceptance criteria:**
+- [ ] Never more than one notification per day from Lamp.
+- [ ] Widgets render correctly in light, dark and tinted (iOS 18+) modes.
+
+---
+
+## F13 Settings
+
+Grouped list, `bg.app`:
+
+- **Bible:** translation, compare translations, about this translation (rights/attribution).
+- **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, Selah chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
+- **Daily bread:** reminder time / off, pin my rest day.
+- **Lamp+:** status, manage subscription (system sheet), restore purchases.
+- **Account (optional):** Sign in with Apple for sync across devices (iCloud/CloudKit private DB); sign out; delete account and data.
+- **Privacy:** "What we collect" plain-language page; analytics opt-out toggle; export my data (reflections, saved, progress as JSON/Markdown); erase all local data (two-step confirmation).
+- **About:** our commitments (foundations §3 as a readable page), editorial policy and sources, contact/support, licences (fonts, translations), version.
+- **Replay welcome.**
+
+**Acceptance criteria:**
+- [ ] Every toggle takes effect immediately without restart.
+- [ ] Export produces a file via the share sheet containing all user-created content.
+
+---
+
+## F14 Lamp+ (paywall)
+
+**Principle:** Scripture is always free. Lamp+ pays for depth and audio.
+
+| Free forever | Lamp+ |
+|---|---|
+| Full Bible text, all bundled translations | Unlimited Original word + Context in Study |
+| Verse feed, scenes, context cards | Audio narration + auto-scroll (1.1) |
+| Selah, reflections, saved | Ambient soundscapes (1.1) |
+| Daily bread, olive tree, milestones | Reading plans incl. seasonal (1.1) |
+| Simply + Cross-refs in Study, 3 deeper notes/day | Hide share watermark, extra share scenes |
+| Search, widgets, reminder | Supporting the mission |
+
+**Offer timing:** never during onboarding; first soft offer after the 3rd Selah day (a card in Today, dismissible, shown at most once per week); otherwise only when the user taps a locked feature.
+
+**Paywall layout:** `dusk` scene, headline "Go deeper", the table above (Lamp+ column only), one product with two periods (monthly / yearly, yearly pre-selected and labelled with real savings), 7-day free trial on yearly with a clear "You'll be charged on {date}. Cancel anytime in Settings." line, "Restore purchases", "Not now" visible at the same level as the CTA. Pricing to be tested (placeholder: €4.99/month, €34.99/year). One product family only — no multiple overlapping price points.
+
+**Implementation:** StoreKit 2, `SubscriptionStoreView` or custom view; entitlement cached; family sharing on.
+
+**Acceptance criteria:**
+- [ ] Cancelling or not subscribing never removes access to any free feature listed above.
+- [ ] Trial end date displayed in the user's locale before purchase.
+
+---
+
+## F15 Data, offline, privacy and analytics
+
+Non-UI requirements that apply to all features.
+
+- **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
+- **Storage:** SwiftData (or SQLite) for progress, Amens, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Lamp-run server for user content in MVP).
+- **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Lamp servers.
+- **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
+- **Privacy label target:** "Data Not Collected" or, at most, "Usage Data — not linked to you".
+- **Content safety:** all generated content passes a lint step (no first-person divine voice, no medical/pastoral directives, sources present) and human review before shipping.
+
+---
+
+## Post-MVP roadmap
+
+Brief by design — each item needs its own spec before building.
+
+### 1.1 — Together
+- **Reading groups** (2–8 people, invite link, Sign in with Apple required): see who read today, shared chapter of the day, group Selah reflections visible to members only.
+- **Grove:** members' olive trees side by side.
+- **Amen counts + presence line** in the feed ("Maya & 2 friends read this today"), counts aggregated anonymously.
+- **Audio narration + hands-free auto-scroll** (Lamp+), lock-screen controls, sleep timer.
+- **Reading plans**, including seasonal plans following the church calendar (Advent, Lent, Easter) — Lamp+.
+- **Ambient soundscapes** per scene — Lamp+.
+- Remove the "Reflect" private-only limitation: reflections can be shared to a group.
+
+### 1.2 — Differentiate
+- **Doomscroll prompt:** opt-in; user picks apps (FamilyControls `FamilyActivityPicker`); when one opens, a shield shows one verse with "Read 3 more verses" and "Open {app}" (never a hard block). Requires Apple's Family Controls distribution entitlement — request early.
+- **Prayer wall** per verse within groups, moderated.
+- **Year in the Word:** shareable year-end recap (chapters, books, favourite verse, tree).
+- More translations (licensed modern translations where affordable) and languages (ES, NL, PT).
+- Highlights with colours; notes export to Markdown.
+
+### Later
+- iPad layout, Apple Watch (verse of the day complication, daily bread), CarPlay audio.
+- Android.
+- Family mode (kids' scenes, parental summary without surveillance).
+- Church partners: a leader can create a group plan for a congregation (no member tracking dashboards).
+- Optional "red-letter" reader setting.
+- Free-text questions in Study with live AI, only with strict guardrails and citations.
+
+---
+
+## Open questions
+
+1. **English translation for MVP:** BSB (modern, public domain since 2023) vs WEB, plus KJV? Or launch FR-only first?
+2. **French default:** Darby (already in repo) vs Louis Segond 1910 as the default French reading text; *tu* vs *vous* in UI copy.
+3. **Editorial stance:** which reviewers, which statement of faith (if any), and how to present differing interpretations.
+4. **Context card volume:** is ~600 cards for 10 books enough for launch, or should frequency be lower in books without cards?
+5. **Amen counts in MVP:** keep private (no backend) or ship anonymous counts at launch for social proof?
+6. **Pricing** and whether to offer a lifetime purchase.
+7. **Name:** "Lamp" trademark and App Store availability; French name considerations ("Lampe"?).
