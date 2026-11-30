@@ -1,48 +1,34 @@
-// Spacing, radius and layout tokens from docs/brand/design-system.md §5.
+// Spacing and radius tokens from docs/brand/design-system.md §5.
+// Only app-wide values live here. Sizes that belong to one component or one feature
+// (button height, feed margins, progress thread…) are named constants next to that code.
 
 /** §5.1 Spacing scale (pt). */
 export const spacing = {
-  xxs: 2,
   xs: 4,
-  s6: 6,
   sm: 8,
-  s12: 12,
-  md: 16,
-  s20: 20,
-  lg: 24,
-  xl: 32,
-  s40: 40,
-  xxl: 56,
-  xxxl: 72,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
 } as const;
 
 /** §5.3 Radius. Pair every non-pill radius with `borderCurve: "continuous"`. */
 export const radius = {
-  xs: 4,
-  s: 8,
-  m: 14,
-  /** Glass cards (the spec's radius.l range is 16–22). */
-  l: 16,
+  sm: 8,
+  /** Buttons, list cards. */
+  md: 14,
+  /** Glass cards. */
+  lg: 16,
   /** Sheets' top corners. */
   sheet: 22,
   pill: 999,
 } as const;
 
-/** Fixed layout values for the feed (§5.2, §7.3–7.5). */
+/** App-wide layout rules. */
 export const layout = {
-  /** UI screen side margin. */
+  /** Side margin of every UI screen (§5.1). */
   screenMargin: 16,
-  /** Feed text margins: the right side clears the action rail. */
-  feedMarginLeft: 26,
-  feedMarginRight: 40,
-  /** The verse block is optically centered at 46% of the screen height. */
-  verseAnchor: 0.46,
-  /** Space reserved at the bottom of the feed for the floating tab bar. */
-  tabBarClearance: 92,
-  pillHeight: 28,
-  buttonHeight: 48,
+  /** Minimum touch target, everywhere (§12). */
   hitTarget: 44,
-  threadWidth: 3,
-  threadTouchWidth: 24,
-  threadX: 9,
 } as const;

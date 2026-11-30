@@ -175,7 +175,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Feed composition (per chapter):**
 `[v1][v2][v3] … [context card] … [vN] [Selah]`
 - Context cards inserted per F4 rules.
-- Scenes resolved per design-system §3 (verse override → chapter override → book default), cross-fading on change.
+- Scenes resolved per design-system §3 (verse override → chapter override → book default), cross-fading on change. **Parked:** the feed currently uses the color mode's background (design-system §3).
 - Book transitions: after the Selah of a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
 
 **Reading progress rules:**
@@ -188,8 +188,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
 **Implementation status (2026-11-30, Genesis only):**
-- Built: paging feed, scene resolution + 600 ms cross-fade, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, basic Selah for chapters 1–49 (stats, prompt card without text field, up next, the two equal buttons).
-- Not yet: context cards (F4), Selah after a book's last chapter and the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, parallax, internal scroll for very long verses, VoiceOver "Verses" rotor, deep links.
+- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, basic Selah for chapters 1–49 (stats without minutes, prompt card without text field, up next, the two equal buttons).
+- Not yet: context cards (F4), Selah after a book's last chapter and the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 - Swiping back from verse 1 lands on the Selah first and then hops to the previous verse (no Selah going backwards); a seamless skip is a later refinement.
 
 **Content & data:**
@@ -295,7 +295,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Behaviour:**
 - Ring animation + success haptic + optional chime (design-system §8–10).
-- Stats: chapter name, verses read, minutes spent (rounded, min 1).
+- Stats: chapter name and verses read. *(Minutes spent were removed 2026-11-30: time in the app is an anti-metric, see foundations §1.)*
 - **Reflection prompt:** one editorial prompt per chapter (fallback: rotating generic prompts like "What stayed with you?"). Inline text field; saved privately with the chapter reference. Optional — leaving it empty is fine.
 - **Up next:** one-line teaser of the next chapter (editorial; fallback: the next chapter's first verse).
 - "Continue" → book intro slide (if new book) or first verse of next chapter.

@@ -13,7 +13,7 @@ platform: iOS 17+ (SwiftUI), iPhone first; iPad later
 
 # Lamp — Design System
 
-The visual idea comes from **illuminated manuscripts**: lapis-blue ink, gold leaf, red rubrics, parchment. It is translated into a modern, dark-first iOS feed where Scripture sits on full-screen "scenes" that change with the text.
+The visual idea comes from **illuminated manuscripts**: lapis-blue ink, gold leaf, red rubrics, parchment. It is translated into a calm iOS feed with a light and a dark mode that follow the system setting. Full-screen "scenes" that change with the text are parked for now (§3).
 
 Contents
 
@@ -67,7 +67,7 @@ Contents
 
 ### 2.2 Semantic tokens
 
-Components use **only** semantic tokens. Light/dark values:
+Components use **only** semantic tokens. Light/dark values (both modes are built; the app follows the system appearance). In code the names nest the same way: `bg.app` is `colors.bg.app`, read through `useColors()`:
 
 | Semantic token | Light | Dark |
 |---|---|---|
@@ -100,6 +100,8 @@ The feed is always rendered on a scene (section 3), not on `bg.app`. On dark sce
 ---
 
 ## 3. Scenes (feed backgrounds)
+
+> **Parked (2026-11-30).** The feed currently sits on `bg.app` of the active color mode; no scenes are built. Switching between light-text and dark-text scenes per verse made every component depend on the scene and felt arbitrary. **When scenes return, one rule applies: every scene within a mode shares that mode's tone**, so text and chrome colors depend only on light/dark mode, never on the verse. That retires the `light` moment override and on-scene colors (§2.3). The catalogue below is kept as reference.
 
 A **scene** is a full-screen background matched to the genre or moment of the text. Scenes are the main source of novelty in the feed.
 
@@ -177,10 +179,7 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 
 | Style | Font | Size / line height (pt) | Weight | Tracking | Use |
 |---|---|---|---|---|---|
-| `verse.xl` | EB Garamond | 28 / 38 | 400 | 0 | Verses ≤ 60 characters |
-| `verse.l` | EB Garamond | 24 / 33 | 400 | 0 | 61–140 characters |
-| `verse.m` | EB Garamond | 21 / 29 | 400 | 0 | 141–260 characters |
-| `verse.s` | EB Garamond | 18 / 25 | 400 | 0 | > 260 characters |
+| `verse` | EB Garamond | 24 / 33 | 400 | 0 | Every verse in the feed |
 | `display.xl` | Fraunces | 44 / 46 | 650 | -0.5 | Streak number, milestones |
 | `display.l` | Fraunces | 30 / 34 | 500 | -0.2 | "Selah", screen titles |
 | `display.m` | Fraunces | 22 / 27 | 500 | 0 | Card titles, onboarding headlines |
@@ -191,12 +190,12 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 | `label.ref` | SF Mono | 11 / 14 | 500 | +1.5 (14%) uppercase | Verse references |
 | `label.eyebrow` | SF Mono | 10 / 13 | 500 | +1.4 uppercase | Card eyebrows ("WORD STUDY · HEBREW") |
 
-Verse size is chosen by character count of the verse in the current translation (French runs ~15–20% longer than English; thresholds apply to the actual string). All styles scale with Dynamic Type; scripture styles cap at the size where a verse would overflow the safe reading area, then the slide becomes internally scrollable (rare; see 7.1).
+**One fixed verse size** (decided 2026-11-30, replacing four length-based sizes): reading feels steady, and readers, many of them older, choose their size once with iOS Dynamic Type (Settings → Accessibility → Larger Text). All styles scale with Dynamic Type. Scripture is **never capped**; when a verse doesn't fit the reading area, the slide scrolls internally (§7.1). Chrome labels (pills, rail) are capped at 1.3–1.4× so they never cover the verse. An in-app reading-size control is planned with Settings (F13).
 
 ### 4.3 Scripture setting rules
 
 - Centered, `text-wrap: pretty` equivalent (avoid single-word last lines; use `.lineLimit(nil)` + manual balancing for ≤ 3-line verses).
-- Max measure: 30 characters per line at `verse.xl`, ~38 at `verse.m`.
+- Max measure: ~30 characters per line at default size (set by the feed margins).
 - Keep the translation's punctuation and capitalisation (e.g. "LORD" small caps in KJV as plain caps; Darby's "Éternel").
 - **Highlighted words** (key terms chosen editorially per verse, max 2): `gold.400` on dark scenes, `gold.600` on light; same weight. Never underline or bold scripture.
 - Reference below the verse in `label.ref`, 12 pt gap, 75% opacity of the scene's text color. Format: `GENESIS 1:3` (localised book name) + optional ` · KJV`.
@@ -274,7 +273,7 @@ Each component lists anatomy, states and rules. Names match the SwiftUI view nam
 - **Anatomy:** scene background · verse text (`verse.*`) · reference (`label.ref`) · optional highlighted words.
 - **States:** default · *revealing* (on enter) · *amened* (brief gold glow behind text, 1.2 s) · *dimmed* (study sheet open: text at 55% opacity, slide shifted up to sit above the sheet).
 - **Gestures:** swipe up/down = next/previous; double-tap = Amen; long-press (0.35 s) = open StudySheet; single tap = toggle chrome (hide top bar, rail, tab bar for distraction-free reading).
-- **Overflow:** if the verse doesn't fit at `verse.s` with the user's Dynamic Type, the text block scrolls internally with a soft fade mask at top/bottom; snap paging resumes at the block's end.
+- **Overflow:** if the verse doesn't fit with the user's Dynamic Type, the text block scrolls internally with a soft fade at top/bottom, and its right margin widens to clear the action rail; once scrolled to its end, the next swipe pages on.
 
 ### 7.2 `ContextCard`
 - Full-screen slide on the `parchment` scene, inserted between verses.
@@ -307,7 +306,7 @@ Each component lists anatomy, states and rules. Names match the SwiftUI view nam
 
 ### 7.8 `SelahScreen`
 - Full screen on the chapter's scene (usually `cosmos` or the book default).
-- **Anatomy:** completion ring (54 pt, 3 pt stroke, `gold.400`, check mark) · "Selah" (`display.l`) · stats line (`ui.callout`: "Genesis 1 complete · 31 verses · 4 min") · `GlassCard` with reflection prompt (EB Garamond 17) and inline text field · `GlassCard` "Up next" preview · primary button "Continue to {Book} {Ch+1}" (`gold.400` fill) · secondary button "I'm done for today" (glass, **same size**).
+- **Anatomy:** completion ring (54 pt, 3 pt stroke, `gold.400`, check mark) · "Selah" (`display.l`) · stats line (`ui.callout`: "Genesis 1 complete · 31 verses"; no time spent) · `GlassCard` with reflection prompt (EB Garamond 17) and inline text field · `GlassCard` "Up next" preview · primary button "Continue to {Book} {Ch+1}" (`gold.400` fill) · secondary button "I'm done for today" (glass, **same size**).
 
 ### 7.9 Buttons
 | Variant | Fill | Text | Height | Use |
@@ -399,7 +398,7 @@ The growth symbol (see `docs/research/avatar-evaluation.md` for why it's a tree 
 
 - **Dynamic Type:** all text styles scale; scripture styles up to AX3, beyond that the slide scrolls internally.
 - **VoiceOver:** each VerseSlide reads "{verse text}. {Book} chapter {c}, verse {v}." Rail buttons have labels ("Amen", "Amen, selected", "Study this verse"). Custom rotor: "Verses" to move between verses without swiping. Context cards are announced with their type first ("Word study: …").
-- **Contrast:** scripture ≥ 7:1 at text position (check gradient scenes at the verse's 46% anchor); UI ≥ 4.5:1; focus/selection indicators ≥ 3:1.
+- **Contrast:** scripture ≥ 7:1 at text position (against `bg.app` in both modes); UI ≥ 4.5:1; focus/selection indicators ≥ 3:1.
 - **Reduce Motion / Reduce Transparency:** glass becomes solid `bg.surface` at 92% opacity; motion per 8.3.
 - **Hit targets:** ≥ 44 × 44 pt everywhere, including the rail and progress thread.
 - **Color independence:** active Amen = fill + color; completed days = check + color; never color alone.
@@ -424,10 +423,11 @@ The app is built with Expo SDK 58 / React Native, not SwiftUI. The sections abov
 
 | Spec | Lives in | Notes |
 |---|---|---|
-| Color, scenes, type, spacing, radius, motion tokens | `src/theme/` (`import { colors, type, spacing } from "@/theme"`) | Dark values only for now (light mode not built). Never hard-code a color outside `src/theme/`. |
-| Text styles | `ThemedText` (`src/components/themed-text.tsx`) with a `variant` | Fonts bundled via `@expo-google-fonts`: EB Garamond 400/400i/500, Fraunces 500/600. `display.xl` uses Fraunces 600 (650 isn't a static weight). SF Mono via `ui-monospace`. |
-| `glass` elevation, `Pill`, buttons | `GlassSurface`, `Pill`, `Button`, `PressableScale` in `src/components/` | Liquid Glass (`expo-glass-effect`) on iOS 26+, translucent fill + hairline stroke otherwise. |
-| Scenes | `SceneBackground` (`src/components/scene-background.tsx`) | CSS `backgroundImage` gradients; one layer behind the feed that cross-fades. No grain texture yet. |
+| Color tokens §2.2 | `src/theme/colors.ts`: `light` and `dark` sets, read with `useColors()` | Nested names mirror the spec (`colors.glass.fill`). Never hard-code a color outside `src/theme/`. |
+| Type, spacing, radius, motion | `src/theme/` (`import { type, spacing } from "@/theme"`) | Only app-wide values live in the theme. Fonts bundled via `@expo-google-fonts`: EB Garamond 400, Fraunces 500/600 (`display.xl` uses 600; 650 isn't a static weight). SF Mono via `ui-monospace`. |
+| Component and feature sizes | Named constants next to their code | Button height in `button.tsx`, `PILL_HEIGHT` in `pill.tsx`, feed margins / 46% anchor / tab bar clearance in `src/features/read/feed-layout.ts`, thread geometry inside `progress-thread.tsx`. |
+| Text styles | `ThemedText` with a `variant` | |
+| `glass` elevation, `Pill`, buttons | `GlassSurface`, `Pill`, `Button`, `PressableScale` in `src/components/` | Liquid Glass (`expo-glass-effect`) on iOS 26+, follows light/dark by itself; translucent fill + hairline stroke otherwise. |
 | `TabBar` §7.6 | `expo-router/native-tabs` | **Deviation:** the native iOS tab bar (Liquid Glass on iOS 26) instead of a custom capsule. Hidden with the rest of the chrome. |
 | Feed components §7.1–7.5, `SelahScreen` §7.8 | `src/features/read/` | Paging `FlatList`; motion via Reanimated 4, gestures via Gesture Handler 3, haptics via `expo-haptics`. |
 

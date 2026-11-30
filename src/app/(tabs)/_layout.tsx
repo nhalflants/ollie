@@ -1,7 +1,7 @@
 import { NativeTabs } from "expo-router/native-tabs";
 
 import { useChromeVisible } from "@/features/read/chrome-store";
-import { colors } from "@/theme";
+import { useColors } from "@/theme";
 
 /**
  * Tab bar (features §1, design-system §7.6): Aujourd'hui · Lire · Découvrir.
@@ -10,9 +10,10 @@ import { colors } from "@/theme";
  */
 export default function TabsLayout() {
   const chromeVisible = useChromeVisible();
+  const colors = useColors();
 
   return (
-    <NativeTabs tintColor={colors.accentPrimary} hidden={!chromeVisible}>
+    <NativeTabs tintColor={colors.accent.primary} hidden={!chromeVisible}>
       <NativeTabs.Trigger name="today">
         <NativeTabs.Trigger.Icon sf={{ default: "house", selected: "house.fill" }} md="home" />
         <NativeTabs.Trigger.Label>Aujourd’hui</NativeTabs.Trigger.Label>

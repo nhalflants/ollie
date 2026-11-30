@@ -1,33 +1,43 @@
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import { DarkTheme, ThemeProvider, type Theme } from "expo-router/react-navigation";
+import { DarkTheme, DefaultTheme, ThemeProvider, type Theme } from "expo-router/react-navigation";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { useColorScheme } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { colors, fontAssets } from "@/theme";
+import { dark, fontAssets, light, type ColorTokens } from "@/theme";
 
 SplashScreen.preventAutoHideAsync();
 
-// Lamp is dark-only for now: one navigation theme built from our semantic tokens.
-const navigationTheme: Theme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    primary: colors.accentPrimary,
-    background: colors.bgApp,
-    card: colors.bgSurface,
-    text: colors.textPrimary,
-    border: colors.borderHairline,
-  },
+/** Navigation theme built from our semantic tokens, so native headers and tabs match the app. */
+function navigationTheme(base: Theme, colors: ColorTokens): Theme {
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.accent.primary,
+      background: colors.bg.app,
+      card: colors.bg.surface,
+      text: colors.text.primary,
+      border: colors.border.hairline,
+    },
+  };
+}
+
+const themes = {
+  light: navigationTheme(DefaultTheme, light),
+  dark: navigationTheme(DarkTheme, dark),
 };
 
 /**
  * Root stack. Tabs live in the (tabs) group; future full-screen flows
  * (onboarding F1, settings F13, Lamp+ F14) are added here as modal screens.
+ * Light or dark follows the system setting.
  */
 export default function RootLayout() {
+  const scheme = useColorScheme() === "dark" ? "dark" : "light";
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   const ready = fontsLoaded || fontError != null;
 
@@ -39,9 +49,9 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <ThemeProvider value={navigationTheme}>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgApp } }}>
+      <ThemeProvider value={themes[scheme]}>
+        <StatusBar style="auto" />
+        <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
         </Stack>
       </ThemeProvider>

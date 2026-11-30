@@ -1,53 +1,66 @@
-// Color tokens from docs/brand/design-system.md §2.
-// Lamp is dark-first and the MVP ships dark only, so semantic tokens use the "Dark" column.
-// Components import `colors` (semantic) — reach for `palette` only inside src/theme/.
+// Color tokens from docs/brand/design-system.md §2.2 (semantic tokens, light and dark).
+// Names mirror the spec: `bg.app` in the doc is `colors.bg.app` in code.
+// Components get the active set with `useColors()`; never hard-code a color outside src/theme/.
 
-/** §2.1 Brand palette (manuscript pigments). */
-export const palette = {
-  lapis900: "#0F1424",
-  lapis800: "#18213A",
-  lapis500: "#2B4C9B",
-  lapis300: "#8EA9F2",
-  gold400: "#F2C766",
-  gold600: "#9A6F16",
-  parchment100: "#F6F2E8",
-  parchment200: "#F0EDE3",
-  olive500: "#7E9152",
-  olive700: "#4E5E2E",
-  bark600: "#6B5434",
-  rubric600: "#B3261E",
-  rubric300: "#F2877D",
-} as const;
+import { useColorScheme } from "react-native"
 
-/** §2.2 Semantic tokens (dark values). */
-export const colors = {
-  bgApp: "#0E1220",
-  bgSurface: "#161B2C",
-  bgSheet: "#1A2033",
-  bgInset: "#222A40",
-  textPrimary: "#F3F1EA",
-  textSecondary: "#B4B9C8",
-  textTertiary: "#7F879C",
-  textOnAccent: "#1A1405",
-  accentPrimary: palette.gold400,
-  accentLink: palette.lapis300,
-  borderHairline: "#FFFFFF1F",
-  stateSuccess: "#71CF98",
-  stateError: palette.rubric300,
-  glassFill: "#FFFFFF24",
-  glassStroke: "#FFFFFF29",
-  /** Glass on light scenes (light, parchment, olive) uses the "Light" column of §2.2. */
-  glassFillOnLight: "#FFFFFFD9",
-  glassStrokeOnLight: "#00000014",
-  /** §2.3 Text on dark and light scenes (warm white, never pure #FFFFFF). */
-  textOnDarkScene: "#F3F1EA",
-  textOnLightScene: "#231C10",
-  /** §3.1 Stars on the cosmos scene (opacity is set per star). */
-  star: "#FFFFFF",
-  /** §7.4 ProgressThread track. */
-  threadTrack: "#FFFFFF26",
-  /** §7.3 Text shadow that keeps rail labels legible on any scene. */
-  railShadow: "#00000059",
-} as const;
+export type ColorTokens = {
+  bg: { app: string; surface: string; sheet: string; inset: string }
+  text: {
+    primary: string
+    secondary: string
+    tertiary: string
+    onAccent: string
+  }
+  accent: { primary: string; link: string }
+  border: { hairline: string }
+  state: { success: string; error: string }
+  glass: { fill: string; stroke: string }
+  /** §7.4 ProgressThread track (the fill uses `accent.primary`). */
+  thread: { track: string }
+}
 
-export type ColorToken = keyof typeof colors;
+export const light: ColorTokens = {
+  bg: {
+    app: "#F7F5EF",
+    surface: "#FFFFFF",
+    sheet: "#FBFAF6",
+    inset: "#F0EDE3",
+  },
+  text: {
+    primary: "#1D1B16",
+    secondary: "#6B6455",
+    tertiary: "#8A8473",
+    onAccent: "#1A1405",
+  },
+  accent: { primary: "#F2C766", link: "#2B4C9B" }, // gold.600, lapis.500
+  border: { hairline: "#0000001A" },
+  state: { success: "#25734A", error: "#B3261E" },
+  glass: { fill: "#FFFFFFD9", stroke: "#00000014" },
+  thread: { track: "#0000001F" },
+}
+
+export const dark: ColorTokens = {
+  bg: {
+    app: "#0E1220",
+    surface: "#161B2C",
+    sheet: "#1A2033",
+    inset: "#222A40",
+  },
+  text: {
+    primary: "#F3F1EA",
+    secondary: "#B4B9C8",
+    tertiary: "#7F879C",
+    onAccent: "#1A1405",
+  },
+  accent: { primary: "#F2C766", link: "#8EA9F2" }, // gold.400, lapis.300
+  border: { hairline: "#FFFFFF1F" },
+  state: { success: "#71CF98", error: "#F2877D" },
+  glass: { fill: "#FFFFFF24", stroke: "#FFFFFF29" },
+  thread: { track: "#FFFFFF26" },
+}
+
+/** The token set for the current system appearance (light or dark). */
+export function useColors(): ColorTokens {
+  return useColorScheme() === "dark" ? dark : light
+}

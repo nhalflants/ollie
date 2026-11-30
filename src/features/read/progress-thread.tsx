@@ -7,28 +7,32 @@ import * as Haptics from "expo-haptics";
 
 import { GlassSurface } from "@/components/glass-surface";
 import { ThemedText } from "@/components/themed-text";
-import { colors, layout, radius, spacing } from "@/theme";
+import { radius, spacing, useColors } from "@/theme";
+
+// §7.4 / §5.2: a 3 pt track centered 9 pt from the left edge, with a 24 pt wide touch area.
+const THREAD_X = 9;
+const THREAD_WIDTH = 3;
+const TOUCH_WIDTH = 24;
+const PREVIEW_WORDS = 6;
+const BUBBLE_MAX_WIDTH = 260;
 
 type ProgressThreadProps = {
   /** Verse texts of the current chapter (used for the scrub preview). */
   verses: string[];
   /** Current verse number, 1-based. */
   verse: number;
-  accentColor: string;
-  tone: "dark" | "light";
-  textColor: string;
   /** Called when the finger lifts on a verse number. */
   onScrubEnd: (verse: number) => void;
 };
 
-const PREVIEW_WORDS = 6;
-
 /**
- * Left-edge progress thread (design-system §7.4): fill shows the position in the chapter.
+ * Left-edge progress thread (design-system §7.4): the fill shows the position in the chapter.
  * Drag along it to scrub: a glass bubble previews the verse, a selection haptic ticks per
  * verse, and releasing jumps there. Verses passed while scrubbing are not counted as read.
+ * Place it in a container that spans the screen's left edge vertically; it positions itself horizontally.
  */
-export function ProgressThread({ verses, verse, accentColor, tone, textColor, onScrubEnd }: ProgressThreadProps) {
+export function ProgressThread({ verses, verse, onScrubEnd }: ProgressThreadProps) {
+  const colors = useColors();
   const count = verses.length;
   const [trackHeight, setTrackHeight] = useState(0);
   const [scrubVerse, setScrubVerse] = useState<number | null>(null);
@@ -83,7 +87,7 @@ export function ProgressThread({ verses, verse, accentColor, tone, textColor, on
   const preview = scrubVerse ? verses[scrubVerse - 1]?.split(/\s+/).slice(0, PREVIEW_WORDS).join(" ") : "";
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, marginLeft: THREAD_X + THREAD_WIDTH / 2 - TOUCH_WIDTH / 2 }}>
       <GestureDetector gesture={pan}>
         <View
           accessible
@@ -95,9 +99,9 @@ export function ProgressThread({ verses, verse, accentColor, tone, textColor, on
             height.set(h);
             setTrackHeight(h);
           }}
-          style={{ flex: 1, width: layout.threadTouchWidth, alignItems: "center" }}
+          style={{ flex: 1, width: TOUCH_WIDTH, alignItems: "center" }}
         >
-          <View style={{ flex: 1, width: layout.threadWidth, borderRadius: radius.pill, backgroundColor: colors.threadTrack }}>
+          <View style={{ flex: 1, width: THREAD_WIDTH, borderRadius: radius.pill, backgroundColor: colors.thread.track }}>
             {/* Absolute and childless, so animating its height doesn't re-lay-out anything else. */}
             <Animated.View
               style={{
@@ -107,7 +111,7 @@ export function ProgressThread({ verses, verse, accentColor, tone, textColor, on
                 right: 0,
                 height: trackHeight * fill,
                 borderRadius: radius.pill,
-                backgroundColor: accentColor,
+                backgroundColor: colors.accent.primary,
                 transitionProperty: "height",
                 transitionDuration: 200,
               }}
@@ -119,11 +123,11 @@ export function ProgressThread({ verses, verse, accentColor, tone, textColor, on
       {scrubVerse ? (
         <Animated.View
           pointerEvents="none"
-          style={[{ position: "absolute", top: 0, left: layout.threadTouchWidth + spacing.xs, right: -260 }, bubbleStyle]}
+          style={[{ position: "absolute", top: 0, left: TOUCH_WIDTH + spacing.xs, width: BUBBLE_MAX_WIDTH }, bubbleStyle]}
         >
-          <GlassSurface tone={tone} style={{ borderRadius: radius.m, borderCurve: "continuous", padding: spacing.s12, maxWidth: 260 }}>
-            <ThemedText variant="uiCallout" color={textColor} numberOfLines={2}>
-              <ThemedText variant="uiCallout" color={textColor} style={{ fontWeight: "700", fontVariant: ["tabular-nums"] }}>
+          <GlassSurface style={{ alignSelf: "flex-start", borderRadius: radius.md, borderCurve: "continuous", padding: spacing.md }}>
+            <ThemedText variant="uiCallout" numberOfLines={2} maxFontSizeMultiplier={1.4}>
+              <ThemedText variant="uiCallout" style={{ fontWeight: "700", fontVariant: ["tabular-nums"] }}>
                 {`v. ${scrubVerse}  `}
               </ThemedText>
               {`${preview}…`}

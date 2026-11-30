@@ -28,12 +28,12 @@ npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.js
 │   ├── app/                  ← routes only (Expo Router)
 │   │   ├── _layout.tsx       ← root stack: fonts, theme, gestures
 │   │   └── (tabs)/           ← native tabs: today/ · index (Read) · discover/
-│   ├── theme/                ← design tokens: colors, scenes, typography, spacing, motion
-│   ├── components/           ← shared primitives: ThemedText, GlassSurface, Pill, Button, Card, SceneBackground
+│   ├── theme/                ← design tokens: colors (light + dark), typography, spacing, motion
+│   ├── components/           ← shared primitives: ThemedText, GlassSurface, Pill, Button, Card
 │   ├── features/
-│   │   ├── bible/            ← book loading, scene resolution, on-device reading state
+│   │   ├── bible/            ← book loading, on-device reading state
 │   │   └── read/             ← the verse feed: slides, Selah, top bar, rail, progress thread
-│   └── data/                 ← bundled data: bible/GEN.json, scenes.json
+│   └── data/                 ← bundled data: bible/GEN.json
 └── docs/
     ├── README.md             ← documentation index: every file, what it does, when to read it
     ├── brand/

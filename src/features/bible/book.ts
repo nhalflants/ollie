@@ -39,7 +39,7 @@ export function parseRefKey(key: string): VerseRef | null {
   return { book: book as BookCode, chapter: Number(chapter), verse: Number(verse) };
 }
 
-/** "GENÈSE 1:3" — the on-scene reference label (design-system §4.3). */
+/** "GENÈSE 1:3" — the reference label under a verse (design-system §4.3). */
 export function formatReference(bookName: string, chapter: number, verse: number) {
   return `${bookName.toLocaleUpperCase("fr")} ${chapter}:${verse}`;
 }

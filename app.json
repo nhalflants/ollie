@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "bible",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",
       "infoPlist": {
@@ -31,9 +31,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0E1220",
+          "backgroundColor": "#F7F5EF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 76,
+          "dark": {
+            "backgroundColor": "#0E1220"
+          }
         }
       ],
       "expo-sqlite"

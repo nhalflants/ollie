@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { StyleSheet, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { GestureDetector, useExclusiveGestures, useTapGesture } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
@@ -12,14 +12,20 @@ import Animated, {
 
 import { ThemedText } from "@/components/themed-text";
 import { formatReference } from "@/features/bible/book";
-import { duration, easing, layout, scenes, spacing, verseVariant } from "@/theme";
+import { duration, easing, spacing, useColors } from "@/theme";
 import type { VerseItem } from "./feed-items";
+import { FEED_MARGIN_LEFT, FEED_MARGIN_RIGHT, FEED_MARGIN_RIGHT_BESIDE_RAIL, VERSE_ANCHOR } from "./feed-layout";
+
+const FADE_HEIGHT = 32;
 
 type VerseSlideProps = {
   item: VerseItem;
   bookName: string;
   height: number;
-  /** The slide is at least 50% on screen. */
+  /** Space taken by the top chrome and the tab bar: the verse stays between them. */
+  readingTop: number;
+  readingBottom: number;
+  /** The pager has come to rest on this slide. */
   active: boolean;
   /** The verse has already been revealed once: show it without animation. */
   revealed: boolean;
@@ -30,13 +36,16 @@ type VerseSlideProps = {
 };
 
 /**
- * One verse, one screen (design-system §7.1). The scene is drawn behind the whole feed,
- * so the slide itself is transparent: verse text, reference and the Amen glow.
+ * One verse, one screen (design-system §7.1). One scripture size for every verse that follows
+ * iOS Dynamic Type; when a verse doesn't fit (large text sizes), it scrolls inside the slide
+ * with a soft fade at the top and bottom.
  */
 export function VerseSlide({
   item,
   bookName,
   height,
+  readingTop,
+  readingBottom,
   active,
   revealed,
   amened,
@@ -44,11 +53,19 @@ export function VerseSlide({
   onAmen,
   onToggleChrome,
 }: VerseSlideProps) {
-  const scene = scenes[item.scene];
+  const colors = useColors();
   const reduceMotion = useReducedMotion();
   const reference = formatReference(bookName, item.chapter, item.verse);
 
-  // §8.2 Verse reveal: fade 0 → 1 and rise 8 pt on first arrival; reference follows 80 ms later.
+  // ── Layout: center at 46% of the screen when it fits, scroll when it doesn't ────────
+  const areaHeight = height - readingTop - readingBottom;
+  const [contentHeight, setContentHeight] = useState(0);
+  const overflows = contentHeight > areaHeight;
+  // Flex-centering puts the verse in the middle of the reading area; this bottom padding
+  // lifts it to the 46% anchor of the whole screen.
+  const anchorLift = Math.max(0, 2 * (readingTop + areaHeight / 2 - height * VERSE_ANCHOR));
+
+  // ── §8.2 Verse reveal: fade 0 → 1 and rise 8 pt on first arrival; reference 80 ms later ──
   const verseIn = useSharedValue(revealed ? 1 : 0);
   const refIn = useSharedValue(revealed ? 1 : 0);
   useEffect(() => {
@@ -69,7 +86,7 @@ export function VerseSlide({
     transform: [{ translateY: (1 - refIn.get()) * rise }],
   }));
 
-  // §8.2 Amen: a soft gold glow blooms behind the verse (0 → 0.35 → 0 over 1.2 s).
+  // ── §8.2 Amen: a soft gold glow blooms behind the verse (0 → 0.35 → 0 over 1.2 s) ─────
   const glow = useSharedValue(0);
   const wasAmened = useRef(amened);
   useEffect(() => {
@@ -83,6 +100,9 @@ export function VerseSlide({
   const doubleTap = useTapGesture({ numberOfTaps: 2, runOnJS: true, onActivate: () => onAmen(item.key) });
   const singleTap = useTapGesture({ runOnJS: true, onActivate: onToggleChrome });
   const taps = useExclusiveGestures(doubleTap, singleTap);
+
+  const fade = (direction: "to bottom" | "to top") =>
+    `linear-gradient(${direction}, ${colors.bg.app} 0%, ${colors.bg.app}00 100%)`;
 
   return (
     <GestureDetector gesture={taps}>
@@ -98,38 +118,54 @@ export function VerseSlide({
           pointerEvents="none"
           style={[
             StyleSheet.absoluteFill,
-            { backgroundImage: `radial-gradient(circle at 50% ${layout.verseAnchor * 100}%, ${scene.accent} 0%, transparent 55%)` },
+            {
+              backgroundImage: `radial-gradient(circle at 50% ${VERSE_ANCHOR * 100}%, ${colors.accent.primary} 0%, transparent 55%)`,
+            },
             glowStyle,
           ]}
         />
-        <View
-          style={{
-            position: "absolute",
-            left: layout.feedMarginLeft,
-            right: layout.feedMarginRight,
-            top: height * layout.verseAnchor,
-            transform: [{ translateY: "-50%" }],
-            alignItems: "center",
-            gap: spacing.s12,
-          }}
-        >
-          <Animated.View style={verseStyle}>
-            <ThemedText
-              variant={verseVariant(item.text)}
-              color={scene.text}
-              maxFontSizeMultiplier={1.6}
-              style={{ textAlign: "center" }}
+        <View style={{ position: "absolute", top: readingTop, bottom: readingBottom, left: 0, right: 0 }}>
+          <ScrollView
+            scrollEnabled={overflows}
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{
+              flexGrow: 1,
+              justifyContent: "center",
+              paddingLeft: FEED_MARGIN_LEFT,
+              paddingRight: overflows ? FEED_MARGIN_RIGHT_BESIDE_RAIL : FEED_MARGIN_RIGHT,
+              paddingTop: overflows ? FADE_HEIGHT : 0,
+              paddingBottom: overflows ? FADE_HEIGHT : anchorLift,
+            }}
+          >
+            <View
+              style={{ alignItems: "center", gap: spacing.md }}
+              onLayout={(e) => setContentHeight(e.nativeEvent.layout.height)}
             >
-              {item.text}
-            </ThemedText>
-          </Animated.View>
-          <Animated.View style={refStyle}>
-            <ThemedText variant="labelRef" color={scene.textSecondary} maxFontSizeMultiplier={1.4}>
-              {reference}
-            </ThemedText>
-          </Animated.View>
+              <Animated.View style={verseStyle}>
+                <ThemedText variant="verse" style={{ textAlign: "center" }}>
+                  {item.text}
+                </ThemedText>
+              </Animated.View>
+              <Animated.View style={refStyle}>
+                <ThemedText variant="labelRef" color={colors.text.secondary}>
+                  {reference}
+                </ThemedText>
+              </Animated.View>
+            </View>
+          </ScrollView>
+          {overflows ? (
+            <>
+              <View pointerEvents="none" style={[styles.fade, { top: 0, backgroundImage: fade("to bottom") }]} />
+              <View pointerEvents="none" style={[styles.fade, { bottom: 0, backgroundImage: fade("to top") }]} />
+            </>
+          ) : null}
         </View>
       </View>
     </GestureDetector>
   );
 }
+
+const styles = StyleSheet.create({
+  fade: { position: "absolute", left: 0, right: 0, height: FADE_HEIGHT },
+});

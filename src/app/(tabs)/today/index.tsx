@@ -4,19 +4,20 @@ import { ScrollView } from "react-native";
 import { Button } from "@/components/button";
 import { Card } from "@/components/card";
 import { ThemedText } from "@/components/themed-text";
-import { colors, layout, spacing } from "@/theme";
+import { layout, spacing, useColors } from "@/theme";
 
 /** Today (F2) — placeholder until the daily home is built. */
 export default function TodayScreen() {
+  const colors = useColors();
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ backgroundColor: colors.bgApp }}
-      contentContainerStyle={{ padding: layout.screenMargin, gap: spacing.md }}
+      style={{ backgroundColor: colors.bg.app }}
+      contentContainerStyle={{ padding: layout.screenMargin, gap: spacing.lg }}
     >
       <Card>
         <ThemedText variant="displayM">Bientôt ici</ThemedText>
-        <ThemedText color={colors.textSecondary}>
+        <ThemedText color={colors.text.secondary}>
           Le verset du jour, ta lecture en cours et ta semaine dans la Parole.
         </ThemedText>
       </Card>
