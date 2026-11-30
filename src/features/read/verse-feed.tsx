@@ -1,80 +1,84 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, View } from "react-native";
+import { AccessibilityInfo, FlatList, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
+import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
 import { chapterKey, getBook, type BookCode } from "@/features/bible/book";
-import { countRead, isChapterFinished, readingStore, useReading } from "@/features/bible/reading-store";
+import { readingStore, useReading } from "@/features/bible/reading-store";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { ActionRail } from "./action-rail";
+import { ChapterEndSlide, useCelebrationSheet } from "./chapter-end-slide";
+import { buildChapterFeed, lastVerseIndex, neighborChapter, startPosition, type FeedItem } from "./chapter-feed";
+import { ChapterTitleCard } from "./chapter-title-card";
+import { releaseIntent, type Direction } from "./chapter-transition";
 import { ChromeFade } from "./chrome-fade";
 import { chromeStore, useChromeVisible } from "./chrome-store";
-import { buildFeed, type FeedItem } from "./feed-items";
 import { TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "./feed-layout";
 import { ProgressThread } from "./progress-thread";
-import { SelahSlide } from "./selah-slide";
 import { TopBar } from "./top-bar";
+import { useChapterTransition } from "./use-chapter-transition";
 import { VerseSlide } from "./verse-slide";
 
 /**
  * Read — the verse feed (features F3). A full-screen vertical pager, one verse per screen,
  * with the chrome (top bar, progress thread, action rail) on top.
  *
- * One position drives everything: `index`, the slide the pager came to rest on.
+ * The feed holds one chapter at a time: its verses, then its end page. Moving to another chapter
+ * fades the feed out behind a title card and swaps the chapter while it is hidden: Continue or a
+ * firm pull past the end page goes forward, a firm pull down on verse 1 goes back.
+ *
+ * Within a chapter, one position drives everything: `index`, the slide the pager came to rest on.
  * It sets the top bar, rail and reveal, and starts the haptic, resume point and read timer.
  */
 export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
   const book = getBook(bookCode);
-  const feed = useMemo(() => buildFeed(book), [book]);
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const listRef = useRef<FlatList<FeedItem>>(null);
+  const transition = useChapterTransition();
+  const celebrationSheet = useCelebrationSheet();
+
+  // The chapter on screen and the slide its list opens on (changes only with a chapter swap).
+  const [position, setPosition] = useState(() => startPosition(book, readingStore.get().resume));
+  const feed = useMemo(() => buildChapterFeed(book, position.chapter), [book, position.chapter]);
+  const chapter = position.chapter;
 
   const [height, setHeight] = useState(0);
-  const [initialIndex] = useState(() => {
-    const resume = readingStore.get().resume;
-    return (resume && feed.indexByRef.get(resume)) || 0;
-  });
-  const [index, setIndex] = useState(initialIndex);
+  const [index, setIndex] = useState(position.index);
   const previousIndex = useRef<number | null>(null);
   // Verses revealed once are shown without animation afterwards (§8.2). Created once, never replaced.
   const [revealed] = useState(() => new Set<string>());
+  // Chapters whose end page has played this session: a second arrival shows its final state.
+  const [played] = useState(() => new Set<number>());
+  const [card, setCard] = useState({ eyebrow: "", title: "" });
 
   const chromeVisible = useChromeVisible();
   const amens = useReading((s) => s.amens);
-  const readMasks = useReading((s) => s.read);
   const verseHaptics = useReading((s) => s.settings.verseHaptics);
 
-  const current = feed.items[index];
-  const chapterVerses = book.chapters[current.chapter - 1];
+  const current = feed.items[index] ?? feed.items[0];
+  const chapterVerses = book.chapters[chapter - 1];
   const currentVerse = current.type === "verse" ? current.verse : chapterVerses.length;
+  const onEnd = current.type === "chapterEnd";
+  const previousChapter = neighborChapter(book, chapter, -1);
+  const nextChapter = neighborChapter(book, chapter, 1);
 
-  // The verse and Selah content stay between the top bar and the tab bar.
+  // The verse and the end page stay between the top bar and the tab bar.
   const readingTop = insets.top + TOP_BAR_OFFSET + PILL_HEIGHT + spacing.lg;
   const readingBottom = insets.bottom + TAB_BAR_CLEARANCE;
 
-  // ── Settle: haptic, resume point, read timer, Selah rules ────────────────────────────
+  // ── Settle: haptic, resume point, read timer ─────────────────────────────────────────
   useEffect(() => {
     const item = feed.items[index];
     const previous = previousIndex.current;
     previousIndex.current = index;
-    const moved = previous !== null && previous !== index;
+    // The end page owns its own arrival (ring, Oliva, success haptic).
+    if (!item || item.type === "chapterEnd") return;
 
-    if (item.type === "selah") {
-      // No Selah going backwards (F3): hop over it to the previous chapter's last verse.
-      if (previous !== null && previous > index) {
-        listRef.current?.scrollToIndex({ index: index - 1, animated: true });
-        return;
-      }
-      const mask = readingStore.get().read[chapterKey(bookCode, item.chapter)];
-      if (moved && isChapterFinished(mask, book.chapters[item.chapter - 1])) {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      }
-      return;
-    }
-
+    // No selection haptic on a chapter swap: it happens hidden behind the title card.
+    const moved = previous !== null && previous !== index && !transition.busy;
     if (moved && verseHaptics) Haptics.selectionAsync();
     readingStore.setResume(item.key);
 
@@ -84,7 +88,9 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
       READ_DWELL_MS,
     );
     return () => clearTimeout(timer);
-  }, [index, feed, book, bookCode, verseHaptics]);
+    // transition.busy is read, not a reason to re-settle.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, feed, bookCode, verseHaptics]);
 
   // ── Actions ──────────────────────────────────────────────────────────────────────────
   const jumpTo = (target: number, animated: boolean) => {
@@ -101,33 +107,59 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
   const onScrubEnd = (verse: number) => {
     // Land on the scrubbed verse, or the next one with text if the source skips it.
     for (let v = verse; v <= chapterVerses.length; v++) {
-      const target = feed.indexByRef.get(`${bookCode}.${current.chapter}.${v}`);
+      const target = feed.indexByVerse.get(v);
       if (target !== undefined) return jumpTo(target, false);
     }
   };
 
+  /** Fade to the title card, swap the chapter while hidden, fade back in. */
+  const changeChapter = (to: Direction) => {
+    const target = to === "forward" ? nextChapter : previousChapter;
+    if (target === null || transition.busy) return;
+    const eyebrow = to === "forward" ? "On continue avec" : "Retour à";
+    setCard({ eyebrow, title: `${book.name} ${target}` });
+    AccessibilityInfo.announceForAccessibility(`${eyebrow} ${book.name} ${target}`);
+    transition.run(to, () => {
+      const nextFeed = buildChapterFeed(book, target);
+      // Forward opens on verse 1 (it reveals); back lands on the last verse, shown as already read.
+      const startIndex = to === "forward" ? 0 : lastVerseIndex(nextFeed);
+      if (to === "back") revealed.add(nextFeed.items[startIndex].key);
+      previousIndex.current = null;
+      setPosition({ chapter: target, index: startIndex });
+      setIndex(startIndex);
+    });
+  };
+
+  // A firm pull at either end of the chapter changes chapter; a light pull or a flick only bounces.
+  const onScrollEndDrag = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const intent = releaseIntent({
+      offsetY: e.nativeEvent.contentOffset.y,
+      maxOffsetY: (feed.items.length - 1) * height,
+      hasPrev: index === 0 && previousChapter !== null,
+      hasNext: onEnd && nextChapter !== null,
+      busy: transition.busy,
+    });
+    if (intent) changeChapter(intent);
+  };
+
   // ── Render ───────────────────────────────────────────────────────────────────────────
   const renderItem = ({ item, index: itemIndex }: { item: FeedItem; index: number }) => {
-    if (item.type === "selah") {
-      const verses = book.chapters[item.chapter - 1];
-      const mask = readMasks[chapterKey(bookCode, item.chapter)];
+    const active = itemIndex === index && !transition.holding;
+    if (item.type === "chapterEnd") {
+      const teaser = book.chapters[item.chapter]?.find((t) => t !== "");
       return (
-        <SelahSlide
+        <ChapterEndSlide
           bookName={book.name}
           chapter={item.chapter}
           height={height}
           readingTop={readingTop}
           readingBottom={readingBottom}
-          active={itemIndex === index}
-          versesRead={countRead(mask)}
-          verseCount={verses.filter((t) => t !== "").length}
-          finished={isChapterFinished(mask, verses)}
-          nextPreview={book.chapters[item.chapter]?.find((t) => t !== "") ?? ""}
-          onContinue={() => jumpTo(itemIndex + 1, true)}
-          onDone={() => {
-            chromeStore.show();
-            router.navigate("/today");
-          }}
+          active={active}
+          played={played.has(item.chapter)}
+          onPlayed={() => played.add(item.chapter)}
+          next={nextChapter !== null && teaser ? { label: `${book.name} ${nextChapter}`, teaser } : null}
+          onContinue={() => changeChapter("forward")}
+          sheet={celebrationSheet}
         />
       );
     }
@@ -138,7 +170,7 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
         height={height}
         readingTop={readingTop}
         readingBottom={readingBottom}
-        active={itemIndex === index}
+        active={active}
         revealed={revealed.has(item.key)}
         amened={amens[item.key] === true}
         onRevealed={(key) => revealed.add(key)}
@@ -148,70 +180,88 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
     );
   };
 
-  const onSelah = current.type === "selah";
-
   return (
     <View
       style={{ flex: 1, backgroundColor: colors.bg.app }}
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
     >
-      {height > 0 ? (
-        <FlatList
-          ref={listRef}
-          data={feed.items}
-          keyExtractor={(item) => item.key}
-          renderItem={renderItem}
-          extraData={{ index, amens, readMasks, height, colors }}
-          getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
-          initialScrollIndex={initialIndex}
-          pagingEnabled
-          decelerationRate="fast"
-          showsVerticalScrollIndicator={false}
-          contentInsetAdjustmentBehavior="never"
-          scrollsToTop={false}
-          initialNumToRender={1}
-          maxToRenderPerBatch={3}
-          windowSize={5}
-          onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.y / height))}
-          onScrollToIndexFailed={({ index: target }) =>
-            listRef.current?.scrollToOffset({ offset: target * height, animated: false })
-          }
-        />
-      ) : null}
-
-      {/* Chrome: top bar (stays visible on Selah) */}
-      <ChromeFade
-        visible={chromeVisible || onSelah}
-        edge="top"
-        style={{ position: "absolute", top: insets.top + TOP_BAR_OFFSET, left: 0, right: 0 }}
+      {/* Stage: the feed and its chrome, faded out during a chapter change. */}
+      <Animated.View
+        style={[{ flex: 1 }, transition.stageStyle]}
+        pointerEvents={transition.busy ? "none" : "auto"}
       >
-        <TopBar
-          bookName={book.name}
-          chapter={current.chapter}
-          position={onSelah ? null : `${currentVerse} / ${chapterVerses.length}`}
+        {height > 0 ? (
+          <FlatList
+            key={chapter}
+            ref={listRef}
+            data={feed.items}
+            keyExtractor={(item) => item.key}
+            renderItem={renderItem}
+            extraData={{ index, amens, height, colors, holding: transition.holding }}
+            getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
+            initialScrollIndex={position.index}
+            pagingEnabled
+            decelerationRate="fast"
+            showsVerticalScrollIndicator={false}
+            contentInsetAdjustmentBehavior="never"
+            scrollsToTop={false}
+            initialNumToRender={1}
+            maxToRenderPerBatch={3}
+            windowSize={5}
+            onScrollEndDrag={onScrollEndDrag}
+            onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.y / height))}
+            onScrollToIndexFailed={({ index: target }) =>
+              listRef.current?.scrollToOffset({ offset: target * height, animated: false })
+            }
+          />
+        ) : null}
+
+        {/* Chrome: top bar (stays visible on the end page) */}
+        <ChromeFade
+          visible={chromeVisible || onEnd}
+          edge="top"
+          style={{ position: "absolute", top: insets.top + TOP_BAR_OFFSET, left: 0, right: 0 }}
+        >
+          <TopBar
+            bookName={book.name}
+            chapter={chapter}
+            position={onEnd ? null : `${currentVerse} / ${chapterVerses.length}`}
+            onPreviousChapter={previousChapter !== null ? () => changeChapter("back") : undefined}
+          />
+        </ChromeFade>
+
+        {!onEnd ? (
+          <>
+            {/* Chrome: progress thread along the left edge */}
+            <ChromeFade
+              visible={chromeVisible}
+              edge="left"
+              style={{ position: "absolute", left: 0, top: readingTop - spacing.sm, bottom: readingBottom }}
+            >
+              <ProgressThread verses={chapterVerses} verse={currentVerse} onScrubEnd={onScrubEnd} />
+            </ChromeFade>
+
+            {/* Chrome: action rail on the right edge */}
+            <ChromeFade
+              visible={chromeVisible}
+              edge="right"
+              style={{ position: "absolute", right: spacing.xs, bottom: readingBottom }}
+            >
+              <ActionRail amened={amens[current.key] === true} onAmen={() => toggleAmen(current.key)} />
+            </ChromeFade>
+          </>
+        ) : null}
+      </Animated.View>
+
+      {height > 0 ? (
+        <ChapterTitleCard
+          eyebrow={card.eyebrow}
+          title={card.title}
+          progress={transition.card.progress}
+          direction={transition.card.direction}
+          height={height}
+          shown={transition.busy}
         />
-      </ChromeFade>
-
-      {!onSelah ? (
-        <>
-          {/* Chrome: progress thread along the left edge */}
-          <ChromeFade
-            visible={chromeVisible}
-            edge="left"
-            style={{ position: "absolute", left: 0, top: readingTop - spacing.sm, bottom: readingBottom }}
-          >
-            <ProgressThread verses={chapterVerses} verse={currentVerse} onScrubEnd={onScrubEnd} />
-          </ChromeFade>
-
-          {/* Chrome: action rail on the right edge */}
-          <ChromeFade
-            visible={chromeVisible}
-            edge="right"
-            style={{ position: "absolute", right: spacing.xs, bottom: readingBottom }}
-          >
-            <ActionRail amened={amens[current.key] === true} onAmen={() => toggleAmen(current.key)} />
-          </ChromeFade>
-        </>
       ) : null}
     </View>
   );

@@ -1,5 +1,5 @@
 ---
-title: Lamp — Product Features
+title: Oliva — Product Features
 status: draft v1
 updated: 2026-11-30
 owner: product
@@ -10,7 +10,7 @@ related:
   - docs/research/redesign-report/index.html   # mockups of the key screens
 ---
 
-# Lamp — Product Features
+# Oliva — Product Features
 
 Contents
 
@@ -22,7 +22,7 @@ Contents
   - [F3 Read — the verse feed](#f3-read--the-verse-feed)
   - [F4 Context cards](#f4-context-cards)
   - [F5 Study sheet](#f5-study-sheet)
-  - [F6 Selah — chapter end](#f6-selah--chapter-end)
+  - [F6 Chapter end](#f6-chapter-end)
   - [F7 Chapter picker and reading map](#f7-chapter-picker-and-reading-map)
   - [F8 Daily bread and the olive tree](#f8-daily-bread-and-the-olive-tree)
   - [F9 Discover — search, start here, saved](#f9-discover--search-start-here-saved)
@@ -30,7 +30,7 @@ Contents
   - [F11 Translations and language](#f11-translations-and-language)
   - [F12 Notifications and widgets](#f12-notifications-and-widgets)
   - [F13 Settings](#f13-settings)
-  - [F14 Lamp+ (paywall)](#f14-lamp-paywall)
+  - [F14 Oliva+ (paywall)](#f14-oliva-paywall)
   - [F15 Data, offline, privacy and analytics](#f15-data-offline-privacy-and-analytics)
 - [Post-MVP roadmap](#post-mvp-roadmap)
 - [Open questions](#open-questions)
@@ -50,8 +50,8 @@ Each MVP feature follows the same template: **Purpose · Entry points · Layout 
 
 **MVP success criteria** (measured over the first 8 weeks):
 - Day-7 retention ≥ 35%, day-30 ≥ 18%.
-- ≥ 3 Selah days per week for retained users (north-star, see foundations §1).
-- ≥ 60% of sessions that finish a chapter end on the Selah screen rather than backgrounding mid-chapter.
+- ≥ 3 reading days per week for retained users (north-star, see foundations §1).
+- ≥ 60% of sessions that finish a chapter end on the chapter-end page rather than backgrounding mid-chapter.
 - Novelty test (see F3): feed with scenes + context cards beats a plain-feed control on chapters finished per session.
 
 ---
@@ -64,7 +64,7 @@ Tab bar (floating glass)
 ├── Read             F3   — the verse feed (default tab after onboarding)
 │    ├── Context cards     F4 (inline in feed)
 │    ├── Study sheet       F5 (long-press)
-│    ├── Selah             F6 (end of chapter)
+│    ├── Chapter end       F6 (end of chapter)
 │    ├── Chapter picker    F7 (top bar)
 │    └── Share sheet       F10 (rail)
 └── Discover         F9   — search, start here, saved
@@ -72,13 +72,13 @@ Modal / pushed
 ├── Onboarding       F1   (first launch only)
 ├── Growth           F8   (from Today)
 ├── Settings         F13  (from Today, gear)
-└── Lamp+            F14  (from locked study chips, Settings)
+└── Oliva+            F14  (from locked study chips, Settings)
 Outside the app
 └── Widgets + notification  F12
 ```
 
 - **Default launch tab:** Read, resumed at the last verse. Exception: on the first launch of the day, open Today if the user enabled "Start my day on Today" (Settings, default off).
-- **State restoration:** the app always reopens at the exact verse and scroll position; Study sheet and Selah are not restored (the slide is).
+- **State restoration:** the app always reopens at the exact verse and scroll position; Study sheet and the chapter-end page are not restored (the verse is).
 - The 1.1 **Together** tab is added to the right of Discover.
 
 ---
@@ -102,7 +102,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Behaviour:**
 - Skipping any step uses defaults (device language translation, start at John 1, no reminder).
 - No sign-in screen. Sign in with Apple is offered later, only in Settings or when a feature needs it (1.1 groups).
-- No paywall during onboarding. The first Lamp+ offer can appear no earlier than the 3rd Selah (F14).
+- No paywall during onboarding. The first Oliva+ offer can appear no earlier than the 3rd finished chapter (F14).
 
 **States:** offline is fine (all onboarding content is bundled).
 
@@ -125,7 +125,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Entry points:** Today tab; tapping the daily notification (opens Today, then the verse of the day on tap).
 
 **Layout (top → bottom), `bg.app`:**
-1. **Header** — date + liturgical season when relevant (`ui.caption`, e.g. "Monday, 30 Nov · Advent"), greeting (`display.m`: "Good morning" / "Good afternoon" / "Good evening"). Right: mini olive tree (30 pt, current stage) → Growth (F8); gear → Settings (F13).
+1. **Header** — date + liturgical season when relevant (`ui.caption`, e.g. "Monday, 30 Nov · Advent"), greeting (`display.m`: "Good morning" / "Good afternoon" / "Good evening"). Right: mini Oliva (30 pt, current growth stage) → Growth (F8); gear → Settings (F13).
 2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
 3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
@@ -151,7 +151,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** the core experience. The whole Bible as a full-screen vertical feed, one verse per screen, on scenes that follow the text.
 
-**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`lamp://read/JHN.3.16`).
+**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`).
 
 **Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: Amen, Reflect, Share, Study) · `TabBar`.
 
@@ -169,18 +169,19 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Tap **Study** | Study sheet (F5) |
 | Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
 | Tap chapter pill | Chapter picker (F7) |
-| Swipe up on last verse | Selah (F6), then next chapter |
-| Swipe down on first verse of a chapter | Last verse of the previous chapter (no Selah going backwards) |
+| Swipe up on last verse | Chapter end (F6). From there, Continue or a firm pull up → «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1 |
+| Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (the chapter end is never shown going backwards) |
 
 **Feed composition (per chapter):**
-`[v1][v2][v3] … [context card] … [vN] [Selah]`
+`[v1][v2][v3] … [context card] … [vN] [chapter end]`
+- The feed holds **one chapter at a time**. Changing chapter fades the feed out behind a title card, swaps the chapter while hidden, and fades back in (design-system §8.2).
 - Context cards inserted per F4 rules.
 - Scenes resolved per design-system §3 (verse override → chapter override → book default), cross-fading on change. **Parked:** the feed currently uses the color mode's background (design-system §3).
-- Book transitions: after the Selah of a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
+- Book transitions: after the chapter end of a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
 
 **Reading progress rules:**
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
-- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the Selah reached".)* The Selah reflects this honestly: a full ring with a check only when finished, otherwise "{n} versets lus sur {total}".
+- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* The chapter-end page always shows the finished state (F6); this rule is what counts for Today and the north-star metric.
 - Progress is stored per verse (bitset per chapter) on device.
 
 **Pacing:**
@@ -188,9 +189,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
 **Implementation status (2026-11-30, Genesis only):**
-- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, basic Selah for chapters 1–49 (stats without minutes, prompt card without text field, up next, the two equal buttons).
-- Not yet: context cards (F4), Selah after a book's last chapter and the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
-- Swiping back from verse 1 lands on the Selah first and then hops to the previous verse (no Selah going backwards); a seamless skip is a later refinement.
+- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, the chapter-end page for all 50 chapters (ring, Oliva's celebration sprite, prompt, teaser, Continue; no button on chapter 50).
+- Not yet: context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
 - Bible text from bundled JSON (see F11). The repo's first source is `data/jnd.json`, split per book into `src/data/bible/{BOOK}.json` by `scripts/build-bible.mjs` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).
@@ -262,15 +262,15 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Chip | Content | Tier |
 |---|---|---|
 | **Simply** | The verse in plain modern language (2–3 sentences) + "In short: …" one-liner | Free |
-| **Original word** | 1–2 key words: script, transliteration, Strong's number, range of meaning, how it's used elsewhere | Lamp+ (3 free/day) |
-| **Context** | Who wrote it, to whom, when, what's happening, cultural notes | Lamp+ (3 free/day) |
+| **Original word** | 1–2 key words: script, transliteration, Strong's number, range of meaning, how it's used elsewhere | Oliva+ (3 free/day) |
+| **Context** | Who wrote it, to whom, when, what's happening, cultural notes | Oliva+ (3 free/day) |
 | **Cross-refs** | 3–6 related verses, each quoted with one line on the connection; tap to open in detour | Free |
 
 **Follow-up questions:** 2–3 suggestions per verse (pre-generated, reviewed). Tapping shows the pre-written answer. Free-text questions are **not** in MVP (no live AI generation; see open questions).
 
 **Source footer:** always visible: lexicons/commentaries used + "AI-assisted, reviewed by our editorial team" + stance line where interpretation differs ("Christians read this in different ways; here are the main views.").
 
-**Behaviour:** sheet opens at 64% detent, drag to large. Switching chips keeps scroll position per chip. "Copy" and "Share" in the sheet header. Free-tier counter is per day, resets at local midnight; when exhausted, locked chips show the Lamp+ sheet (F14) with an honest message.
+**Behaviour:** sheet opens at 64% detent, drag to large. Switching chips keeps scroll position per chip. "Copy" and "Share" in the sheet header. Free-tier counter is per day, resets at local midnight; when exhausted, locked chips show the Oliva+ sheet (F14) with an honest message.
 
 **Content & data:** `study/{BOOK}.json`, pre-generated per verse for MVP books, reviewed. Not available verses show only Simply + Cross-refs with "Deeper study for this book is coming."
 
@@ -285,30 +285,33 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 ---
 
-## F6 Selah — chapter end
+## F6 Chapter end
 
-**Purpose:** closure, reflection and a genuine stopping point. The anti-doomscroll moment.
+*(Formerly "Selah", renamed 2026-11-30: the page no longer names itself.)*
 
-**Entry points:** swiping past the last verse of a chapter.
+**Purpose:** closure, a moment to reflect, and a genuine stopping point. The anti-doomscroll moment.
 
-**Layout:** `SelahScreen` (design-system §7.8): completion ring → "Selah" → stats → reflection card → "Up next" card → **Continue to {next}** + **I'm done for today** (equal size).
+**Entry points:** swiping past the last verse of a chapter. Never shown going backwards or when scrubbing.
+
+**Layout:** `ChapterEndScreen` (design-system §7.8): ring with Oliva inside → «&nbsp;Chapitre terminé&nbsp;» → `{Livre} {Ch}` → prompt card → one-line «&nbsp;À suivre&nbsp;» teaser → one primary button **Continuer vers {Livre} {Ch+1}**. Exploration and states: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
 
 **Behaviour:**
-- Ring animation + success haptic + optional chime (design-system §8–10).
-- Stats: chapter name and verses read. *(Minutes spent were removed 2026-11-30: time in the app is an anti-metric, see foundations §1.)*
-- **Reflection prompt:** one editorial prompt per chapter (fallback: rotating generic prompts like "What stayed with you?"). Inline text field; saved privately with the chapter reference. Optional — leaving it empty is fine.
-- **Up next:** one-line teaser of the next chapter (editorial; fallback: the next chapter's first verse).
-- "Continue" → book intro slide (if new book) or first verse of next chapter.
-- "I'm done for today" → a calm closing state on the same scene: "See you tomorrow." with the user's tree growing a leaf (F8), then returns to Today after 2 s or on tap. Does **not** close the app.
-- First ever Selah shows a one-time explainer: "Selah is a Hebrew word found in the Psalms. It likely marked a pause to reflect."
-- Marks the day as a **Selah day** (north-star) and counts toward Daily bread (F8).
+- The page arrives nearly empty: the ring draws, Oliva plays her celebration once (1 s sprite, design-system §8.3) with the success haptic, and the title fades in with her; then the card, the teaser and the button follow (design-system §8.2). Optional chime (§10).
+- **Always the finished state:** «&nbsp;Chapitre terminé&nbsp;» and a full ring, with no counts (no verses read, no minutes; time in the app is an anti-metric, foundations §1). The F3 data rule for a *finished* chapter is unchanged and still drives Today and the north-star metric.
+- **Prompt, text only:** «&nbsp;Prends le temps de respirer.&nbsp;» / «&nbsp;Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;». No text field: the page invites a pause, it asks for nothing.
+- **Up next:** «&nbsp;À suivre · {first verse of the next chapter}&nbsp;» on one line (editorial teasers later).
+- **One way forward:** the Continue button, or a firm pull up past the page (≥ 110 pt of overscroll; a light pull or a flick bounces back). Either plays the «&nbsp;On continue avec&nbsp;» title card, then the next chapter's first verse (or the book intro slide, later). Stopping is simply leaving the app: it reopens on the last verse read.
+- Coming back to the same end page in a session shows its final state at once: no replay, no second haptic.
+- On a book's last chapter (until the next book is bundled): no teaser and no button.
+- Counts toward Daily bread (F8) through the chapter-finished rule (F3).
 
-**Analytics:** `selah_viewed{ref}`, `selah_reflection_saved{len}`, `selah_choice{continue|done}`, `selah_backgrounded` (left without choosing).
+**Analytics:** `chapter_end_viewed{ref}`, `chapter_end_continue{ref, via: button|pull}`, `chapter_end_backgrounded{ref}` (left from the page).
 
 **Acceptance criteria:**
-- [ ] Both buttons have identical size and hit area; neither is pre-selected or auto-triggered.
-- [ ] Never shown when navigating backwards or scrubbing.
-- [ ] Reflection text persists offline and appears in Discover → Saved.
+- [x] Never shown when navigating backwards or scrubbing.
+- [x] Never auto-advances: moving on needs the button or a firm pull.
+- [x] The celebration plays once per arrival and never loops; a revisit shows the final state.
+- [x] Reduce Motion: fades only, Oliva on her last frame without playing.
 
 ---
 
@@ -336,7 +339,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** a habit loop with grace. Show consistency and growth without guilt.
 
-**Entry points:** Today header tree and week row; after "I'm done for today" in Selah.
+**Entry points:** Today header tree and week row.
 
 **Rules:**
 - A **reading day** = at least 1 chapter finished (F3 definition) **or** 10 verses read, in the user's local day (05:00–04:59 to respect late readers).
@@ -346,16 +349,16 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Growth screen layout (`olive` scene):**
 1. Eyebrow "DAILY BREAD" + `StreakNumber` + "days in the Word".
-2. The olive tree (design-system §11) at current stage, the newest leaf highlighted on first open after reading.
+2. Oliva at its current growth stage (design-system §11), the newest leaf highlighted on first open after reading.
 3. Psalm 1:3 caption.
 4. `WeekDots` for the current week (done / rest / today / upcoming).
 5. Stats row: Total days in the Word · Chapters finished · Books finished · Longest run.
 6. Info card: "Sabbath rest is built in. One day a week off never breaks your daily bread."
 7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or Amens.
 
-**Tree growth:** +1 leaf per finished chapter (max 1 visible leaf added per day), new branch per finished book, olives from 100 days; stage thresholds in design-system §11.
+**Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §11.3), so it can never go back; each finished chapter highlights a new leaf (max one per day).
 
-**Copy examples:** "23 days in the Word." · "Welcome back. Your tree kept every leaf." · Milestone: "30 days. Like a tree planted by the rivers of water."
+**Copy examples:** "23 days in the Word." · "Welcome back. Oliva kept every leaf." · Milestone: "30 days. Like a tree planted by the rivers of water."
 
 **Analytics:** `growth_viewed`, `reading_day_recorded{type}`, `rest_day_applied`, `run_paused{length}`, `milestone_reached{id}`.
 
@@ -375,8 +378,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Layout (top → bottom):**
 1. **Search field** (sticky): "Search a word, verse or reference".
 2. **Start here** — horizontal cards (scene-backed): "Meet Jesus — Gospel of John", "Prayers for every feeling — Psalms", "The beginning — Genesis 1–3", "Wisdom for today — Proverbs", "Why the cross — Romans 5–8", "Peace when anxious" (a curated verse collection, ~15 verses). Order personalised by onboarding reasons.
-3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short Selah at the end.)
-4. **Saved** — segmented: **Amen** (verses you Amen'd) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect and Selah, newest first, with reference). Each item opens in detour mode.
+3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short chapter-end page at the end.)
+4. **Saved** — segmented: **Amen** (verses you Amen'd) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).
 
 **Search behaviour:**
@@ -397,13 +400,13 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 ## F10 Share cards
 
-**Purpose:** let readers share a verse beautifully — Lamp's organic growth loop.
+**Purpose:** let readers share a verse beautifully — Oliva's organic growth loop.
 
 **Entry points:** rail **Share**; long-press VOTD; Study sheet header; Saved items.
 
 **Layout:** full-screen editor: 9:16 preview of the verse on its scene (`ShareCanvas`), scene picker row (current scene + `dawn`, `cosmos`, `water`, `parchment`, `dusk`), toggle "Show reference" (on, locked on — Scripture is always shared with its reference), toggle "Show translation", buttons **Save image** and **Share** (system share sheet; Instagram Stories via its URL scheme when installed).
 
-**Rules:** watermark "read on Lamp" (small, 60% opacity, bottom center) — can't be removed in free tier; Lamp+ can hide it. Text is always the exact translation text. Long verses auto-size; verses > 400 characters offer "Share as text" instead.
+**Rules:** watermark "read on Oliva" (small, 60% opacity, bottom center) — can't be removed in free tier; Oliva+ can hide it. Text is always the exact translation text. Long verses auto-size; verses > 400 characters offer "Share as text" instead.
 
 **Analytics:** `share_opened{source}`, `share_completed{destination,scene}` (destination when known), `share_saved_image`.
 
@@ -452,7 +455,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 Widgets refresh at local midnight and after each reading session (App Group shared container).
 
 **Acceptance criteria:**
-- [ ] Never more than one notification per day from Lamp.
+- [ ] Never more than one notification per day from Oliva.
 - [ ] Widgets render correctly in light, dark and tinted (iOS 18+) modes.
 
 ---
@@ -462,9 +465,9 @@ Widgets refresh at local midnight and after each reading session (App Group shar
 Grouped list, `bg.app`:
 
 - **Bible:** translation, compare translations, about this translation (rights/attribution).
-- **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, Selah chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
+- **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, chapter-end chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
 - **Daily bread:** reminder time / off, pin my rest day.
-- **Lamp+:** status, manage subscription (system sheet), restore purchases.
+- **Oliva+:** status, manage subscription (system sheet), restore purchases.
 - **Account (optional):** Sign in with Apple for sync across devices (iCloud/CloudKit private DB); sign out; delete account and data.
 - **Privacy:** "What we collect" plain-language page; analytics opt-out toggle; export my data (reflections, saved, progress as JSON/Markdown); erase all local data (two-step confirmation).
 - **About:** our commitments (foundations §3 as a readable page), editorial policy and sources, contact/support, licences (fonts, translations), version.
@@ -476,22 +479,22 @@ Grouped list, `bg.app`:
 
 ---
 
-## F14 Lamp+ (paywall)
+## F14 Oliva+ (paywall)
 
-**Principle:** Scripture is always free. Lamp+ pays for depth and audio.
+**Principle:** Scripture is always free. Oliva+ pays for depth and audio.
 
-| Free forever | Lamp+ |
+| Free forever | Oliva+ |
 |---|---|
 | Full Bible text, all bundled translations | Unlimited Original word + Context in Study |
 | Verse feed, scenes, context cards | Audio narration + auto-scroll (1.1) |
-| Selah, reflections, saved | Ambient soundscapes (1.1) |
-| Daily bread, olive tree, milestones | Reading plans incl. seasonal (1.1) |
+| Chapter end, reflections, saved | Ambient soundscapes (1.1) |
+| Daily bread, Oliva's growth, milestones | Reading plans incl. seasonal (1.1) |
 | Simply + Cross-refs in Study, 3 deeper notes/day | Hide share watermark, extra share scenes |
 | Search, widgets, reminder | Supporting the mission |
 
-**Offer timing:** never during onboarding; first soft offer after the 3rd Selah day (a card in Today, dismissible, shown at most once per week); otherwise only when the user taps a locked feature.
+**Offer timing:** never during onboarding; first soft offer after the 3rd reading day (a card in Today, dismissible, shown at most once per week); otherwise only when the user taps a locked feature.
 
-**Paywall layout:** `dusk` scene, headline "Go deeper", the table above (Lamp+ column only), one product with two periods (monthly / yearly, yearly pre-selected and labelled with real savings), 7-day free trial on yearly with a clear "You'll be charged on {date}. Cancel anytime in Settings." line, "Restore purchases", "Not now" visible at the same level as the CTA. Pricing to be tested (placeholder: €4.99/month, €34.99/year). One product family only — no multiple overlapping price points.
+**Paywall layout:** `dusk` scene, headline "Go deeper", the table above (Oliva+ column only), one product with two periods (monthly / yearly, yearly pre-selected and labelled with real savings), 7-day free trial on yearly with a clear "You'll be charged on {date}. Cancel anytime in Settings." line, "Restore purchases", "Not now" visible at the same level as the CTA. Pricing to be tested (placeholder: €4.99/month, €34.99/year). One product family only — no multiple overlapping price points.
 
 **Implementation:** StoreKit 2, `SubscriptionStoreView` or custom view; entitlement cached; family sharing on.
 
@@ -506,8 +509,8 @@ Grouped list, `bg.app`:
 Non-UI requirements that apply to all features.
 
 - **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
-- **Storage:** SwiftData (or SQLite) for progress, Amens, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Lamp-run server for user content in MVP).
-- **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Lamp servers.
+- **Storage:** SwiftData (or SQLite) for progress, Amens, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
+- **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Oliva servers.
 - **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
 - **Privacy label target:** "Data Not Collected" or, at most, "Usage Data — not linked to you".
 - **Content safety:** all generated content passes a lint step (no first-person divine voice, no medical/pastoral directives, sources present) and human review before shipping.
@@ -519,12 +522,12 @@ Non-UI requirements that apply to all features.
 Brief by design — each item needs its own spec before building.
 
 ### 1.1 — Together
-- **Reading groups** (2–8 people, invite link, Sign in with Apple required): see who read today, shared chapter of the day, group Selah reflections visible to members only.
-- **Grove:** members' olive trees side by side.
+- **Reading groups** (2–8 people, invite link, Sign in with Apple required): see who read today, shared chapter of the day, group chapter reflections visible to members only.
+- **Grove:** members' Olivas side by side.
 - **Amen counts + presence line** in the feed ("Maya & 2 friends read this today"), counts aggregated anonymously.
-- **Audio narration + hands-free auto-scroll** (Lamp+), lock-screen controls, sleep timer.
-- **Reading plans**, including seasonal plans following the church calendar (Advent, Lent, Easter) — Lamp+.
-- **Ambient soundscapes** per scene — Lamp+.
+- **Audio narration + hands-free auto-scroll** (Oliva+), lock-screen controls, sleep timer.
+- **Reading plans**, including seasonal plans following the church calendar (Advent, Lent, Easter) — Oliva+.
+- **Ambient soundscapes** per scene — Oliva+.
 - Remove the "Reflect" private-only limitation: reflections can be shared to a group.
 
 ### 1.2 — Differentiate
@@ -552,4 +555,4 @@ Brief by design — each item needs its own spec before building.
 4. **Context card volume:** is ~600 cards for 10 books enough for launch, or should frequency be lower in books without cards?
 5. **Amen counts in MVP:** keep private (no backend) or ship anonymous counts at launch for social proof?
 6. **Pricing** and whether to offer a lifetime purchase.
-7. **Name:** "Lamp" trademark and App Store availability; French name considerations ("Lampe"?).
+7. **Name:** "Oliva" chosen (2026-11-30). Still to check: trademark and App Store availability in FR/EN markets, and that "Oliva" reads well in French (it is Latin/Italian/Spanish for *olive*; French is *olive*).

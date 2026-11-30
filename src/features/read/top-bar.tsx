@@ -8,12 +8,14 @@ import { layout, spacing, useColors } from "@/theme";
 type TopBarProps = {
   bookName: string;
   chapter: number;
-  /** "3 / 31", or null to hide the position pill (on Selah). */
+  /** "3 / 31", or null to hide the position pill (on the chapter end). */
   position: string | null;
+  /** VoiceOver action «Chapitre précédent» (the visual way back is a pull down on verse 1). */
+  onPreviousChapter?: () => void;
 };
 
 /** Feed top bar (design-system §7.5): chapter pill on the left, position pill on the right. */
-export function TopBar({ bookName, chapter, position }: TopBarProps) {
+export function TopBar({ bookName, chapter, position, onPreviousChapter }: TopBarProps) {
   const colors = useColors();
   return (
     <View
@@ -28,6 +30,10 @@ export function TopBar({ bookName, chapter, position }: TopBarProps) {
       <Pill
         accessibilityLabel={`${bookName} ${chapter}`}
         accessibilityHint="Choisir un chapitre (bientôt disponible)"
+        accessibilityActions={onPreviousChapter ? [{ name: "previous", label: "Chapitre précédent" }] : undefined}
+        onAccessibilityAction={(e) => {
+          if (e.nativeEvent.actionName === "previous") onPreviousChapter?.();
+        }}
         onPress={() => {
           // F7 chapter picker — not built yet.
         }}

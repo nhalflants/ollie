@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "bible",
-    "slug": "bible",
+    "name": "Oliva",
+    "slug": "oliva",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "bible",
+    "scheme": "oliva",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon",

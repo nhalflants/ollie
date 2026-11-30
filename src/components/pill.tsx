@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { View } from "react-native";
+import { View, type AccessibilityActionEvent, type AccessibilityActionInfo } from "react-native";
 
 import { radius, spacing } from "@/theme";
 import { GlassSurface } from "./glass-surface";
@@ -13,10 +13,19 @@ type PillProps = {
   onPress?: () => void;
   accessibilityLabel?: string;
   accessibilityHint?: string;
+  accessibilityActions?: AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
 };
 
 /** Glass pill (design-system §7.10). Tappable when `onPress` is given. */
-export function Pill({ children, onPress, accessibilityLabel, accessibilityHint }: PillProps) {
+export function Pill({
+  children,
+  onPress,
+  accessibilityLabel,
+  accessibilityHint,
+  accessibilityActions,
+  onAccessibilityAction,
+}: PillProps) {
   const body = (
     <GlassSurface
       style={{ height: PILL_HEIGHT, borderRadius: radius.pill, paddingHorizontal: spacing.md, justifyContent: "center" }}
@@ -32,6 +41,8 @@ export function Pill({ children, onPress, accessibilityLabel, accessibilityHint 
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
+      accessibilityActions={accessibilityActions}
+      onAccessibilityAction={onAccessibilityAction}
       // The pill is 28 pt high; extend the hit area to 44 pt.
       hitSlop={{ top: 8, bottom: 8 }}
     >

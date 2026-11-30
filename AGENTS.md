@@ -60,4 +60,4 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Keeping docs current
 
-When you change behaviour or design, update the matching document in the same change, bump its `updated:` front-matter date, and add any new file to the map in `docs/README.md`.
+When you change behaviour or design, update the matching document in the same change, and add any new file to the map in `docs/README.md`.

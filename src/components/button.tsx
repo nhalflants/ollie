@@ -10,7 +10,7 @@ const BUTTON_HEIGHT = 48;
 
 type ButtonProps = {
   title: string;
-  /** primary: gold, one per screen. secondary: glass, the equal-weight alternative (Selah). */
+  /** primary: gold, one per screen. secondary: glass, a calm alternative action. */
   variant?: "primary" | "secondary";
   disabled?: boolean;
   onPress?: () => void;

@@ -95,7 +95,7 @@ export function countRead(mask: string | undefined): number {
 
 /**
  * A chapter is finished when every verse with text has been read
- * (product decision 2026-11-30; replaces the earlier "80% + Selah reached" rule).
+ * (product decision 2026-11-30; replaces the earlier "80% read + chapter end reached" rule).
  */
 export function isChapterFinished(mask: string | undefined, verses: string[]): boolean {
   return verses.every((text, i) => text === "" || mask?.[i] === "1");

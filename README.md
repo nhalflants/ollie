@@ -1,8 +1,6 @@
-# Lamp
+# Oliva
 
-This is an [Expo](https://expo.dev) mobile app for reading the whole Bible one verse at a time, in a calm full-screen feed that uses the scrolling habit people already have. "Lamp" is a working title (Psalm 119:105).
-
-**Status:** first build. Design system, tab navigation and the Read feed (F3) for Genesis, with a basic Selah at the end of each chapter. Today and Discover are placeholders.
+This is an [Expo](https://expo.dev) mobile app for reading the whole Bible one verse at a time, in a calm full-screen feed that uses the scrolling habit people already have. The app is called **Oliva** (Psalm 1:3, Psalm 52:8); its companion is Oliva, a small watercolor olive sprout. Brand and character: `docs/brand/`.
 
 ## Run it
 
@@ -32,7 +30,8 @@ npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.js
 │   ├── components/           ← shared primitives: ThemedText, GlassSurface, Pill, Button, Card
 │   ├── features/
 │   │   ├── bible/            ← book loading, on-device reading state
-│   │   └── read/             ← the verse feed: slides, Selah, top bar, rail, progress thread
+│   │   ├── oliva/            ← Oliva sprite player
+│   │   └── read/             ← the verse feed: slides, chapter end, title cards, top bar, rail, progress thread
 │   └── data/                 ← bundled data: bible/GEN.json
 └── docs/
     ├── README.md             ← documentation index: every file, what it does, when to read it

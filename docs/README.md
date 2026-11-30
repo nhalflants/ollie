@@ -1,18 +1,30 @@
-# Lamp — Documentation index
+# Oliva — Documentation index
 
-Lamp (working title) is an iOS app for reading the Bible one verse at a time in a full-screen vertical feed. This folder holds everything decided so far. **Start here**, then open only the file you need.
+Oliva is an iOS app for reading the Bible one verse at a time in a full-screen vertical feed, with Oliva — a small watercolor olive sprout — as its companion. This folder holds everything decided so far. **Start here**, then open only the file you need.
 
 ## Map
 
 | Path | What it is | Read it when |
 |---|---|---|
-| [`brand/foundations.md`](brand/foundations.md) | **Why the app exists**, who it serves, what motivates people, the commitments for how the app treats them, **voice & tone**, product vocabulary. | Before any product decision, feature idea or piece of copy. |
-| [`brand/design-system.md`](brand/design-system.md) | **How the app looks, moves and sounds**: color tokens, scenes (feed backgrounds) and genre mapping, typography, layout, iconography, components, motion, haptics, sound, olive-tree illustration, accessibility, SwiftUI notes. | Before building or changing any screen, component, animation, haptic or sound. |
+| [`brand/foundations.md`](brand/foundations.md) | **Why the app exists**, who it serves, what motivates people, the commitments for how the app treats them, **voice & tone**, product vocabulary, **Oliva the character** (personality, where it appears, what it never does). | Before any product decision, feature idea or piece of copy. |
+| [`brand/design-system.md`](brand/design-system.md) | **How the app looks, moves and sounds**: color tokens, scenes (feed backgrounds) and genre mapping, typography, layout, iconography, components, motion, haptics, sound, the Oliva character (palette, motion, assets, growth stages), accessibility, SwiftUI notes. | Before building or changing any screen, component, animation, haptic or sound. |
 | [`product/features.md`](product/features.md) | **What the app does, screen by screen.** MVP features F1–F15 in detail (purpose, layout, behaviour, data, states, copy, analytics, acceptance criteria), post-MVP roadmap, open questions. | Before implementing, estimating or testing a feature. |
 | [`research/scroll-the-bible-teardown.md`](research/scroll-the-bible-teardown.md) | Teardown of the reference app *Scroll The Bible*: facts, features, observed UI, psychology, weaknesses. | To understand where the concept comes from. |
 | [`research/mobbin-references.md`](research/mobbin-references.md) | UI references from Mobbin (TikTok, Duolingo, Matter, Headspace, Finch…) with links, what was adopted and what was rejected. | When looking for the source of a pattern or more inspiration. |
-| [`research/avatar-evaluation.md`](research/avatar-evaluation.md) | Should the app have an avatar/mascot? Risks in a religious context, scored options, decision (olive tree, no character). | Before proposing any character, persona or AI voice. |
+| [`research/avatar-evaluation.md`](research/avatar-evaluation.md) | Should the app have an avatar/mascot? Risks in a religious context, scored options. Original decision (no character) revised 2026-11-30 to Oliva with guardrails. | Before proposing any character, persona or AI voice. |
 | [`research/redesign-report/index.html`](research/redesign-report/index.html) | The original HTML report with interactive feed prototype and 8 phone mockups. Frames from the reference app's screen recording in `assets/frames/`. Also published as a private artifact: https://claude.ai/artifact/XA3B6aZXeB2sbr1T5T4y6N | To see what the key screens look like. |
+| [`research/chapter-end/index.html`](research/chapter-end/index.html) | Chapter-end page (F6) exploration, version 3 (approved design with the Oliva celebration sprite): interactive phone prototype of the page and the next/previous chapter transitions, timelines, states, and the recommendation. `oliva-celebration-256.png` is a lighter copy of the sprite sheet for the page only. From the 2026-11-30 brainstorm. | Before changing the chapter-end page or chapter transitions. |
+| [`superpowers/plans/2026-11-30-chapter-end.md`](superpowers/plans/2026-11-30-chapter-end.md) | Implementation plan for the chapter-end page, the Oliva sprite player and chapter transitions: tasks, interfaces, Simulator checks, doc updates. | Before building or reviewing that work. |
+| [`brand/assets/oliva-art-direction.webp`](brand/assets/oliva-art-direction.webp) | Oliva art direction sheet: hero, turnaround, six expressions, growth journey, wordmark. `oliva-cutouts-on-dark.png` beside it previews the cutouts on the dark theme. | Before drawing, animating or placing Oliva. |
+| [`brand/assets/oliva-masters/README.md`](brand/assets/oliva-masters/README.md) · [`brand/assets/oliva-masters/`](brand/assets/oliva-masters/) | Permanent reference library: 18 transparent 1254 px static masters, untouched generated `sources/`, exact `prompts/`, original `legacy/` cutouts and `manifest.json`. Includes storage, cleanup and export guidance. | Before creating a new Oliva pose or rebuilding high-resolution static assets. |
+| [`brand/oliva-celebration.md`](brand/oliva-celebration.md) | Non-looping 24-frame celebration ending at the apex: asset map, iPhone resolution guidance, playback, source and rebuild instructions. | Before exporting or playing the celebration sprite. |
+| [`../assets/images/oliva/`](../assets/images/oliva/) | 18 unique static Oliva drawings plus the existing grown/back-view alternate name, on 200 pt transparent square canvases: 200 px base files, 400 px `@2x` and 600 px `@3x` variants (57 PNGs), listed in design-system §5. | When putting Oliva on a screen. |
+| [`../scripts/build-oliva-static.py`](../scripts/build-oliva-static.py) · [`../output/imagegen/oliva-static-200pt/`](../output/imagegen/oliva-static-200pt/) | Deterministic export from native high-resolution masters; export manifest, validation, light/dark previews and download ZIP. No source upscaling. Source-quality and layout notes: design-system §5. | When reviewing or rebuilding the 200 pt static assets. |
+| [`../scripts/prepare-oliva-master.py`](../scripts/prepare-oliva-master.py) · [`../scripts/oliva_asset_tools.py`](../scripts/oliva_asset_tools.py) · [`../output/imagegen/oliva-static-highres/`](../output/imagegen/oliva-static-highres/) | Single-master alpha cleanup and shared image tools; cleanup measurements, pre-replacement sprite fingerprints and an archived ZIP of the earlier resampled static assets. | When cleaning a new generated master or checking reference provenance. |
+| [`../scripts/build-oliva-curious-trial.py`](../scripts/build-oliva-curious-trial.py) · [`../output/imagegen/oliva-curious-quality-trial/`](../output/imagegen/oliva-curious-quality-trial/) | Historical curious-pose quality trial: clean cutout, 200/400/600 px exports, prompt, light/dark comparisons, report and ZIP. **Approved and installed:** its master now lives in the permanent master library. | When reviewing the comparison that established the new static-art quality. |
+| [`../assets/images/oliva/celebration/`](../assets/images/oliva/celebration/) | Transparent 512 / 768 px-per-frame celebration atlases and matching JSON coordinates/timing. | When integrating the completed one-second sprite asset. |
+| [`../output/imagegen/oliva-celebration/`](../output/imagegen/oliva-celebration/) · [`../scripts/build-oliva-celebration.py`](../scripts/build-oliva-celebration.py) | Download ZIP, individual frames, previews, fixed source layers, generation prompt, validation report and deterministic builder; all files listed in the celebration doc. | When reviewing, downloading or rebuilding the final sprite. |
+| [`../output/imagegen/oliva-celebration-draft/`](../output/imagegen/oliva-celebration-draft/) | Generated 48-frame celebration drafts, `manifest.json` (grid, timing, known issues), and `prompt.txt` (generation prompt). **Not ready for app integration:** background artifacts and differences in soil/details remain. | When reviewing the celebration sprite draft; do not use as a production animation. |
 | [`../data/jnd.json`](../data/jnd.json) | Bible text data: French J. N. Darby translation (public domain), 31,167 verses, `{meta, verses:[{code, book, chapter, verse, text}]}`. Canonical book codes (GEN…REV) used across all docs. | When working with Bible text, references or book codes. |
 
 ## Source of truth
@@ -32,12 +44,14 @@ When documents disagree, the higher one wins:
 | Scene | A full-screen background matched to the genre or moment of the text | design-system §3 |
 | Context card | A short teaching card inserted every 6–10 verses | features F4 |
 | Study sheet | Bottom sheet with Simply / Original word / Context / Cross-refs | features F5 |
-| Selah | The chapter-end pause screen | features F6 |
+| Chapter end | The page that closes each chapter: Oliva's celebration, a prompt to pause, one way forward | features F6 |
+| Title card | «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» between chapters | design-system §8.2 |
 | Amen | The verse reaction (replaces "like") | features F3 |
 | Daily bread | The daily reading streak, with built-in Sabbath rest | features F8 |
-| Olive tree / Grove | The growth symbol; a group's shared view of trees (1.1) | design-system §11, features F8 |
-| Selah day | A day with at least one finished chapter — the north-star metric | foundations §1 |
-| Lamp+ | The paid tier (depth and audio; Scripture always free) | features F14 |
+| Oliva | The app, and its watercolor sprout companion that grows as you read | foundations §5, design-system §11 |
+| Grove | A group's shared view of members' Olivas (1.1) | design-system §11.5, features F8 |
+| Reading day | A day with at least one finished chapter — the north-star metric | foundations §1 |
+| Oliva+ | The paid tier (depth and audio; Scripture always free) | features F14 |
 | Detour | Reading away from the resume point (from VOTD, search, chips) | features F3 |
 
 ## Conventions
