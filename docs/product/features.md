@@ -379,7 +379,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Layout (top → bottom):**
 1. **Search field** (sticky): "Search a word, verse or reference".
-2. **Start here** — horizontal cards (scene-backed): "Meet Jesus — Gospel of John", "Prayers for every feeling — Psalms", "The beginning — Genesis 1–3", "Wisdom for today — Proverbs", "Why the cross — Romans 5–8", "Peace when anxious" (a curated verse collection, ~15 verses). Order personalised by onboarding reasons.
+2. **Reading plans** (built, F16) — the starting points. First an **« En cours »** shelf with every running plan (newest first), shown only when one is running. Then one shelf per plan group (eyebrow `label`, heading `title`), each a horizontal row of plan cards: artwork (fallback: the grown plan tree on `bg.inset`), title, caption, and « 21 jours · 5 min par jour », « Jour 5 sur 21 » or « Terminé ». Cards widen with Dynamic Type so words never break. A card opens the plan page. These shelves replace the earlier "Start here" cards ("Meet Jesus — Gospel of John" is the `start-with-john` plan); the other starting points become plans in the catalogue. Personalising the order by onboarding reasons is still to do.
 3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short chapter-end page at the end.)
 4. **Saved** — segmented: **J'aime** (verses you liked) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).

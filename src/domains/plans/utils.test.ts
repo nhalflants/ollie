@@ -4,7 +4,16 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types.ts";
-import { dayChapters, formatPlanLength, migrateProgress, planStatus, runningPlans, treeStage } from "./utils.ts";
+import {
+  dayChapters,
+  formatPlanLength,
+  migrateProgress,
+  planAccessibilityLabel,
+  planMeta,
+  planStatus,
+  runningPlans,
+  treeStage,
+} from "./utils.ts";
 
 const T0 = "2026-12-01T08:00:00.000Z";
 
@@ -106,5 +115,23 @@ describe("migrateProgress", () => {
   });
   test("keeps updatedAt", () => {
     assert.equal(migrateProgress({ startedAt: T0, done: {}, finishedAt: null, updatedAt: "U" }).updatedAt, "U");
+  });
+});
+
+describe("planMeta", () => {
+  test("a plan not started shows its length", () => {
+    assert.equal(planMeta(plan, undefined), "21 jours · 5 min par jour");
+  });
+  test("a running plan shows today's day", () => {
+    assert.equal(planMeta(plan, doneThrough(4)), "Jour 5 sur 21");
+  });
+  test("a finished plan says so", () => {
+    assert.equal(planMeta(plan, doneThrough(21, { finishedAt: T0 })), "Terminé");
+  });
+});
+
+describe("planAccessibilityLabel", () => {
+  test("spells out the length for VoiceOver", () => {
+    assert.equal(planAccessibilityLabel(plan), "Commencer par Jean, 21 jours, 5 minutes par jour");
   });
 });

@@ -99,3 +99,18 @@ export function migrateProgress(entry: StoredProgress): PlanProgress {
   const { touchedAt, updatedAt, ...rest } = entry;
   return { ...rest, updatedAt: updatedAt ?? touchedAt ?? rest.startedAt };
 }
+
+/** The status line on a plan card: its length, « Jour 5 sur 21 » while running, or « Terminé ». */
+export function planMeta(plan: ReadingPlan, progress: PlanProgress | undefined): string {
+  const status = planStatus(plan, progress);
+  if (status === "finished") return "Terminé";
+  if (status === "running" && progress) return `Jour ${currentDay(plan, progress)} sur ${plan.duration}`;
+  return formatPlanLength(plan);
+}
+
+/** VoiceOver label for a plan card: « Commencer par Jean, 21 jours, 5 minutes par jour ». */
+export function planAccessibilityLabel(plan: ReadingPlan): string {
+  const days = `${plan.duration} ${plan.duration === 1 ? "jour" : "jours"}`;
+  const minutes = `${plan.commitment} ${plan.commitment === 1 ? "minute" : "minutes"}`;
+  return `${plan.title}, ${days}, ${minutes} par jour`;
+}
