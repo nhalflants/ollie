@@ -1,9 +1,10 @@
 // Read feature helpers: pure functions, no React.
 
-import { chapterKey, parseRefKey, refKey, type Book } from "@/domains/books";
+import { chapterKey, refKey, type Book } from "@/domains/books";
 import { chapterMotion } from "@/theme";
 
-// Feed composition (features F3): the feed holds one chapter at a time, [v1][v2] … [vN][end].
+// Feed composition (features F3): the feed holds one chapter at a time, [v1][v2] … [vN], plus an end page
+// on the last chapter of a reading session that has one (a plan day's day-complete page, F6; Lire has none).
 // Changing chapter swaps the whole feed behind a title card (design-system §8.2).
 // Not built yet: context cards (F4) and the book intro slide.
 
@@ -15,13 +16,13 @@ export type VerseItem = {
   text: string;
 };
 
-export type ChapterEndItem = {
-  type: "chapterEnd";
-  key: string; // "GEN.1.end"
+export type EndItem = {
+  type: "end";
+  key: string; // "JHN.1.end"
   chapter: number;
 };
 
-export type FeedItem = VerseItem | ChapterEndItem;
+export type FeedItem = VerseItem | EndItem;
 
 export type ChapterFeed = {
   chapter: number;
@@ -30,8 +31,8 @@ export type ChapterFeed = {
   indexByVerse: Map<number, number>;
 };
 
-/** One chapter's slides: its verses with text, then its end page. */
-export function buildChapterFeed(book: Book, chapter: number): ChapterFeed {
+/** One chapter's slides: its verses with text, then the end page when `withEnd`. */
+export function buildChapterFeed(book: Book, chapter: number, withEnd: boolean): ChapterFeed {
   const items: FeedItem[] = [];
   const indexByVerse = new Map<number, number>();
 
@@ -42,37 +43,25 @@ export function buildChapterFeed(book: Book, chapter: number): ChapterFeed {
     indexByVerse.set(verse, items.length);
     items.push({ type: "verse", key: refKey({ book: book.code, chapter, verse }), chapter, verse, text });
   });
-  items.push({ type: "chapterEnd", key: `${chapterKey(book.code, chapter)}.end`, chapter });
+  if (withEnd) items.push({ type: "end", key: `${chapterKey(book.code, chapter)}.end`, chapter });
 
   return { chapter, items, indexByVerse };
 }
 
-/** The chapter before or after, or null at either end of the book. */
-export function neighborChapter(book: Book, chapter: number, direction: 1 | -1): number | null {
-  const next = chapter + direction;
-  return next >= 1 && next <= book.chapters.length ? next : null;
-}
-
-/**
- * Where the feed opens, from a resume key like "GEN.3.5". An unknown or missing key opens
- * on the first verse; a verse without text opens on the next verse that has one.
- */
-export function startPosition(book: Book, resume: string | null): { chapter: number; index: number } {
-  const ref = resume ? parseRefKey(resume) : null;
-  const verses = ref && ref.book === book.code ? book.chapters[ref.chapter - 1] : undefined;
-  if (!ref || !verses || ref.verse < 1 || ref.verse > verses.length) return { chapter: 1, index: 0 };
-
-  const feed = buildChapterFeed(book, ref.chapter);
-  for (let v = ref.verse; v <= verses.length; v++) {
+/** The slide a chapter opens on for `verse`: that verse, the next one with text, or the last verse. */
+export function startPosition(feed: ChapterFeed, verse: number): number {
+  const last = Math.max(0, ...feed.indexByVerse.keys());
+  for (let v = Math.max(1, verse); v <= last; v++) {
     const index = feed.indexByVerse.get(v);
-    if (index !== undefined) return { chapter: ref.chapter, index };
+    if (index !== undefined) return index;
   }
-  return { chapter: ref.chapter, index: lastVerseIndex(feed) };
+  return lastVerseIndex(feed);
 }
 
-/** Index of the chapter's last verse: the slide before the end page. */
+/** Index of the chapter's last verse (the slide before the end page, when there is one). */
 export function lastVerseIndex(feed: ChapterFeed): number {
-  return Math.max(0, feed.items.length - 2);
+  const end = feed.items[feed.items.length - 1]?.type === "end" ? 1 : 0;
+  return Math.max(0, feed.items.length - 1 - end);
 }
 
 // Pure rules for moving between chapters (features F3, design-system §8.2): when a pull at
@@ -115,7 +104,10 @@ export type ReleaseInput = {
   busy: boolean;
 };
 
-/** A deliberate pull past either end changes chapter; a light pull or a flick only bounces. */
+/**
+ * A deliberate pull past either end changes chapter; a light pull or a flick only bounces.
+ * `hasNext` is true on the chapter's last slide when it is a verse (an end page never pulls forward).
+ */
 export function releaseIntent({ offsetY, maxOffsetY, hasPrev, hasNext, busy }: ReleaseInput): Direction | null {
   if (busy) return null;
   if (hasPrev && offsetY <= -chapterMotion.pull.back) return "back";

@@ -1,6 +1,6 @@
-import { VerseFeedView } from "@/features/read/components/verse-feed-view";
+import { BibleFeedView } from "@/features/read/components/bible-feed-view";
 
-/** Read (F3) — the default tab. Only Genesis is bundled for now. */
+/** Read (F3) — the default tab: the whole bundled Bible (Genesis and John for now). */
 export default function ReadScreen() {
-  return <VerseFeedView bookCode="GEN" />;
+  return <BibleFeedView />;
 }

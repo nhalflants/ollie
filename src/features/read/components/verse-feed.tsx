@@ -1,94 +1,129 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, FlatList, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
-import { useCelebrationSheet } from "@/components/oliva/celebration";
-import { bookStore, chapterKey, getBook, useBookStore, type BookCode } from "@/domains/books";
+import { bookStore, getBook, parseChapterRef, useBookStore, type Book, type ChapterRef } from "@/domains/books";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
-import { OLIVA_SIZE, TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "../constants";
+import { TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
 import { chromeStore, useChromeVisible } from "../stores/chrome-store";
-import {
-  buildChapterFeed,
-  lastVerseIndex,
-  neighborChapter,
-  releaseIntent,
-  startPosition,
-  type Direction,
-  type FeedItem,
-} from "../utils";
+import { buildChapterFeed, lastVerseIndex, releaseIntent, startPosition, type Direction, type FeedItem } from "../utils";
 import { ActionRail } from "./action-rail";
-import { ChapterEndSlide } from "./chapter-end-slide";
 import { ChapterTitleCard } from "./chapter-title-card";
 import { ChromeFade } from "./chrome-fade";
 import { ProgressThread } from "./progress-thread";
 import { TopBar } from "./top-bar";
 import { VerseSlide } from "./verse-slide";
 
+/** What the end slide gets from the feed: whether it is the settled slide, and the reading area. */
+export type EndSlideProps = { active: boolean; height: number; readingTop: number; readingBottom: number };
+
 /**
- * Read — the verse feed (features F3). A full-screen vertical pager, one verse per screen,
- * with the chrome (top bar, progress thread, action rail) on top.
+ * One way into the feed (spec: docs/superpowers/specs/2026-12-01-plan-reading-design.md). The feed knows nothing
+ * about where it was opened from: Lire (useBibleSession) and a plan day (usePlanDaySession) each build a session.
+ */
+export type ReadingSession = {
+  /** In reading order. Lire: every bundled chapter. A plan: day d's chapters. */
+  chapters: ChapterRef[];
+  /** Where the feed opens: `chapter` is an index into `chapters`. */
+  start: { chapter: number; verse: number };
+  /** A verse slide has settled: the resume point. */
+  onSettle(verseKey: string): void;
+  /** A verse stayed settled READ_DWELL_MS. */
+  onVerseRead(ref: ChapterRef, verse: number): void;
+  /** Slide shown after the last verse of the last chapter. Omitted in Lire. */
+  end?: (p: EndSlideProps) => ReactNode;
+};
+
+type VerseFeedProps = {
+  session: ReadingSession;
+  /** Space kept free under the reading area, above the bottom safe area (tab bar in Lire). */
+  bottomClearance: number;
+  /** Plan reading: a close button in the top bar. */
+  onClose?: () => void;
+};
+
+/** The chapter at `index` in the session: its ref, its book and its number. */
+function sessionChapter(chapters: ChapterRef[], index: number): { ref: ChapterRef; book: Book; chapter: number } {
+  const ref = chapters[index];
+  const parsed = parseChapterRef(ref);
+  if (!parsed) throw new Error(`Unknown chapter ${ref}`);
+  return { ref, book: getBook(parsed.book), chapter: parsed.chapter };
+}
+
+/**
+ * The verse feed (features F3): a full-screen vertical pager, one verse per screen, with the chrome
+ * (top bar, progress thread, action rail) on top.
  *
- * The feed holds one chapter at a time: its verses, then its end page. Moving to another chapter
- * fades the feed out behind a title card and swaps the chapter while it is hidden: Continue or a
- * firm pull past the end page goes forward, a firm pull down on verse 1 goes back.
+ * The feed holds one chapter of the session at a time: its verses, plus the session's end slide on its last
+ * chapter. Moving to another chapter fades the feed out behind a title card and swaps the chapter while it is
+ * hidden: a firm pull past the last verse goes forward, a firm pull down on verse 1 goes back.
  *
  * Within a chapter, one position drives everything: `index`, the slide the pager came to rest on.
- * It sets the top bar, rail and reveal, and starts the resume point and read timer.
+ * It sets the top bar, rail and reveal, and starts the session's resume point and read timer.
  */
-export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
-  const book = getBook(bookCode);
+export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const listRef = useRef<FlatList<FeedItem>>(null);
   const transition = useChapterTransition();
-  const celebrationSheet = useCelebrationSheet(OLIVA_SIZE);
+  // The session's callbacks may be new functions on every render: the settle effect calls the latest ones.
+  const settle = useEffectEvent((key: string) => session.onSettle(key));
+  const markRead = useEffectEvent((ref: ChapterRef, verse: number) => session.onVerseRead(ref, verse));
 
-  // The chapter on screen and the slide its list opens on (changes only with a chapter swap).
-  const [position, setPosition] = useState(() => startPosition(book, bookStore.get().resume));
-  const feed = useMemo(() => buildChapterFeed(book, position.chapter), [book, position.chapter]);
-  const chapter = position.chapter;
+  const { chapters } = session;
+  const hasEnd = session.end !== undefined;
+  const feedFor = (index: number) => {
+    const { book, chapter } = sessionChapter(chapters, index);
+    return buildChapterFeed(book, chapter, hasEnd && index === chapters.length - 1);
+  };
+
+  // The chapter on screen (an index into the session) and the slide its list opens on (changes only with a chapter swap).
+  const [position, setPosition] = useState(() => {
+    const chapter = Math.min(Math.max(0, session.start.chapter), chapters.length - 1);
+    return { chapter, index: startPosition(feedFor(chapter), session.start.verse) };
+  });
+  const { ref, book, chapter } = sessionChapter(chapters, position.chapter);
+  const feed = useMemo(
+    () => buildChapterFeed(book, chapter, hasEnd && position.chapter === chapters.length - 1),
+    [book, chapter, hasEnd, position.chapter, chapters.length],
+  );
 
   const [height, setHeight] = useState(0);
   const [index, setIndex] = useState(position.index);
   // Verses revealed once are shown without animation afterwards (§8.2). Created once, never replaced.
   const [revealed] = useState(() => new Set<string>());
-  // Chapters whose end page has played this session: a second arrival shows its final state.
-  const [played] = useState(() => new Set<number>());
   const [card, setCard] = useState({ eyebrow: "", title: "" });
 
   const chromeVisible = useChromeVisible();
   const likes = useBookStore((s) => s.likes);
 
-  const current = feed.items[index] ?? feed.items[0];
+  const item = feed.items[index] ?? feed.items[0];
   const chapterVerses = book.chapters[chapter - 1];
-  const currentVerse = current.type === "verse" ? current.verse : chapterVerses.length;
-  const onEnd = current.type === "chapterEnd";
-  const previousChapter = neighborChapter(book, chapter, -1);
-  const nextChapter = neighborChapter(book, chapter, 1);
+  const currentVerse = item.type === "verse" ? item.verse : chapterVerses.length;
+  const onEnd = item.type === "end";
+  const hasPrevious = position.chapter > 0;
+  const hasNext = position.chapter < chapters.length - 1;
 
-  // The verse and the end page stay between the top bar and the tab bar.
+  // The verse and the end page stay between the top bar and the bottom bar (or the bottom edge).
   const readingTop = insets.top + TOP_BAR_OFFSET + PILL_HEIGHT + spacing.lg;
-  const readingBottom = insets.bottom + TAB_BAR_CLEARANCE;
+  const readingBottom = insets.bottom + bottomClearance;
 
   // ── Settle: resume point, read timer ─────────────────────────────────────────────────
   useEffect(() => {
-    const item = feed.items[index];
-    if (!item) return;
-    // The end page owns its own arrival (ring, Oliva, success haptic). Lire never counts toward plans.
-    if (item.type === "chapterEnd") return;
+    const settled = feed.items[index];
+    // The end page owns its own arrival.
+    if (!settled || settled.type !== "verse") return;
 
-    bookStore.setResume(item.key);
+    settle(settled.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
-    const timer = setTimeout(() => {
-      bookStore.markVerseRead(chapterKey(bookCode, item.chapter), item.verse);
-    }, READ_DWELL_MS);
+    const timer = setTimeout(() => markRead(ref, settled.verse), READ_DWELL_MS);
     return () => clearTimeout(timer);
-  }, [index, feed, bookCode]);
+  }, [index, feed, ref]);
 
   // ── Actions ──────────────────────────────────────────────────────────────────────────
   const jumpTo = (target: number, animated: boolean) => {
@@ -112,17 +147,19 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
 
   /** Fade to the title card, swap the chapter while hidden, fade back in. */
   const changeChapter = (to: Direction) => {
-    const target = to === "forward" ? nextChapter : previousChapter;
-    if (target === null || transition.busy) return;
+    const targetIndex = position.chapter + (to === "forward" ? 1 : -1);
+    if (targetIndex < 0 || targetIndex >= chapters.length || transition.busy) return;
+    const target = sessionChapter(chapters, targetIndex);
     const eyebrow = to === "forward" ? "On continue avec" : "Retour à";
-    setCard({ eyebrow, title: `${book.name} ${target}` });
-    AccessibilityInfo.announceForAccessibility(`${eyebrow} ${book.name} ${target}`);
+    const title = `${target.book.name} ${target.chapter}`;
+    setCard({ eyebrow, title });
+    AccessibilityInfo.announceForAccessibility(`${eyebrow} ${title}`);
     transition.run(to, () => {
-      const nextFeed = buildChapterFeed(book, target);
+      const nextFeed = feedFor(targetIndex);
       // Forward opens on verse 1 (it reveals); back lands on the last verse, shown as already read.
       const startIndex = to === "forward" ? 0 : lastVerseIndex(nextFeed);
       if (to === "back") revealed.add(nextFeed.items[startIndex].key);
-      setPosition({ chapter: target, index: startIndex });
+      setPosition({ chapter: targetIndex, index: startIndex });
       setIndex(startIndex);
     });
   };
@@ -132,44 +169,28 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
     const intent = releaseIntent({
       offsetY: e.nativeEvent.contentOffset.y,
       maxOffsetY: (feed.items.length - 1) * height,
-      hasPrev: index === 0 && previousChapter !== null,
-      hasNext: onEnd && nextChapter !== null,
+      hasPrev: index === 0 && hasPrevious,
+      // The end page is reached with a normal swipe and never pulls forward.
+      hasNext: !onEnd && index === feed.items.length - 1 && hasNext,
       busy: transition.busy,
     });
     if (intent) changeChapter(intent);
   };
 
   // ── Render ───────────────────────────────────────────────────────────────────────────
-  const renderItem = ({ item, index: itemIndex }: { item: FeedItem; index: number }) => {
+  const renderItem = ({ item: slide, index: itemIndex }: { item: FeedItem; index: number }) => {
     const active = itemIndex === index && !transition.holding;
-    if (item.type === "chapterEnd") {
-      const teaser = book.chapters[item.chapter]?.find((t) => t !== "");
-      return (
-        <ChapterEndSlide
-          bookName={book.name}
-          chapter={item.chapter}
-          height={height}
-          readingTop={readingTop}
-          readingBottom={readingBottom}
-          active={active}
-          played={played.has(item.chapter)}
-          onPlayed={() => played.add(item.chapter)}
-          next={nextChapter !== null && teaser ? { label: `${book.name} ${nextChapter}`, teaser } : null}
-          onContinue={() => changeChapter("forward")}
-          sheet={celebrationSheet}
-        />
-      );
-    }
+    if (slide.type === "end") return <>{session.end?.({ active, height, readingTop, readingBottom })}</>;
     return (
       <VerseSlide
-        item={item}
+        item={slide}
         bookName={book.name}
         height={height}
         readingTop={readingTop}
         readingBottom={readingBottom}
         active={active}
-        revealed={revealed.has(item.key)}
-        liked={likes[item.key] === true}
+        revealed={revealed.has(slide.key)}
+        liked={likes[slide.key] === true}
         onRevealed={(key) => revealed.add(key)}
         onLike={toggleLike}
         onToggleChrome={chromeStore.toggle}
@@ -189,12 +210,12 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
       >
         {height > 0 ? (
           <FlatList
-            key={chapter}
+            key={ref}
             ref={listRef}
             data={feed.items}
-            keyExtractor={(item) => item.key}
+            keyExtractor={(slide) => slide.key}
             renderItem={renderItem}
-            extraData={{ index, likes, height, colors, holding: transition.holding }}
+            extraData={{ index, likes, height, colors, holding: transition.holding, end: session.end }}
             getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
             initialScrollIndex={position.index}
             pagingEnabled
@@ -223,7 +244,8 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
             bookName={book.name}
             chapter={chapter}
             position={onEnd ? null : `${currentVerse} / ${chapterVerses.length}`}
-            onPreviousChapter={previousChapter !== null ? () => changeChapter("back") : undefined}
+            onPreviousChapter={hasPrevious ? () => changeChapter("back") : undefined}
+            onClose={onClose}
           />
         </ChromeFade>
 
@@ -244,7 +266,7 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
               edge="right"
               style={{ position: "absolute", right: spacing.xs, bottom: readingBottom }}
             >
-              <ActionRail liked={likes[current.key] === true} onLike={() => toggleLike(current.key)} />
+              <ActionRail liked={likes[item.key] === true} onLike={() => toggleLike(item.key)} />
             </ChromeFade>
           </>
         ) : null}

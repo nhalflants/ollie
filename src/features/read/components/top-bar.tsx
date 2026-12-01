@@ -12,10 +12,12 @@ type TopBarProps = {
   position: string | null;
   /** VoiceOver action «Chapitre précédent» (the visual way back is a pull down on verse 1). */
   onPreviousChapter?: () => void;
+  /** Plan reading: a close button on the right. */
+  onClose?: () => void;
 };
 
 /** Feed top bar (design-system §7.5): chapter pill on the left, position pill on the right. */
-export function TopBar({ bookName, chapter, position, onPreviousChapter }: TopBarProps) {
+export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose }: TopBarProps) {
   const colors = useColors();
   return (
     <View
@@ -41,6 +43,7 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter }: TopBa
         <ThemedText variant="uiCallout" maxFontSizeMultiplier={1.4}>{`${bookName} ${chapter}`}</ThemedText>
         <SymbolView name="chevron.down" size={10} weight="semibold" tintColor={colors.text.primary} />
       </Pill>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
       {position ? (
         <Pill>
           <ThemedText
@@ -53,6 +56,12 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter }: TopBa
           </ThemedText>
         </Pill>
       ) : null}
+      {onClose ? (
+        <Pill accessibilityLabel="Fermer" onPress={onClose}>
+          <SymbolView name="xmark" size={12} weight="semibold" tintColor={colors.text.primary} />
+        </Pill>
+      ) : null}
+      </View>
     </View>
   );
 }
