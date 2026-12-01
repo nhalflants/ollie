@@ -30,7 +30,7 @@ Oliva is an iOS app for reading the Bible one verse at a time in a full-screen v
 | [`../data/jnd.json`](../data/jnd.json) | Bible text data: French J. N. Darby translation (public domain), 31,167 verses, `{meta, verses:[{code, book, chapter, verse, text}]}`. Canonical book codes (GEN…REV) used across all docs. | When working with Bible text, references or book codes. |
 | [`superpowers/specs/2026-12-01-reading-plan-screens-design.md`](superpowers/specs/2026-12-01-reading-plan-screens-design.md) | Design for the reading-plan screens: Découvrir shelves, the plan page, the Today plan card, faceless plan trees that grow per plan. From the 2026-12-01 brainstorm. | Before building or changing any plan screen. |
 | [`superpowers/plans/2026-12-01-reading-plan-screens.md`](superpowers/plans/2026-12-01-reading-plan-screens.md) | Implementation plan for those screens: domain helpers and tests, shared tree/artwork/progress components, plan page, shelves, Today card. | Before building or reviewing that work. |
-| [`../src/data/plans/plan-groups.json`](../src/data/plans/plan-groups.json) · [`../scripts/validate-plans.mjs`](../scripts/validate-plans.mjs) | Reading-plan catalogue (groups of plans, French) and its validator (`npm run validate:plans`). Schema in features F16. | When adding or editing reading plans. |
+| [`../src/data/plans/plan-groups.json`](../src/data/plans/plan-groups.json) · [`../scripts/validate-plans.mjs`](../scripts/validate-plans.mjs) | Reading-plan catalogue (groups of plans, French) and its validator (`npm run validate:plans`). Schema in features F16. Pure plan helpers are tested with `npm test` (Node's built-in runner, `*.test.ts` next to the file). | When adding or editing reading plans. |
 
 ## Source of truth
 

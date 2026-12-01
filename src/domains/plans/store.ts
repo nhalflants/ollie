@@ -9,20 +9,10 @@ import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
 import { getPlan } from "./repository";
-import { isPlanComplete, planChapters } from "./utils";
+import type { PlanProgress } from "./types";
+import { isPlanComplete, migrateProgress, planChapters } from "./utils";
 
 const STORAGE_KEY = "oliva.plans.v1";
-
-export type PlanProgress = {
-  /** ISO timestamp. */
-  startedAt: string;
-  /** Chapters of this plan finished since it started: "JHN.1" → ISO timestamp. */
-  done: Record<string, string>;
-  /** ISO timestamp, set when the last chapter is done. */
-  finishedAt: string | null;
-  /** Last start or progress. Orders "my plans" and picks the plan shown in Today. */
-  touchedAt: string;
-};
 
 export type PlanState = {
   /** Plans the reader has started, by plan id. Several can run at once. */
@@ -35,7 +25,11 @@ function load(): PlanState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
-    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PlanState>) };
+    const saved = JSON.parse(raw) as Partial<PlanState>;
+    const progress = Object.fromEntries(
+      Object.entries(saved.progress ?? {}).map(([id, entry]) => [id, migrateProgress(entry)]),
+    );
+    return { ...DEFAULT_STATE, ...saved, progress };
   } catch {
     return DEFAULT_STATE;
   }
@@ -67,7 +61,7 @@ export const planStore = {
   start(planId: string) {
     if (!getPlan(planId)) return;
     const now = new Date().toISOString();
-    const fresh: PlanProgress = { startedAt: now, done: {}, finishedAt: null, touchedAt: now };
+    const fresh: PlanProgress = { startedAt: now, done: {}, finishedAt: null, updatedAt: now };
     update({ ...state, progress: { ...state.progress, [planId]: fresh } });
   },
 
@@ -93,7 +87,7 @@ export const planStore = {
       if (!plan || entry.finishedAt || chapterKey in entry.done) continue;
       if (!planChapters(plan).some((ref) => ref === chapterKey)) continue;
 
-      const next: PlanProgress = { ...entry, done: { ...entry.done, [chapterKey]: now }, touchedAt: now };
+      const next: PlanProgress = { ...entry, done: { ...entry.done, [chapterKey]: now }, updatedAt: now };
       if (isPlanComplete(plan, next)) next.finishedAt = now;
       progress[planId] = next;
       changed = true;

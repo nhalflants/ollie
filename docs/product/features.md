@@ -521,18 +521,20 @@ Non-UI requirements that apply to all features.
 
 ## F16 Reading plans
 
-*Release 1.1. The data layer is built; the screens are still to design.*
+*Release 1.1. The data layer is built. Screens: Découvrir shelves, the plan page and the Today card, designed in `docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md`.*
 
 **Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
 
-**Entry points (to design):** a plan shelf in Discover (F9), the plan card in Today (F2, item 5).
+**Entry points:** plan shelves in Découvrir (F9), the plan card in Today (F2, item 5), both opening the plan page (`/plan/[id]`).
 
 **Content & data:**
 - **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
 - **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
 - **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, chapters missing from `data/jnd.json`, or books not bundled in `src/data/bible/`. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
-- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `touchedAt`. Several plans can run at once.
+- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress; saved `touchedAt` values are read as `updatedAt`). Several plans can run at once; the running plan with the newest `updatedAt` is the one Today shows.
+- **Status** (derived, `planStatus`): not started · running · finished. A plan whose days are all done counts as finished even without `finishedAt`.
+- **Plan tree** (derived, `treeStage`): each plan grows its own faceless tree, 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown, with `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`. It is not Oliva: Oliva stays the only character.
 
 **Behaviour:**
 - **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.

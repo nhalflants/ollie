@@ -37,3 +37,15 @@ export type PlanGroup = {
   title: string;
   plans: ReadingPlan[];
 };
+
+/** The reader's progress through one started plan (stored in oliva.plans.v1, see store.ts). */
+export type PlanProgress = {
+  /** ISO timestamp. */
+  startedAt: string;
+  /** Chapters of this plan finished since it started: "JHN.1" → ISO timestamp. */
+  done: Record<string, string>;
+  /** ISO timestamp, set when the last chapter is done. */
+  finishedAt: string | null;
+  /** Last start or progress. Orders running plans and picks the plan shown in Today. */
+  updatedAt: string;
+};
