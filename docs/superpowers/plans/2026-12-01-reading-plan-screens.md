@@ -53,7 +53,7 @@ related:
 - Modify: `package.json` (scripts), `tsconfig.json` (compilerOptions)
 - Modify: `src/domains/plans/types.ts`, `src/domains/plans/store.ts`, `src/domains/plans/utils.ts`, `src/domains/plans/index.ts`
 - Test: `src/domains/plans/utils.test.ts`
-- Docs: `docs/product/features.md` (F16), `docs/README.md` (map rows for the spec and this plan)
+- Docs: `docs/product/features.md` (F16), `docs/README.md` (plan-groups row)
 
 **Interfaces:**
 - Produces, from `@/domains/plans`:
@@ -130,7 +130,7 @@ related:
 - [ ] **Step 6: Update the docs**
 
   - F16: `updatedAt` in the Progress bullet; tree stages and their formula; entry points marked as designed, with a link to the spec.
-  - `docs/README.md`: map rows for the spec and this plan; mention `npm test` in the plans row.
+  - `docs/README.md`: mention `npm test` in the plan-groups row (the spec and plan rows already exist).
 
 - [ ] **Step 7: Commit** with the message `feat(plans): add plan status, tree stage and running plans`
 
