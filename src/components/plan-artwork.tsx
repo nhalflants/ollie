@@ -21,7 +21,7 @@ export function PlanArtwork({ image, height }: { image: string; height: number }
   }
   return (
     <View style={[frame, { backgroundColor: colors.bg.inset, alignItems: "center", justifyContent: "center" }]}>
-      <PlanTree stage={5} size={height * 0.6} />
+      <PlanTree stage={5} size={height * 0.55} />
     </View>
   );
 }

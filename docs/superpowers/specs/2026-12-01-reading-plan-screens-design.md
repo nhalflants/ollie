@@ -79,13 +79,13 @@ Large title « Découvrir » (existing stack). Top to bottom:
 
 ### Plan sheet (`src/app/plan/[id].tsx`)
 
-A route in the **root stack**, presented as a **form sheet** (`presentation: "formSheet"`, grabber, detents ¾ and full height, `bg.sheet`), so both tabs can open it over themselves. Swipe down to close. An unknown id shows a plain « Ce plan n'existe plus. » with a back button that closes the sheet.
+A route in the **root stack**, presented as a **form sheet** (`presentation: "formSheet"`, grabber, detents ¾ and full height, `bg.sheet`), so both tabs can open it over themselves. A native ✕ button in the header (top right, `Stack.Toolbar`) closes it, as does swiping down. An unknown id shows a plain « Ce plan n'existe plus. » with a back button that closes the sheet.
 
 Top to bottom:
 1. Image area (art or fallback, full width, 180 pt).
 2. Title, caption, then « 21 jours · 5 min par jour ».
 3. Not started: primary « Commencer ».
-4. **Progress block**, active and finished only, kept compact: the plan's tree at its stage (48 pt; the growth paintings sit low in a square canvas, so a larger tree only adds blank space), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, `accent.primary` on `thread.track`).
+4. **Progress block**, active and finished only, kept compact: the plan's tree at its stage (58 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, `accent.primary` on `thread.track`).
 5. Active only: primary « Continuer la lecture ». It does nothing yet; it will open the plan's reading once that is built.
 6. Description.
 7. **Actions:**
@@ -119,6 +119,7 @@ The current placeholder stays, and the **plan card** is added above it when a pl
 
 - The plan tree uses the five **faceless** growth paintings that already exist: `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-flourishing`, `-5-flourishing` (the one with the gold sparkle means finished).
 - `oliva-growth-4-oliva` (it has a face) and `oliva-growth-5-grown` (Oliva's back view) are **not** used for plans.
+- **Cropped and centred.** The paintings share a square canvas with the soil near the bottom, so the stages line up when shown at full size; the seed fills only about 38 % × 27 % of it. `PlanTree` crops each stage to its own drawing (`src/components/plan-tree-frame.ts`, measured bounds) and centres it, filling 60 % of the box for the seed up to 100 % for the grown stage, so growth still shows in size but even the seed is legible at 56 pt.
 - These paintings are sprouts, not trees. Real olive-tree art for plans is future work. The component takes a stage number, so swapping the art later changes no logic.
 - Shown with `expo-image`, decorative (hidden from VoiceOver). The text around it gives the progress.
 

@@ -1,15 +1,20 @@
-import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
-import { DarkTheme, DefaultTheme, ThemeProvider, type Theme } from "expo-router/react-navigation";
-import * as SplashScreen from "expo-splash-screen";
-import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
-import { useColorScheme } from "react-native";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { useFonts } from "expo-font"
+import { Stack } from "expo-router"
+import {
+  DarkTheme,
+  DefaultTheme,
+  ThemeProvider,
+  type Theme,
+} from "expo-router/react-navigation"
+import * as SplashScreen from "expo-splash-screen"
+import { StatusBar } from "expo-status-bar"
+import { useEffect } from "react"
+import { useColorScheme } from "react-native"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
 
-import { dark, fontAssets, light, type ColorTokens } from "@/theme";
+import { dark, fontAssets, light, type ColorTokens } from "@/theme"
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync()
 
 /** Navigation theme built from our semantic tokens, so native headers and tabs match the app. */
 function navigationTheme(base: Theme, colors: ColorTokens): Theme {
@@ -23,13 +28,13 @@ function navigationTheme(base: Theme, colors: ColorTokens): Theme {
       text: colors.text.primary,
       border: colors.border.hairline,
     },
-  };
+  }
 }
 
 const themes = {
   light: navigationTheme(DefaultTheme, light),
   dark: navigationTheme(DarkTheme, dark),
-};
+}
 
 /**
  * Root stack. Tabs live in the (tabs) group; future full-screen flows
@@ -37,15 +42,15 @@ const themes = {
  * Light or dark follows the system setting.
  */
 export default function RootLayout() {
-  const scheme = useColorScheme() === "dark" ? "dark" : "light";
-  const [fontsLoaded, fontError] = useFonts(fontAssets);
-  const ready = fontsLoaded || fontError != null;
+  const scheme = useColorScheme() === "dark" ? "dark" : "light"
+  const [fontsLoaded, fontError] = useFonts(fontAssets)
+  const ready = fontsLoaded || fontError != null
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
+    if (ready) SplashScreen.hideAsync()
+  }, [ready])
 
-  if (!ready) return null;
+  if (!ready) return null
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -57,13 +62,20 @@ export default function RootLayout() {
             name="plan/[id]"
             options={{
               presentation: "formSheet",
-              sheetGrabberVisible: true,
+              // Transparent header: it only carries the close button (PlanView's Stack.Toolbar).
+              headerShown: true,
+              headerTransparent: true,
+              headerShadowVisible: false,
+              title: "",
+              sheetGrabberVisible: false,
               sheetAllowedDetents: [0.75, 1],
-              contentStyle: { backgroundColor: (scheme === "dark" ? dark : light).bg.sheet },
+              contentStyle: {
+                backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
+              },
             }}
           />
         </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>
-  );
+  )
 }

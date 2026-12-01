@@ -1,11 +1,11 @@
-import { router } from "expo-router";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { router, Stack } from "expo-router"
+import { Alert, ScrollView, StyleSheet, View } from "react-native"
 
-import { Button } from "@/components/button";
-import { PlanArtwork } from "@/components/plan-artwork";
-import { PlanTree } from "@/components/plan-tree";
-import { ProgressBar } from "@/components/progress-bar";
-import { ThemedText } from "@/components/themed-text";
+import { Button } from "@/components/button"
+import { PlanArtwork } from "@/components/plan-artwork"
+import { PlanTree } from "@/components/plan-tree"
+import { ProgressBar } from "@/components/progress-bar"
+import { ThemedText } from "@/components/themed-text"
 import {
   completedDays,
   currentDay,
@@ -15,90 +15,143 @@ import {
   planStore,
   treeStage,
   usePlanStore,
-} from "@/domains/plans";
-import { layout, radius, spacing, useColors } from "@/theme";
+} from "@/domains/plans"
+import { layout, radius, spacing, useColors } from "@/theme"
 
-const ARTWORK_HEIGHT = 180;
-// Small on purpose: the growth paintings sit low in a square canvas, so a big tree adds blank space.
-const TREE_SIZE = 48;
+const ARTWORK_HEIGHT = 180
+const TREE_SIZE = 58
+
+const close = () => (router.canGoBack() ? router.back() : router.replace("/"))
+
+/** The sheet's native close button, top right (iOS header toolbar). */
+function CloseButton() {
+  return (
+    <Stack.Toolbar placement="right">
+      <Stack.Toolbar.Button
+        icon="xmark"
+        accessibilityLabel="Fermer"
+        onPress={close}
+      />
+    </Stack.Toolbar>
+  )
+}
 
 /** The plan sheet, /plan/[id] (spec: docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md). */
 export function PlanView({ id }: { id: string }) {
-  const colors = useColors();
-  const plan = getPlan(id);
+  const colors = useColors()
+  const plan = getPlan(id)
   // The entry object is replaced on every change, so this re-renders when the plan moves on.
-  const progress = usePlanStore((s) => s.progress[id]);
+  const progress = usePlanStore((s) => s.progress[id])
 
   if (!plan) {
     return (
-      <View style={[styles.missing, { backgroundColor: colors.bg.sheet }]}>
-        <ThemedText variant="displayM">Ce plan n’existe plus.</ThemedText>
-        <Button title="Retour" variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
-      </View>
-    );
+      <>
+        <View style={[styles.missing, { backgroundColor: colors.bg.sheet }]}>
+          <ThemedText variant="displayM">Ce plan n’existe plus.</ThemedText>
+          <Button title="Retour" variant="secondary" onPress={close} />
+        </View>
+        <CloseButton />
+      </>
+    )
   }
 
-  const status = planStatus(plan, progress);
-  const daysDone = progress ? completedDays(plan, progress) : 0;
-  const today = status === "active" && progress ? currentDay(plan, progress) : null;
-  const progressLabel = status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`;
+  const status = planStatus(plan, progress)
+  const daysDone = progress ? completedDays(plan, progress) : 0
+  const today =
+    status === "active" && progress ? currentDay(plan, progress) : null
+  const progressLabel =
+    status === "finished"
+      ? "Plan terminé"
+      : `Jour ${today} sur ${plan.duration}`
 
   const confirmLeave = () =>
-    Alert.alert("Quitter ce plan ?", "Ta progression repartira du jour 1 si tu le recommences.", [
-      { text: "Annuler", style: "cancel" },
-      { text: "Quitter", style: "destructive", onPress: () => planStore.leave(plan.id) },
-    ]);
+    Alert.alert(
+      "Quitter ce plan ?",
+      "Ta progression repartira du jour 1 si tu le recommences.",
+      [
+        { text: "Annuler", style: "cancel" },
+        {
+          text: "Quitter",
+          style: "destructive",
+          onPress: () => planStore.leave(plan.id),
+        },
+      ],
+    )
 
   const confirmRestart = () =>
     Alert.alert("Recommencer depuis le jour 1 ?", undefined, [
       { text: "Annuler", style: "cancel" },
       { text: "Recommencer", onPress: () => planStore.start(plan.id) },
-    ]);
+    ])
 
+  // The ScrollView must stay the screen's first child for the native header to track it.
   return (
-    <ScrollView
-      contentInsetAdjustmentBehavior="automatic"
-      style={{ backgroundColor: colors.bg.sheet }}
-      contentContainerStyle={styles.content}
-    >
-      <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
+    <>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        style={{ backgroundColor: colors.bg.sheet }}
+        contentContainerStyle={styles.content}
+      >
+        <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
 
-      <View style={styles.heading}>
-        <ThemedText variant="displayL">{plan.title}</ThemedText>
-        <ThemedText color={colors.text.secondary}>{plan.caption}</ThemedText>
-        <ThemedText variant="uiCallout" color={colors.text.tertiary}>
-          {formatPlanLength(plan)}
-        </ThemedText>
-      </View>
-
-      {status === "not-started" ? <Button title="Commencer" onPress={() => planStore.start(plan.id)} /> : null}
-
-      {progress && status !== "not-started" ? (
-        <View style={[styles.progress, { backgroundColor: colors.bg.surface }]}>
-          <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
-          <View style={styles.progressText}>
-            <ThemedText variant="uiTitle">{progressLabel}</ThemedText>
-            <ProgressBar value={daysDone / plan.duration} accessibilityLabel={progressLabel} />
-          </View>
+        <View style={styles.heading}>
+          <ThemedText variant="displayL">{plan.title}</ThemedText>
+          <ThemedText color={colors.text.secondary}>{plan.caption}</ThemedText>
+          <ThemedText variant="uiCallout" color={colors.text.tertiary}>
+            {formatPlanLength(plan)}
+          </ThemedText>
         </View>
-      ) : null}
 
-      {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
-      {status === "active" ? <Button title="Continuer la lecture" /> : null}
+        {status === "not-started" ? (
+          <Button title="Commencer" onPress={() => planStore.start(plan.id)} />
+        ) : null}
 
-      <ThemedText>{plan.description}</ThemedText>
+        {progress && status !== "not-started" ? (
+          <View style={[styles.progress, { backgroundColor: colors.bg.surface }]}>
+            <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
+            <View style={styles.progressText}>
+              <ThemedText variant="uiTitle">{progressLabel}</ThemedText>
+              <ProgressBar
+                value={daysDone / plan.duration}
+                accessibilityLabel={progressLabel}
+              />
+            </View>
+          </View>
+        ) : null}
 
-      <View style={styles.actions}>
-        {status === "active" ? <Button title="Quitter ce plan" variant="secondary" onPress={confirmLeave} /> : null}
-        {status === "finished" ? <Button title="Recommencer" variant="secondary" onPress={confirmRestart} /> : null}
-      </View>
-    </ScrollView>
-  );
+        {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
+        {status === "active" ? <Button title="Continuer la lecture" /> : null}
+
+        <ThemedText>{plan.description}</ThemedText>
+
+        <View style={styles.actions}>
+          {status === "active" ? (
+            <Button
+              title="Quitter ce plan"
+              variant="secondary"
+              onPress={confirmLeave}
+            />
+          ) : null}
+          {status === "finished" ? (
+            <Button
+              title="Recommencer"
+              variant="secondary"
+              onPress={confirmRestart}
+            />
+          ) : null}
+        </View>
+      </ScrollView>
+      <CloseButton />
+    </>
+  )
 }
 
 const styles = StyleSheet.create({
-  // Top padding clears the sheet's grabber.
-  content: { padding: layout.screenMargin, paddingTop: spacing.xl, gap: spacing.xl, paddingBottom: spacing.xxxl },
+  content: {
+    padding: layout.screenMargin,
+    gap: spacing.xl,
+    paddingBottom: spacing.xxxl,
+  },
   heading: { gap: spacing.xs },
   progress: {
     flexDirection: "row",
@@ -111,5 +164,11 @@ const styles = StyleSheet.create({
   },
   progressText: { flex: 1, gap: spacing.sm },
   actions: { gap: spacing.md },
-  missing: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.lg, padding: layout.screenMargin },
-});
+  missing: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: spacing.lg,
+    padding: layout.screenMargin,
+  },
+})
