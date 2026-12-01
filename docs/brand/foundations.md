@@ -1,7 +1,7 @@
 ---
 title: Oliva — Brand Foundations
 status: draft v2
-updated: 2026-11-30
+updated: 2026-12-01
 owner: product
 read-when: Before writing any copy, making a product decision, or designing a feature. This is the "why" behind everything else.
 related:
@@ -54,7 +54,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 ### What success looks like
 
 - **North-star metric:** *days per week with at least one finished chapter* (a "reading day"). Not minutes in the app.
-- Supporting metrics: day-7 and day-30 retention, chapters finished per session, % of sessions ending on a chapter-end page (natural stop) vs. app backgrounding mid-chapter, shares per 100 readers.
+- Supporting metrics: day-7 and day-30 retention, chapters finished per session, % of plan sessions ending on a day-complete page (natural stop) vs. app backgrounding mid-day, shares per 100 readers.
 - Anti-metrics we watch and do **not** optimise: total session length, late-night sessions over 30 minutes, notification opens driven by loss-aversion copy.
 
 ---
@@ -77,7 +77,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 |---|---|---|
 | **Relief from guilt** | "I spend hours on my phone and never read the Bible." | The same gesture now counts for something. |
 | **Manageability** | "The Bible is too big." | One verse per screen; every swipe is a finished step. |
-| **Progress** | "Am I getting anywhere?" | Chapter progress thread, chapter-end pages, Oliva growing from seed to young olive tree. |
+| **Progress** | "Am I getting anywhere?" | Chapter progress thread, day-complete pages, Oliva growing from seed to young olive tree. |
 | **Curiosity** | "What does that actually mean?" | Context cards and the study sheet, one tap deep. |
 | **Calm** | "I need to breathe." | Slow scenes, narration, Psalms paced slower, no noise. |
 | **Belonging** (V1.1) | "Are others reading this too?" | Reading groups, shared grove, like counts. |
@@ -91,7 +91,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 | Chunking | One verse per screen | Long verses get smaller type, never split mid-sentence. |
 | Variable reward | Scenes + context cards every ~8 verses | Rewards are always content (learning), never points or loot. |
 | Goal gradient | Progress thread, chapter ring | Progress never resets or goes backwards. |
-| Closure / Zeigarnik | Chapter-end page + one-line «&nbsp;À suivre&nbsp;» teaser | Moving on is always a choice (a button or a firm pull), never automatic; stopping is simply leaving, with no guilt copy. |
+| Closure / Zeigarnik | Day-complete page at the end of a plan day + one-line «&nbsp;À suivre&nbsp;» teaser | Moving on is always a choice (a button, or in Lire a firm pull to the next chapter), never automatic; stopping is simply leaving, with no guilt copy. |
 | Commitment & consistency | Daily Bread streak | Sabbath rest built in; no paid freezes; no loss-shaming. |
 | Social proof (V1.1) | Like counts, friends reading | Small private groups only; no public leaderboards. |
 
@@ -102,8 +102,8 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 These are commitments. Any feature, experiment or growth idea that breaks one of them is rejected, regardless of what it does to metrics.
 
 1. **Grace, not guilt.** We never shame, threaten or punish. Missing a day pauses growth; it never undoes it. Oliva never withers, wilts or looks sad because of you (Psalm 1:3).
-2. **Scripture is always free.** The full text, the feed, context cards, chapter-end pages, streaks, sharing and widgets are free forever. Oliva+ pays for depth (study, audio, plans), never for access to the Word.
-3. **Every chapter has an end.** The feed is endless only within a chapter. Each chapter closes with a chapter-end page: a pause, Oliva's small celebration, and no pressure to go on.
+2. **Scripture is always free.** The full text, the feed, context cards, day-complete pages, streaks, sharing and widgets are free forever. Oliva+ pays for depth (study, audio, plans), never for access to the Word.
+3. **Every reading has an end.** A plan day closes with a day-complete page: a pause, Oliva's small celebration, and no pressure to go on. In Lire, moving to the next chapter always takes a deliberate pull; nothing auto-advances. *(Revised 2026-12-01: was "Every chapter has an end"; the chapter-end page now closes plan days only.)*
 4. **No ads. No tracking.** No third-party advertising SDKs, no cross-app tracking, no selling of data. Analytics are first-party, aggregate and minimal. Reading history stays on device unless the user opts into sync.
 5. **No account required.** The app works fully without sign-in. Sign in with Apple is optional, for sync and (V1.1) groups.
 6. **Honest AI.** AI-assisted study content is pre-generated, editorially reviewed, cites its sources and states its theological stance. AI **never** speaks in the first person as God, Jesus, or any biblical figure, and never gives pastoral or medical advice.
@@ -138,7 +138,7 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 | Onboarding | Welcoming, light | "Welcome. Let's start with one verse." |
 | Feed chrome | Almost silent | "Genesis 1 · 3 of 31" |
 | Study sheet | Clear, teacherly, humble | "Many scholars read *rāpâ* as 'let go'." |
-| Chapter end | Gentle, reflective | «&nbsp;Prends le temps de respirer. Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;» |
+| Day complete | Gentle, reflective | «&nbsp;Prends le temps de respirer. Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;» |
 | Streak | Encouraging, never anxious | "23 days in the Word. Oliva is growing." |
 | Missed days | Gracious | "Welcome back. Pick up where you left off." |
 | Notifications | An invitation | "Psalm 23 is waiting for you." |
@@ -204,7 +204,7 @@ Oliva is a small watercolor sprout: a pale-yellow bulb with a little face, three
 |---|---|---|
 | Onboarding, welcome | Happy (front) | `oliva-hero.png` |
 | Today header, Growth screen (F8) | Current growth stage | `oliva-growth-*.png` |
-| First chapter, milestones (the chapter end uses the celebration sprite) | Excited / celebrating | `oliva-excited.png`, `oliva-well-done.png` |
+| First chapter, milestones (the day-complete page uses the celebration sprite) | Excited / celebrating | `oliva-excited.png`, `oliva-well-done.png` |
 | First context card, new book | Curious | `oliva-curious.png` |
 | "I'm done for today", night, rest day | Peaceful | `oliva-peaceful.png` |
 | Empty states (no saved verses, no search results) | Thoughtful | `oliva-thoughtful.png` |

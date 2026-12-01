@@ -22,7 +22,7 @@ Contents
   - [F3 Read — the verse feed](#f3-read--the-verse-feed)
   - [F4 Context cards](#f4-context-cards)
   - [F5 Study sheet](#f5-study-sheet)
-  - [F6 Chapter end](#f6-chapter-end)
+  - [F6 Day complete (plans)](#f6-day-complete-plans)
   - [F7 Chapter picker and reading map](#f7-chapter-picker-and-reading-map)
   - [F8 Daily bread and the olive tree](#f8-daily-bread-and-the-olive-tree)
   - [F9 Discover — search, start here, saved](#f9-discover--search-start-here-saved)
@@ -53,7 +53,7 @@ Each MVP feature follows the same template: **Purpose · Entry points · Layout 
 **MVP success criteria** (measured over the first 8 weeks):
 - Day-7 retention ≥ 35%, day-30 ≥ 18%.
 - ≥ 3 reading days per week for retained users (north-star, see foundations §1).
-- ≥ 60% of sessions that finish a chapter end on the chapter-end page rather than backgrounding mid-chapter.
+- ≥ 60% of plan sessions that finish a day end on the day-complete page rather than backgrounding mid-day.
 - Novelty test (see F3): feed with scenes + context cards beats a plain-feed control on chapters finished per session.
 
 ---
@@ -66,10 +66,14 @@ Tab bar (floating glass)
 ├── Read             F3   — the verse feed (default tab after onboarding)
 │    ├── Context cards     F4 (inline in feed)
 │    ├── Study sheet       F5 (long-press)
-│    ├── Chapter end       F6 (end of chapter)
 │    ├── Chapter picker    F7 (top bar)
 │    └── Share sheet       F10 (rail)
 └── Discover         F9   — search, start here, saved
+
+Root stack (over the tabs)
+├── Plan sheet       F16  — /plan/[id], form sheet
+└── Plan reading     F16  — /plan/[id]/read, full screen: the verse feed over day d's chapters
+     └── Day complete  F6 (end of the day's reading)
 Modal / pushed
 ├── Onboarding       F1   (first launch only)
 ├── Growth           F8   (from Today)
@@ -80,7 +84,7 @@ Outside the app
 ```
 
 - **Default launch tab:** Read, resumed at the last verse. Exception: on the first launch of the day, open Today if the user enabled "Start my day on Today" (Settings, default off).
-- **State restoration:** the app always reopens at the exact verse and scroll position; Study sheet and the chapter-end page are not restored (the verse is).
+- **State restoration:** the app always reopens at the exact verse and scroll position; Study sheet and the day-complete page are not restored (the verse is).
 - The 1.1 **Together** tab is added to the right of Discover.
 
 ---
@@ -131,7 +135,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
 3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
-5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens the plan sheet until plan reading is built. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
+5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens plan reading (`/plan/[id]/read`) directly; tapping the card itself opens the plan sheet. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
 
 **Behaviour:**
 - Verse of the day is the same for all users on a given date (editorial calendar, 366 entries, follows church seasons: Advent, Christmas, Lent, Holy Week, Easter, Pentecost). Bundled, so it works offline.
@@ -153,7 +157,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** the core experience. The whole Bible as a full-screen vertical feed, one verse per screen, on scenes that follow the text.
 
-**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`).
+**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`), and **plan reading** (F16), which shows the same feed over a plan day's chapters. The feed is one component (`VerseFeed`) driven by a reading session: Lire's session covers the whole bundled Bible; a plan's covers day *d* and ends on the day-complete page (F6). Spec: `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.
 
 **Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: J'aime, Reflect, Share, Study) · `TabBar`.
 
@@ -171,19 +175,20 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Tap **Study** | Study sheet (F5) |
 | Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
 | Tap chapter pill | Chapter picker (F7) |
-| Swipe up on last verse | Chapter end (F6). From there, Continue or a firm pull up → «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1 |
-| Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (the chapter end is never shown going backwards) |
+| Firm pull up on the last verse of a chapter | «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1, across bundled books (Genèse 50 → Jean 1). A light pull or a flick bounces; the last bundled chapter only bounces. In plan reading, the day's last verse leads to the day-complete page (F6) with a normal swipe. *(Changed 2026-12-01: Lire no longer has a chapter-end page.)* |
+| Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (in plan reading, only within the day) |
 
 **Feed composition (per chapter):**
-`[v1][v2][v3] … [context card] … [vN] [chapter end]`
+`[v1][v2][v3] … [context card] … [vN]` (plan reading adds `[day complete]` after the day's last verse)
 - The feed holds **one chapter at a time**. Changing chapter fades the feed out behind a title card, swaps the chapter while hidden, and fades back in (design-system §8.2).
 - Context cards inserted per F4 rules.
 - Scenes resolved per design-system §3 (verse override → chapter override → book default), cross-fading on change. **Parked:** the feed currently uses the color mode's background (design-system §3).
-- Book transitions: after the chapter end of a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
+- Book transitions: after a book's last chapter, a **Book intro slide** for the next book: book name (`display.l`), one-line summary, genre, chapter count, approximate reading time.
 
 **Reading progress rules:**
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
-- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* The chapter-end page always shows the finished state (F6); this rule is what counts for Today and the north-star metric.
+- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule is what counts for Today, the future reading map (F7) and the north-star metric. A plan day completed on its day-complete page also marks its chapters finished (F16).
+- Reading in Lire **never** counts toward a reading plan (F16).
 - Progress is stored per verse (bitset per chapter) on device.
 
 **Pacing:**
@@ -191,7 +196,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
 **Implementation status (2026-11-30, Genesis only):**
-- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, the chapter-end page for all 50 chapters (ring, Oliva's celebration sprite, prompt, teaser, Continue; no button on chapter 50).
+- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, reading across the bundled books (Genesis, John), the shared session-driven `VerseFeed` used by Lire and plan reading.
 - Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
@@ -287,33 +292,33 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 ---
 
-## F6 Chapter end
+## F6 Day complete (plans)
 
-*(Formerly "Selah", renamed 2026-11-30: the page no longer names itself.)*
+*(Was "Chapter end", and before that "Selah". Changed 2026-12-01: the page now closes a reading-plan day, and Lire has no end page. Spec: `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.)*
 
-**Purpose:** closure, a moment to reflect, and a genuine stopping point. The anti-doomscroll moment.
+**Purpose:** closure, a moment to reflect, and a genuine stopping point at the end of a plan day. The anti-doomscroll moment.
 
-**Entry points:** swiping past the last verse of a chapter. Never shown going backwards or when scrubbing.
+**Entry points:** in plan reading (F16), swiping past the last verse of the day's last chapter. Never shown in Lire, going backwards or when scrubbing.
 
-**Layout:** `ChapterEndScreen` (design-system §7.8): ring with Oliva inside → «&nbsp;Chapitre terminé&nbsp;» → `{Livre} {Ch}` → prompt card → one-line «&nbsp;À suivre&nbsp;» teaser → one primary button **Continuer vers {Livre} {Ch+1}**. Exploration and states: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
+**Layout:** `DayCompleteSlide` (`src/features/plan/components/day-complete-slide.tsx`, design-system §7.8): ring with Oliva inside → «&nbsp;Jour {d} terminé&nbsp;» → `{plan title}` → prompt card → one-line «&nbsp;À suivre&nbsp;» teaser → primary button **Terminé** → quiet link **Lire le jour suivant**. Exploration of the original page: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
 
 **Behaviour:**
-- The page arrives nearly empty: the ring draws, Oliva plays her celebration once (1 s sprite, design-system §8.3) with the success haptic, and the title fades in with her; then the card, the teaser and the button follow (design-system §8.2). Optional chime (§10).
-- **Always the finished state:** «&nbsp;Chapitre terminé&nbsp;» and a full ring, with no counts (no verses read, no minutes; time in the app is an anti-metric, foundations §1). The F3 data rule for a *finished* chapter is unchanged and still drives Today and the north-star metric.
+- The page arrives nearly empty: the ring draws, Oliva plays her celebration once (1 s sprite, design-system §8.3) with the success haptic, and the title fades in with her; then the card, the teaser and the buttons follow (design-system §8.2). Optional chime (§10).
+- **Arriving completes the day** for that plan: every chapter of day *d* counts as done, even if some verses were passed quickly, and is marked finished in the Bible record (F3). Only the plan being read moves (F16).
 - **Prompt, text only:** «&nbsp;Prends le temps de respirer.&nbsp;» / «&nbsp;Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;». No text field: the page invites a pause, it asks for nothing.
-- **Up next:** «&nbsp;À suivre · {first verse of the next chapter}&nbsp;» on one line (editorial teasers later).
-- **One way forward:** the Continue button, or a firm pull up past the page (≥ 110 pt of overscroll; a light pull or a flick bounces back). Either plays the «&nbsp;On continue avec&nbsp;» title card, then the next chapter's first verse (or the book intro slide, later). Stopping is simply leaving the app: it reopens on the last verse read.
-- Coming back to the same end page in a session shows its final state at once: no replay, no second haptic.
-- On a book's last chapter (until the next book is bundled): no teaser and no button.
-- Counts toward Daily bread (F8) through the chapter-finished rule (F3).
+- **Up next:** «&nbsp;À suivre · Jour {n} : {chapters}&nbsp;» on one line.
+- **Ways forward:** «&nbsp;Terminé&nbsp;» closes plan reading and returns to where it was opened (plan sheet, Aujourd’hui or Découvrir). «&nbsp;Lire le jour suivant&nbsp;» opens the next day for readers who want to read ahead (self-paced, F16). The page never auto-advances.
+- **Last day:** eyebrow «&nbsp;Plan terminé&nbsp;», the plan's grown tree (stage 5) under the title, no teaser and no read-ahead link.
+- Coming back to the same page in a session shows its final state at once: no replay, no second haptic.
 
-**Analytics:** `chapter_end_viewed{ref}`, `chapter_end_continue{ref, via: button|pull}`, `chapter_end_backgrounded{ref}` (left from the page).
+**Analytics:** `day_complete_viewed{plan,day}`, `day_complete_done{plan,day}`, `day_complete_read_ahead{plan,day}`, `day_complete_backgrounded{plan,day}`.
 
 **Acceptance criteria:**
-- [x] Never shown when navigating backwards or scrubbing.
-- [x] Never auto-advances: moving on needs the button or a firm pull.
+- [x] Never shown in Lire, when navigating backwards or scrubbing.
+- [x] Never auto-advances: moving on needs a button.
 - [x] The celebration plays once per arrival and never loops; a revisit shows the final state.
 - [x] Reduce Motion: fades only, Oliva on her last frame without playing.
+- [x] Arriving twice doesn't change the plan's progress again.
 
 ---
 
@@ -380,7 +385,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Layout (top → bottom):**
 1. **Search field** (sticky): "Search a word, verse or reference".
 2. **Reading plans** (built, F16) — the starting points. Two kinds of card. First an **« En cours »** shelf of **active plan cards**, one per active plan (newest first), shown only when one is active: eyebrow « JOUR 5 SUR 21 », title, « Aujourd’hui : Jean 5 · 5 min », progress bar, the plan's tree and « Continuer ». With several, each card leaves the next one peeking. Then one shelf per plan group (eyebrow `label`, heading `title`) of **shelf cards**, which show only facts about the plan, never progress: artwork (fallback: the grown plan tree on `bg.inset`), title, caption, then « 21 jours » (calendar icon) and « 5 min par jour » (clock icon). An active plan's shelf card gets a small check in the artwork's top-right corner. Shelf cards widen with Dynamic Type so words never break. Every card opens the plan sheet. These shelves replace the earlier "Start here" cards ("Meet Jesus — Gospel of John" is the `start-with-john` plan); the other starting points become plans in the catalogue. Personalising the order by onboarding reasons is still to do.
-3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short chapter-end page at the end.)
+3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short end page.)
 4. **Saved** — segmented: **J'aime** (verses you liked) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).
 
@@ -467,7 +472,7 @@ Widgets refresh at local midnight and after each reading session (App Group shar
 Grouped list, `bg.app`:
 
 - **Bible:** translation, compare translations, about this translation (rights/attribution).
-- **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, chapter-end chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
+- **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, day-complete chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
 - **Daily bread:** reminder time / off, pin my rest day.
 - **Oliva+:** status, manage subscription (system sheet), restore purchases.
 - **Account (optional):** Sign in with Apple for sync across devices (iCloud/CloudKit private DB); sign out; delete account and data.
@@ -489,7 +494,7 @@ Grouped list, `bg.app`:
 |---|---|
 | Full Bible text, all bundled translations | Unlimited Original word + Context in Study |
 | Verse feed, scenes, context cards | Audio narration + auto-scroll (1.1) |
-| Chapter end, reflections, saved | Ambient soundscapes (1.1) |
+| Day complete, reflections, saved | Ambient soundscapes (1.1) |
 | Daily bread, Oliva's growth, milestones | Reading plans incl. seasonal (1.1) |
 | Simply + Cross-refs in Study, 3 deeper notes/day | Hide share watermark, extra share scenes |
 | Search, widgets, reminder | Supporting the mission |
@@ -521,24 +526,26 @@ Non-UI requirements that apply to all features.
 
 ## F16 Reading plans
 
-*Release 1.1. The data layer is built. Screens: Découvrir shelves, the plan sheet and the Today card, designed in `docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md`.*
+*Release 1.1. The data layer is built. Screens: Découvrir shelves, the plan sheet and the Today card, designed in `docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md`; plan reading and the day-complete page in `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.*
 
 **Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
 
-**Entry points:** plan shelves in Découvrir (F9), the plan card in Today (F2, item 5), both opening the plan sheet (`/plan/[id]`, a form sheet with no list of days; active plans show « Continuer la lecture », not wired yet).
+**Entry points:** plan shelves in Découvrir (F9) and the plan card in Today (F2, item 5) open the plan sheet (`/plan/[id]`, a form sheet with no list of days). « Continuer la lecture » on the sheet, and « Continuer » on the active plan card, open **plan reading** (`/plan/[id]/read`): the verse feed (F3) full screen over the current day's chapters, ending on the day-complete page (F6).
 
 **Content & data:**
 - **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
 - **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
 - **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, chapters missing from `data/jnd.json`, or books not bundled in `src/data/bible/`. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
-- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
+- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress), `resume` (the plan's own last settled verse; never Lire's). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
 - **Status** (derived, `planStatus`): not started · active · finished. A plan whose days are all done counts as finished even without `finishedAt`.
 - **Plan tree** (derived, `treeStage`): each plan grows its own faceless tree, 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown, with `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`. It is not Oliva: Oliva stays the only character.
 
 **Behaviour:**
 - **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
-- **When a chapter counts:** only for plans started before it, when every verse with text has been read (the F3 rule) and either the reader arrives on its end page (F6) or reads its last unread verse. Re-reading a chapter finished before the plan started counts once the reader reaches its end page.
+- **When a day counts:** when the reader arrives on its day-complete page (F6) in that plan's reading. Every chapter of the day is then done for that plan, and only that plan, even if another active plan has the same chapters. *(Changed 2026-12-01: previously any finished chapter, read anywhere, counted for every active plan.)*
+- **Lire never counts toward a plan.** One way only: a completed plan day marks its chapters finished in the Bible record (F3); nothing read in Lire changes a plan's `done`.
+- **Resume:** plan reading reopens on the plan's own last verse when it is in the current day, otherwise on the day's first unfinished chapter. It never moves Lire's resume point.
 - Progress is kept per chapter, not per day, so it stays valid if a content update rearranges a plan's days.
 - **Leaving** a plan drops its progress; there is no "abandoned" state. **Starting again** a finished or active plan restarts it from day 1.
 

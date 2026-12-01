@@ -17,11 +17,12 @@ src/
 ├── app/                     routes only (Expo Router): thin files that render a feature's view
 ├── features/                areas of the app: a tab or a flow
 │   ├── discover/            Découvrir tab: plan shelves, shelf cards, the active plan card (F9, F16)
-│   ├── plan/                the plan page, /plan/[id] (F16)
+│   ├── plan/                the plan page /plan/[id], plan reading /plan/[id]/read and the day-complete page (F16, F6)
 │   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card
-│   └── read/
+│   └── read/                the verse feed (F3): VerseFeed (shared with plan reading) and Lire's BibleFeedView
 │       ├── components/      UI; the feature's top-level view is <name>-view.tsx
-│       │   └── verse-feed-view.tsx
+│       │   ├── verse-feed.tsx       VerseFeed + ReadingSession: mode-agnostic, no plan code
+│       │   └── bible-feed-view.tsx
 │       ├── hooks/           use-*.ts
 │       ├── stores/          state shared inside the feature (*-store.ts)
 │       ├── utils.ts         pure functions, no React (one file per feature)
@@ -48,8 +49,9 @@ src/
 4. **Start local, promote when shared.** New code goes in the feature that uses it. When a second feature needs it, move it to `domains/` (model, data or state) or `components/` (UI).
 5. **`index.ts` only for domains.** Outside a domain, import `@/domains/books`, never `@/domains/books/store`. Inside, files import each other with relative paths so the index never creates a cycle. Features have no `index.ts`: routes import the exact file. Indexes list named exports, never `export *`.
 6. **Inside a feature, import with relative paths** (`../utils`). Use `@/` for anything outside it.
-7. **`-view` suffix only for a feature's top-level view** (`verse-feed-view.tsx`, `VerseFeedView`). Other components have plain names.
-8. **A component that grows private parts becomes a folder:** `components/chapter-end-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
+   A feature may import another feature's component when that feature owns it and exposes it for reuse: plan → read's `VerseFeed` (with `ReadingSession`), today → discover's `ActivePlanCard`. The owning feature stays free of the importer's logic (the feed never imports `@/domains/plans`).
+7. **`-view` suffix only for a feature's top-level view** (`bible-feed-view.tsx`, `BibleFeedView`). Other components have plain names.
+8. **A component that grows private parts becomes a folder:** `components/day-complete-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
 9. **One `utils.ts` per feature** for our own pure helpers (formatting, copy, rules), tested in `utils.test.ts` beside it; no `utils/` folder. **`lib/`** (when needed) holds setup and wrappers around third-party SDKs such as analytics or notifications.
 10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`.
 

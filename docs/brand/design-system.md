@@ -1,7 +1,7 @@
 ---
 title: Oliva — Design System
 status: draft v2
-updated: 2026-11-30
+updated: 2026-12-01
 owner: design
 read-when: Before building or changing any screen, component, animation, haptic or sound. Single source of truth for how Oliva looks, moves and sounds.
 related:
@@ -57,7 +57,7 @@ Components use **only** semantic tokens. Light/dark values (both modes are built
 | Role                    | Typeface                                                        | Why                                                                                          | License                        |
 | ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ |
 | **Scripture**           | EB Garamond (Regular, Italic, Medium)                           | Book typography of printed Bibles; excellent at large sizes; full Latin incl. French accents | SIL OFL — bundle               |
-| **Display**             | Fraunces (opsz 9–144, 500 / 650)                                | Warm, characterful serif for headings and moments (chapter end, title cards, streak numbers) | SIL OFL — bundle               |
+| **Display**             | Fraunces (opsz 9–144, 500 / 650)                                | Warm, characterful serif for headings and moments (day complete, title cards, streak numbers) | SIL OFL — bundle               |
 | **UI**                  | SF Pro (system)                                                 | Native feel, Dynamic Type, legibility at small sizes                                         | Apple system font              |
 | **Labels / references** | SF Mono                                                         | Verse references and small uppercase labels ("PSALM 23:1")                                   | Apple system font              |
 | **Original languages**  | SBL Hebrew / SBL Greek, or Noto Serif Hebrew / Noto Serif Greek | Correct RTL Hebrew with vowel points; polytonic Greek                                        | Check SBL licence; Noto is OFL |
@@ -70,7 +70,7 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 | --------------- | ----------- | ----------------------- | ------ | -------------------- | ------------------------------------------------ |
 | `verse`         | EB Garamond | 24 / 33                 | 400    | 0                    | Every verse in the feed                          |
 | `display.xl`    | Fraunces    | 44 / 46                 | 650    | -0.5                 | Streak number, milestones                        |
-| `display.l`     | Fraunces    | 30 / 34                 | 500    | -0.2                 | Chapter end and title-card titles, screen titles |
+| `display.l`     | Fraunces    | 30 / 34                 | 500    | -0.2                 | Day-complete and title-card titles, screen titles |
 | `display.m`     | Fraunces    | 22 / 27                 | 500    | 0                    | Card titles, onboarding headlines                |
 | `ui.title`      | SF Pro      | 17 / 22                 | 600    | 0                    | Sheet titles, list headers                       |
 | `ui.body`       | SF Pro      | 15 / 21                 | 400    | 0                    | Body text, study notes                           |
@@ -100,7 +100,7 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 
 - **Verse reveal:** when a slide settles, the verse fades from 0 → 1 and rises 8 pt over `ease.reveal`; the reference follows 80 ms later. Only on first arrival at a verse, not when scrubbing back and forth.
 - **Like:** the heart icon fills with `accent.like` and scales 1 → 1.15 → 1 with `spring.pop`. Nothing else moves: no glow behind the verse, no particles, no confetti. Reduce Motion: the heart fills without scaling.
-- **Chapter end:** the page lands nearly empty → ring draws over `ease.ring` → Oliva's celebration sprite plays once (1 s) with the success haptic, and the title fades in (320 ms) as she starts → 200 ms pause → card, teaser and button fade in and rise 8 pt, 140 ms apart. A revisit in the same session shows the final state at once. Reduce Motion: fades only (ring already full, Oliva on her last frame).
+- **Day complete (plans, F6):** the page lands nearly empty → ring draws over `ease.ring` → Oliva's celebration sprite plays once (1 s) with the success haptic, and the eyebrow «&nbsp;Jour {d} terminé&nbsp;» and plan title fade in (320 ms) as she starts → 200 ms pause → card, teaser, then the «&nbsp;Terminé&nbsp;» button with the quiet «&nbsp;Lire le jour suivant&nbsp;» link under it fade in and rise 8 pt, 140 ms apart. On the last day the eyebrow reads «&nbsp;Plan terminé&nbsp;», the plan's grown tree (64 pt) fades in under the title, and there is no teaser or link. Lire has no end page: a firm pull on a chapter's last verse plays the title card. A revisit in the same session shows the final state at once. Reduce Motion: fades only (ring already full, Oliva on her last frame).
 - **Chapter transitions** (one chapter per feed, F3): the feed and its chrome fade out, a title card (eyebrow `label.eyebrow` + `display.l` title, at the verse anchor) fades in and holds, the chapter swaps while hidden, the card fades out, then the feed fades back in.
   - Triggers: Continue, or a firm pull at release (≥ 110 pt of overscroll past the end page; ≥ 90 pt above verse 1). Light pulls and flicks only bounce. Input is ignored while a transition plays; no haptic during it.
   - Reduce Motion: no drift, every phase halved except the hold. Values: `chapterMotion` in `src/theme/motion.ts`.
@@ -116,10 +116,10 @@ Gentle, not cartoonish: Oliva moves like a plant in a light breeze, not like a b
 | `oliva.sway`      | rotate ±2° from the soil (anchor bottom center), `easeInOut`, 3.5 s loop                                                                                                                         | Idle leaves / whole figure                                                                                                                                                 |
 | `oliva.blink`     | eyes closed 120 ms, every 4–7 s (random)                                                                                                                                                         | Idle (needs layered art)                                                                                                                                                   |
 | `oliva.greet`     | rise 4 pt + scale 1 → 1.04 → 1 with `spring.soft`                                                                                                                                                | Arriving on Today, onboarding                                                                                                                                              |
-| `oliva.celebrate` | 24 sprite frames at 24 fps (1 s): anticipation → one rise to the jump apex, leaves open, fixed soil, no particles; hold the last frame, no landing or loop. Canvas ~170 pt keeps the hop ≤ 8 pt. | Chapter end (inside the ring, 120 pt, from the 512 px sheet), milestones; once, never looping. Asset and playback details: [`oliva-celebration.md`](oliva-celebration.md). |
+| `oliva.celebrate` | 24 sprite frames at 24 fps (1 s): anticipation → one rise to the jump apex, leaves open, fixed soil, no particles; hold the last frame, no landing or loop. Canvas ~170 pt keeps the hop ≤ 8 pt. | Day complete (inside the ring, 120 pt, from the 512 px sheet), milestones; once, never looping. Asset and playback details: [`oliva-celebration.md`](oliva-celebration.md). |
 | `oliva.grow`      | cross-fade + scale from soil 0.92 → 1 over `ease.grow` (1200 ms)                                                                                                                                 | Moving to the next growth stage                                                                                                                                            |
 
-Rules: squash/stretch at most 3%; no spins, shakes, wobbles, or fast loops; idle motion pauses after 2 cycles when the screen is static for more than 10 s; at most one Oliva animation running at a time; celebrations never repeat on revisits. Pair `oliva.celebrate` with the chapter-end success haptic, never with sound unless the chapter-end chime is on.
+Rules: squash/stretch at most 3%; no spins, shakes, wobbles, or fast loops; idle motion pauses after 2 cycles when the screen is static for more than 10 s; at most one Oliva animation running at a time; celebrations never repeat on revisits. Pair `oliva.celebrate` with the day-complete success haptic, never with sound unless the day-complete chime is on.
 
 ### 3.4 Reduce Motion
 
@@ -135,7 +135,7 @@ All movement is replaced with opacity cross-fades of ≤ 200 ms. No parallax, no
 | Scrubbing past a verse                     | `selectionChanged`                                                            | On                                             |
 | Like                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                             |
 | Long-press opens study                     | `.rigid`, intensity 0.5                                                       | On                                             |
-| Chapter end (as Oliva celebrates)          | `UINotificationFeedbackGenerator(.success)`                                   | On                                             |
+| Day complete (as Oliva celebrates)         | `UINotificationFeedbackGenerator(.success)`                                   | On                                             |
 | Milestone (7, 30, 100 days; book finished) | custom `CHHapticPattern`: three soft taps, 120 ms apart, decreasing intensity | On                                             |
 
 Never use `.error` or `.warning` haptics for anything other than real errors.
