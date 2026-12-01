@@ -1,0 +1,150 @@
+---
+title: Reading plans — Discover shelves, plan page, Today card (design)
+status: approved 2026-12-01
+updated: 2026-12-01
+read-when: Before building or changing the plan shelves in Discover, the plan page or the plan card in Today.
+related:
+  - docs/product/features.md # F2 Today, F9 Discover, F16 Reading plans
+  - docs/brand/foundations.md # grace not guilt, One Oliva, voice
+  - docs/brand/design-system.md # tokens, Oliva static artwork
+  - docs/superpowers/plans/2026-12-01-reading-plans.md # the data layer this builds on
+  - docs/research/mobbin-references.md # where the patterns come from
+---
+
+# Reading plans — screens (design)
+
+From the 2026-12-01 brainstorm.
+
+## Why
+
+The Bible feels too big to read like an ordinary book from start to finish. Reading plans give the reader a short guided path through one part of it, a few minutes a day. People come back because they **feel they are growing through the path**, day after day, not because they are under pressure. The data layer (catalogue, progress store, validator) is built. This step adds the first screens: a place to find plans, a page for each plan, and a card in Today showing the plan in progress.
+
+## Goals
+
+- **Découvrir** shows the catalogue as shelves of plan cards, grouped as in `plan-groups.json`.
+- Each plan has its own **plan page**, where the reader starts, follows, restarts or leaves it.
+- **Aujourd'hui** shows the plan the reader touched most recently: which day they're on, their progress and the plan's tree.
+- Each plan grows its own small tree, from seed to grown, as its days are done.
+
+## Non-goals (this step)
+
+- **Reading inside a plan.** The feed is not changed. A per-plan reading session, its bookmark at verse level and the plan version of the chapter-end page come later.
+- **The orchard** (« Mon verger »): a place that keeps every tree you've planted, including those from plans you left. When it's built, leaving a plan will keep its tree instead of wiping it.
+- Search, topics and saved verses in Découvrir (the rest of F9).
+- Free vs Oliva+ plans (open question in F16). All plans are free for now.
+- Analytics events: there is no analytics layer yet. The F16 event names stay as specified, for later.
+
+## Anti-goals (a failure even if it works)
+
+- Anything that makes the reader feel **behind**: no "missed", "late" or "catch up", no calendar dates for plan days, no red states. Plans are self-paced (F16).
+- **Duolingo-style game pieces**: locks, chests, XP, trophies. Future days are just quieter, never locked.
+- A **second Oliva**. The plan tree has no face and no expressions. Oliva stays the only character (foundations §5).
+- **Childish path maps** with a character standing on the current step (the Ahead pattern was considered and rejected).
+
+## Approaches considered
+
+| Question | Options | Chosen | Why |
+|---|---|---|---|
+| How Oliva shows growth through a plan | A. A path Oliva walks, with a lasting olive added when you finish · **B. Each plan grows its own sprout** · C. No visual per plan | **B**, as faceless trees | B gives the strongest "growing" feeling. Drawing the trees with no face keeps Oliva the only character, and lets the trees later gather into an orchard, one per path. |
+| Where plans live | One Discover screen for everything · **Shelves in Découvrir + active plan in Aujourd'hui** | **Split** | Découvrir is for finding (Bloom pattern); Aujourd'hui is for coming back (Waking Up's "Day 1 of 28" card). |
+| Which running plan Today shows | **The most recent** · A swipeable card for each plan | **Most recent** | Calmer, one thing to do. The others stay one tap away. |
+| How a plan keeps its place | Share the single Bible bookmark · **Its own progress** | **Its own** | The plan's `done` map is already its bookmark at chapter level (`nextChapter()`), separate from `bookStore.resume`. A verse-level bookmark comes with the feed work. |
+
+## Data (decided)
+
+- **One store, one record:** `oliva.plans.v1` → `progress[planId]`. No per-plan storage keys.
+- **Rename `touchedAt` → `updatedAt`.** It still means "last start or progress". Nothing has shipped, so no new storage version: `load()` maps a saved `touchedAt`, or falls back to `startedAt`, for test devices that already have saved progress.
+- **Running plans:** entries with `finishedAt === null` whose plan still exists in the catalogue, newest `updatedAt` first. The first one is the plan shown in Today.
+- **Plan status** (derived, never stored): not started (no entry) · running (`finishedAt` null) · finished (`finishedAt` set).
+- **Current day / progress:** `currentDay()`, `completedDays()`, `nextChapter()` from `src/domains/plans/utils.ts`.
+- **Tree stage** (derived): 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown.
+  `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`.
+  A 21-day plan is a seed for days 0–5, a sprout for 6–10, a seedling for 11–15, flourishing for 16–20, and grown at the end. The tree only reaches "grown" when the plan is finished.
+
+## Screens
+
+### Découvrir (`src/app/(tabs)/discover/index.tsx`)
+
+Large title « Découvrir » (existing stack). Top to bottom:
+
+1. **« En cours »** shelf, shown only when at least one plan is running. It uses the same cards, in running order. This is where Today's « N autres plans » link leads.
+2. **One shelf per group**, in catalogue order: the `label` as a small eyebrow, the `title` as the heading, then a horizontal row of plan cards. When a group has a single plan, its card still sits in a row, at the same width.
+
+**Plan card** (Bloom pattern, about 260 pt wide):
+- Image area: the plan's art, or the **fallback** when `image` is `""`: a `bg.inset` panel with the plan's tree at stage 5, centered.
+- Title (`title`), caption (`caption`, secondary text).
+- A meta line, set by status:
+  - not started: « 21 jours · 5 min par jour »
+  - running: « Jour 5 sur 21 »
+  - finished: « Terminé »
+- Tapping the card opens the plan page.
+
+### Plan page (`src/app/plan/[id].tsx`, new)
+
+A route in the **root stack**, so both tabs can open it (pushed over the tabs, with a native back button and a transparent header). An unknown id shows a plain « Ce plan n'existe plus. » with a back button.
+
+Top to bottom:
+1. Image area (art or fallback, full width).
+2. Title, caption, then « 21 jours · 5 min par jour ».
+3. **Progress block**, running and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
+4. Description.
+5. **Days list:** one row per day, « Jour 3 » and its chapters (« Jean 3 »; several chapters: « Jean 5, Jean 6 »; book names from `getBook(code).name`). The row state, shown with an icon only and never in red:
+   - done: a check in `state.success`
+   - the current day: an accent dot and medium weight
+   - later days: tertiary text, no lock
+6. **Actions:**
+   - Not started: primary « Commencer ».
+   - Running: plain text button « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
+   - Finished: secondary « Recommencer », confirmed with « Recommencer depuis le jour 1 ? ».
+
+   After « Commencer » the page switches to its running state in place. There's no reading button yet (non-goal).
+
+### Aujourd'hui (`src/app/(tabs)/today/index.tsx`)
+
+The current placeholder stays, and the **plan card** is added above it when a plan is running:
+
+```
+┌──────────────────────────────────┐
+│ JOUR 5 SUR 21          [tree]    │
+│ Commencer par Jean               │
+│ Jean 5 · 5 min                   │
+│ ▓▓▓▓▓░░░░░░░░░░░░░░░             │
+│ [ Continuer ]                    │
+└──────────────────────────────────┘
+  2 autres plans  ›
+```
+
+- Eyebrow « JOUR n SUR d », the plan title, the next chapter (from `nextChapter()`) with « · c min » (`commitment`), the progress bar, and the tree at its stage (about 64 pt) on the right.
+- « Continuer » (primary) and a tap on the card both open the plan page for now. Once the feed work lands, « Continuer » will open the reading.
+- « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is running. It switches to the Découvrir tab.
+- With no running plan, the card isn't shown. Today doesn't push the reader to start a plan.
+
+## Tree art
+
+- The plan tree uses the five **faceless** growth paintings that already exist: `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-flourishing`, `-5-flourishing` (the one with the gold sparkle means finished).
+- `oliva-growth-4-oliva` (it has a face) and `oliva-growth-5-grown` (Oliva's back view) are **not** used for plans.
+- These paintings are sprouts, not trees. Real olive-tree art for plans is future work. The component takes a stage number, so swapping the art later changes no logic.
+- Shown with `expo-image`, decorative (hidden from VoiceOver). The text around it gives the progress.
+
+## Accessibility
+
+- Cards and day rows have full labels:
+  - card: « Commencer par Jean, 21 jours, 5 minutes par jour »
+  - day row: « Jour 3, Jean 3, lu »
+- The progress bar is exposed as a progress value.
+- Dynamic Type: the cards grow taller and the text never truncates to nothing (the caption may wrap to two lines).
+- Respect Reduce Motion: no animation is required in this step.
+
+## Docs to update in the same change
+
+- **F16:** entry points built, `updatedAt`, tree stages, the plan page.
+- **F9:** the plan shelves replace "Start here" as Découvrir's starting points; the « En cours » shelf.
+- **F2:** item 5, the plan card as specified here.
+- **architecture.md:** the new feature folders.
+- **docs/README.md:** map rows for this doc and its build plan.
+
+## Builder's calls (left open)
+
+- The exact component split inside each feature, the card width and the image aspect ratio (as long as it follows the design-system tokens).
+- How the shared pieces are named (tree, plan image), as long as they follow the import rules in architecture.md.
+- Whether the « N autres plans » link uses `router.navigate("/discover")` or the tab API, whichever switches tabs cleanly with NativeTabs.
