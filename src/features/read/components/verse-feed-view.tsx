@@ -36,7 +36,7 @@ function chapterFinished(book: Book, chapter: number) {
  * firm pull past the end page goes forward, a firm pull down on verse 1 goes back.
  *
  * Within a chapter, one position drives everything: `index`, the slide the pager came to rest on.
- * It sets the top bar, rail and reveal, and starts the haptic, resume point and read timer.
+ * It sets the top bar, rail and reveal, and starts the resume point and read timer.
  */
 export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
   const book = getBook(bookCode);
@@ -53,7 +53,6 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
 
   const [height, setHeight] = useState(0);
   const [index, setIndex] = useState(position.index);
-  const previousIndex = useRef<number | null>(null);
   // Verses revealed once are shown without animation afterwards (§8.2). Created once, never replaced.
   const [revealed] = useState(() => new Set<string>());
   // Chapters whose end page has played this session: a second arrival shows its final state.
@@ -62,7 +61,6 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
 
   const chromeVisible = useChromeVisible();
   const likes = useBookStore((s) => s.likes);
-  const verseHaptics = useBookStore((s) => s.settings.verseHaptics);
 
   const current = feed.items[index] ?? feed.items[0];
   const chapterVerses = book.chapters[chapter - 1];
@@ -75,11 +73,9 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
   const readingTop = insets.top + TOP_BAR_OFFSET + PILL_HEIGHT + spacing.lg;
   const readingBottom = insets.bottom + TAB_BAR_CLEARANCE;
 
-  // ── Settle: haptic, resume point, read timer ─────────────────────────────────────────
+  // ── Settle: resume point, read timer ─────────────────────────────────────────────────
   useEffect(() => {
     const item = feed.items[index];
-    const previous = previousIndex.current;
-    previousIndex.current = index;
     if (!item) return;
     // The end page owns its own arrival (ring, Oliva, success haptic). A finished chapter counts for plans (F16).
     if (item.type === "chapterEnd") {
@@ -87,9 +83,6 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
       return;
     }
 
-    // No selection haptic on a chapter swap: it happens hidden behind the title card.
-    const moved = previous !== null && previous !== index && !transition.busy;
-    if (moved && verseHaptics) Haptics.selectionAsync();
     bookStore.setResume(item.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
@@ -101,9 +94,8 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
       if (!wasFinished && chapterFinished(book, item.chapter)) planStore.recordChapterFinished(key);
     }, READ_DWELL_MS);
     return () => clearTimeout(timer);
-    // transition.busy is read, not a reason to re-settle.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, feed, bookCode, verseHaptics]);
+  }, [index, feed, bookCode]);
 
   // ── Actions ──────────────────────────────────────────────────────────────────────────
   const jumpTo = (target: number, animated: boolean) => {
@@ -137,7 +129,6 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
       // Forward opens on verse 1 (it reveals); back lands on the last verse, shown as already read.
       const startIndex = to === "forward" ? 0 : lastVerseIndex(nextFeed);
       if (to === "back") revealed.add(nextFeed.items[startIndex].key);
-      previousIndex.current = null;
       setPosition({ chapter: target, index: startIndex });
       setIndex(startIndex);
     });

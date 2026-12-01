@@ -192,7 +192,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Implementation status (2026-11-30, Genesis only):**
 - Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, the chapter-end page for all 50 chapters (ring, Oliva's celebration sprite, prompt, teaser, Continue; no button on chapter 50).
-- Not yet: context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
+- Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
 - Bible text from bundled JSON (see F11). The repo's first source is `data/jnd.json`, split per book into `src/data/bible/{BOOK}.json` by `scripts/build-bible.mjs` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).

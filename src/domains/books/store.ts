@@ -1,5 +1,5 @@
 // Books domain store: on-device reading state (features F3 "Reading progress rules", F15 offline-first):
-// which verses are read, private likes, the resume point and reader settings.
+// which verses are read, private likes and the resume point.
 // Persisted with the expo-sqlite localStorage polyfill; components subscribe with `useBookStore`.
 // Pure helpers on this state (countRead, isChapterFinished) live in utils.ts.
 
@@ -18,17 +18,12 @@ export type BookState = {
   likes: Record<string, true>;
   /** Last settled verse, "GEN.1.3". */
   resume: string | null;
-  settings: {
-    /** "Feel each verse": selection haptic when a slide settles (design-system §9). */
-    verseHaptics: boolean;
-  };
 };
 
 const DEFAULT_STATE: BookState = {
   read: {},
   likes: {},
   resume: null,
-  settings: { verseHaptics: true },
 };
 
 function load(): BookState {
@@ -36,7 +31,7 @@ function load(): BookState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const saved = JSON.parse(raw) as Partial<BookState>;
-    return { ...DEFAULT_STATE, ...saved, settings: { ...DEFAULT_STATE.settings, ...saved.settings } };
+    return { ...DEFAULT_STATE, ...saved };
   } catch {
     return DEFAULT_STATE;
   }

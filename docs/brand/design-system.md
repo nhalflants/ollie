@@ -131,7 +131,7 @@ All movement is replaced with opacity cross-fades of ≤ 200 ms. No parallax, no
 
 | Event                                      | Generator                                                                     | Default                                        |
 | ------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------- |
-| Verse change (settle)                      | `UISelectionFeedbackGenerator`                                                | **On**, toggle in Settings ("Feel each verse") |
+| Verse change (settle)                      | `UISelectionFeedbackGenerator`                                                | **On**, toggle in Settings ("Feel each verse"). Not built yet: arrives with Settings (F13) |
 | Scrubbing past a verse                     | `selectionChanged`                                                            | On                                             |
 | Like                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                             |
 | Long-press opens study                     | `.rigid`, intensity 0.5                                                       | On                                             |
