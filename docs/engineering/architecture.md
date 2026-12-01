@@ -16,6 +16,9 @@ Where code lives under `src/`, and the rules that keep it there.
 src/
 ├── app/                     routes only (Expo Router): thin files that render a feature's view
 ├── features/                areas of the app: a tab or a flow
+│   ├── discover/            Découvrir tab: plan shelves (F9, F16)
+│   ├── plan/                the plan page, /plan/[id] (F16)
+│   ├── today/               Aujourd'hui tab: the active plan card (F2)
 │   └── read/
 │       ├── components/      UI; the feature's top-level view is <name>-view.tsx
 │       │   └── verse-feed-view.tsx
@@ -31,7 +34,7 @@ src/
 │   │   ├── store.ts         persisted on device, key oliva.books.v1
 │   │   └── utils.ts
 │   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
-├── components/              shared UI with no product logic (Button, Pill, SpriteSheet…)
+├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
 ├── theme/                   design tokens (docs/brand/design-system.md)
 └── data/                    bundled JSON (bible/, plans/)
@@ -48,7 +51,7 @@ src/
 7. **`-view` suffix only for a feature's top-level view** (`verse-feed-view.tsx`, `VerseFeedView`). Other components have plain names.
 8. **A component that grows private parts becomes a folder:** `components/chapter-end-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
 9. **`utils/` for our own pure helpers; `lib/` (when needed) for setup and wrappers around third-party SDKs** such as analytics or notifications.
-10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`chapter-feed.test.ts`).
+10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`chapter-feed.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`.
 
 ## Storage keys
 

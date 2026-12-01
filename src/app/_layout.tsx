@@ -53,6 +53,10 @@ export default function RootLayout() {
         <StatusBar style="auto" />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen
+            name="plan/[id]"
+            options={{ headerShown: true, headerTransparent: true, title: "", headerBackButtonDisplayMode: "minimal" }}
+          />
         </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>

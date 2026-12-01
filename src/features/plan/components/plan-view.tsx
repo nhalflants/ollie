@@ -1,0 +1,117 @@
+import { router } from "expo-router";
+import { Alert, ScrollView, StyleSheet, View } from "react-native";
+
+import { Button } from "@/components/button";
+import { PlanArtwork } from "@/components/plan-artwork";
+import { PlanTree } from "@/components/plan-tree";
+import { ProgressBar } from "@/components/progress-bar";
+import { ThemedText } from "@/components/themed-text";
+import {
+  completedDays,
+  currentDay,
+  formatPlanLength,
+  getPlan,
+  planStatus,
+  planStore,
+  treeStage,
+  usePlanStore,
+} from "@/domains/plans";
+import { layout, radius, spacing, useColors } from "@/theme";
+import { DayList } from "./day-list";
+
+const ARTWORK_HEIGHT = 220;
+const TREE_SIZE = 96;
+
+/** The plan page (spec: docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md). */
+export function PlanView({ id }: { id: string }) {
+  const colors = useColors();
+  const plan = getPlan(id);
+  // The entry object is replaced on every change, so this re-renders when the plan moves on.
+  const progress = usePlanStore((s) => s.progress[id]);
+
+  if (!plan) {
+    return (
+      <View style={[styles.missing, { backgroundColor: colors.bg.app }]}>
+        <ThemedText variant="displayM">Ce plan n’existe plus.</ThemedText>
+        <Button title="Retour" variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
+      </View>
+    );
+  }
+
+  const status = planStatus(plan, progress);
+  const done = progress?.done ?? {};
+  const daysDone = progress ? completedDays(plan, progress) : 0;
+  const today = status === "running" && progress ? currentDay(plan, progress) : null;
+
+  const confirmLeave = () =>
+    Alert.alert("Quitter ce plan ?", "Ta progression repartira du jour 1 si tu le recommences.", [
+      { text: "Annuler", style: "cancel" },
+      { text: "Quitter", style: "destructive", onPress: () => planStore.leave(plan.id) },
+    ]);
+
+  const confirmRestart = () =>
+    Alert.alert("Recommencer depuis le jour 1 ?", undefined, [
+      { text: "Annuler", style: "cancel" },
+      { text: "Recommencer", onPress: () => planStore.start(plan.id) },
+    ]);
+
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ backgroundColor: colors.bg.app }}
+      contentContainerStyle={styles.content}
+    >
+      <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
+
+      <View style={styles.heading}>
+        <ThemedText variant="displayL">{plan.title}</ThemedText>
+        <ThemedText color={colors.text.secondary}>{plan.caption}</ThemedText>
+        <ThemedText variant="uiCallout" color={colors.text.tertiary}>
+          {formatPlanLength(plan)}
+        </ThemedText>
+      </View>
+
+      {status === "not-started" ? <Button title="Commencer" onPress={() => planStore.start(plan.id)} /> : null}
+
+      {progress && status !== "not-started" ? (
+        <View style={[styles.progress, { backgroundColor: colors.bg.surface }]}>
+          <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
+          <View style={styles.progressText}>
+            <ThemedText variant="uiTitle">
+              {status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`}
+            </ThemedText>
+            <ProgressBar
+              value={daysDone / plan.duration}
+              accessibilityLabel={status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`}
+            />
+          </View>
+        </View>
+      ) : null}
+
+      <ThemedText>{plan.description}</ThemedText>
+
+      <DayList plan={plan} done={done} currentDay={today} />
+
+      <View style={styles.actions}>
+        {status === "running" ? <Button title="Quitter ce plan" variant="secondary" onPress={confirmLeave} /> : null}
+        {status === "finished" ? <Button title="Recommencer" variant="secondary" onPress={confirmRestart} /> : null}
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { padding: layout.screenMargin, gap: spacing.xl, paddingBottom: spacing.xxxl },
+  heading: { gap: spacing.xs },
+  progress: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.lg,
+    padding: spacing.lg,
+    borderRadius: radius.md,
+    borderCurve: "continuous",
+  },
+  progressText: { flex: 1, gap: spacing.sm },
+  actions: { gap: spacing.md },
+  missing: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.lg, padding: layout.screenMargin },
+});
