@@ -4,7 +4,7 @@
 import { Easing } from "react-native-reanimated";
 
 export const spring = {
-  /** Amen icon only. */
+  /** Like icon only. */
   pop: { duration: 280, dampingRatio: 0.6 },
 } as const;
 
@@ -14,7 +14,6 @@ export const duration = {
   reveal: 320,
   revealStagger: 80,
   ring: 900,
-  amenGlow: 1200,
 } as const;
 
 export const easing = {

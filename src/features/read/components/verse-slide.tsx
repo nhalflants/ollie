@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { GestureDetector, useExclusiveGestures, useTapGesture } from "react-native-gesture-handler";
 import Animated, {
@@ -6,7 +6,6 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withDelay,
-  withSequence,
   withTiming,
 } from "react-native-reanimated";
 
@@ -29,9 +28,9 @@ type VerseSlideProps = {
   active: boolean;
   /** The verse has already been revealed once: show it without animation. */
   revealed: boolean;
-  amened: boolean;
+  liked: boolean;
   onRevealed: (key: string) => void;
-  onAmen: (key: string) => void;
+  onLike: (key: string) => void;
   onToggleChrome: () => void;
 };
 
@@ -48,9 +47,9 @@ export function VerseSlide({
   readingBottom,
   active,
   revealed,
-  amened,
+  liked,
   onRevealed,
-  onAmen,
+  onLike,
   onToggleChrome,
 }: VerseSlideProps) {
   const colors = useColors();
@@ -86,18 +85,7 @@ export function VerseSlide({
     transform: [{ translateY: (1 - refIn.get()) * rise }],
   }));
 
-  // ── §8.2 Amen: a soft gold glow blooms behind the verse (0 → 0.35 → 0 over 1.2 s) ─────
-  const glow = useSharedValue(0);
-  const wasAmened = useRef(amened);
-  useEffect(() => {
-    if (amened && !wasAmened.current && active) {
-      glow.set(withSequence(withTiming(0.35, { duration: 400 }), withTiming(0, { duration: duration.amenGlow - 400 })));
-    }
-    wasAmened.current = amened;
-  }, [amened, active, glow]);
-  const glowStyle = useAnimatedStyle(() => ({ opacity: glow.get() }));
-
-  const doubleTap = useTapGesture({ numberOfTaps: 2, runOnJS: true, onActivate: () => onAmen(item.key) });
+  const doubleTap = useTapGesture({ numberOfTaps: 2, runOnJS: true, onActivate: () => onLike(item.key) });
   const singleTap = useTapGesture({ runOnJS: true, onActivate: onToggleChrome });
   const taps = useExclusiveGestures(doubleTap, singleTap);
 
@@ -110,20 +98,10 @@ export function VerseSlide({
         style={{ height }}
         accessible
         accessibilityLabel={`${item.text}. ${bookName} chapitre ${item.chapter}, verset ${item.verse}.`}
-        accessibilityState={{ selected: amened }}
-        accessibilityActions={[{ name: "activate", label: amened ? "Retirer Amen" : "Amen" }]}
-        onAccessibilityAction={() => onAmen(item.key)}
+        accessibilityState={{ selected: liked }}
+        accessibilityActions={[{ name: "activate", label: liked ? "Je n'aime plus" : "J'aime" }]}
+        onAccessibilityAction={() => onLike(item.key)}
       >
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            {
-              backgroundImage: `radial-gradient(circle at 50% ${VERSE_ANCHOR * 100}%, ${colors.accent.primary} 0%, transparent 55%)`,
-            },
-            glowStyle,
-          ]}
-        />
         <View style={{ position: "absolute", top: readingTop, bottom: readingBottom, left: 0, right: 0 }}>
           <ScrollView
             scrollEnabled={overflows}

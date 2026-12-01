@@ -1,5 +1,5 @@
 // Books domain store: on-device reading state (features F3 "Reading progress rules", F15 offline-first):
-// which verses are read, private Amens, the resume point and reader settings.
+// which verses are read, private likes, the resume point and reader settings.
 // Persisted with the expo-sqlite localStorage polyfill; components subscribe with `useBookStore`.
 // Pure helpers on this state (countRead, isChapterFinished) live in utils.ts.
 
@@ -14,8 +14,8 @@ export type BookState = {
    * Stored as a string so it stays readable while debugging; swap for a packed bitset if size matters.
    */
   read: Record<string, string>;
-  /** Private Amens (no counts in MVP), keyed "GEN.1.3". */
-  amens: Record<string, true>;
+  /** Private likes (no counts in MVP), keyed "GEN.1.3". */
+  likes: Record<string, true>;
   /** Last settled verse, "GEN.1.3". */
   resume: string | null;
   settings: {
@@ -26,7 +26,7 @@ export type BookState = {
 
 const DEFAULT_STATE: BookState = {
   read: {},
-  amens: {},
+  likes: {},
   resume: null,
   settings: { verseHaptics: true },
 };
@@ -72,13 +72,13 @@ export const bookStore = {
     update({ ...state, read: { ...state.read, [chapterKey]: chars.join("") } });
   },
 
-  /** Returns the new Amen state. */
-  toggleAmen(refKey: string): boolean {
-    const amens = { ...state.amens };
-    const on = !amens[refKey];
-    if (on) amens[refKey] = true;
-    else delete amens[refKey];
-    update({ ...state, amens });
+  /** Returns the new like state. */
+  toggleLike(refKey: string): boolean {
+    const likes = { ...state.likes };
+    const on = !likes[refKey];
+    if (on) likes[refKey] = true;
+    else delete likes[refKey];
+    update({ ...state, likes });
     return on;
   },
 

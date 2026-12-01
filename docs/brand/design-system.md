@@ -41,6 +41,7 @@ Components use **only** semantic tokens. Light/dark values (both modes are built
 | `text.onAccent`   | `#1A1405`    | `#1A1405`    |
 | `accent.primary`  | `gold.600`   | `gold.400`   |
 | `accent.link`     | `lapis.500`  | `lapis.300`  |
+| `accent.like`     | `#E5364B`    | `#FF5A6E`    |
 | `border.hairline` | `#0000001A`  | `#FFFFFF1F`  |
 | `state.success`   | `#25734A`    | `#71CF98`    |
 | `state.error`     | `rubric.600` | `rubric.300` |
@@ -88,7 +89,7 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 | ------------- | ------------------------------------------------ | ----------------------------- |
 | `spring.page` | `.spring(response: 0.42, dampingFraction: 0.86)` | Feed snap paging              |
 | `spring.soft` | `.spring(response: 0.35, dampingFraction: 0.8)`  | Sheets, cards, chips          |
-| `spring.pop`  | `.spring(response: 0.28, dampingFraction: 0.6)`  | Amen icon only                |
+| `spring.pop`  | `.spring(response: 0.28, dampingFraction: 0.6)`  | Like icon only                |
 | `ease.fade`   | `easeInOut`, 600 ms                              | Scene cross-fade              |
 | `ease.reveal` | `easeOut`, 320 ms                                | Verse reveal                  |
 | `ease.press`  | `easeOut`, 120 ms                                | Button press                  |
@@ -98,7 +99,7 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 ### 3.2 Choreography
 
 - **Verse reveal:** when a slide settles, the verse fades from 0 → 1 and rises 8 pt over `ease.reveal`; the reference follows 80 ms later. Only on first arrival at a verse, not when scrubbing back and forth.
-- **Amen:** icon scales 1 → 1.25 → 1 with `spring.pop` and fills gold; a soft gold radial glow (opacity 0 → 0.35 → 0) blooms behind the verse over 1.2 s. No particles, no confetti.
+- **Like:** the heart icon fills with `accent.like` and scales 1 → 1.15 → 1 with `spring.pop`. Nothing else moves: no glow behind the verse, no particles, no confetti. Reduce Motion: the heart fills without scaling.
 - **Chapter end:** the page lands nearly empty → ring draws over `ease.ring` → Oliva's celebration sprite plays once (1 s) with the success haptic, and the title fades in (320 ms) as she starts → 200 ms pause → card, teaser and button fade in and rise 8 pt, 140 ms apart. A revisit in the same session shows the final state at once. Reduce Motion: fades only (ring already full, Oliva on her last frame).
 - **Chapter transitions** (one chapter per feed, F3): the feed and its chrome fade out, a title card (eyebrow `label.eyebrow` + `display.l` title, at the verse anchor) fades in and holds, the chapter swaps while hidden, the card fades out, then the feed fades back in.
   - Triggers: Continue, or a firm pull at release (≥ 110 pt of overscroll past the end page; ≥ 90 pt above verse 1). Light pulls and flicks only bounce. Input is ignored while a transition plays; no haptic during it.
@@ -132,7 +133,7 @@ All movement is replaced with opacity cross-fades of ≤ 200 ms. No parallax, no
 | ------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------- |
 | Verse change (settle)                      | `UISelectionFeedbackGenerator`                                                | **On**, toggle in Settings ("Feel each verse") |
 | Scrubbing past a verse                     | `selectionChanged`                                                            | On                                             |
-| Amen                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                             |
+| Like                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                             |
 | Long-press opens study                     | `.rigid`, intensity 0.5                                                       | On                                             |
 | Chapter end (as Oliva celebrates)          | `UINotificationFeedbackGenerator(.success)`                                   | On                                             |
 | Milestone (7, 30, 100 days; book finished) | custom `CHHapticPattern`: three soft taps, 120 ms apart, decreasing intensity | On                                             |

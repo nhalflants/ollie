@@ -61,7 +61,7 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
   const [card, setCard] = useState({ eyebrow: "", title: "" });
 
   const chromeVisible = useChromeVisible();
-  const amens = useBookStore((s) => s.amens);
+  const likes = useBookStore((s) => s.likes);
   const verseHaptics = useBookStore((s) => s.settings.verseHaptics);
 
   const current = feed.items[index] ?? feed.items[0];
@@ -112,8 +112,8 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
     if (!animated) setIndex(target);
   };
 
-  const toggleAmen = (key: string) => {
-    bookStore.toggleAmen(key);
+  const toggleLike = (key: string) => {
+    bookStore.toggleLike(key);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft);
   };
 
@@ -185,9 +185,9 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
         readingBottom={readingBottom}
         active={active}
         revealed={revealed.has(item.key)}
-        amened={amens[item.key] === true}
+        liked={likes[item.key] === true}
         onRevealed={(key) => revealed.add(key)}
-        onAmen={toggleAmen}
+        onLike={toggleLike}
         onToggleChrome={chromeStore.toggle}
       />
     );
@@ -210,7 +210,7 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
             data={feed.items}
             keyExtractor={(item) => item.key}
             renderItem={renderItem}
-            extraData={{ index, amens, height, colors, holding: transition.holding }}
+            extraData={{ index, likes, height, colors, holding: transition.holding }}
             getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
             initialScrollIndex={position.index}
             pagingEnabled
@@ -260,7 +260,7 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
               edge="right"
               style={{ position: "absolute", right: spacing.xs, bottom: readingBottom }}
             >
-              <ActionRail amened={amens[current.key] === true} onAmen={() => toggleAmen(current.key)} />
+              <ActionRail liked={likes[current.key] === true} onLike={() => toggleLike(current.key)} />
             </ChromeFade>
           </>
         ) : null}

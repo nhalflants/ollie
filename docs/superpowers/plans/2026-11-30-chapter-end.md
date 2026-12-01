@@ -25,7 +25,7 @@
 
 The user approved the motion in both directions and the page with these changes:
 - **Always the finished state.** The end page always shows «&nbsp;Chapitre terminé&nbsp;» with a full ring. There's no «&nbsp;n versets lus sur N&nbsp;» line.
-- **No Amen echo.**
+- **No like echo.**
 - **Oliva replaces the check mark.** Oliva plays the celebration sprite once, inside the ring, then rests on the last frame.
 - **One button only:** «&nbsp;Continuer vers {Livre} {Ch+1}&nbsp;». There's no «&nbsp;J’ai fini pour aujourd’hui&nbsp;» and no «&nbsp;À demain.&nbsp;» state.
 - **No text field.** The reflection card is text only.

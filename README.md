@@ -30,7 +30,7 @@ npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.js
 │   ├── components/           ← shared UI: ThemedText, GlassSurface, Pill, Button, Card, SpriteSheet
 │   │   └── oliva/            ← the Oliva character: celebration sprite
 │   ├── domains/              ← shared models, data access and state (no UI)
-│   │   ├── books/            ← Bible text, verse addresses, reading progress, Amens
+│   │   ├── books/            ← Bible text, verse addresses, reading progress, likes
 │   │   └── plans/            ← reading plans: catalogue and progress
 │   ├── features/
 │   │   └── read/             ← the verse feed: components/ hooks/ stores/ utils/ constants.ts

@@ -80,7 +80,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 | **Progress** | "Am I getting anywhere?" | Chapter progress thread, chapter-end pages, Oliva growing from seed to young olive tree. |
 | **Curiosity** | "What does that actually mean?" | Context cards and the study sheet, one tap deep. |
 | **Calm** | "I need to breathe." | Slow scenes, narration, Psalms paced slower, no noise. |
-| **Belonging** (V1.1) | "Are others reading this too?" | Reading groups, shared grove, Amen counts. |
+| **Belonging** (V1.1) | "Are others reading this too?" | Reading groups, shared grove, like counts. |
 | **Identity** | "I want to be someone who knows Scripture." | Shareable verse cards, Oliva growing with you, Year in the Word. |
 
 ### The psychology we use (and why it's legitimate here)
@@ -93,7 +93,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 | Goal gradient | Progress thread, chapter ring | Progress never resets or goes backwards. |
 | Closure / Zeigarnik | Chapter-end page + one-line «&nbsp;À suivre&nbsp;» teaser | Moving on is always a choice (a button or a firm pull), never automatic; stopping is simply leaving, with no guilt copy. |
 | Commitment & consistency | Daily Bread streak | Sabbath rest built in; no paid freezes; no loss-shaming. |
-| Social proof (V1.1) | Amen counts, friends reading | Small private groups only; no public leaderboards. |
+| Social proof (V1.1) | Like counts, friends reading | Small private groups only; no public leaderboards. |
 
 ---
 
@@ -152,7 +152,7 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 - No exclamation marks except in genuine celebration (first finished chapter, milestones), and never more than one.
 - No emoji in product copy. (Users may use them in reflections and groups.)
 - Never use: "streak lost", "don't break your streak", "you're falling behind", "crush", "grind", "level up", "unlock" (for Scripture), "God wants you to…", "Jesus says to you…" in generated text.
-- Prefer: "Amen", "daily bread", "rest", "in the Word", "pick up where you left off".
+- Prefer: "daily bread", "rest", "in the Word", "pick up where you left off".
 - Refer to the user as "you". Refer to God with the translation's own conventions; in UI copy, "God" is enough.
 - Address theological plurality: "Some traditions…", "Christians have understood this in different ways…".
 
@@ -160,7 +160,7 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 
 | Term | Meaning | Use in UI? |
 |---|---|---|
-| **Amen** | The verse reaction (replaces "like"). | Yes |
+| **Like** | The verse reaction; labelled «&nbsp;J'aime&nbsp;» in the UI. | Yes |
 | **Daily bread** | The daily reading streak. | Yes |
 | **Sabbath rest** | The automatic weekly rest day that keeps the streak. | Yes |
 | **Scene** | A feed background matched to the text. | Internal only |

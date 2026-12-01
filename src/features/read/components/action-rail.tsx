@@ -1,6 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Pressable, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withSpring,
+} from "react-native-reanimated";
 import { SymbolView, type SFSymbol } from "expo-symbols";
 
 import { ThemedText } from "@/components/themed-text";
@@ -8,32 +14,33 @@ import { layout, spacing, spring, useColors } from "@/theme";
 
 /**
  * Right-hand action rail (design-system §7.3). MVP labels, no counts.
- * Only Amen works for now; Reflect, Share and Study open F3 sheet / F10 / F5 later.
+ * Only J'aime works for now; Reflect, Share and Study open F3 sheet / F10 / F5 later.
  */
-export function ActionRail({ amened, onAmen }: { amened: boolean; onAmen: () => void }) {
+export function ActionRail({ liked, onLike }: { liked: boolean; onLike: () => void }) {
   const colors = useColors();
+  const reduceMotion = useReducedMotion();
 
-  // §8.2 Amen: icon scales 1 → 1.25 → 1 with spring.pop when it turns on.
+  // §3.2 Like: the heart scales 1 → 1.15 → 1 with spring.pop when it turns on (not with Reduce Motion).
   const scale = useSharedValue(1);
-  const wasAmened = useRef(amened);
+  const wasLiked = useRef(liked);
   useEffect(() => {
-    if (amened && !wasAmened.current) {
-      scale.set(withSequence(withSpring(1.25, spring.pop), withSpring(1, spring.pop)));
+    if (liked && !wasLiked.current && !reduceMotion) {
+      scale.set(withSequence(withSpring(1.15, spring.pop), withSpring(1, spring.pop)));
     }
-    wasAmened.current = amened;
-  }, [amened, scale]);
-  const amenStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+    wasLiked.current = liked;
+  }, [liked, reduceMotion, scale]);
+  const likeStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
 
   return (
     <View style={{ gap: spacing.md, alignItems: "center" }}>
       <RailButton
-        icon={amened ? "heart.fill" : "heart"}
-        label="Amen"
-        color={amened ? colors.accent.primary : colors.text.primary}
-        accessibilityLabel={amened ? "Amen, sélectionné" : "Amen"}
-        selected={amened}
-        iconStyle={amenStyle}
-        onPress={onAmen}
+        icon={liked ? "heart.fill" : "heart"}
+        label="J'aime"
+        color={liked ? colors.accent.like : colors.text.primary}
+        accessibilityLabel={liked ? "J'aime, sélectionné" : "J'aime"}
+        selected={liked}
+        iconStyle={likeStyle}
+        onPress={onLike}
       />
       <RailButton icon="bubble.left" label="Méditer" color={colors.text.primary} accessibilityLabel="Méditer ce verset" />
       <RailButton icon="square.and.arrow.up" label="Partager" color={colors.text.primary} accessibilityLabel="Partager ce verset" />

@@ -24,7 +24,7 @@ src/
 │       ├── utils/           pure functions, no React
 │       └── constants.ts
 ├── domains/                 shared models, data access and state; no UI
-│   ├── books/               Bible text, verse addresses, reading progress, Amens
+│   ├── books/               Bible text, verse addresses, reading progress, likes
 │   │   ├── index.ts         public API
 │   │   ├── types.ts
 │   │   ├── repository.ts    the only file that knows where the text comes from

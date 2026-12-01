@@ -12,7 +12,8 @@ export type ColorTokens = {
     tertiary: string
     onAccent: string
   }
-  accent: { primary: string; link: string }
+  /** `like` fills the heart on a liked verse (§3.2). */
+  accent: { primary: string; link: string; like: string }
   border: { hairline: string }
   state: { success: string; error: string }
   glass: { fill: string; stroke: string }
@@ -33,7 +34,7 @@ export const light: ColorTokens = {
     tertiary: "#8A8473",
     onAccent: "#1A1405",
   },
-  accent: { primary: "#F2C766", link: "#2B4C9B" }, // gold.600, lapis.500
+  accent: { primary: "#F2C766", link: "#2B4C9B", like: "#E5364B" }, // gold.600, lapis.500
   border: { hairline: "#0000001A" },
   state: { success: "#25734A", error: "#B3261E" },
   glass: { fill: "#FFFFFFD9", stroke: "#00000014" },
@@ -53,7 +54,7 @@ export const dark: ColorTokens = {
     tertiary: "#7F879C",
     onAccent: "#1A1405",
   },
-  accent: { primary: "#F2C766", link: "#8EA9F2" }, // gold.400, lapis.300
+  accent: { primary: "#F2C766", link: "#8EA9F2", like: "#FF5A6E" }, // gold.400, lapis.300
   border: { hairline: "#FFFFFF1F" },
   state: { success: "#71CF98", error: "#F2877D" },
   glass: { fill: "#FFFFFF24", stroke: "#FFFFFF29" },

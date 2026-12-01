@@ -37,7 +37,7 @@ When documents disagree, the higher one wins:
 1. `brand/foundations.md` — principles and commitments (non-negotiable)
 2. `brand/design-system.md` — visual, motion, sound
 3. `product/features.md` — behaviour and scope
-4. `research/*` — background only; never a spec. The HTML mockups illustrate intent; where they differ from the spec (e.g. Amen counts shown, Together tab present), the spec wins.
+4. `research/*` — background only; never a spec. The HTML mockups illustrate intent; where they differ from the spec (e.g. like counts shown, Together tab present), the spec wins.
 
 ## Glossary
 
@@ -49,7 +49,7 @@ When documents disagree, the higher one wins:
 | Study sheet | Bottom sheet with Simply / Original word / Context / Cross-refs | features F5 |
 | Chapter end | The page that closes each chapter: Oliva's celebration, a prompt to pause, one way forward | features F6 |
 | Title card | «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» between chapters | design-system §8.2 |
-| Amen | The verse reaction (replaces "like") | features F3 |
+| Like | The verse reaction, labelled «&nbsp;J'aime&nbsp;» | features F3 |
 | Daily bread | The daily reading streak, with built-in Sabbath rest | features F8 |
 | Oliva | The app, and its watercolor sprout companion that grows as you read | foundations §5, design-system §11 |
 | Grove | A group's shared view of members' Olivas (1.1) | design-system §11.5, features F8 |

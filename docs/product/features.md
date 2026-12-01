@@ -46,7 +46,7 @@ Each MVP feature follows the same template: **Purpose · Entry points · Layout 
 | Release | Theme | Contents |
 |---|---|---|
 | **MVP (1.0)** | Beat the reference app on its own feed | F1–F15 below. Single-player, offline-first, no account needed. |
-| **1.1** | Together | Reading groups, grove, Amen counts and presence, audio narration + auto-scroll, reading plans (incl. seasonal), ambient soundscapes. |
+| **1.1** | Together | Reading groups, grove, like counts and presence, audio narration + auto-scroll, reading plans (incl. seasonal), ambient soundscapes. |
 | **1.2** | Differentiate | Doomscroll prompt (Screen Time API), prayer wall, Year in the Word, more translations and languages. |
 | **Later** | Expand | iPad, Apple Watch, CarPlay audio, Android, family mode, church partners. |
 
@@ -99,7 +99,7 @@ Outside the app
 4. **Where to start** — 3 recommended cards based on step 2, e.g. "Gospel of John · 21 chapters · meet Jesus", "Psalms · prayers for every feeling", "Genesis · the beginning". Plus "Start at the very beginning" and "Choose a book…". Selecting a card sets the resume point.
 5. **A daily moment** — time picker (default 08:00) for one daily reminder; "Remind me" triggers the iOS notification permission prompt; "Not now" skips. Small text: "One gentle reminder a day. Never more."
 
-Then: transition into Read at the chosen verse, with a one-time coach overlay (3 hints, each dismissed by doing it): "Swipe up for the next verse" · "Double-tap to say Amen" · "Press and hold to understand a verse".
+Then: transition into Read at the chosen verse, with a one-time coach overlay (3 hints, each dismissed by doing it): "Swipe up for the next verse" · "Double-tap to like a verse" · "Press and hold to understand a verse".
 
 **Behaviour:**
 - Skipping any step uses defaults (device language translation, start at John 1, no reminder).
@@ -155,17 +155,17 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`).
 
-**Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: Amen, Reflect, Share, Study) · `TabBar`.
+**Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: J'aime, Reflect, Share, Study) · `TabBar`.
 
 **Behaviour:**
 
 | Gesture / control | Result |
 |---|---|
 | Swipe up / down | Next / previous slide, snap paging (`spring.page`), selection haptic on settle (toggleable) |
-| Double-tap verse | Toggle Amen (saved privately in MVP); `spring.pop` + glow + soft haptic |
+| Double-tap verse | Toggle like (saved privately in MVP); heart fills red with a small `spring.pop` + soft haptic |
 | Long-press verse (0.35 s) | Opens Study sheet (F5) |
 | Single tap verse | Toggle chrome (hide/show top bar, rail, thread, tab bar) |
-| Tap **Amen** | Same as double-tap |
+| Tap **J'aime** | Same as double-tap |
 | Tap **Reflect** | Opens a small sheet with a text field: "What stays with you?" Saves a private reflection on this verse (Discover → Saved). In 1.1 this becomes comments within groups. |
 | Tap **Share** | Share card editor (F10) |
 | Tap **Study** | Study sheet (F5) |
@@ -191,7 +191,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
 **Implementation status (2026-11-30, Genesis only):**
-- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (Amen works; Reflect/Share/Study are visual only), double-tap Amen + glow + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, the chapter-end page for all 50 chapters (ring, Oliva's celebration sprite, prompt, teaser, Continue; no button on chapter 50).
+- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, the chapter-end page for all 50 chapters (ring, Oliva's celebration sprite, prompt, teaser, Continue; no button on chapter 50).
 - Not yet: context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
@@ -206,7 +206,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Experiment (novelty test, launch week):** 50/50 split — A: scenes + context cards; B: single `ink` scene, no context cards. Primary metric: chapters finished per session; secondary: day-7 retention.
 
-**Analytics:** `verse_viewed{ref,scene}` (sampled 10%), `amen_toggled{ref,on}`, `reflect_saved{ref,len}`, `chrome_toggled`, `scrub_used`, `chapter_finished{ref,duration_s,verses_read}`, `pause_nudge_shown/choice`, `detour_started{source}`.
+**Analytics:** `verse_viewed{ref,scene}` (sampled 10%), `like_toggled{ref,on}`, `reflect_saved{ref,len}`, `chrome_toggled`, `scrub_used`, `chapter_finished{ref,duration_s,verses_read}`, `pause_nudge_shown/choice`, `detour_started{source}`.
 
 **Acceptance criteria:**
 - [ ] Paging holds 60 fps on iPhone 12 and newer; scene cross-fade never drops frames below 55 fps.
@@ -356,7 +356,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 4. `WeekDots` for the current week (done / rest / today / upcoming).
 5. Stats row: Total days in the Word · Chapters finished · Books finished · Longest run.
 6. Info card: "Sabbath rest is built in. One day a week off never breaks your daily bread."
-7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or Amens.
+7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or likes.
 
 **Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §11.3), so it can never go back; each finished chapter highlights a new leaf (max one per day).
 
@@ -381,7 +381,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 1. **Search field** (sticky): "Search a word, verse or reference".
 2. **Start here** — horizontal cards (scene-backed): "Meet Jesus — Gospel of John", "Prayers for every feeling — Psalms", "The beginning — Genesis 1–3", "Wisdom for today — Proverbs", "Why the cross — Romans 5–8", "Peace when anxious" (a curated verse collection, ~15 verses). Order personalised by onboarding reasons.
 3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short chapter-end page at the end.)
-4. **Saved** — segmented: **Amen** (verses you Amen'd) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
+4. **Saved** — segmented: **J'aime** (verses you liked) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).
 
 **Search behaviour:**
@@ -511,7 +511,7 @@ Grouped list, `bg.app`:
 Non-UI requirements that apply to all features.
 
 - **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
-- **Storage:** SwiftData (or SQLite) for progress, Amens, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
+- **Storage:** SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
 - **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Oliva servers.
 - **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
 - **Privacy label target:** "Data Not Collected" or, at most, "Usage Data — not linked to you".
@@ -562,7 +562,7 @@ Brief by design — each item needs its own spec before building.
 ### 1.1 — Together
 - **Reading groups** (2–8 people, invite link, Sign in with Apple required): see who read today, shared chapter of the day, group chapter reflections visible to members only.
 - **Grove:** members' Olivas side by side.
-- **Amen counts + presence line** in the feed ("Maya & 2 friends read this today"), counts aggregated anonymously.
+- **Like counts + presence line** in the feed ("Maya & 2 friends read this today"), counts aggregated anonymously.
 - **Audio narration + hands-free auto-scroll** (Oliva+), lock-screen controls, sleep timer.
 - **Reading plans** ([F16](#f16-reading-plans)), including seasonal plans following the church calendar (Advent, Lent, Easter) — Oliva+.
 - **Ambient soundscapes** per scene — Oliva+.
@@ -591,6 +591,6 @@ Brief by design — each item needs its own spec before building.
 2. **French default:** Darby (already in repo) vs Louis Segond 1910 as the default French reading text; *tu* vs *vous* in UI copy.
 3. **Editorial stance:** which reviewers, which statement of faith (if any), and how to present differing interpretations.
 4. **Context card volume:** is ~600 cards for 10 books enough for launch, or should frequency be lower in books without cards?
-5. **Amen counts in MVP:** keep private (no backend) or ship anonymous counts at launch for social proof?
+5. **Like counts in MVP:** keep private (no backend) or ship anonymous counts at launch for social proof?
 6. **Pricing** and whether to offer a lifetime purchase.
 7. **Name:** "Oliva" chosen (2026-11-30). Still to check: trademark and App Store availability in FR/EN markets, and that "Oliva" reads well in French (it is Latin/Italian/Spanish for *olive*; French is *olive*).
