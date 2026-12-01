@@ -49,7 +49,11 @@ export function PlanReadingView({ id }: { id: string }) {
       next={next}
       onArrive={arrive}
       onDone={close}
-      onReadAhead={readAhead}
+      onReadAhead={() => {
+        // The next day opens with its top bar (and close button) visible, even if the chrome was hidden.
+        chromeStore.show();
+        readAhead();
+      }}
       played={played.has(day)}
       onPlayed={() => played.add(day)}
       sheet={sheet}
