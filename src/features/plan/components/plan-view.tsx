@@ -107,7 +107,9 @@ export function PlanView({ id }: { id: string }) {
         ) : null}
 
         {progress && status !== "not-started" ? (
-          <View style={[styles.progress, { backgroundColor: colors.bg.surface }]}>
+          <View
+            style={[styles.progress, { backgroundColor: colors.bg.surface }]}
+          >
             <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
             <View style={styles.progressText}>
               <ThemedText variant="uiTitle">{progressLabel}</ThemedText>
@@ -119,12 +121,9 @@ export function PlanView({ id }: { id: string }) {
           </View>
         ) : null}
 
-        {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
-        {status === "active" ? <Button title="Continuer la lecture" /> : null}
-
-        <ThemedText>{plan.description}</ThemedText>
-
         <View style={styles.actions}>
+          {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
+          {status === "active" ? <Button title="Continuer la lecture" /> : null}
           {status === "active" ? (
             <Button
               title="Quitter ce plan"
@@ -140,6 +139,8 @@ export function PlanView({ id }: { id: string }) {
             />
           ) : null}
         </View>
+
+        <ThemedText>{plan.description}</ThemedText>
       </ScrollView>
       <CloseButton />
     </>

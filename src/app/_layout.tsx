@@ -68,7 +68,7 @@ export default function RootLayout() {
               headerShadowVisible: false,
               title: "",
               sheetGrabberVisible: false,
-              sheetAllowedDetents: [0.75, 1],
+              sheetAllowedDetents: [1],
               contentStyle: {
                 backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
               },
