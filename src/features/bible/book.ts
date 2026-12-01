@@ -1,7 +1,7 @@
 // Bible text access. Books are pre-split from data/jnd.json by scripts/build-bible.mjs
 // into src/data/bible/<CODE>.json, so the app only bundles what it reads.
 
-export type BookCode = "GEN";
+export type BookCode = "GEN" | "JHN";
 
 export type Book = {
   code: BookCode;
@@ -14,6 +14,7 @@ export type Book = {
 /** Books bundled in this build. Add a line here after running `npm run build:bible`. */
 const BOOK_LOADERS: Record<BookCode, () => Book> = {
   GEN: () => require("@/data/bible/GEN.json"),
+  JHN: () => require("@/data/bible/JHN.json"),
 };
 
 const cache = new Map<BookCode, Book>();

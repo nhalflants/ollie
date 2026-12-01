@@ -1,0 +1,39 @@
+// Reading plans (features F16): the catalogue schema. Plans live in groups of similar plans
+// ("shelves"), bundled in src/data/plans/plan-groups.json and checked by scripts/validate-plans.mjs.
+
+import type { BookCode } from "@/features/bible/book";
+
+/** A chapter address, written "JHN.1" (AGENTS.md convention, same as chapterKey()). */
+export type ChapterRef = `${BookCode}.${number}`;
+
+export type ReadingPlan = {
+  /** Stable slug, e.g. "start-with-john". Used in storage and analytics: never rename it. */
+  id: string;
+  /**
+   * Image key. "" for now: the UI shows a fallback scene. Later a key into a static
+   * require() map, since Metro can't load images from dynamic paths.
+   */
+  image: string;
+  /** "Commencer par Jean". */
+  title: string;
+  /** Short hook on the card: "Le point de départ n° 1". */
+  caption: string;
+  /** Body of the plan's detail page. */
+  description: string;
+  /** Number of days. Always equals days.length (checked by the validator). */
+  duration: number;
+  /** Expected minutes of reading per day. */
+  commitment: number;
+  /** days[d - 1] lists the chapters to read on day d, in reading order. Never empty. */
+  days: ChapterRef[][];
+};
+
+export type PlanGroup = {
+  /** Stable slug, e.g. "new-readers". */
+  id: string;
+  /** Small eyebrow above the shelf: "Pour les nouveaux lecteurs". */
+  label: string;
+  /** Shelf heading: "Recommandé pour débuter". */
+  title: string;
+  plans: ReadingPlan[];
+};

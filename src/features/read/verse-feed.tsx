@@ -5,8 +5,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
-import { chapterKey, getBook, type BookCode } from "@/features/bible/book";
-import { readingStore, useReading } from "@/features/bible/reading-store";
+import { chapterKey, getBook, type Book, type BookCode } from "@/features/bible/book";
+import { isChapterFinished, readingStore, useReading } from "@/features/bible/reading-store";
+import { planStore } from "@/features/plans/plan-store";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { ActionRail } from "./action-rail";
 import { ChapterEndSlide, useCelebrationSheet } from "./chapter-end-slide";
@@ -20,6 +21,11 @@ import { ProgressThread } from "./progress-thread";
 import { TopBar } from "./top-bar";
 import { useChapterTransition } from "./use-chapter-transition";
 import { VerseSlide } from "./verse-slide";
+
+/** Every verse with text in the chapter has been read: the chapter counts for plans (F16). */
+function chapterFinished(book: Book, chapter: number) {
+  return isChapterFinished(readingStore.get().read[chapterKey(book.code, chapter)], book.chapters[chapter - 1]);
+}
 
 /**
  * Read — the verse feed (features F3). A full-screen vertical pager, one verse per screen,
@@ -74,8 +80,12 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
     const item = feed.items[index];
     const previous = previousIndex.current;
     previousIndex.current = index;
-    // The end page owns its own arrival (ring, Oliva, success haptic).
-    if (!item || item.type === "chapterEnd") return;
+    if (!item) return;
+    // The end page owns its own arrival (ring, Oliva, success haptic). A finished chapter counts for plans (F16).
+    if (item.type === "chapterEnd") {
+      if (chapterFinished(book, item.chapter)) planStore.recordChapterFinished(chapterKey(bookCode, item.chapter));
+      return;
+    }
 
     // No selection haptic on a chapter swap: it happens hidden behind the title card.
     const moved = previous !== null && previous !== index && !transition.busy;
@@ -83,10 +93,13 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
     readingStore.setResume(item.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
-    const timer = setTimeout(
-      () => readingStore.markVerseRead(chapterKey(bookCode, item.chapter), item.verse),
-      READ_DWELL_MS,
-    );
+    const timer = setTimeout(() => {
+      const key = chapterKey(bookCode, item.chapter);
+      const wasFinished = chapterFinished(book, item.chapter);
+      readingStore.markVerseRead(key, item.verse);
+      // The last unread verse finishes the chapter for plans, even if the end page is never reached.
+      if (!wasFinished && chapterFinished(book, item.chapter)) planStore.recordChapterFinished(key);
+    }, READ_DWELL_MS);
     return () => clearTimeout(timer);
     // transition.busy is read, not a reason to re-settle.
     // eslint-disable-next-line react-hooks/exhaustive-deps

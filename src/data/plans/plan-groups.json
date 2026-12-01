@@ -1,0 +1,41 @@
+[
+  {
+    "id": "new-readers",
+    "label": "Pour les nouveaux lecteurs",
+    "title": "Recommandé pour débuter",
+    "plans": [
+      {
+        "id": "start-with-john",
+        "image": "",
+        "title": "Commencer par Jean",
+        "caption": "Le point de départ n° 1",
+        "description": "Tu n’as jamais lu la Bible ? Commence ici. La Bible est une bibliothèque de 66 livres, et l’Évangile selon Jean est l’un des livres que les pasteurs recommandent le plus pour commencer. « Évangile » veut simplement dire « bonne nouvelle ». C’est le récit d’un témoin de la vie de Jésus, écrit pour que tu comprennes qui il est, pourquoi il est venu et ce que veut dire le suivre. Tu liras un court chapitre par jour et tu auras fini en trois semaines environ. Aucune connaissance préalable n’est nécessaire.",
+        "duration": 21,
+        "commitment": 5,
+        "days": [
+          ["JHN.1"],
+          ["JHN.2"],
+          ["JHN.3"],
+          ["JHN.4"],
+          ["JHN.5"],
+          ["JHN.6"],
+          ["JHN.7"],
+          ["JHN.8"],
+          ["JHN.9"],
+          ["JHN.10"],
+          ["JHN.11"],
+          ["JHN.12"],
+          ["JHN.13"],
+          ["JHN.14"],
+          ["JHN.15"],
+          ["JHN.16"],
+          ["JHN.17"],
+          ["JHN.18"],
+          ["JHN.19"],
+          ["JHN.20"],
+          ["JHN.21"]
+        ]
+      }
+    ]
+  }
+]

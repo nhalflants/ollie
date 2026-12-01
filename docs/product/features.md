@@ -1,7 +1,7 @@
 ---
 title: Oliva — Product Features
 status: draft v1
-updated: 2026-11-30
+updated: 2026-12-01
 owner: product
 read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
 related:
@@ -32,6 +32,8 @@ Contents
   - [F13 Settings](#f13-settings)
   - [F14 Oliva+ (paywall)](#f14-oliva-paywall)
   - [F15 Data, offline, privacy and analytics](#f15-data-offline-privacy-and-analytics)
+- **1.1 features**
+  - [F16 Reading plans](#f16-reading-plans)
 - [Post-MVP roadmap](#post-mvp-roadmap)
 - [Open questions](#open-questions)
 
@@ -517,6 +519,42 @@ Non-UI requirements that apply to all features.
 
 ---
 
+## F16 Reading plans
+
+*Release 1.1. The data layer is built; the screens are still to design.*
+
+**Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
+
+**Entry points (to design):** a plan shelf in Discover (F9), the plan card in Today (F2, item 5).
+
+**Content & data:**
+- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/features/plans/types.ts`, loaded by `src/features/plans/catalog.ts`. French only, using *tu*.
+- **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
+- **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
+- **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, chapters missing from `data/jnd.json`, or books not bundled in `src/data/bible/`. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
+- **Progress:** `src/features/plans/plan-store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `touchedAt`. Several plans can run at once.
+
+**Behaviour:**
+- **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `plan-progress.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
+- **When a chapter counts:** only for plans started before it, when every verse with text has been read (the F3 rule) and either the reader arrives on its end page (F6) or reads its last unread verse. Re-reading a chapter finished before the plan started counts once the reader reaches its end page.
+- Progress is kept per chapter, not per day, so it stays valid if a content update rearranges a plan's days.
+- **Leaving** a plan drops its progress; there is no "abandoned" state. **Starting again** a finished or running plan restarts it from day 1.
+
+**States:** not started · in progress (day *n* of *duration*) · finished · restarted.
+
+**Copy:** never "behind", "missed" or "catch up". Plan copy follows foundations §4 (plain, warm, no jargon).
+
+**Analytics (when the screens are built):** `plan_started{id}`, `plan_day_completed{id,day}`, `plan_finished{id,days_elapsed}`, `plan_left{id,completed_days}`.
+
+**Acceptance criteria:**
+- [ ] `npm run validate:plans` passes for the shipped catalogue.
+- [ ] A chapter read before a plan started doesn't count until it's finished again.
+- [ ] Missing days never changes what today's reading is, and no copy refers to missed days.
+
+**Open question:** foundations §3 and F14 put plans in Oliva+, but «&nbsp;Commencer par Jean&nbsp;» is for the new-believer persona. Should beginner plans be free? If only some plans are paid, a per-plan `access: "free" | "plus"` field can be added without breaking existing data.
+
+---
+
 ## Post-MVP roadmap
 
 Brief by design — each item needs its own spec before building.
@@ -526,7 +564,7 @@ Brief by design — each item needs its own spec before building.
 - **Grove:** members' Olivas side by side.
 - **Amen counts + presence line** in the feed ("Maya & 2 friends read this today"), counts aggregated anonymously.
 - **Audio narration + hands-free auto-scroll** (Oliva+), lock-screen controls, sleep timer.
-- **Reading plans**, including seasonal plans following the church calendar (Advent, Lent, Easter) — Oliva+.
+- **Reading plans** ([F16](#f16-reading-plans)), including seasonal plans following the church calendar (Advent, Lent, Easter) — Oliva+.
 - **Ambient soundscapes** per scene — Oliva+.
 - Remove the "Reflect" private-only limitation: reflections can be shared to a group.
 

@@ -44,7 +44,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "build:bible": "node scripts/build-bible.mjs GEN",
+    "build:bible": "node scripts/build-bible.mjs GEN JHN",
+    "validate:plans": "node scripts/validate-plans.mjs",
     "typecheck": "tsc --noEmit"
   },
   "private": true
