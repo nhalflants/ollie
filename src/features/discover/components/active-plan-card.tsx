@@ -32,6 +32,10 @@ const bookName = (code: string) => getBook(code as BookCode).name
 const openPlan = (id: string) =>
   router.push({ pathname: "/plan/[id]", params: { id } })
 
+/** « Continuer » goes straight into today's reading; the card itself opens the plan sheet. */
+const readPlan = (id: string) =>
+  router.push({ pathname: "/plan/[id]/read", params: { id } })
+
 /**
  * An active plan (Waking Up pattern): the day, the next chapter, progress and the plan's tree.
  * Used on Découvrir's « En cours » shelf and, for the most recent plan, on Aujourd'hui.
@@ -78,7 +82,7 @@ export function ActivePlanCard({
         value={completedDays(plan, progress) / plan.duration}
         accessibilityLabel={dayLabel}
       />
-      <Button title="Continuer" onPress={() => openPlan(plan.id)} />
+      <Button title="Continuer" onPress={() => readPlan(plan.id)} />
     </PressableScale>
   )
 }

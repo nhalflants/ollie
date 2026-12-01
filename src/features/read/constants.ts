@@ -19,8 +19,5 @@ export const TAB_BAR_CLEARANCE = 92;
 /** Gap between the top safe area and the top bar pills (§5.2: y = safe + 8). */
 export const TOP_BAR_OFFSET = 8;
 
-/** Oliva's celebration plays at 120 pt inside the chapter-end ring (§7.8). */
-export const OLIVA_SIZE = 120;
-
 /** Display titles follow Dynamic Type up to this factor, so "Genèse 50" never breaks mid-word. */
 export const TITLE_MAX_SCALE = 1.6;

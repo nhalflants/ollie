@@ -122,8 +122,17 @@ export function PlanView({ id }: { id: string }) {
         ) : null}
 
         <View style={styles.actions}>
-          {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
-          {status === "active" ? <Button title="Continuer la lecture" /> : null}
+          {status === "active" ? (
+            <Button
+              title="Continuer la lecture"
+              onPress={() =>
+                router.push({
+                  pathname: "/plan/[id]/read",
+                  params: { id: plan.id },
+                })
+              }
+            />
+          ) : null}
           {status === "active" ? (
             <Button
               title="Quitter ce plan"

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import Animated, {
   cancelAnimation,
   ReduceMotion,
@@ -17,11 +17,13 @@ import type { ImageRef } from "expo-image";
 
 import { Button } from "@/components/button";
 import { GlassSurface } from "@/components/glass-surface";
+import { PlanTree } from "@/components/plan-tree";
 import { ThemedText } from "@/components/themed-text";
 import { CELEBRATION_ATLAS, CELEBRATION_IMAGE, CELEBRATION_MS } from "@/components/oliva/celebration";
 import { SpriteSheet } from "@/components/sprite-sheet";
+import type { EndSlideProps } from "@/features/read/components/verse-feed";
 import { chapterMotion, duration, easing, layout, radius, spacing, useColors } from "@/theme";
-import { OLIVA_SIZE, TITLE_MAX_SCALE } from "../constants";
+import { FINISHED_TREE_SIZE, OLIVA_SIZE, TITLE_MAX_SCALE } from "../constants";
 
 // §7.8: a 136 pt ring with a 3 pt stroke; Oliva's celebration plays inside it at 120 pt.
 const ENDING_RING_SIZE = 136;
@@ -37,32 +39,31 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 // must still run: Reanimated would otherwise skip them and pop everything in at once.
 const KEEP = ReduceMotion.Never;
 
-export type ChapterEndSlideProps = {
-  bookName: string;
-  chapter: number;
-  height: number;
-  /** Space taken by the top chrome and the tab bar. */
-  readingTop: number;
-  readingBottom: number;
-  /** The pager has come to rest on this slide. */
-  active: boolean;
+export type DayCompleteSlideProps = EndSlideProps & {
+  planTitle: string;
+  day: number;
+  /** The plan's last day is done: « Plan terminé », the grown tree, no read-ahead. */
+  finished: boolean;
+  /** « Jour 2 : Jean 2 », the day after this one; null on the last day. */
+  next: string | null;
+  /** Every arrival on the page (completes the day: idempotent). */
+  onArrive: () => void;
+  onDone: () => void;
+  onReadAhead: () => void;
   /** Already played once this session: show the final state, no animation, no haptic. */
   played: boolean;
   onPlayed: () => void;
-  /** The next chapter; null on the book's last chapter (no teaser, no button). */
-  next: { label: string; teaser: string } | null;
-  onContinue: () => void;
   /** Oliva's sheet, decoded ahead by useCelebrationSheet (null until ready: the bundled asset is used). */
   sheet: ImageRef | null;
 };
 
 /**
- * Chapter end (features F6, design-system §7.8). The page arrives nearly empty: the ring draws,
- * Oliva celebrates once while the title appears, then the prompt, the teaser and the one way
- * forward follow. Moving on is a choice: the Continue button or a firm pull (verse-feed).
+ * Day complete (features F6, design-system §7.8): the last slide of a plan day's reading. The page arrives nearly
+ * empty: the ring draws, Oliva celebrates once while the title appears, then the prompt, the teaser and the way out
+ * follow. « Terminé » is the one primary action; reading ahead is a quiet link.
  */
-export function ChapterEndSlide(props: ChapterEndSlideProps) {
-  const { bookName, chapter, height, active, next } = props;
+export function DayCompleteSlide(props: DayCompleteSlideProps) {
+  const { planTitle, day, finished, height, active, next } = props;
   const colors = useColors();
   const reduceMotion = useReducedMotion();
 
@@ -86,10 +87,14 @@ export function ChapterEndSlide(props: ChapterEndSlideProps) {
   playedRef.current = props.played;
   const onPlayedRef = useRef(props.onPlayed);
   onPlayedRef.current = props.onPlayed;
+  const onArriveRef = useRef(props.onArrive);
+  onArriveRef.current = props.onArrive;
 
   useEffect(() => {
     const values = [ring, oliva, title, card, teaser, button];
     if (!active) return;
+    // Arriving completes the day, every time (completeDay is idempotent), before the played check.
+    onArriveRef.current();
     if (playedRef.current) {
       values.forEach((v) => v.set(1));
       setCardGlass(true);
@@ -227,11 +232,17 @@ export function ChapterEndSlide(props: ChapterEndSlideProps) {
 
           <Animated.View style={[{ alignItems: "center", gap: spacing.xs }, titleStyle]}>
             <ThemedText variant="labelEyebrow" color={colors.accent.primary} maxFontSizeMultiplier={EYEBROW_MAX_SCALE}>
-              Chapitre terminé
+              {finished ? "Plan terminé" : `Jour ${day} terminé`}
             </ThemedText>
-            <ThemedText variant="displayL" accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX_SCALE}>
-              {`${bookName} ${chapter}`}
+            <ThemedText
+              variant="displayL"
+              accessibilityRole="header"
+              maxFontSizeMultiplier={TITLE_MAX_SCALE}
+              style={{ textAlign: "center" }}
+            >
+              {planTitle}
             </ThemedText>
+            {finished ? <PlanTree stage={5} size={FINISHED_TREE_SIZE} /> : null}
           </Animated.View>
         </View>
 
@@ -247,8 +258,8 @@ export function ChapterEndSlide(props: ChapterEndSlideProps) {
           </GlassSurface>
         </Animated.View>
 
-        {next ? (
-          <View style={{ alignSelf: "stretch", gap: spacing.md }}>
+        <View style={{ alignSelf: "stretch", gap: spacing.md }}>
+          {next ? (
             <Animated.View style={teaserStyle}>
               <ThemedText
                 variant="uiCallout"
@@ -256,14 +267,21 @@ export function ChapterEndSlide(props: ChapterEndSlideProps) {
                 numberOfLines={1}
                 style={{ textAlign: "center" }}
               >
-                {`À suivre · ${next.teaser}`}
+                {`À suivre · ${next}`}
               </ThemedText>
             </Animated.View>
-            <Animated.View style={buttonStyle} pointerEvents={buttonLive ? "auto" : "none"}>
-              <Button title={`Continuer vers ${next.label}`} onPress={props.onContinue} />
-            </Animated.View>
-          </View>
-        ) : null}
+          ) : null}
+          <Animated.View style={[{ gap: spacing.md, alignItems: "center" }, buttonStyle]} pointerEvents={buttonLive ? "auto" : "none"}>
+            <Button title="Terminé" onPress={props.onDone} style={{ alignSelf: "stretch" }} />
+            {!finished ? (
+              <Pressable accessibilityRole="link" onPress={props.onReadAhead} hitSlop={spacing.md}>
+                <ThemedText variant="uiCallout" color={colors.text.secondary}>
+                  Lire le jour suivant
+                </ThemedText>
+              </Pressable>
+            ) : null}
+          </Animated.View>
+        </View>
       </ScrollView>
     </View>
   );

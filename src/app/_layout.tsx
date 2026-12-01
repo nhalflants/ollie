@@ -59,7 +59,7 @@ export default function RootLayout() {
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen
-            name="plan/[id]"
+            name="plan/[id]/index"
             options={{
               presentation: "formSheet",
               // Transparent header: it only carries the close button (PlanView's Stack.Toolbar).
@@ -71,6 +71,16 @@ export default function RootLayout() {
               sheetAllowedDetents: [1],
               contentStyle: {
                 backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
+              },
+            }}
+          />
+          {/* Plan reading (F16): full screen, no tab bar; « Terminé » goes back to the sheet or the tab it came from. */}
+          <Stack.Screen
+            name="plan/[id]/read"
+            options={{
+              presentation: "fullScreenModal",
+              contentStyle: {
+                backgroundColor: (scheme === "dark" ? dark : light).bg.app,
               },
             }}
           />

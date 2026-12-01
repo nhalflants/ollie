@@ -1,0 +1,61 @@
+import { router } from "expo-router";
+import { useEffect, useState } from "react";
+import { View } from "react-native";
+
+import { useCelebrationSheet } from "@/components/oliva/celebration";
+import { getBook, type BookCode } from "@/domains/books";
+import { currentDay, dayChapters, planStatus, usePlanStore } from "@/domains/plans";
+import { VerseFeed, type EndSlideProps } from "@/features/read/components/verse-feed";
+import { chromeStore } from "@/features/read/stores/chrome-store";
+import { spacing, useColors } from "@/theme";
+import { OLIVA_SIZE } from "../constants";
+import { usePlanDaySession } from "../hooks/use-plan-day-session";
+import { DayCompleteSlide } from "./day-complete-slide";
+
+const bookName = (code: string) => getBook(code as BookCode).name;
+const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
+
+/** Plan reading, /plan/[id]/read (F16, spec 2026-12-01-plan-reading): the verse feed over day d's chapters. */
+export function PlanReadingView({ id }: { id: string }) {
+  const colors = useColors();
+  const reading = usePlanDaySession(id);
+  const progress = usePlanStore((s) => s.progress[id]);
+  const sheet = useCelebrationSheet(OLIVA_SIZE);
+  // Days whose page has played this session: a second arrival shows its final state.
+  const [played] = useState(() => new Set<number>());
+
+  // The chrome store is shared with Lire's tab bar: never leave it hidden behind the modal.
+  useEffect(() => () => chromeStore.show(), []);
+  useEffect(() => {
+    if (!reading) close();
+  }, [reading]);
+
+  if (!reading) return <View style={{ flex: 1, backgroundColor: colors.bg.app }} />;
+  const { plan, day, session, arrive, readAhead } = reading;
+
+  const finished = progress !== undefined && planStatus(plan, progress) === "finished";
+  const upcoming = progress ? currentDay(plan, progress) : null;
+  const next =
+    !finished && upcoming !== null && upcoming !== day
+      ? `Jour ${upcoming} : ${dayChapters(plan.days[upcoming - 1], bookName)}`
+      : null;
+
+  const end = (p: EndSlideProps) => (
+    <DayCompleteSlide
+      {...p}
+      planTitle={plan.title}
+      day={day}
+      finished={finished}
+      next={next}
+      onArrive={arrive}
+      onDone={close}
+      onReadAhead={readAhead}
+      played={played.has(day)}
+      onPlayed={() => played.add(day)}
+      sheet={sheet}
+    />
+  );
+
+  // A new day is a new feed: remount it rather than swap its chapters in place.
+  return <VerseFeed key={day} session={{ ...session, end }} bottomClearance={spacing.lg} onClose={close} />;
+}
