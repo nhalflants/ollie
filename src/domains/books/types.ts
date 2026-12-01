@@ -5,6 +5,9 @@ export const BOOK_CODES = ["GEN", "JHN"] as const;
 
 export type BookCode = (typeof BOOK_CODES)[number];
 
+/** A chapter address, written "JHN.1" (AGENTS.md convention, same as chapterKey()). */
+export type ChapterRef = `${BookCode}.${number}`;
+
 export type Book = {
   code: BookCode;
   /** Localised book name from the translation, e.g. "Genèse". */

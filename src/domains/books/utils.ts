@@ -1,11 +1,22 @@
 // Books domain: pure helpers for verse addresses and reading progress. No React, no storage.
 
-import { BOOK_CODES, type BookCode, type VerseRef } from "./types";
+import { BOOK_CODES, type BookCode, type ChapterRef, type VerseRef } from "./types.ts";
 
 export const refKey = ({ book, chapter, verse }: VerseRef) => `${book}.${chapter}.${verse}`;
 export const chapterKey = (book: BookCode, chapter: number) => `${book}.${chapter}`;
 
 const isBookCode = (code: string): code is BookCode => (BOOK_CODES as readonly string[]).includes(code);
+
+/** "JHN.3" → { book: "JHN", chapter: 3 }, or null for an unknown book or a malformed ref. */
+export function parseChapterRef(ref: string): { book: BookCode; chapter: number } | null {
+  const [book, chapter, ...rest] = ref.split(".");
+  const n = Number(chapter);
+  if (rest.length > 0 || !isBookCode(book) || !Number.isInteger(n) || n < 1) return null;
+  return { book, chapter: n };
+}
+
+/** The chapter's ref, typed. */
+export const chapterRef = (book: BookCode, chapter: number) => `${book}.${chapter}` as ChapterRef;
 
 export function parseRefKey(key: string): VerseRef | null {
   const [book, chapter, verse] = key.split(".");
@@ -31,4 +42,9 @@ export function countRead(mask: string | undefined): number {
  */
 export function isChapterFinished(mask: string | undefined, verses: string[]): boolean {
   return verses.every((text, i) => text === "" || mask?.[i] === "1");
+}
+
+/** A read mask with every verse that has text marked read: "1" per verse with text, "0" for an empty verse. */
+export function fullMask(verses: string[]): string {
+  return verses.map((text) => (text === "" ? "0" : "1")).join("");
 }

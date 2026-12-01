@@ -1,10 +1,10 @@
 // Reading plans (features F16): the catalogue schema. Plans live in groups of similar plans
 // ("shelves"), bundled in src/data/plans/plan-groups.json and checked by scripts/validate-plans.mjs.
 
-import type { BookCode } from "@/domains/books";
+import type { ChapterRef } from "@/domains/books";
 
-/** A chapter address, written "JHN.1" (AGENTS.md convention, same as chapterKey()). */
-export type ChapterRef = `${BookCode}.${number}`;
+/** Re-exported for plan code: the chapter address type lives in the books domain. */
+export type { ChapterRef };
 
 export type ReadingPlan = {
   /** Stable slug, e.g. "start-with-john". Used in storage and analytics: never rename it. */

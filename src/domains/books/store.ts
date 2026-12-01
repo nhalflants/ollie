@@ -6,6 +6,8 @@
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
+import { fullMask, isChapterFinished } from "./utils";
+
 const STORAGE_KEY = "oliva.books.v1";
 
 export type BookState = {
@@ -65,6 +67,12 @@ export const bookStore = {
     const chars = mask.padEnd(verse, "0").split("");
     chars[verse - 1] = "1";
     update({ ...state, read: { ...state.read, [chapterKey]: chars.join("") } });
+  },
+
+  /** Marks every verse with text read (a plan day completed on arrival, F16). */
+  markChapterRead(chapterKey: string, verses: string[]) {
+    if (isChapterFinished(state.read[chapterKey], verses)) return;
+    update({ ...state, read: { ...state.read, [chapterKey]: fullMask(verses) } });
   },
 
   /** Returns the new like state. */
