@@ -1,7 +1,7 @@
 // Reading plans (features F16): the catalogue schema. Plans live in groups of similar plans
 // ("shelves"), bundled in src/data/plans/plan-groups.json and checked by scripts/validate-plans.mjs.
 
-import type { BookCode } from "@/features/bible/book";
+import type { BookCode } from "@/domains/books";
 
 /** A chapter address, written "JHN.1" (AGENTS.md convention, same as chapterKey()). */
 export type ChapterRef = `${BookCode}.${number}`;

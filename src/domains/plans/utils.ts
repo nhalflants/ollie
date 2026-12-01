@@ -2,7 +2,12 @@
 // day with an unfinished chapter, never a calendar day, so nothing falls behind.
 // Pure functions with type-only imports, so they also run in plain Node.
 
-import type { ChapterRef, ReadingPlan } from "@/features/plans/types";
+import type { ChapterRef, ReadingPlan } from "./types";
+
+/** Every chapter in the plan, in reading order, each listed once. */
+export function planChapters(plan: ReadingPlan): ChapterRef[] {
+  return [...new Set(plan.days.flat())];
+}
 
 /** The part of a plan's stored progress these functions need: chapters done since the start. */
 type Done = { done: Record<string, string> };

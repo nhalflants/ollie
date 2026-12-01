@@ -1,13 +1,14 @@
-// On-device reading state (features F3 "Reading progress rules", F15 offline-first):
+// Books domain store: on-device reading state (features F3 "Reading progress rules", F15 offline-first):
 // which verses are read, private Amens, the resume point and reader settings.
-// Persisted with the expo-sqlite localStorage polyfill; components subscribe with `useReading`.
+// Persisted with the expo-sqlite localStorage polyfill; components subscribe with `useBookStore`.
+// Pure helpers on this state (countRead, isChapterFinished) live in utils.ts.
 
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
-const STORAGE_KEY = "lamp.reading.v1";
+const STORAGE_KEY = "oliva.books.v1";
 
-type ReadingState = {
+export type BookState = {
   /**
    * Per-chapter read bitset, keyed "GEN.1". Character i is "1" when verse i + 1 has been read.
    * Stored as a string so it stays readable while debugging; swap for a packed bitset if size matters.
@@ -23,18 +24,18 @@ type ReadingState = {
   };
 };
 
-const DEFAULT_STATE: ReadingState = {
+const DEFAULT_STATE: BookState = {
   read: {},
   amens: {},
   resume: null,
   settings: { verseHaptics: true },
 };
 
-function load(): ReadingState {
+function load(): BookState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
-    const saved = JSON.parse(raw) as Partial<ReadingState>;
+    const saved = JSON.parse(raw) as Partial<BookState>;
     return { ...DEFAULT_STATE, ...saved, settings: { ...DEFAULT_STATE.settings, ...saved.settings } };
   } catch {
     return DEFAULT_STATE;
@@ -44,7 +45,7 @@ function load(): ReadingState {
 let state = load();
 const listeners = new Set<() => void>();
 
-function update(next: ReadingState) {
+function update(next: BookState) {
   state = next;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   listeners.forEach((listener) => listener());
@@ -55,12 +56,12 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** Subscribe to a slice of the reading state. The selector must return a primitive or a stable reference. */
-export function useReading<T>(selector: (s: ReadingState) => T): T {
+/** Subscribe to a slice of the books state. The selector must return a primitive or a stable reference. */
+export function useBookStore<T>(selector: (s: BookState) => T): T {
   return useSyncExternalStore(subscribe, () => selector(state));
 }
 
-export const readingStore = {
+export const bookStore = {
   get: () => state,
 
   markVerseRead(chapterKey: string, verse: number) {
@@ -85,18 +86,3 @@ export const readingStore = {
     if (state.resume !== refKey) update({ ...state, resume: refKey });
   },
 };
-
-/** Number of verses read in a chapter. */
-export function countRead(mask: string | undefined): number {
-  let n = 0;
-  for (const c of mask ?? "") if (c === "1") n++;
-  return n;
-}
-
-/**
- * A chapter is finished when every verse with text has been read
- * (product decision 2026-11-30; replaces the earlier "80% read + chapter end reached" rule).
- */
-export function isChapterFinished(mask: string | undefined, verses: string[]): boolean {
-  return verses.every((text, i) => text === "" || mask?.[i] === "1");
-}

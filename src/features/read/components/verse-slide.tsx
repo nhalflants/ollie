@@ -11,10 +11,10 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { ThemedText } from "@/components/themed-text";
-import { formatReference } from "@/features/bible/book";
+import { formatReference } from "@/domains/books";
 import { duration, easing, spacing, useColors } from "@/theme";
-import type { VerseItem } from "./chapter-feed";
-import { FEED_MARGIN_LEFT, FEED_MARGIN_RIGHT, FEED_MARGIN_RIGHT_BESIDE_RAIL, VERSE_ANCHOR } from "./feed-layout";
+import { FEED_MARGIN_LEFT, FEED_MARGIN_RIGHT, FEED_MARGIN_RIGHT_BESIDE_RAIL, VERSE_ANCHOR } from "../constants";
+import type { VerseItem } from "../utils/chapter-feed";
 
 const FADE_HEIGHT = 32;
 

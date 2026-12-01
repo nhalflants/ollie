@@ -1,5 +1,5 @@
-// On-device reading-plan progress (features F16, F15 offline-first). Same pattern as
-// reading-store.ts: persisted with the expo-sqlite localStorage polyfill, read with `usePlans`.
+// Plans domain store: on-device reading-plan progress (features F16, F15 offline-first). Same pattern as
+// domains/books/store.ts: persisted with the expo-sqlite localStorage polyfill, read with `usePlanStore`.
 //
 // Progress is its own record rather than a view of the read masks: masks have no dates and
 // include reading done before the plan started. Keyed by chapter, so progress stays valid
@@ -8,8 +8,8 @@
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
-import { getPlan, planChapters } from "@/features/plans/catalog";
-import { isPlanComplete } from "@/features/plans/plan-progress";
+import { getPlan } from "./repository";
+import { isPlanComplete, planChapters } from "./utils";
 
 const STORAGE_KEY = "oliva.plans.v1";
 
@@ -24,18 +24,18 @@ export type PlanProgress = {
   touchedAt: string;
 };
 
-export type PlansState = {
+export type PlanState = {
   /** Plans the reader has started, by plan id. Several can run at once. */
   progress: Record<string, PlanProgress>;
 };
 
-const DEFAULT_STATE: PlansState = { progress: {} };
+const DEFAULT_STATE: PlanState = { progress: {} };
 
-function load(): PlansState {
+function load(): PlanState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
-    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PlansState>) };
+    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PlanState>) };
   } catch {
     return DEFAULT_STATE;
   }
@@ -44,7 +44,7 @@ function load(): PlansState {
 let state = load();
 const listeners = new Set<() => void>();
 
-function update(next: PlansState) {
+function update(next: PlanState) {
   state = next;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   listeners.forEach((listener) => listener());
@@ -56,7 +56,7 @@ function subscribe(listener: () => void) {
 }
 
 /** Subscribe to a slice of the plans state. The selector must return a primitive or a stable reference. */
-export function usePlans<T>(selector: (s: PlansState) => T): T {
+export function usePlanStore<T>(selector: (s: PlanState) => T): T {
   return useSyncExternalStore(subscribe, () => selector(state));
 }
 

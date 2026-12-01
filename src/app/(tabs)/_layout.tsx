@@ -1,6 +1,6 @@
 import { NativeTabs } from "expo-router/native-tabs";
 
-import { useChromeVisible } from "@/features/read/chrome-store";
+import { useChromeVisible } from "@/features/read/stores/chrome-store";
 import { useColors } from "@/theme";
 
 /**

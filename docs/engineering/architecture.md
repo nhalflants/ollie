@@ -1,0 +1,60 @@
+---
+title: Code architecture
+status: active
+updated: 2026-12-01
+read-when: Before adding a file under src/, or moving one.
+related: [../README.md, ../../AGENTS.md]
+---
+
+# Code architecture
+
+Where code lives under `src/`, and the rules that keep it there.
+
+## Layout
+
+```
+src/
+├── app/                     routes only (Expo Router): thin files that render a feature's view
+├── features/                areas of the app: a tab or a flow
+│   └── read/
+│       ├── components/      UI; the feature's top-level view is <name>-view.tsx
+│       │   └── verse-feed-view.tsx
+│       ├── hooks/           use-*.ts
+│       ├── stores/          state shared inside the feature (*-store.ts)
+│       ├── utils/           pure functions, no React
+│       └── constants.ts
+├── domains/                 shared models, data access and state; no UI
+│   ├── books/               Bible text, verse addresses, reading progress, Amens
+│   │   ├── index.ts         public API
+│   │   ├── types.ts
+│   │   ├── repository.ts    the only file that knows where the text comes from
+│   │   ├── store.ts         persisted on device, key oliva.books.v1
+│   │   └── utils.ts
+│   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
+├── components/              shared UI with no product logic (Button, Pill, SpriteSheet…)
+│   └── oliva/               the Oliva character: assets and hooks built on shared components
+├── theme/                   design tokens (docs/brand/design-system.md)
+└── data/                    bundled JSON (bible/, plans/)
+```
+
+## Rules
+
+1. **Imports flow one way:** `app → features → domains / components → theme`. Domains never import from features or components; components never import from features.
+2. **A feature is an area of the app,** such as a tab (Read, Today, Discover) or a flow (Onboarding). It usually matches a spec item (F1–F16) but isn't tied to one. Give Today or Discover a folder when they outgrow their route file.
+3. **A domain is a concept several features share** (books, plans). A domain has the same files every time: `types.ts`, `repository.ts`, `store.ts`, `utils.ts`, and only the ones it needs.
+4. **Start local, promote when shared.** New code goes in the feature that uses it. When a second feature needs it, move it to `domains/` (model, data or state) or `components/` (UI).
+5. **`index.ts` only for domains.** Outside a domain, import `@/domains/books`, never `@/domains/books/store`. Inside, files import each other with relative paths so the index never creates a cycle. Features have no `index.ts`: routes import the exact file. Indexes list named exports, never `export *`.
+6. **Inside a feature, import with relative paths** (`../utils/chapter-feed`). Use `@/` for anything outside it.
+7. **`-view` suffix only for a feature's top-level view** (`verse-feed-view.tsx`, `VerseFeedView`). Other components have plain names.
+8. **A component that grows private parts becomes a folder:** `components/chapter-end-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
+9. **`utils/` for our own pure helpers; `lib/` (when needed) for setup and wrappers around third-party SDKs** such as analytics or notifications.
+10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`chapter-feed.test.ts`).
+
+## Storage keys
+
+On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`). Loading merges saved data with defaults, so adding a field needs no new version. Bump the version only when the shape of saved data changes after launch, and migrate the old key when you do.
+
+## Words
+
+- **books** is the domain (Bible text and the reader's progress through it). `src/data/bible/` keeps its name: it is the data set.
+- **reading** stays a product word (reading plan, reading day) and a layout word (`readingTop`, `readingBottom`: the area between the bars). It is not a domain.

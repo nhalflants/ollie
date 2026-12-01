@@ -27,14 +27,18 @@ npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.js
 │   │   ├── _layout.tsx       ← root stack: fonts, theme, gestures
 │   │   └── (tabs)/           ← native tabs: today/ · index (Read) · discover/
 │   ├── theme/                ← design tokens: colors (light + dark), typography, spacing, motion
-│   ├── components/           ← shared primitives: ThemedText, GlassSurface, Pill, Button, Card
+│   ├── components/           ← shared UI: ThemedText, GlassSurface, Pill, Button, Card, SpriteSheet
+│   │   └── oliva/            ← the Oliva character: celebration sprite
+│   ├── domains/              ← shared models, data access and state (no UI)
+│   │   ├── books/            ← Bible text, verse addresses, reading progress, Amens
+│   │   └── plans/            ← reading plans: catalogue and progress
 │   ├── features/
-│   │   ├── bible/            ← book loading, on-device reading state
-│   │   ├── oliva/            ← Oliva sprite player
-│   │   └── read/             ← the verse feed: slides, chapter end, title cards, top bar, rail, progress thread
-│   └── data/                 ← bundled data: bible/GEN.json
+│   │   └── read/             ← the verse feed: components/ hooks/ stores/ utils/ constants.ts
+│   └── data/                 ← bundled data: bible/<CODE>.json, plans/plan-groups.json
 └── docs/
     ├── README.md             ← documentation index: every file, what it does, when to read it
+    ├── engineering/
+    │   └── architecture.md   ← where code lives under src/ and the rules that keep it there
     ├── brand/
     │   ├── foundations.md    ← why, motivation, how we treat people, voice
     │   └── design-system.md  ← look, motion, sound, components (§13.1: where each lives in code)

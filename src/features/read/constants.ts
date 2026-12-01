@@ -1,4 +1,4 @@
-// Layout of the verse feed (design-system §5.1–5.2). Shared by the feed's slides and chrome only;
+// Constants of the Read feature: layout of the verse feed (design-system §5.1–5.2), shared by its slides and chrome;
 // app-wide values (screen margin, hit target) live in src/theme/spacing.ts.
 
 /** Verse text side margins: the right side clears the action rail (§5.1). */
@@ -18,3 +18,9 @@ export const TAB_BAR_CLEARANCE = 92;
 
 /** Gap between the top safe area and the top bar pills (§5.2: y = safe + 8). */
 export const TOP_BAR_OFFSET = 8;
+
+/** Oliva's celebration plays at 120 pt inside the chapter-end ring (§7.8). */
+export const OLIVA_SIZE = 120;
+
+/** Display titles follow Dynamic Type up to this factor, so "Genèse 50" never breaks mid-word. */
+export const TITLE_MAX_SCALE = 1.6;

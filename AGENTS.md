@@ -25,7 +25,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`, organised as described in `docs/engineering/architecture.md`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
@@ -47,6 +47,7 @@ Docs: https://docs.expo.dev/eas/index.md
    - Copy, product decisions, anything user-facing → `docs/brand/foundations.md`
    - UI, components, colors, type, motion, haptics, sound → `docs/brand/design-system.md`
    - Behaviour, scope, acceptance criteria → `docs/product/features.md` (feature IDs F1–F15)
+   - Adding or moving code under `src/` → `docs/engineering/architecture.md`
    - Background and rationale → `docs/research/`
 
 ## Rules that override convenience

@@ -1,6 +1,6 @@
-import { VerseFeed } from "@/features/read/verse-feed";
+import { VerseFeedView } from "@/features/read/components/verse-feed-view";
 
 /** Read (F3) — the default tab. Only Genesis is bundled for now. */
 export default function ReadScreen() {
-  return <VerseFeed bookCode="GEN" />;
+  return <VerseFeedView bookCode="GEN" />;
 }

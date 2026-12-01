@@ -1,7 +1,7 @@
 ---
 title: Oliva — Celebration sprite assets
 status: asset ready; played on the chapter-end page (F6)
-updated: 2026-11-30
+updated: 2026-12-01
 read-when: Exporting or playing the Oliva reading-completion celebration.
 related:
   - docs/brand/design-system.md
@@ -44,7 +44,7 @@ The painted hop is about 7.8 pt when the frame canvas is 170 pt. A larger displa
 - Reduce Motion: use a still frame (initial or final), without playing the hop. The asset is silent and includes no haptics.
 - No floating leaves, stars, sparkles, hearts, text, frame numbers or background scenery are included.
 
-**In the app:** the chapter-end page (features F6, design-system §7.8) plays the 512 px atlas at 120 pt inside the ring, through `SpriteSheet` (`src/features/oliva/sprite-sheet.tsx`), which reads the atlas JSON for grid, frame count and duration and holds frame 23. The sheet is decoded ahead with expo-image `useImage` at the displayed size. Reduce Motion shows frame 23 without playing. The two-leaf crown follows the supplied celebration reference; older three-leaf art-direction cutouts remain separate assets.
+**In the app:** the chapter-end page (features F6, design-system §7.8) plays the 512 px atlas at 120 pt inside the ring, through `SpriteSheet` (`src/components/sprite-sheet.tsx`), which reads the atlas JSON for grid, frame count and duration and holds frame 23. The sheet is decoded ahead with expo-image `useImage` at the displayed size (`useCelebrationSheet` in `src/components/oliva/celebration.ts`). Reduce Motion shows frame 23 without playing. The two-leaf crown follows the supplied celebration reference; older three-leaf art-direction cutouts remain separate assets.
 
 ## Rebuild and verification
 

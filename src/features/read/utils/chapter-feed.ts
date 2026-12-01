@@ -2,7 +2,7 @@
 // Changing chapter swaps the whole feed behind a title card (design-system §8.2).
 // Not built yet: context cards (F4) and the book intro slide.
 
-import { chapterKey, parseRefKey, refKey, type Book } from "@/features/bible/book";
+import { chapterKey, parseRefKey, refKey, type Book } from "@/domains/books";
 
 export type VerseItem = {
   type: "verse";

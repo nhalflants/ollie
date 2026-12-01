@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PixelRatio, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import Animated, {
   cancelAnimation,
   ReduceMotion,
@@ -13,40 +13,24 @@ import Animated, {
 } from "react-native-reanimated";
 import Svg, { Circle } from "react-native-svg";
 import * as Haptics from "expo-haptics";
-import { useImage, type ImageRef } from "expo-image";
+import type { ImageRef } from "expo-image";
 
 import { Button } from "@/components/button";
 import { GlassSurface } from "@/components/glass-surface";
 import { ThemedText } from "@/components/themed-text";
-import { SpriteSheet, spriteDuration, type SpriteAtlas } from "@/features/oliva/sprite-sheet";
+import { CELEBRATION_ATLAS, CELEBRATION_IMAGE, CELEBRATION_MS } from "@/components/oliva/celebration";
+import { SpriteSheet } from "@/components/sprite-sheet";
 import { chapterMotion, duration, easing, layout, radius, spacing, useColors } from "@/theme";
+import { OLIVA_SIZE, TITLE_MAX_SCALE } from "../constants";
 
 // §7.8: a 136 pt ring with a 3 pt stroke; Oliva's celebration plays inside it at 120 pt.
 const ENDING_RING_SIZE = 136;
 const RING_STROKE = 3;
 const RING_RADIUS = (ENDING_RING_SIZE - RING_STROKE) / 2;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-const OLIVA_SIZE = 120;
 /** Content rises this far as it fades in (§8.2). */
 const RISE = 8;
-/** Display titles follow Dynamic Type up to this factor, so "Genèse 50" never breaks mid-word. */
-export const TITLE_MAX_SCALE = 1.6;
 const EYEBROW_MAX_SCALE = 1.4;
-
-// 512 px frames: enough for 120 pt at @3x, half the memory of the 768 sheet (docs/brand/oliva-celebration.md).
-const CELEBRATION_IMAGE = require("@/assets/images/oliva/celebration/oliva-celebration-512.png");
-const CELEBRATION_ATLAS = require("@/assets/images/oliva/celebration/oliva-celebration-512.json") as SpriteAtlas;
-const CELEBRATION_MS = spriteDuration(CELEBRATION_ATLAS);
-const CELEBRATION_COLUMNS = CELEBRATION_ATLAS.meta.size.w / Object.values(CELEBRATION_ATLAS.frames)[0].frame.w;
-
-/**
- * Decodes Oliva's celebration sheet ahead of time, at the size it is shown (2160 px wide at @3x,
- * about 12 MB). The feed calls it once: decoding the sheet when the end page first mounts would
- * freeze the swipe onto that page.
- */
-export function useCelebrationSheet(): ImageRef | null {
-  return useImage(CELEBRATION_IMAGE, { maxWidth: Math.ceil(OLIVA_SIZE * CELEBRATION_COLUMNS * PixelRatio.get()) });
-}
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 // Reduce Motion is handled here (opacity only, no drift, no sprite playback), so the fades

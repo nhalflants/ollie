@@ -528,14 +528,14 @@ Non-UI requirements that apply to all features.
 **Entry points (to design):** a plan shelf in Discover (F9), the plan card in Today (F2, item 5).
 
 **Content & data:**
-- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/features/plans/types.ts`, loaded by `src/features/plans/catalog.ts`. French only, using *tu*.
+- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
 - **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
 - **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, chapters missing from `data/jnd.json`, or books not bundled in `src/data/bible/`. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
-- **Progress:** `src/features/plans/plan-store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `touchedAt`. Several plans can run at once.
+- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `touchedAt`. Several plans can run at once.
 
 **Behaviour:**
-- **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `plan-progress.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
+- **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
 - **When a chapter counts:** only for plans started before it, when every verse with text has been read (the F3 rule) and either the reader arrives on its end page (F6) or reads its last unread verse. Re-reading a chapter finished before the plan started counts once the reader reaches its end page.
 - Progress is kept per chapter, not per day, so it stays valid if a content update rearranges a plan's days.
 - **Leaving** a plan drops its progress; there is no "abandoned" state. **Starting again** a finished or running plan restarts it from day 1.

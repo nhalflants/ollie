@@ -5,26 +5,26 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
-import { chapterKey, getBook, type Book, type BookCode } from "@/features/bible/book";
-import { isChapterFinished, readingStore, useReading } from "@/features/bible/reading-store";
-import { planStore } from "@/features/plans/plan-store";
+import { useCelebrationSheet } from "@/components/oliva/celebration";
+import { bookStore, chapterKey, getBook, isChapterFinished, useBookStore, type Book, type BookCode } from "@/domains/books";
+import { planStore } from "@/domains/plans";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
+import { OLIVA_SIZE, TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "../constants";
+import { useChapterTransition } from "../hooks/use-chapter-transition";
+import { chromeStore, useChromeVisible } from "../stores/chrome-store";
+import { buildChapterFeed, lastVerseIndex, neighborChapter, startPosition, type FeedItem } from "../utils/chapter-feed";
+import { releaseIntent, type Direction } from "../utils/chapter-transition";
 import { ActionRail } from "./action-rail";
-import { ChapterEndSlide, useCelebrationSheet } from "./chapter-end-slide";
-import { buildChapterFeed, lastVerseIndex, neighborChapter, startPosition, type FeedItem } from "./chapter-feed";
+import { ChapterEndSlide } from "./chapter-end-slide";
 import { ChapterTitleCard } from "./chapter-title-card";
-import { releaseIntent, type Direction } from "./chapter-transition";
 import { ChromeFade } from "./chrome-fade";
-import { chromeStore, useChromeVisible } from "./chrome-store";
-import { TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "./feed-layout";
 import { ProgressThread } from "./progress-thread";
 import { TopBar } from "./top-bar";
-import { useChapterTransition } from "./use-chapter-transition";
 import { VerseSlide } from "./verse-slide";
 
 /** Every verse with text in the chapter has been read: the chapter counts for plans (F16). */
 function chapterFinished(book: Book, chapter: number) {
-  return isChapterFinished(readingStore.get().read[chapterKey(book.code, chapter)], book.chapters[chapter - 1]);
+  return isChapterFinished(bookStore.get().read[chapterKey(book.code, chapter)], book.chapters[chapter - 1]);
 }
 
 /**
@@ -38,16 +38,16 @@ function chapterFinished(book: Book, chapter: number) {
  * Within a chapter, one position drives everything: `index`, the slide the pager came to rest on.
  * It sets the top bar, rail and reveal, and starts the haptic, resume point and read timer.
  */
-export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
+export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
   const book = getBook(bookCode);
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const listRef = useRef<FlatList<FeedItem>>(null);
   const transition = useChapterTransition();
-  const celebrationSheet = useCelebrationSheet();
+  const celebrationSheet = useCelebrationSheet(OLIVA_SIZE);
 
   // The chapter on screen and the slide its list opens on (changes only with a chapter swap).
-  const [position, setPosition] = useState(() => startPosition(book, readingStore.get().resume));
+  const [position, setPosition] = useState(() => startPosition(book, bookStore.get().resume));
   const feed = useMemo(() => buildChapterFeed(book, position.chapter), [book, position.chapter]);
   const chapter = position.chapter;
 
@@ -61,8 +61,8 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
   const [card, setCard] = useState({ eyebrow: "", title: "" });
 
   const chromeVisible = useChromeVisible();
-  const amens = useReading((s) => s.amens);
-  const verseHaptics = useReading((s) => s.settings.verseHaptics);
+  const amens = useBookStore((s) => s.amens);
+  const verseHaptics = useBookStore((s) => s.settings.verseHaptics);
 
   const current = feed.items[index] ?? feed.items[0];
   const chapterVerses = book.chapters[chapter - 1];
@@ -90,13 +90,13 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
     // No selection haptic on a chapter swap: it happens hidden behind the title card.
     const moved = previous !== null && previous !== index && !transition.busy;
     if (moved && verseHaptics) Haptics.selectionAsync();
-    readingStore.setResume(item.key);
+    bookStore.setResume(item.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
     const timer = setTimeout(() => {
       const key = chapterKey(bookCode, item.chapter);
       const wasFinished = chapterFinished(book, item.chapter);
-      readingStore.markVerseRead(key, item.verse);
+      bookStore.markVerseRead(key, item.verse);
       // The last unread verse finishes the chapter for plans, even if the end page is never reached.
       if (!wasFinished && chapterFinished(book, item.chapter)) planStore.recordChapterFinished(key);
     }, READ_DWELL_MS);
@@ -113,7 +113,7 @@ export function VerseFeed({ bookCode }: { bookCode: BookCode }) {
   };
 
   const toggleAmen = (key: string) => {
-    readingStore.toggleAmen(key);
+    bookStore.toggleAmen(key);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft);
   };
 

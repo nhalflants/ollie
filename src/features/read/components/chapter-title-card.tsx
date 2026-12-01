@@ -3,8 +3,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, type SharedValue } from "
 
 import { ThemedText } from "@/components/themed-text";
 import { chapterMotion, layout, spacing, useColors } from "@/theme";
-import { TITLE_MAX_SCALE } from "./chapter-end-slide";
-import { VERSE_ANCHOR } from "./feed-layout";
+import { TITLE_MAX_SCALE, VERSE_ANCHOR } from "../constants";
 
 type ChapterTitleCardProps = {
   eyebrow: string; // "On continue avec" / "Retour à"
