@@ -48,4 +48,6 @@ export type PlanProgress = {
   finishedAt: string | null;
   /** Last start or progress. Orders active plans and picks the plan shown in Today. */
   updatedAt: string;
+  /** The plan's own last settled verse, "JHN.3.5". Never Lire's resume point. */
+  resume: string | null;
 };

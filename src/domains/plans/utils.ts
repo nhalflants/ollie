@@ -32,6 +32,39 @@ export function nextChapter(plan: ReadingPlan, progress: Done): ChapterRef | nul
   return plan.days[day - 1].find((ref) => !(ref in progress.done)) ?? null;
 }
 
+/**
+ * Arriving on day `day`'s day-complete page (F6): every chapter of that day counts as done, read verse by verse or not.
+ * Returns the same object when nothing changes (day out of range, plan finished, day already done), so callers can skip the write.
+ */
+export function completeDay(plan: ReadingPlan, entry: PlanProgress, day: number, now: string): PlanProgress {
+  const refs = plan.days[day - 1];
+  if (!refs || entry.finishedAt) return entry;
+  const missing = refs.filter((ref) => !(ref in entry.done));
+  if (missing.length === 0) return entry;
+
+  const done = { ...entry.done };
+  for (const ref of missing) done[ref] = now;
+  const next: PlanProgress = { ...entry, done, updatedAt: now };
+  if (isPlanComplete(plan, next)) next.finishedAt = now;
+  return next;
+}
+
+/**
+ * Where a plan day's reading opens: `chapter` is an index into plan.days[day - 1]. The plan's own resume point when
+ * it is in that day, otherwise the day's first unfinished chapter, verse 1.
+ */
+export function planDayStart(plan: ReadingPlan, progress: PlanProgress, day: number): { chapter: number; verse: number } {
+  const refs = plan.days[day - 1] ?? [];
+  if (progress.resume) {
+    const [book, chapter, verse] = progress.resume.split(".");
+    const index = refs.findIndex((ref) => ref === `${book}.${chapter}`);
+    const v = Number(verse);
+    if (index !== -1 && Number.isInteger(v) && v >= 1) return { chapter: index, verse: v };
+  }
+  const unfinished = refs.findIndex((ref) => !(ref in progress.done));
+  return { chapter: Math.max(0, unfinished), verse: 1 };
+}
+
 /** True when every chapter of the plan is done. */
 export function isPlanComplete(plan: ReadingPlan, progress: Done): boolean {
   return currentDay(plan, progress) === null;

@@ -5,11 +5,13 @@ import { describe, test } from "node:test";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types.ts";
 import {
+  completeDay,
   dayChapters,
   formatPlanCommitment,
   formatPlanDuration,
   formatPlanLength,
   planAccessibilityLabel,
+  planDayStart,
   planStatus,
   activePlans,
   treeStage,
@@ -27,8 +29,11 @@ const plan = makePlan("p", 21);
 function doneThrough(n: number, extra: Partial<PlanProgress> = {}): PlanProgress {
   const done: Record<string, string> = {};
   for (let i = 1; i <= n; i++) done[`JHN.${i}`] = T0;
-  return { startedAt: T0, done, finishedAt: null, updatedAt: T0, ...extra };
+  return { startedAt: T0, done, finishedAt: null, updatedAt: T0, resume: null, ...extra };
 }
+
+/** Day 1 reads two chapters, day 2 one. */
+const twoDay: ReadingPlan = { ...makePlan("t", 2), days: [["JHN.1", "JHN.2"], ["JHN.3"]] };
 
 describe("planStatus", () => {
   test("no progress means not started", () => {
@@ -122,5 +127,47 @@ describe("dayChapters", () => {
 describe("planAccessibilityLabel", () => {
   test("spells out the length for VoiceOver", () => {
     assert.equal(planAccessibilityLabel(plan), "Commencer par Jean, 21 jours, 5 minutes par jour");
+  });
+});
+
+describe("completeDay", () => {
+  test("adds every chapter of the day, even if none was read verse by verse", () => {
+    const next = completeDay(twoDay, doneThrough(0), 1, "T1");
+    assert.deepEqual(next.done, { "JHN.1": "T1", "JHN.2": "T1" });
+    assert.equal(next.updatedAt, "T1");
+    assert.equal(next.finishedAt, null);
+  });
+  test("arriving again changes nothing (same object)", () => {
+    const once = completeDay(twoDay, doneThrough(0), 1, "T1");
+    assert.equal(completeDay(twoDay, once, 1, "T2"), once);
+  });
+  test("the last remaining day finishes the plan", () => {
+    const once = completeDay(twoDay, doneThrough(0), 1, "T1");
+    assert.equal(completeDay(twoDay, once, 2, "T2").finishedAt, "T2");
+  });
+  test("a finished plan or a day out of range is left as is", () => {
+    const finished = doneThrough(21, { finishedAt: T0 });
+    assert.equal(completeDay(plan, finished, 21, "T1"), finished);
+    const entry = doneThrough(0);
+    assert.equal(completeDay(plan, entry, 0, "T1"), entry);
+    assert.equal(completeDay(plan, entry, 22, "T1"), entry);
+  });
+});
+
+describe("planDayStart", () => {
+  test("resumes on the plan's own verse when it is in today's chapters", () => {
+    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.2.7" }), 1), { chapter: 1, verse: 7 });
+  });
+  test("ignores a resume point from another day", () => {
+    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.3.4" }), 1), { chapter: 0, verse: 1 });
+  });
+  test("opens on the day's first unfinished chapter", () => {
+    const entry = { ...doneThrough(0), done: { "JHN.1": T0 } };
+    assert.deepEqual(planDayStart(twoDay, entry, 1), { chapter: 1, verse: 1 });
+  });
+  test("missing resume opens on verse 1", () => {
+    const legacy: Partial<PlanProgress> = { ...doneThrough(0) };
+    delete legacy.resume;
+    assert.deepEqual(planDayStart(twoDay, legacy as PlanProgress, 2), { chapter: 0, verse: 1 });
   });
 });

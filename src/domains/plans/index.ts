@@ -5,6 +5,7 @@ export { getPlan, planGroups } from "./repository";
 export { planStore, usePlanStore, type PlanState } from "./store";
 export {
   activePlans,
+  completeDay,
   completedDays,
   currentDay,
   dayChapters,
@@ -15,6 +16,7 @@ export {
   nextChapter,
   planAccessibilityLabel,
   planChapters,
+  planDayStart,
   planStatus,
   treeStage,
   type PlanStatus,

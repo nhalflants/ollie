@@ -6,8 +6,7 @@ import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
 import { useCelebrationSheet } from "@/components/oliva/celebration";
-import { bookStore, chapterKey, getBook, isChapterFinished, useBookStore, type Book, type BookCode } from "@/domains/books";
-import { planStore } from "@/domains/plans";
+import { bookStore, chapterKey, getBook, useBookStore, type BookCode } from "@/domains/books";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { OLIVA_SIZE, TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
@@ -28,11 +27,6 @@ import { ChromeFade } from "./chrome-fade";
 import { ProgressThread } from "./progress-thread";
 import { TopBar } from "./top-bar";
 import { VerseSlide } from "./verse-slide";
-
-/** Every verse with text in the chapter has been read: the chapter counts for plans (F16). */
-function chapterFinished(book: Book, chapter: number) {
-  return isChapterFinished(bookStore.get().read[chapterKey(book.code, chapter)], book.chapters[chapter - 1]);
-}
 
 /**
  * Read — the verse feed (features F3). A full-screen vertical pager, one verse per screen,
@@ -84,24 +78,16 @@ export function VerseFeedView({ bookCode }: { bookCode: BookCode }) {
   useEffect(() => {
     const item = feed.items[index];
     if (!item) return;
-    // The end page owns its own arrival (ring, Oliva, success haptic). A finished chapter counts for plans (F16).
-    if (item.type === "chapterEnd") {
-      if (chapterFinished(book, item.chapter)) planStore.recordChapterFinished(chapterKey(bookCode, item.chapter));
-      return;
-    }
+    // The end page owns its own arrival (ring, Oliva, success haptic). Lire never counts toward plans.
+    if (item.type === "chapterEnd") return;
 
     bookStore.setResume(item.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
     const timer = setTimeout(() => {
-      const key = chapterKey(bookCode, item.chapter);
-      const wasFinished = chapterFinished(book, item.chapter);
-      bookStore.markVerseRead(key, item.verse);
-      // The last unread verse finishes the chapter for plans, even if the end page is never reached.
-      if (!wasFinished && chapterFinished(book, item.chapter)) planStore.recordChapterFinished(key);
+      bookStore.markVerseRead(chapterKey(bookCode, item.chapter), item.verse);
     }, READ_DWELL_MS);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, feed, bookCode]);
 
   // ── Actions ──────────────────────────────────────────────────────────────────────────

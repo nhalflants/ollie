@@ -1,16 +1,16 @@
 // Plans domain store: on-device reading-plan progress (features F16, F15 offline-first). Same pattern as
 // domains/books/store.ts: persisted with the expo-sqlite localStorage polyfill, read with `usePlanStore`.
 //
-// Progress is its own record rather than a view of the read masks: masks have no dates and
-// include reading done before the plan started. Keyed by chapter, so progress stays valid
-// if a content update rearranges a plan's days.
+// Progress is its own record, never a view of the Bible read masks: only this plan's reading moves it
+// (a day completes when its day-complete page is reached), and Lire never does. Keyed by chapter,
+// so progress stays valid if a content update rearranges a plan's days.
 
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
 import { getPlan } from "./repository";
 import type { PlanProgress } from "./types";
-import { isPlanComplete, planChapters } from "./utils";
+import { completeDay } from "./utils";
 
 const STORAGE_KEY = "oliva.plans.v1";
 
@@ -57,7 +57,7 @@ export const planStore = {
   start(planId: string) {
     if (!getPlan(planId)) return;
     const now = new Date().toISOString();
-    const fresh: PlanProgress = { startedAt: now, done: {}, finishedAt: null, updatedAt: now };
+    const fresh: PlanProgress = { startedAt: now, done: {}, finishedAt: null, updatedAt: now, resume: null };
     update({ ...state, progress: { ...state.progress, [planId]: fresh } });
   },
 
@@ -70,25 +70,21 @@ export const planStore = {
   },
 
   /**
-   * Counts a finished chapter ("JHN.1") for every started, unfinished plan that contains it.
-   * Called when the reader arrives on a finished chapter's end page, so re-reads count too.
+   * The reader arrived on day `day`'s day-complete page in this plan's reading: the day's chapters are done.
+   * Only this plan moves; reading in Lire never calls this (spec 2026-12-01-plan-reading).
    */
-  recordChapterFinished(chapterKey: string) {
-    const now = new Date().toISOString();
-    let changed = false;
-    const progress = { ...state.progress };
+  completeDay(planId: string, day: number) {
+    const plan = getPlan(planId);
+    const entry = state.progress[planId];
+    if (!plan || !entry) return;
+    const next = completeDay(plan, entry, day, new Date().toISOString());
+    if (next !== entry) update({ ...state, progress: { ...state.progress, [planId]: next } });
+  },
 
-    for (const [planId, entry] of Object.entries(progress)) {
-      const plan = getPlan(planId);
-      if (!plan || entry.finishedAt || chapterKey in entry.done) continue;
-      if (!planChapters(plan).some((ref) => ref === chapterKey)) continue;
-
-      const next: PlanProgress = { ...entry, done: { ...entry.done, [chapterKey]: now }, updatedAt: now };
-      if (isPlanComplete(plan, next)) next.finishedAt = now;
-      progress[planId] = next;
-      changed = true;
-    }
-
-    if (changed) update({ ...state, progress });
+  /** The plan's own resume point. Doesn't touch updatedAt: settling on a verse isn't progress. */
+  setResume(planId: string, verseKey: string) {
+    const entry = state.progress[planId];
+    if (!entry || entry.resume === verseKey) return;
+    update({ ...state, progress: { ...state.progress, [planId]: { ...entry, resume: verseKey } } });
   },
 };
