@@ -1,8 +1,8 @@
 ---
-title: Reading plans — Discover shelves, plan page, Today card (design)
+title: Reading plans — Discover shelves, plan sheet, Today card (design)
 status: built 2026-12-01
 updated: 2026-12-01
-read-when: Before building or changing the plan shelves in Discover, the plan page or the plan card in Today.
+read-when: Before building or changing the plan shelves in Discover, the plan sheet or the plan card in Today.
 related:
   - docs/product/features.md # F2 Today, F9 Discover, F16 Reading plans
   - docs/brand/foundations.md # grace not guilt, One Oliva, voice
@@ -22,7 +22,7 @@ The Bible feels too big to read like an ordinary book from start to finish. Read
 ## Goals
 
 - **Découvrir** shows the catalogue as shelves of plan cards, grouped as in `plan-groups.json`.
-- Each plan has its own **plan page**, where the reader starts, follows, restarts or leaves it.
+- Each plan has its own **plan sheet**, where the reader starts, follows, restarts or leaves it.
 - **Aujourd'hui** shows the plan the reader touched most recently: which day they're on, their progress and the plan's tree.
 - Each plan grows its own small tree, from seed to grown, as its days are done.
 
@@ -74,27 +74,25 @@ Large title « Découvrir » (existing stack). Top to bottom:
 - Image area: the plan's art, or the **fallback** when `image` is `""`: a `bg.inset` panel with the plan's tree at stage 5, centered.
 - Title (`title`), caption (`caption`, secondary text).
 - Two facts, never progress: « 21 jours » (calendar icon) and « 5 min par jour » (clock icon).
-- Tapping the card opens the plan page.
+- When the plan is active, a small check (`checkmark.circle.fill`, `state.success`, on a `bg.surface` disc) sits in the artwork's top-right corner, and VoiceOver adds « en cours ».
+- Tapping the card opens the plan sheet.
 
-### Plan page (`src/app/plan/[id].tsx`, new)
+### Plan sheet (`src/app/plan/[id].tsx`)
 
-A route in the **root stack**, so both tabs can open it (pushed over the tabs, with a native back button and a transparent header). An unknown id shows a plain « Ce plan n'existe plus. » with a back button.
+A route in the **root stack**, presented as a **form sheet** (`presentation: "formSheet"`, grabber, detents ¾ and full height, `bg.sheet`), so both tabs can open it over themselves. Swipe down to close. An unknown id shows a plain « Ce plan n'existe plus. » with a back button that closes the sheet.
 
 Top to bottom:
-1. Image area (art or fallback, full width).
+1. Image area (art or fallback, full width, 180 pt).
 2. Title, caption, then « 21 jours · 5 min par jour ».
-3. Not started: primary « Commencer », right under the heading so it is never a long scroll away (moved up during the build).
-4. **Progress block**, active and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
-5. Description.
-6. **Days list:** one row per day, « Jour 3 » and its chapters (« Jean 3 »; several chapters: « Jean 5, Jean 6 »; book names from `getBook(code).name`). The row state, shown with an icon only and never in red:
-   - done: a check in `state.success`
-   - the current day: an accent dot and medium weight
-   - later days: tertiary text, no lock
+3. Not started: primary « Commencer ».
+4. **Progress block**, active and finished only, kept compact: the plan's tree at its stage (48 pt; the growth paintings sit low in a square canvas, so a larger tree only adds blank space), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, `accent.primary` on `thread.track`).
+5. Active only: primary « Continuer la lecture ». It does nothing yet; it will open the plan's reading once that is built.
+6. Description.
 7. **Actions:**
-   - Active: plain text button « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
+   - Active: secondary « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
    - Finished: secondary « Recommencer », confirmed with « Recommencer depuis le jour 1 ? ».
 
-   After « Commencer » the page switches to its active state in place. There's no reading button yet (non-goal).
+   After « Commencer » the sheet switches to its active state in place. There is no list of days (removed 2026-12-01): the progress block and the active plan card carry where the reader is.
 
 ### Aujourd'hui (`src/app/(tabs)/today/index.tsx`)
 
@@ -113,7 +111,7 @@ The current placeholder stays, and the **plan card** is added above it when a pl
 
 - Eyebrow « JOUR n SUR d », the plan title, the next chapter (from `nextChapter()`) with « · c min » (`commitment`), the progress bar, and the tree at its stage (about 64 pt) on the right, or under the text at large Dynamic Type sizes.
 - « Reprendre la lecture » below is the secondary button while the card shows (one primary per screen).
-- « Continuer » (primary) and a tap on the card both open the plan page for now. Once the feed work lands, « Continuer » will open the reading.
+- « Continuer » (primary) and a tap on the card both open the plan sheet for now. Once the feed work lands, « Continuer » will open the reading.
 - « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is active. It switches to the Découvrir tab.
 - With no active plan, the card isn't shown. Today doesn't push the reader to start a plan.
 
@@ -135,7 +133,7 @@ The current placeholder stays, and the **plan card** is added above it when a pl
 
 ## Docs to update in the same change
 
-- **F16:** entry points built, `updatedAt`, tree stages, the plan page.
+- **F16:** entry points built, `updatedAt`, tree stages, the plan sheet.
 - **F9:** the plan shelves replace "Start here" as Découvrir's starting points; the « En cours » shelf.
 - **F2:** item 5, the plan card as specified here.
 - **architecture.md:** the new feature folders.

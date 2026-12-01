@@ -17,12 +17,12 @@ import {
   usePlanStore,
 } from "@/domains/plans";
 import { layout, radius, spacing, useColors } from "@/theme";
-import { DayList } from "./day-list";
 
-const ARTWORK_HEIGHT = 220;
-const TREE_SIZE = 96;
+const ARTWORK_HEIGHT = 180;
+// Small on purpose: the growth paintings sit low in a square canvas, so a big tree adds blank space.
+const TREE_SIZE = 48;
 
-/** The plan page (spec: docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md). */
+/** The plan sheet, /plan/[id] (spec: docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md). */
 export function PlanView({ id }: { id: string }) {
   const colors = useColors();
   const plan = getPlan(id);
@@ -31,7 +31,7 @@ export function PlanView({ id }: { id: string }) {
 
   if (!plan) {
     return (
-      <View style={[styles.missing, { backgroundColor: colors.bg.app }]}>
+      <View style={[styles.missing, { backgroundColor: colors.bg.sheet }]}>
         <ThemedText variant="displayM">Ce plan n’existe plus.</ThemedText>
         <Button title="Retour" variant="secondary" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
       </View>
@@ -39,9 +39,9 @@ export function PlanView({ id }: { id: string }) {
   }
 
   const status = planStatus(plan, progress);
-  const done = progress?.done ?? {};
   const daysDone = progress ? completedDays(plan, progress) : 0;
   const today = status === "active" && progress ? currentDay(plan, progress) : null;
+  const progressLabel = status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`;
 
   const confirmLeave = () =>
     Alert.alert("Quitter ce plan ?", "Ta progression repartira du jour 1 si tu le recommences.", [
@@ -58,7 +58,7 @@ export function PlanView({ id }: { id: string }) {
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
-      style={{ backgroundColor: colors.bg.app }}
+      style={{ backgroundColor: colors.bg.sheet }}
       contentContainerStyle={styles.content}
     >
       <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
@@ -77,20 +77,16 @@ export function PlanView({ id }: { id: string }) {
         <View style={[styles.progress, { backgroundColor: colors.bg.surface }]}>
           <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
           <View style={styles.progressText}>
-            <ThemedText variant="uiTitle">
-              {status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`}
-            </ThemedText>
-            <ProgressBar
-              value={daysDone / plan.duration}
-              accessibilityLabel={status === "finished" ? "Plan terminé" : `Jour ${today} sur ${plan.duration}`}
-            />
+            <ThemedText variant="uiTitle">{progressLabel}</ThemedText>
+            <ProgressBar value={daysDone / plan.duration} accessibilityLabel={progressLabel} />
           </View>
         </View>
       ) : null}
 
-      <ThemedText>{plan.description}</ThemedText>
+      {/* Plan reading isn't built yet: the button is shown but does nothing for now. */}
+      {status === "active" ? <Button title="Continuer la lecture" /> : null}
 
-      <DayList plan={plan} done={done} currentDay={today} />
+      <ThemedText>{plan.description}</ThemedText>
 
       <View style={styles.actions}>
         {status === "active" ? <Button title="Quitter ce plan" variant="secondary" onPress={confirmLeave} /> : null}
@@ -101,13 +97,15 @@ export function PlanView({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: layout.screenMargin, gap: spacing.xl, paddingBottom: spacing.xxxl },
+  // Top padding clears the sheet's grabber.
+  content: { padding: layout.screenMargin, paddingTop: spacing.xl, gap: spacing.xl, paddingBottom: spacing.xxxl },
   heading: { gap: spacing.xs },
   progress: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.lg,
-    padding: spacing.lg,
+    gap: spacing.md,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.md,
     borderCurve: "continuous",
   },

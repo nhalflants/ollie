@@ -10,12 +10,14 @@ import { layout, radius, spacing, useColors } from "@/theme";
 
 const SHELF_CARD_WIDTH = 260;
 const ARTWORK_HEIGHT = 150;
+const BADGE_SIZE = 28;
 
 /**
  * A plan on a catalogue shelf (Bloom pattern): artwork, title, caption, then how long it lasts and
  * how much reading a day. Only facts about the plan: progress lives on the active plan card.
+ * `active` adds a check on the artwork when the reader already follows this plan.
  */
-export function ShelfCard({ plan }: { plan: ReadingPlan }) {
+export function ShelfCard({ plan, active }: { plan: ReadingPlan; active: boolean }) {
   const colors = useColors();
   // Grow with Dynamic Type so long words never break mid-word, up to the screen's width.
   const { width: screenWidth, fontScale } = useWindowDimensions();
@@ -23,11 +25,18 @@ export function ShelfCard({ plan }: { plan: ReadingPlan }) {
   return (
     <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={planAccessibilityLabel(plan)}
+      accessibilityLabel={active ? `${planAccessibilityLabel(plan)}, en cours` : planAccessibilityLabel(plan)}
       onPress={() => router.push({ pathname: "/plan/[id]", params: { id: plan.id } })}
       style={[styles.card, { width, backgroundColor: colors.bg.surface }]}
     >
-      <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
+      <View>
+        <PlanArtwork image={plan.image} height={ARTWORK_HEIGHT} />
+        {active ? (
+          <View style={[styles.badge, { backgroundColor: colors.bg.surface }]}>
+            <SymbolView name="checkmark.circle.fill" size={BADGE_SIZE - 4} tintColor={colors.state.success} />
+          </View>
+        ) : null}
+      </View>
       <View style={styles.text}>
         <ThemedText variant="uiTitle">{plan.title}</ThemedText>
         <ThemedText color={colors.text.secondary} numberOfLines={2}>
@@ -61,6 +70,16 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     borderRadius: radius.lg,
     borderCurve: "continuous",
+  },
+  badge: {
+    position: "absolute",
+    top: spacing.sm,
+    right: spacing.sm,
+    width: BADGE_SIZE,
+    height: BADGE_SIZE,
+    borderRadius: radius.pill,
+    alignItems: "center",
+    justifyContent: "center",
   },
   text: { gap: spacing.xs, paddingHorizontal: spacing.xs, paddingBottom: spacing.xs },
   facts: { flexDirection: "row", flexWrap: "wrap", columnGap: spacing.md, rowGap: spacing.xs, marginTop: spacing.xs },

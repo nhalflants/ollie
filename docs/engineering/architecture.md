@@ -24,7 +24,7 @@ src/
 │       │   └── verse-feed-view.tsx
 │       ├── hooks/           use-*.ts
 │       ├── stores/          state shared inside the feature (*-store.ts)
-│       ├── utils/           pure functions, no React
+│       ├── utils.ts         pure functions, no React (one file per feature)
 │       └── constants.ts
 ├── domains/                 shared models, data access and state; no UI
 │   ├── books/               Bible text, verse addresses, reading progress, likes
@@ -47,11 +47,11 @@ src/
 3. **A domain is a concept several features share** (books, plans). A domain has the same files every time: `types.ts`, `repository.ts`, `store.ts`, `utils.ts`, and only the ones it needs.
 4. **Start local, promote when shared.** New code goes in the feature that uses it. When a second feature needs it, move it to `domains/` (model, data or state) or `components/` (UI).
 5. **`index.ts` only for domains.** Outside a domain, import `@/domains/books`, never `@/domains/books/store`. Inside, files import each other with relative paths so the index never creates a cycle. Features have no `index.ts`: routes import the exact file. Indexes list named exports, never `export *`.
-6. **Inside a feature, import with relative paths** (`../utils/chapter-feed`). Use `@/` for anything outside it.
+6. **Inside a feature, import with relative paths** (`../utils`). Use `@/` for anything outside it.
 7. **`-view` suffix only for a feature's top-level view** (`verse-feed-view.tsx`, `VerseFeedView`). Other components have plain names.
 8. **A component that grows private parts becomes a folder:** `components/chapter-end-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
-9. **`utils/` for our own pure helpers; `lib/` (when needed) for setup and wrappers around third-party SDKs** such as analytics or notifications.
-10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`chapter-feed.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`.
+9. **One `utils.ts` per feature** for our own pure helpers (formatting, copy, rules), tested in `utils.test.ts` beside it; no `utils/` folder. **`lib/`** (when needed) holds setup and wrappers around third-party SDKs such as analytics or notifications.
+10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`.
 
 ## Storage keys
 

@@ -55,7 +55,12 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen
             name="plan/[id]"
-            options={{ headerShown: true, headerTransparent: true, title: "", headerBackButtonDisplayMode: "minimal" }}
+            options={{
+              presentation: "formSheet",
+              sheetGrabberVisible: true,
+              sheetAllowedDetents: [0.75, 1],
+              contentStyle: { backgroundColor: (scheme === "dark" ? dark : light).bg.sheet },
+            }}
           />
         </Stack>
       </ThemeProvider>

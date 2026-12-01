@@ -11,7 +11,7 @@ import {
 } from "react-native-reanimated";
 
 import { easing } from "@/theme";
-import { transitionTimeline, type Direction } from "../utils/chapter-transition";
+import { transitionTimeline, type Direction } from "../utils";
 
 /**
  * Runs a chapter transition (design-system §8.2): the feed and its chrome fade out, the title card

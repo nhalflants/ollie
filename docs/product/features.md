@@ -131,7 +131,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
 3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
-5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens the plan page until plan reading is built. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
+5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens the plan sheet until plan reading is built. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
 
 **Behaviour:**
 - Verse of the day is the same for all users on a given date (editorial calendar, 366 entries, follows church seasons: Advent, Christmas, Lent, Holy Week, Easter, Pentecost). Bundled, so it works offline.
@@ -379,7 +379,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Layout (top → bottom):**
 1. **Search field** (sticky): "Search a word, verse or reference".
-2. **Reading plans** (built, F16) — the starting points. Two kinds of card. First an **« En cours »** shelf of **active plan cards**, one per active plan (newest first), shown only when one is active: eyebrow « JOUR 5 SUR 21 », title, next chapter and minutes, progress bar, the plan's tree and « Continuer ». With several, each card leaves the next one peeking. Then one shelf per plan group (eyebrow `label`, heading `title`) of **shelf cards**, which show only facts about the plan, never progress: artwork (fallback: the grown plan tree on `bg.inset`), title, caption, then « 21 jours » (calendar icon) and « 5 min par jour » (clock icon). Shelf cards widen with Dynamic Type so words never break. Every card opens the plan page. These shelves replace the earlier "Start here" cards ("Meet Jesus — Gospel of John" is the `start-with-john` plan); the other starting points become plans in the catalogue. Personalising the order by onboarding reasons is still to do.
+2. **Reading plans** (built, F16) — the starting points. Two kinds of card. First an **« En cours »** shelf of **active plan cards**, one per active plan (newest first), shown only when one is active: eyebrow « JOUR 5 SUR 21 », title, « Aujourd’hui : Jean 5 · 5 min », progress bar, the plan's tree and « Continuer ». With several, each card leaves the next one peeking. Then one shelf per plan group (eyebrow `label`, heading `title`) of **shelf cards**, which show only facts about the plan, never progress: artwork (fallback: the grown plan tree on `bg.inset`), title, caption, then « 21 jours » (calendar icon) and « 5 min par jour » (clock icon). An active plan's shelf card gets a small check in the artwork's top-right corner. Shelf cards widen with Dynamic Type so words never break. Every card opens the plan sheet. These shelves replace the earlier "Start here" cards ("Meet Jesus — Gospel of John" is the `start-with-john` plan); the other starting points become plans in the catalogue. Personalising the order by onboarding reasons is still to do.
 3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short chapter-end page at the end.)
 4. **Saved** — segmented: **J'aime** (verses you liked) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).
@@ -521,11 +521,11 @@ Non-UI requirements that apply to all features.
 
 ## F16 Reading plans
 
-*Release 1.1. The data layer is built. Screens: Découvrir shelves, the plan page and the Today card, designed in `docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md`.*
+*Release 1.1. The data layer is built. Screens: Découvrir shelves, the plan sheet and the Today card, designed in `docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md`.*
 
 **Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
 
-**Entry points:** plan shelves in Découvrir (F9), the plan card in Today (F2, item 5), both opening the plan page (`/plan/[id]`).
+**Entry points:** plan shelves in Découvrir (F9), the plan card in Today (F2, item 5), both opening the plan sheet (`/plan/[id]`, a form sheet with no list of days; active plans show « Continuer la lecture », not wired yet).
 
 **Content & data:**
 - **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.

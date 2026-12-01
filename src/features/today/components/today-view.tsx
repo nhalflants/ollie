@@ -7,7 +7,7 @@ import { ThemedText } from "@/components/themed-text";
 import { activePlans, getPlan, usePlanStore } from "@/domains/plans";
 import { ActivePlanCard } from "@/features/discover/components/active-plan-card";
 import { layout, spacing, useColors } from "@/theme";
-import { otherPlansLabel } from "../utils/other-plans-label";
+import { otherPlansLabel } from "../utils";
 
 /** Today (F2): the most recent active plan (item 5) above the placeholder for the rest of the screen. */
 export function TodayView() {

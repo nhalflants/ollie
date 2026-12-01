@@ -12,8 +12,15 @@ import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { OLIVA_SIZE, TAB_BAR_CLEARANCE, TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
 import { chromeStore, useChromeVisible } from "../stores/chrome-store";
-import { buildChapterFeed, lastVerseIndex, neighborChapter, startPosition, type FeedItem } from "../utils/chapter-feed";
-import { releaseIntent, type Direction } from "../utils/chapter-transition";
+import {
+  buildChapterFeed,
+  lastVerseIndex,
+  neighborChapter,
+  releaseIntent,
+  startPosition,
+  type Direction,
+  type FeedItem,
+} from "../utils";
 import { ActionRail } from "./action-rail";
 import { ChapterEndSlide } from "./chapter-end-slide";
 import { ChapterTitleCard } from "./chapter-title-card";

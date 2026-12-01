@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { otherPlansLabel } from "./other-plans-label.ts";
+import { otherPlansLabel } from "./utils.ts";
 
 test("no other active plan means no link", () => {
   assert.equal(otherPlansLabel(0), null);

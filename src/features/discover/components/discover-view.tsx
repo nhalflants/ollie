@@ -14,6 +14,7 @@ export function DiscoverView() {
   const colors = useColors();
   const progress = usePlanStore((s) => s.progress);
   const active = activePlans(progress, getPlan);
+  const activeIds = new Set(active.map(({ plan }) => plan.id));
   const fullWidth = useWindowDimensions().width - 2 * layout.screenMargin;
   const activeWidth = active.length > 1 ? fullWidth - NEXT_CARD_PEEK : fullWidth;
 
@@ -33,7 +34,7 @@ export function DiscoverView() {
       {planGroups.map((group) => (
         <PlanShelf key={group.id} label={group.label} title={group.title}>
           {group.plans.map((plan) => (
-            <ShelfCard key={plan.id} plan={plan} />
+            <ShelfCard key={plan.id} plan={plan} active={activeIds.has(plan.id)} />
           ))}
         </PlanShelf>
       ))}

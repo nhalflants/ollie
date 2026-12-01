@@ -13,7 +13,7 @@ import { ThemedText } from "@/components/themed-text";
 import { formatReference } from "@/domains/books";
 import { duration, easing, spacing, useColors } from "@/theme";
 import { FEED_MARGIN_LEFT, FEED_MARGIN_RIGHT, FEED_MARGIN_RIGHT_BESIDE_RAIL, VERSE_ANCHOR } from "../constants";
-import type { VerseItem } from "../utils/chapter-feed";
+import type { VerseItem } from "../utils";
 
 const FADE_HEIGHT = 32;
 
