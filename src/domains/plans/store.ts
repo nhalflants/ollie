@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
 
 import { getPlan } from "./repository";
 import type { PlanProgress } from "./types";
-import { isPlanComplete, migrateProgress, planChapters } from "./utils";
+import { isPlanComplete, planChapters } from "./utils";
 
 const STORAGE_KEY = "oliva.plans.v1";
 
@@ -25,11 +25,7 @@ function load(): PlanState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
-    const saved = JSON.parse(raw) as Partial<PlanState>;
-    const progress = Object.fromEntries(
-      Object.entries(saved.progress ?? {}).map(([id, entry]) => [id, migrateProgress(entry)]),
-    );
-    return { ...DEFAULT_STATE, ...saved, progress };
+    return { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<PlanState>) };
   } catch {
     return DEFAULT_STATE;
   }

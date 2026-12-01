@@ -9,7 +9,7 @@ import { dayAccessibilityLabel, type DayState } from "../utils/day-label";
 
 const bookName = (code: string) => getBook(code as BookCode).name;
 
-/** The plan's days, one row each. `currentDay` is null when the plan isn't running. */
+/** The plan's days, one row each. `currentDay` is null when the plan isn't active. */
 export function DayList({
   plan,
   done,

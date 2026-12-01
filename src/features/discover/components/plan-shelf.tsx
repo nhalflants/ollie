@@ -1,22 +1,11 @@
+import type { ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import type { PlanProgress, ReadingPlan } from "@/domains/plans";
 import { layout, spacing, useColors } from "@/theme";
-import { PlanCard } from "./plan-card";
 
-/** One shelf: an optional eyebrow, a heading, then a row of plan cards. */
-export function PlanShelf({
-  label,
-  title,
-  plans,
-  progress,
-}: {
-  label?: string;
-  title: string;
-  plans: ReadingPlan[];
-  progress: Record<string, PlanProgress>;
-}) {
+/** One shelf: an optional eyebrow, a heading, then a horizontal row of cards (`children`). */
+export function PlanShelf({ label, title, children }: { label?: string; title: string; children: ReactNode }) {
   const colors = useColors();
   return (
     <View style={styles.shelf}>
@@ -31,9 +20,7 @@ export function PlanShelf({
         </ThemedText>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-        {plans.map((plan) => (
-          <PlanCard key={plan.id} plan={plan} progress={progress[plan.id]} />
-        ))}
+        {children}
       </ScrollView>
     </View>
   );
@@ -42,5 +29,5 @@ export function PlanShelf({
 const styles = StyleSheet.create({
   shelf: { gap: spacing.md },
   heading: { gap: spacing.xs, paddingHorizontal: layout.screenMargin },
-  row: { gap: spacing.md, paddingHorizontal: layout.screenMargin },
+  row: { gap: spacing.md, paddingHorizontal: layout.screenMargin, alignItems: "flex-start" },
 });

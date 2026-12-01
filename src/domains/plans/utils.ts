@@ -38,7 +38,7 @@ export function isPlanComplete(plan: ReadingPlan, progress: Done): boolean {
 }
 
 /** Where the reader is with a plan. Derived, never stored. */
-export type PlanStatus = "not-started" | "running" | "finished";
+export type PlanStatus = "not-started" | "active" | "finished";
 
 /** The plan tree's growth: 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown. */
 export type TreeStage = 1 | 2 | 3 | 4 | 5;
@@ -49,7 +49,7 @@ export type TreeStage = 1 | 2 | 3 | 4 | 5;
  */
 export function planStatus(plan: ReadingPlan, progress: PlanProgress | undefined): PlanStatus {
   if (!progress) return "not-started";
-  return progress.finishedAt || isPlanComplete(plan, progress) ? "finished" : "running";
+  return progress.finishedAt || isPlanComplete(plan, progress) ? "finished" : "active";
 }
 
 /** Grows with the share of days done; "grown" only once the plan is finished. */
@@ -59,27 +59,37 @@ export function treeStage(plan: ReadingPlan, progress: PlanProgress): TreeStage 
 }
 
 /**
- * Running plans, most recently updated first (ties by plan id, so the order is stable).
+ * Active plans (started, not finished), most recently updated first (ties by plan id, so the order is stable).
  * Entries whose plan left the catalogue are skipped.
  */
-export function runningPlans(
+export function activePlans(
   progress: Record<string, PlanProgress>,
   lookup: (id: string) => ReadingPlan | undefined,
 ): { plan: ReadingPlan; progress: PlanProgress }[] {
-  const running: { plan: ReadingPlan; progress: PlanProgress }[] = [];
+  const active: { plan: ReadingPlan; progress: PlanProgress }[] = [];
   for (const [id, entry] of Object.entries(progress)) {
     const plan = lookup(id);
-    if (plan && planStatus(plan, entry) === "running") running.push({ plan, progress: entry });
+    if (plan && planStatus(plan, entry) === "active") active.push({ plan, progress: entry });
   }
-  return running.sort(
+  return active.sort(
     (a, b) =>
       b.progress.updatedAt.localeCompare(a.progress.updatedAt) || (a.plan.id < b.plan.id ? -1 : a.plan.id > b.plan.id ? 1 : 0),
   );
 }
 
+/** « 21 jours ». */
+export function formatPlanDuration(plan: ReadingPlan): string {
+  return `${plan.duration} ${plan.duration === 1 ? "jour" : "jours"}`;
+}
+
+/** « 5 min par jour ». */
+export function formatPlanCommitment(plan: ReadingPlan): string {
+  return `${plan.commitment} min par jour`;
+}
+
 /** « 21 jours · 5 min par jour ». */
 export function formatPlanLength(plan: ReadingPlan): string {
-  return `${plan.duration} ${plan.duration === 1 ? "jour" : "jours"} · ${plan.commitment} min par jour`;
+  return `${formatPlanDuration(plan)} · ${formatPlanCommitment(plan)}`;
 }
 
 /** A day's chapters for display: « Jean 5, Jean 6 ». `bookName` maps a book code to its name. */
@@ -90,22 +100,6 @@ export function dayChapters(refs: string[], bookName: (code: string) => string):
       return `${bookName(code)} ${chapter}`;
     })
     .join(", ");
-}
-
-type StoredProgress = Omit<PlanProgress, "updatedAt"> & { updatedAt?: string; touchedAt?: string };
-
-/** Reads a saved entry: `touchedAt` (before 2026-12-01) becomes `updatedAt`, else `startedAt`. */
-export function migrateProgress(entry: StoredProgress): PlanProgress {
-  const { touchedAt, updatedAt, ...rest } = entry;
-  return { ...rest, updatedAt: updatedAt ?? touchedAt ?? rest.startedAt };
-}
-
-/** The status line on a plan card: its length, « Jour 5 sur 21 » while running, or « Terminé ». */
-export function planMeta(plan: ReadingPlan, progress: PlanProgress | undefined): string {
-  const status = planStatus(plan, progress);
-  if (status === "finished") return "Terminé";
-  if (status === "running" && progress) return `Jour ${currentDay(plan, progress)} sur ${plan.duration}`;
-  return formatPlanLength(plan);
 }
 
 /** VoiceOver label for a plan card: « Commencer par Jean, 21 jours, 5 minutes par jour ». */

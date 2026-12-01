@@ -47,15 +47,15 @@ The Bible feels too big to read like an ordinary book from start to finish. Read
 |---|---|---|---|
 | How Oliva shows growth through a plan | A. A path Oliva walks, with a lasting olive added when you finish · **B. Each plan grows its own sprout** · C. No visual per plan | **B**, as faceless trees | B gives the strongest "growing" feeling. Drawing the trees with no face keeps Oliva the only character, and lets the trees later gather into an orchard, one per path. |
 | Where plans live | One Discover screen for everything · **Shelves in Découvrir + active plan in Aujourd'hui** | **Split** | Découvrir is for finding (Bloom pattern); Aujourd'hui is for coming back (Waking Up's "Day 1 of 28" card). |
-| Which running plan Today shows | **The most recent** · A swipeable card for each plan | **Most recent** | Calmer, one thing to do. The others stay one tap away. |
+| Which active plan Today shows | **The most recent** · A swipeable card for each plan | **Most recent** | Calmer, one thing to do. The others stay one tap away. |
 | How a plan keeps its place | Share the single Bible bookmark · **Its own progress** | **Its own** | The plan's `done` map is already its bookmark at chapter level (`nextChapter()`), separate from `bookStore.resume`. A verse-level bookmark comes with the feed work. |
 
 ## Data (decided)
 
 - **One store, one record:** `oliva.plans.v1` → `progress[planId]`. No per-plan storage keys.
-- **Rename `touchedAt` → `updatedAt`.** It still means "last start or progress". Nothing has shipped, so no new storage version: `load()` maps a saved `touchedAt`, or falls back to `startedAt`, for test devices that already have saved progress.
-- **Running plans:** entries with `finishedAt === null` whose plan still exists in the catalogue, newest `updatedAt` first. The first one is the plan shown in Today.
-- **Plan status** (derived, never stored): not started (no entry) · running (`finishedAt` null) · finished (`finishedAt` set).
+- **Rename `touchedAt` → `updatedAt`.** It still means "last start or progress". Nothing has shipped and the data model is still changing fast, so there is no migration: test devices clear their saved progress (reinstall, or `localStorage.removeItem("oliva.plans.v1")`) when the shape changes.
+- **Active plans** (`activePlans`): entries with `finishedAt === null` whose plan still exists in the catalogue, newest `updatedAt` first. The first one is the plan shown in Today.
+- **Plan status** (derived, never stored): not started (no entry) · active (`finishedAt` null) · finished (`finishedAt` set).
 - **Current day / progress:** `currentDay()`, `completedDays()`, `nextChapter()` from `src/domains/plans/utils.ts`.
 - **Tree stage** (derived): 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown.
   `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`.
@@ -67,16 +67,13 @@ The Bible feels too big to read like an ordinary book from start to finish. Read
 
 Large title « Découvrir » (existing stack). Top to bottom:
 
-1. **« En cours »** shelf, shown only when at least one plan is running. It uses the same cards, in running order. This is where Today's « N autres plans » link leads.
+1. **« En cours »** shelf, shown only when at least one plan is active. It uses **active plan cards** (the same card as Today), newest first; with several, the next card peeks in. This is where Today's « N autres plans » link leads.
 2. **One shelf per group**, in catalogue order: the `label` as a small eyebrow, the `title` as the heading, then a horizontal row of plan cards. When a group has a single plan, its card still sits in a row, at the same width.
 
-**Plan card** (Bloom pattern, about 260 pt wide; it widens with Dynamic Type, up to the screen width, so words never break):
+**Shelf card** (Bloom pattern, about 260 pt wide; it widens with Dynamic Type, up to the screen width, so words never break):
 - Image area: the plan's art, or the **fallback** when `image` is `""`: a `bg.inset` panel with the plan's tree at stage 5, centered.
 - Title (`title`), caption (`caption`, secondary text).
-- A meta line, set by status:
-  - not started: « 21 jours · 5 min par jour »
-  - running: « Jour 5 sur 21 »
-  - finished: « Terminé »
+- Two facts, never progress: « 21 jours » (calendar icon) and « 5 min par jour » (clock icon).
 - Tapping the card opens the plan page.
 
 ### Plan page (`src/app/plan/[id].tsx`, new)
@@ -87,21 +84,21 @@ Top to bottom:
 1. Image area (art or fallback, full width).
 2. Title, caption, then « 21 jours · 5 min par jour ».
 3. Not started: primary « Commencer », right under the heading so it is never a long scroll away (moved up during the build).
-4. **Progress block**, running and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
+4. **Progress block**, active and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
 5. Description.
 6. **Days list:** one row per day, « Jour 3 » and its chapters (« Jean 3 »; several chapters: « Jean 5, Jean 6 »; book names from `getBook(code).name`). The row state, shown with an icon only and never in red:
    - done: a check in `state.success`
    - the current day: an accent dot and medium weight
    - later days: tertiary text, no lock
 7. **Actions:**
-   - Running: plain text button « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
+   - Active: plain text button « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
    - Finished: secondary « Recommencer », confirmed with « Recommencer depuis le jour 1 ? ».
 
-   After « Commencer » the page switches to its running state in place. There's no reading button yet (non-goal).
+   After « Commencer » the page switches to its active state in place. There's no reading button yet (non-goal).
 
 ### Aujourd'hui (`src/app/(tabs)/today/index.tsx`)
 
-The current placeholder stays, and the **plan card** is added above it when a plan is running:
+The current placeholder stays, and the **plan card** is added above it when a plan is active:
 
 ```
 ┌──────────────────────────────────┐
@@ -117,8 +114,8 @@ The current placeholder stays, and the **plan card** is added above it when a pl
 - Eyebrow « JOUR n SUR d », the plan title, the next chapter (from `nextChapter()`) with « · c min » (`commitment`), the progress bar, and the tree at its stage (about 64 pt) on the right, or under the text at large Dynamic Type sizes.
 - « Reprendre la lecture » below is the secondary button while the card shows (one primary per screen).
 - « Continuer » (primary) and a tap on the card both open the plan page for now. Once the feed work lands, « Continuer » will open the reading.
-- « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is running. It switches to the Découvrir tab.
-- With no running plan, the card isn't shown. Today doesn't push the reader to start a plan.
+- « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is active. It switches to the Découvrir tab.
+- With no active plan, the card isn't shown. Today doesn't push the reader to start a plan.
 
 ## Tree art
 

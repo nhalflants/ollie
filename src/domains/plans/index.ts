@@ -4,18 +4,18 @@ export type { ChapterRef, PlanGroup, PlanProgress, ReadingPlan } from "./types";
 export { getPlan, planGroups } from "./repository";
 export { planStore, usePlanStore, type PlanState } from "./store";
 export {
+  activePlans,
   completedDays,
   currentDay,
   dayChapters,
+  formatPlanCommitment,
+  formatPlanDuration,
   formatPlanLength,
   isPlanComplete,
-  migrateProgress,
   nextChapter,
   planAccessibilityLabel,
   planChapters,
-  planMeta,
   planStatus,
-  runningPlans,
   treeStage,
   type PlanStatus,
   type TreeStage,

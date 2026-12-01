@@ -41,7 +41,7 @@ export function PlanView({ id }: { id: string }) {
   const status = planStatus(plan, progress);
   const done = progress?.done ?? {};
   const daysDone = progress ? completedDays(plan, progress) : 0;
-  const today = status === "running" && progress ? currentDay(plan, progress) : null;
+  const today = status === "active" && progress ? currentDay(plan, progress) : null;
 
   const confirmLeave = () =>
     Alert.alert("Quitter ce plan ?", "Ta progression repartira du jour 1 si tu le recommences.", [
@@ -93,7 +93,7 @@ export function PlanView({ id }: { id: string }) {
       <DayList plan={plan} done={done} currentDay={today} />
 
       <View style={styles.actions}>
-        {status === "running" ? <Button title="Quitter ce plan" variant="secondary" onPress={confirmLeave} /> : null}
+        {status === "active" ? <Button title="Quitter ce plan" variant="secondary" onPress={confirmLeave} /> : null}
         {status === "finished" ? <Button title="Recommencer" variant="secondary" onPress={confirmRestart} /> : null}
       </View>
     </ScrollView>

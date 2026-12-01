@@ -6,12 +6,12 @@ import { describe, test } from "node:test";
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types.ts";
 import {
   dayChapters,
+  formatPlanCommitment,
+  formatPlanDuration,
   formatPlanLength,
-  migrateProgress,
   planAccessibilityLabel,
-  planMeta,
   planStatus,
-  runningPlans,
+  activePlans,
   treeStage,
 } from "./utils.ts";
 
@@ -34,8 +34,8 @@ describe("planStatus", () => {
   test("no progress means not started", () => {
     assert.equal(planStatus(plan, undefined), "not-started");
   });
-  test("some days done and no finishedAt means running", () => {
-    assert.equal(planStatus(plan, doneThrough(4)), "running");
+  test("some days done and no finishedAt means active", () => {
+    assert.equal(planStatus(plan, doneThrough(4)), "active");
   });
   test("finishedAt set means finished", () => {
     assert.equal(planStatus(plan, doneThrough(4, { finishedAt: T0 })), "finished");
@@ -66,7 +66,7 @@ describe("treeStage", () => {
   });
 });
 
-describe("runningPlans", () => {
+describe("activePlans", () => {
   const catalogue = new Map(["a", "b", "c"].map((id) => [id, makePlan(id, 21)]));
   const lookup = (id: string) => catalogue.get(id);
 
@@ -77,11 +77,11 @@ describe("runningPlans", () => {
       c: doneThrough(1, { finishedAt: T0, updatedAt: "2026-12-01T11:00:00.000Z" }),
       gone: doneThrough(1, { updatedAt: "2026-12-01T12:00:00.000Z" }),
     };
-    assert.deepEqual(runningPlans(progress, lookup).map((r) => r.plan.id), ["b", "a"]);
+    assert.deepEqual(activePlans(progress, lookup).map((r) => r.plan.id), ["b", "a"]);
   });
   test("same updatedAt falls back to plan id order", () => {
     const progress = { b: doneThrough(1), a: doneThrough(1) };
-    assert.deepEqual(runningPlans(progress, lookup).map((r) => r.plan.id), ["a", "b"]);
+    assert.deepEqual(activePlans(progress, lookup).map((r) => r.plan.id), ["a", "b"]);
   });
 });
 
@@ -94,6 +94,21 @@ describe("formatPlanLength", () => {
   });
 });
 
+describe("formatPlanDuration", () => {
+  test("plural days", () => {
+    assert.equal(formatPlanDuration(plan), "21 jours");
+  });
+  test("a single day", () => {
+    assert.equal(formatPlanDuration(makePlan("one", 1, 1)), "1 jour");
+  });
+});
+
+describe("formatPlanCommitment", () => {
+  test("minutes per day", () => {
+    assert.equal(formatPlanCommitment(plan), "5 min par jour");
+  });
+});
+
 describe("dayChapters", () => {
   const bookName = (code: string) => (code === "JHN" ? "Jean" : code);
   test("one chapter", () => {
@@ -101,32 +116,6 @@ describe("dayChapters", () => {
   });
   test("several chapters", () => {
     assert.equal(dayChapters(["JHN.5", "JHN.6"], bookName), "Jean 5, Jean 6");
-  });
-});
-
-describe("migrateProgress", () => {
-  test("touchedAt becomes updatedAt", () => {
-    const migrated = migrateProgress({ startedAt: T0, done: {}, finishedAt: null, touchedAt: "T" });
-    assert.equal(migrated.updatedAt, "T");
-    assert.equal("touchedAt" in migrated, false);
-  });
-  test("falls back to startedAt", () => {
-    assert.equal(migrateProgress({ startedAt: T0, done: {}, finishedAt: null }).updatedAt, T0);
-  });
-  test("keeps updatedAt", () => {
-    assert.equal(migrateProgress({ startedAt: T0, done: {}, finishedAt: null, updatedAt: "U" }).updatedAt, "U");
-  });
-});
-
-describe("planMeta", () => {
-  test("a plan not started shows its length", () => {
-    assert.equal(planMeta(plan, undefined), "21 jours · 5 min par jour");
-  });
-  test("a running plan shows today's day", () => {
-    assert.equal(planMeta(plan, doneThrough(4)), "Jour 5 sur 21");
-  });
-  test("a finished plan says so", () => {
-    assert.equal(planMeta(plan, doneThrough(21, { finishedAt: T0 })), "Terminé");
   });
 });
 

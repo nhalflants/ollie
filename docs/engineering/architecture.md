@@ -16,9 +16,9 @@ Where code lives under `src/`, and the rules that keep it there.
 src/
 ├── app/                     routes only (Expo Router): thin files that render a feature's view
 ├── features/                areas of the app: a tab or a flow
-│   ├── discover/            Découvrir tab: plan shelves (F9, F16)
+│   ├── discover/            Découvrir tab: plan shelves, shelf cards, the active plan card (F9, F16)
 │   ├── plan/                the plan page, /plan/[id] (F16)
-│   ├── today/               Aujourd'hui tab: the active plan card (F2)
+│   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card
 │   └── read/
 │       ├── components/      UI; the feature's top-level view is <name>-view.tsx
 │       │   └── verse-feed-view.tsx

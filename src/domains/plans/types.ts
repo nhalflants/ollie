@@ -46,6 +46,6 @@ export type PlanProgress = {
   done: Record<string, string>;
   /** ISO timestamp, set when the last chapter is done. */
   finishedAt: string | null;
-  /** Last start or progress. Orders running plans and picks the plan shown in Today. */
+  /** Last start or progress. Orders active plans and picks the plan shown in Today. */
   updatedAt: string;
 };
