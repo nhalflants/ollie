@@ -5,7 +5,7 @@ import { GlassSurface } from "./glass-surface";
 import { PressableScale } from "./pressable-scale";
 import { ThemedText } from "./themed-text";
 
-/** §7.9: every button variant is 48 pt high, so paired buttons have identical hit areas. */
+/** §7.9: every button variant is 48 pt high, so paired buttons have identical hit areas. It grows only with Dynamic Type. */
 const BUTTON_HEIGHT = 48;
 
 type ButtonProps = {
@@ -21,7 +21,8 @@ type ButtonProps = {
 export function Button({ title, variant = "primary", disabled, onPress, style }: ButtonProps) {
   const colors = useColors();
   const shape: ViewStyle = {
-    height: BUTTON_HEIGHT,
+    minHeight: BUTTON_HEIGHT,
+    paddingVertical: spacing.sm,
     borderRadius: radius.md,
     borderCurve: "continuous",
     alignItems: "center",

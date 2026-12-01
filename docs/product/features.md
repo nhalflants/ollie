@@ -131,7 +131,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
 3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
-5. *(1.1)* Plan card and Group card, as in the mockup.
+5. *(1.1)* **Plan card** (built, F16) — shown when a plan is running: the running plan with the newest `updatedAt`. Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens the plan page until plan reading is built. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is running. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
 
 **Behaviour:**
 - Verse of the day is the same for all users on a given date (editorial calendar, 366 entries, follows church seasons: Advent, Christmas, Lent, Holy Week, Easter, Pentecost). Bundled, so it works offline.
