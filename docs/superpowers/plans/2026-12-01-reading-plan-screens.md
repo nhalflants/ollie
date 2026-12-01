@@ -1,6 +1,6 @@
 ---
 title: Reading plans — Discover shelves, plan page, Today card (implementation plan)
-status: ready
+status: implemented 2026-12-01
 updated: 2026-12-01
 read-when: Before building or reviewing the plan screens.
 related:

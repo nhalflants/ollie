@@ -1,6 +1,6 @@
 ---
 title: Reading plans — Discover shelves, plan page, Today card (design)
-status: approved 2026-12-01
+status: built 2026-12-01
 updated: 2026-12-01
 read-when: Before building or changing the plan shelves in Discover, the plan page or the plan card in Today.
 related:
@@ -70,7 +70,7 @@ Large title « Découvrir » (existing stack). Top to bottom:
 1. **« En cours »** shelf, shown only when at least one plan is running. It uses the same cards, in running order. This is where Today's « N autres plans » link leads.
 2. **One shelf per group**, in catalogue order: the `label` as a small eyebrow, the `title` as the heading, then a horizontal row of plan cards. When a group has a single plan, its card still sits in a row, at the same width.
 
-**Plan card** (Bloom pattern, about 260 pt wide):
+**Plan card** (Bloom pattern, about 260 pt wide; it widens with Dynamic Type, up to the screen width, so words never break):
 - Image area: the plan's art, or the **fallback** when `image` is `""`: a `bg.inset` panel with the plan's tree at stage 5, centered.
 - Title (`title`), caption (`caption`, secondary text).
 - A meta line, set by status:
@@ -86,14 +86,14 @@ A route in the **root stack**, so both tabs can open it (pushed over the tabs, w
 Top to bottom:
 1. Image area (art or fallback, full width).
 2. Title, caption, then « 21 jours · 5 min par jour ».
-3. **Progress block**, running and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
-4. Description.
-5. **Days list:** one row per day, « Jour 3 » and its chapters (« Jean 3 »; several chapters: « Jean 5, Jean 6 »; book names from `getBook(code).name`). The row state, shown with an icon only and never in red:
+3. Not started: primary « Commencer », right under the heading so it is never a long scroll away (moved up during the build).
+4. **Progress block**, running and finished only: the plan's tree at its stage (about 96 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, filled with `accent.primary` on `thread.track`).
+5. Description.
+6. **Days list:** one row per day, « Jour 3 » and its chapters (« Jean 3 »; several chapters: « Jean 5, Jean 6 »; book names from `getBook(code).name`). The row state, shown with an icon only and never in red:
    - done: a check in `state.success`
    - the current day: an accent dot and medium weight
    - later days: tertiary text, no lock
-6. **Actions:**
-   - Not started: primary « Commencer ».
+7. **Actions:**
    - Running: plain text button « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
    - Finished: secondary « Recommencer », confirmed with « Recommencer depuis le jour 1 ? ».
 
@@ -114,7 +114,8 @@ The current placeholder stays, and the **plan card** is added above it when a pl
   2 autres plans  ›
 ```
 
-- Eyebrow « JOUR n SUR d », the plan title, the next chapter (from `nextChapter()`) with « · c min » (`commitment`), the progress bar, and the tree at its stage (about 64 pt) on the right.
+- Eyebrow « JOUR n SUR d », the plan title, the next chapter (from `nextChapter()`) with « · c min » (`commitment`), the progress bar, and the tree at its stage (about 64 pt) on the right, or under the text at large Dynamic Type sizes.
+- « Reprendre la lecture » below is the secondary button while the card shows (one primary per screen).
 - « Continuer » (primary) and a tap on the card both open the plan page for now. Once the feed work lands, « Continuer » will open the reading.
 - « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is running. It switches to the Découvrir tab.
 - With no running plan, the card isn't shown. Today doesn't push the reader to start a plan.
