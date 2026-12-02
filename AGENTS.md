@@ -53,11 +53,12 @@ Docs: https://docs.expo.dev/eas/index.md
 ## Rules that override convenience
 
 - Use semantic design tokens from `docs/brand/design-system.md`; don't hard-code colors.
-- Book references use the 3-letter codes from `data/jnd.json` (`GEN` … `REV`), e.g. `JHN.3.16`.
+- Book references use the 3-letter codes from `data/jnd.json` (`GEN` … `REV`), e.g. `JHN.3.16`. `data/testaments.json` lists every code, including the AELF deuterocanonical books (`TOB JDT 1MA 2MA WIS SIR BAR LJE`).
 
 ## Data
 
 - `data/jnd.json` (8 MB): `{ meta, verses: [{ code, book, chapter, verse, text }] }`, French J. N. Darby, public domain, 31,167 verses. Load it with a streaming or one-shot JSON parser; don't paste it into context.
+- `data/aelf.json` (10 MB): same shape plus `short_code` and an optional `label`, French liturgical translation (© AELF, not public domain), 74 books, 35,479 verses. Built by `scripts/build-aelf.mjs`, whose header documents the numbering rules (Hebrew psalm numbers, lettered verses, verse 0). Same loading rule.
 
 ## Keeping docs current
 

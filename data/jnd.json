@@ -14,15 +14,8 @@
     },
     "build": {
       "prepared": "Préparé par only.bible",
-      "read_online": "Lire cette édition en ligne",
       "edition_url": "https://only.bible/fr/bible/jnd/",
-      "built": "Date de création : 2026-11-25",
-      "build_date": "2026-11-25",
-      "variant": "Tableau",
-      "no_ads": "only.bible n'a ni publicité ni accès payant.",
-      "donate": "Soutenir le projet",
-      "donate_url": "https://only.bible/fr/donate/",
-      "changes": "In this version, subheadings and footnotes are removed."
+      "built": "2026-11-25"
     }
   },
   "verses": [

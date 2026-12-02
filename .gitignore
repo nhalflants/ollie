@@ -45,3 +45,6 @@ example
 # Python asset tools
 __pycache__/
 *.py[cod]
+
+# build caches (scripts/build-aelf.mjs)
+.cache/
