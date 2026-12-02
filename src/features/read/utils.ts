@@ -1,6 +1,6 @@
 // Read feature helpers: pure functions, no React.
 
-import { chapterKey, refKey, type Book } from "@/domains/books";
+import { verseIndex, type Chapter, type VerseKey } from "@/domains/books";
 import { chapterMotion } from "@/theme";
 
 // Feed composition (features F3): the feed holds one chapter at a time, [v1][v2] … [vN], plus an end page
@@ -10,9 +10,15 @@ import { chapterMotion } from "@/theme";
 
 export type VerseItem = {
   type: "verse";
-  key: string; // "GEN.1.3"
+  /** Shared verse key, "EST.4.17a". */
+  key: VerseKey;
   chapter: number;
-  verse: number;
+  /** Verse id, "17a". */
+  id: string;
+  /** What the reference shows: "17a", "3-4", "24". */
+  label: string;
+  /** 1-based position in the chapter: drives the position pill and the progress thread. */
+  position: number;
   text: string;
 };
 
@@ -27,35 +33,27 @@ export type FeedItem = VerseItem | EndItem;
 export type ChapterFeed = {
   chapter: number;
   items: FeedItem[];
-  /** Feed index of each verse that has a slide, keyed by verse number. */
-  indexByVerse: Map<number, number>;
 };
 
-/** One chapter's slides: its verses with text, then the end page when `withEnd`. */
-export function buildChapterFeed(book: Book, chapter: number, withEnd: boolean): ChapterFeed {
-  const items: FeedItem[] = [];
-  const indexByVerse = new Map<number, number>();
-
-  book.chapters[chapter - 1].forEach((text, v) => {
-    // Empty verse in the source (some versifications): skip the slide, keep numbering.
-    if (text === "") return;
-    const verse = v + 1;
-    indexByVerse.set(verse, items.length);
-    items.push({ type: "verse", key: refKey({ book: book.code, chapter, verse }), chapter, verse, text });
-  });
-  if (withEnd) items.push({ type: "end", key: `${chapterKey(book.code, chapter)}.end`, chapter });
-
-  return { chapter, items, indexByVerse };
+/** One chapter's slides: its verses, then the end page when `withEnd`. */
+export function buildChapterFeed(chapter: Chapter, withEnd: boolean): ChapterFeed {
+  const items: FeedItem[] = chapter.verses.map((v, i) => ({
+    type: "verse",
+    key: v.key,
+    chapter: chapter.chapter,
+    id: v.id,
+    label: v.label,
+    position: i + 1,
+    text: v.text,
+  }));
+  if (withEnd) items.push({ type: "end", key: `${chapter.ref}.end`, chapter: chapter.chapter });
+  return { chapter: chapter.chapter, items };
 }
 
-/** The slide a chapter opens on for `verse`: that verse, the next one with text, or the last verse. */
-export function startPosition(feed: ChapterFeed, verse: number): number {
-  const last = Math.max(0, ...feed.indexByVerse.keys());
-  for (let v = Math.max(1, verse); v <= last; v++) {
-    const index = feed.indexByVerse.get(v);
-    if (index !== undefined) return index;
-  }
-  return lastVerseIndex(feed);
+/** The slide a chapter opens on for verse `id`: that verse, the next one this version has, or the last verse. */
+export function startPosition(feed: ChapterFeed, id: string | null): number {
+  const verses = feed.items.filter((item): item is VerseItem => item.type === "verse");
+  return verseIndex(verses, id);
 }
 
 /** Index of the chapter's last verse (the slide before the end page, when there is one). */

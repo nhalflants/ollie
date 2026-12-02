@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
-import { bookStore, getBook, parseChapterRef, useBookStore, type Book, type ChapterRef } from "@/domains/books";
+import { bookStore, getChapter, useBookStore, type Chapter, type ChapterRef, type VersionId } from "@/domains/books";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
@@ -28,12 +28,12 @@ export type EndSlideProps = { active: boolean; height: number; readingTop: numbe
 export type ReadingSession = {
   /** In reading order. Lire: every bundled chapter. A plan: day d's chapters. */
   chapters: ChapterRef[];
-  /** Where the feed opens: `chapter` is an index into `chapters`. */
-  start: { chapter: number; verse: number };
+  /** Where the feed opens: `chapter` is an index into `chapters`, `verse` a verse id ("17a"), null for the first verse. */
+  start: { chapter: number; verse: string | null };
   /** A verse slide has settled: the resume point. */
   onSettle(verseKey: string): void;
   /** A verse stayed settled READ_DWELL_MS. */
-  onVerseRead(ref: ChapterRef, verse: number): void;
+  onVerseRead(ref: ChapterRef, id: string): void;
   /** Slide shown after the last verse of the last chapter. Omitted in Lire. */
   end?: (p: EndSlideProps) => ReactNode;
 };
@@ -46,12 +46,12 @@ type VerseFeedProps = {
   onClose?: () => void;
 };
 
-/** The chapter at `index` in the session: its ref, its book and its number. */
-function sessionChapter(chapters: ChapterRef[], index: number): { ref: ChapterRef; book: Book; chapter: number } {
+/** The chapter at `index` in the session, in the version being read. */
+function sessionChapter(chapters: ChapterRef[], index: number, version: VersionId): Chapter {
   const ref = chapters[index];
-  const parsed = parseChapterRef(ref);
-  if (!parsed) throw new Error(`Unknown chapter ${ref}`);
-  return { ref, book: getBook(parsed.book), chapter: parsed.chapter };
+  const chapter = getChapter(version, ref);
+  if (!chapter) throw new Error(`Unknown chapter ${ref}`);
+  return chapter;
 }
 
 /**
@@ -72,25 +72,28 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
   const transition = useChapterTransition();
   // The session's callbacks may be new functions on every render: the settle effect calls the latest ones.
   const settle = useEffectEvent((key: string) => session.onSettle(key));
-  const markRead = useEffectEvent((ref: ChapterRef, verse: number) => session.onVerseRead(ref, verse));
+  const markRead = useEffectEvent((ref: ChapterRef, id: string) => session.onVerseRead(ref, id));
+  const version = useBookStore((s) => s.version);
 
   const { chapters } = session;
   const hasEnd = session.end !== undefined;
-  const feedFor = (index: number) => {
-    const { book, chapter } = sessionChapter(chapters, index);
-    return buildChapterFeed(book, chapter, hasEnd && index === chapters.length - 1);
-  };
+  const feedFor = (index: number) =>
+    buildChapterFeed(sessionChapter(chapters, index, version), hasEnd && index === chapters.length - 1);
 
   // The chapter on screen (an index into the session) and the slide its list opens on (changes only with a chapter swap).
   const [position, setPosition] = useState(() => {
     const chapter = Math.min(Math.max(0, session.start.chapter), chapters.length - 1);
     return { chapter, index: startPosition(feedFor(chapter), session.start.verse) };
   });
-  const { ref, book, chapter } = sessionChapter(chapters, position.chapter);
+  const current = sessionChapter(chapters, position.chapter, version);
+  const { ref, chapter, bookName } = current;
   const feed = useMemo(
-    () => buildChapterFeed(book, chapter, hasEnd && position.chapter === chapters.length - 1),
-    [book, chapter, hasEnd, position.chapter, chapters.length],
+    () => buildChapterFeed(current, hasEnd && position.chapter === chapters.length - 1),
+    [current, hasEnd, position.chapter, chapters.length],
   );
+  // The progress thread works by position: texts for its preview, labels for its bubble.
+  const verseTexts = useMemo(() => current.verses.map((v) => v.text), [current]);
+  const verseLabels = useMemo(() => current.verses.map((v) => v.label), [current]);
 
   const [height, setHeight] = useState(0);
   const [index, setIndex] = useState(position.index);
@@ -102,8 +105,7 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
   const likes = useBookStore((s) => s.likes);
 
   const item = feed.items[index] ?? feed.items[0];
-  const chapterVerses = book.chapters[chapter - 1];
-  const currentVerse = item.type === "verse" ? item.verse : chapterVerses.length;
+  const currentVerse = item.type === "verse" ? item.position : verseTexts.length;
   const onEnd = item.type === "end";
   const hasPrevious = position.chapter > 0;
   const hasNext = position.chapter < chapters.length - 1;
@@ -121,7 +123,7 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
     settle(settled.key);
 
     // A verse counts as read once its slide has stayed settled for 1.5 s.
-    const timer = setTimeout(() => markRead(ref, settled.verse), READ_DWELL_MS);
+    const timer = setTimeout(() => markRead(ref, settled.id), READ_DWELL_MS);
     return () => clearTimeout(timer);
   }, [index, feed, ref]);
 
@@ -137,21 +139,16 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft);
   };
 
-  const onScrubEnd = (verse: number) => {
-    // Land on the scrubbed verse, or the next one with text if the source skips it.
-    for (let v = verse; v <= chapterVerses.length; v++) {
-      const target = feed.indexByVerse.get(v);
-      if (target !== undefined) return jumpTo(target, false);
-    }
-  };
+  /** The thread scrubs by position: verse slides come first in the feed, so position p is slide p - 1. */
+  const onScrubEnd = (position: number) => jumpTo(position - 1, false);
 
   /** Fade to the title card, swap the chapter while hidden, fade back in. */
   const changeChapter = (to: Direction) => {
     const targetIndex = position.chapter + (to === "forward" ? 1 : -1);
     if (targetIndex < 0 || targetIndex >= chapters.length || transition.busy) return;
-    const target = sessionChapter(chapters, targetIndex);
+    const target = sessionChapter(chapters, targetIndex, version);
     const eyebrow = to === "forward" ? "On continue avec" : "Retour à";
-    const title = `${target.book.name} ${target.chapter}`;
+    const title = `${target.bookName} ${target.chapter}`;
     setCard({ eyebrow, title });
     AccessibilityInfo.announceForAccessibility(`${eyebrow} ${title}`);
     transition.run(to, () => {
@@ -184,7 +181,7 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
     return (
       <VerseSlide
         item={slide}
-        bookName={book.name}
+        bookName={bookName}
         height={height}
         readingTop={readingTop}
         readingBottom={readingBottom}
@@ -241,9 +238,9 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
           style={{ position: "absolute", top: insets.top + TOP_BAR_OFFSET, left: 0, right: 0 }}
         >
           <TopBar
-            bookName={book.name}
+            bookName={bookName}
             chapter={chapter}
-            position={onEnd ? null : `${currentVerse} / ${chapterVerses.length}`}
+            position={onEnd ? null : `${currentVerse} / ${verseTexts.length}`}
             onPreviousChapter={hasPrevious ? () => changeChapter("back") : undefined}
             onClose={onClose}
           />
@@ -257,7 +254,7 @@ export function VerseFeed({ session, bottomClearance, onClose }: VerseFeedProps)
               edge="left"
               style={{ position: "absolute", left: 0, top: readingTop - spacing.sm, bottom: readingBottom }}
             >
-              <ProgressThread verses={chapterVerses} verse={currentVerse} onScrubEnd={onScrubEnd} />
+              <ProgressThread verses={verseTexts} labels={verseLabels} verse={currentVerse} onScrubEnd={onScrubEnd} />
             </ChromeFade>
 
             {/* Chrome: action rail on the right edge */}

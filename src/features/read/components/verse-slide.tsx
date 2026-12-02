@@ -54,7 +54,7 @@ export function VerseSlide({
 }: VerseSlideProps) {
   const colors = useColors();
   const reduceMotion = useReducedMotion();
-  const reference = formatReference(bookName, item.chapter, item.verse);
+  const reference = formatReference(bookName, item.chapter, item.label);
 
   // ── Layout: center at 46% of the screen when it fits, scroll when it doesn't ────────
   const areaHeight = height - readingTop - readingBottom;
@@ -97,7 +97,7 @@ export function VerseSlide({
       <View
         style={{ height }}
         accessible
-        accessibilityLabel={`${item.text}. ${bookName} chapitre ${item.chapter}, verset ${item.verse}.`}
+        accessibilityLabel={`${item.text}. ${bookName} chapitre ${item.chapter}, verset ${item.label}.`}
         accessibilityState={{ selected: liked }}
         accessibilityActions={[{ name: "activate", label: liked ? "Je n'aime plus" : "J'aime" }]}
         onAccessibilityAction={() => onLike(item.key)}

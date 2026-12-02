@@ -17,11 +17,13 @@ const PREVIEW_WORDS = 6;
 const BUBBLE_MAX_WIDTH = 260;
 
 type ProgressThreadProps = {
-  /** Verse texts of the current chapter (used for the scrub preview). */
+  /** Verse texts of the current chapter, in order (used for the scrub preview). */
   verses: string[];
-  /** Current verse number, 1-based. */
+  /** Verse labels shown in the scrub bubble ("17a", "3-4"), one per verse. */
+  labels: string[];
+  /** Current verse position in the chapter, 1-based. */
   verse: number;
-  /** Called when the finger lifts on a verse number. */
+  /** Called when the finger lifts on a verse position. */
   onScrubEnd: (verse: number) => void;
 };
 
@@ -31,7 +33,7 @@ type ProgressThreadProps = {
  * verse, and releasing jumps there. Verses passed while scrubbing are not counted as read.
  * Place it in a container that spans the screen's left edge vertically; it positions itself horizontally.
  */
-export function ProgressThread({ verses, verse, onScrubEnd }: ProgressThreadProps) {
+export function ProgressThread({ verses, labels, verse, onScrubEnd }: ProgressThreadProps) {
   const colors = useColors();
   const count = verses.length;
   const [trackHeight, setTrackHeight] = useState(0);
@@ -128,7 +130,7 @@ export function ProgressThread({ verses, verse, onScrubEnd }: ProgressThreadProp
           <GlassSurface style={{ alignSelf: "flex-start", borderRadius: radius.md, borderCurve: "continuous", padding: spacing.md }}>
             <ThemedText variant="uiCallout" numberOfLines={2} maxFontSizeMultiplier={1.4}>
               <ThemedText variant="uiCallout" style={{ fontWeight: "700", fontVariant: ["tabular-nums"] }}>
-                {`v. ${scrubVerse}  `}
+                {`v. ${labels[scrubVerse - 1] ?? scrubVerse}  `}
               </ThemedText>
               {`${preview}…`}
             </ThemedText>
