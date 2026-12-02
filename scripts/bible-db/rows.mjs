@@ -83,7 +83,10 @@ export function versificationDiff(all) {
   return diff;
 }
 
-/** "bible-<12 hex>.db": changes whenever any row changes, so an app update copies the new file. */
-export function bibleDbName(all) {
-  return `bible-${createHash("sha256").update(JSON.stringify(all)).digest("hex").slice(0, 12)}.db`;
+/**
+ * "bible-<12 hex>.db": changes whenever any row or the schema changes, so an app update copies the new file
+ * (SQLiteProvider keeps an existing copy under the same name).
+ */
+export function bibleDbName(all, schema = "") {
+  return `bible-${createHash("sha256").update(schema).update(JSON.stringify(all)).digest("hex").slice(0, 12)}.db`;
 }

@@ -59,7 +59,8 @@ const dbPath = join(root, "assets/bible/bible.db");
 mkdirSync(dirname(dbPath), { recursive: true });
 rmSync(dbPath, { force: true });
 const db = new DatabaseSync(dbPath);
-db.exec(readFileSync(join(root, "scripts/bible-db/schema.sql"), "utf8"));
+const schema = readFileSync(join(root, "scripts/bible-db/schema.sql"), "utf8");
+db.exec(schema);
 
 const insertVersion = db.prepare("INSERT INTO versions (id, title, copyright) VALUES (?, ?, ?)");
 const insertBook = db.prepare("INSERT INTO books (version, code, position, name, testament) VALUES (?, ?, ?, ?, ?)");
@@ -87,6 +88,6 @@ if (violations.length > 0) {
 db.exec("VACUUM");
 db.close();
 
-const name = bibleDbName(all);
+const name = bibleDbName(all, schema);
 writeFileSync(join(root, "src/data/bible/bible-db.json"), `${JSON.stringify({ name }, null, 2)}\n`);
 console.log(`Wrote assets/bible/bible.db as ${name}`);

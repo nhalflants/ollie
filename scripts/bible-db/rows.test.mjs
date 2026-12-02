@@ -79,3 +79,8 @@ test("bibleDbName changes with any text", () => {
   const changed = [versionRows("jnd", source(row("GEN", 1, 1, { text: "autre" })), testaments)];
   assert.notEqual(bibleDbName(changed), name);
 });
+
+test("bibleDbName changes with the schema", () => {
+  const rows = [versionRows("jnd", source(row("GEN", 1, 1)), testaments)];
+  assert.notEqual(bibleDbName(rows, "CREATE TABLE a (x);"), bibleDbName(rows, "CREATE TABLE a (x, y);"));
+});
