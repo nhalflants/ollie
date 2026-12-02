@@ -1,7 +1,7 @@
 ---
 title: Oliva — Product Features
 status: draft v1
-updated: 2026-12-01
+updated: 2026-12-02
 owner: product
 read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
 related:
@@ -189,18 +189,18 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
 - A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule is what counts for Today, the future reading map (F7) and the north-star metric. A plan day completed on its day-complete page also marks its chapters finished (F16).
 - Reading in Lire **never** counts toward a reading plan (F16).
-- Progress is stored per verse (bitset per chapter) on device.
+- Progress is stored per verse on device: per chapter, the ids of the verses read (`"EST.4" → ["1", "17a"]`). Verse keys are shared by every version, so progress, likes and the resume point survive a version switch; a chapter is finished in a version when every verse that version has is read (spec 2026-12-02-bible-database-design).
 
 **Pacing:**
 - Poetry books (`dusk` scene) get a 10% slower reveal and slightly larger line height (+2 pt), to slow the thumb.
 - **Pause nudge:** after 40 consecutive minutes in the feed, show one gentle full-screen slide: "You've been reading for a while. Take a breath?" with "Keep reading" and "Pause here" (equal weight). Once per session.
 
 **Implementation status (2026-11-30, Genesis only):**
-- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, reading across the bundled books (Genesis, John), the shared session-driven `VerseFeed` used by Lire and plan reading.
+- Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, reading across every book of the version (66 in JND), the shared session-driven `VerseFeed` used by Lire and plan reading.
 - Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
-- Bible text from bundled JSON (see F11). The repo's first source is `data/jnd.json`, split per book into `src/data/bible/{BOOK}.json` by `scripts/build-bible.mjs` (French J. N. Darby, 31,167 verses, fields `code, book, chapter, verse, text`).
+- Bible text from a bundled read-only SQLite file, `assets/bible/bible.db` (see F11), queried one chapter at a time. Built by `scripts/build-bible-db.mjs` from `data/jnd.json` (French J. N. Darby, 31,167 verses) and `data/aelf.json`.
 - Scene mapping: book defaults (design-system §3.2) + `scenes.json` overrides.
 - Highlighted words: `highlights.json` (editorial; max 2 words per verse; optional; MVP target ≈ 1,000 key verses).
 
@@ -437,7 +437,9 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - Optional **Compare** in Study sheet header: shows the verse in the other installed translations (MVP: installed ones only).
 - App UI language follows iOS language (FR, EN in MVP); Bible translation is independent of UI language.
 
-**Data format (normalised, all translations):** one JSON array of `{code, book, chapter, verse, text}` per translation plus `meta` (id, title, language, rights, attribution) — exactly the shape of `jnd.json`. Book `code`s use the 3-letter USFM-style codes found in `jnd.json` (GEN … REV) as the canonical key across the app (scenes, cards, study, progress).
+**Versification:** a verse key (`GEN.1.1`, `EST.4.17a`) is shared by every translation and is the row's own address, with one exception: JND Daniel 3:24–33 are keyed 3:91–100 (AELF's numbering, which includes the Greek additions 3:24–90) and keep "24"…"33" as their label. Lettered verses keep their letter in the key; a range ("3-4") is keyed by its first verse and shown with its label. A translation that lacks a verse (Psalm headings in AELF, the Greek additions in JND) simply doesn't show it. Switching translation reopens on the same key, else the next verse it has. Build: `scripts/build-bible-db.mjs`, which fails when the versification snapshot changes. Spec: `docs/superpowers/specs/2026-12-02-bible-database-design.md`.
+
+**Data format (normalised, all translations):** one JSON array of `{code, book, chapter, verse, text}` per translation plus `meta` (id, title, language, rights, attribution) — exactly the shape of `jnd.json`, built into `assets/bible/bible.db` (tables `versions`, `books`, `chapters`, `verses`). Book `code`s use the 3-letter USFM-style codes found in `jnd.json` (GEN … REV) as the canonical key across the app (scenes, cards, study, progress).
 
 **Acceptance criteria:**
 - [ ] Translation switch preserves resume point and progress.
@@ -516,7 +518,7 @@ Grouped list, `bg.app`:
 Non-UI requirements that apply to all features.
 
 - **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
-- **Storage:** SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search. Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
+- **Storage:** Bible text in a read-only bundled SQLite file (`assets/bible/bible.db`, every translation, F11). SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search (enabled in `expo-sqlite`, unused so far). Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
 - **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Oliva servers.
 - **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
 - **Privacy label target:** "Data Not Collected" or, at most, "Usage Data — not linked to you".
@@ -536,7 +538,7 @@ Non-UI requirements that apply to all features.
 - **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
 - **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
-- **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, chapters missing from `data/jnd.json`, or books not bundled in `src/data/bible/`. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
+- **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, or chapters missing from any Bible version (`scripts/bible-db/sources.mjs`): a plan must read the same in every version. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
 - **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress), `resume` (the plan's own last settled verse; never Lire's). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
 - **Status** (derived, `planStatus`): not started · active · finished. A plan whose days are all done counts as finished even without `finishedAt`.
 - **Plan tree** (derived, `treeStage`): each plan grows its own faceless tree, 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown, with `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`. It is not Oliva: Oliva stays the only character.

@@ -9,7 +9,7 @@ npm install
 npx expo start --ios       # opens in Expo Go on the iOS Simulator
 npx tsc --noEmit           # typecheck
 npx expo lint              # lint
-npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.json
+npm run build:bible        # rebuild assets/bible/bible.db from data/jnd.json and data/aelf.json
 ```
 
 ## Repository layout
@@ -20,8 +20,9 @@ npm run build:bible        # regenerate src/data/bible/GEN.json from data/jnd.js
 ├── AGENTS.md                 ← instructions for AI coding agents
 ├── CLAUDE.md                 ← points Claude Code to AGENTS.md
 ├── app.json                  ← Expo config
-├── data/jnd.json             ← Bible text: French J. N. Darby (public domain), whole Bible
-├── scripts/build-bible.mjs   ← splits data/jnd.json into one small JSON per book
+├── data/                     ← Bible sources: jnd.json (J. N. Darby, public domain), aelf.json (© AELF)
+├── assets/bible/bible.db     ← the read-only Bible database the app reads, one chapter at a time
+├── scripts/build-bible-db.mjs ← builds bible.db from data/*.json (rules in its header)
 ├── src/
 │   ├── app/                  ← routes only (Expo Router)
 │   │   ├── _layout.tsx       ← root stack: fonts, theme, gestures

@@ -1,7 +1,7 @@
 ---
 title: Code architecture
 status: active
-updated: 2026-12-01
+updated: 2026-12-02
 read-when: Before adding a file under src/, or moving one.
 related: [../README.md, ../../AGENTS.md]
 ---
@@ -28,17 +28,20 @@ src/
 │       ├── utils.ts         pure functions, no React (one file per feature)
 │       └── constants.ts
 ├── domains/                 shared models, data access and state; no UI
-│   ├── books/               Bible text, verse addresses, reading progress, likes
+│   ├── books/               Bible text, verse keys, reading progress, likes, the version being read
 │   │   ├── index.ts         public API
 │   │   ├── types.ts
-│   │   ├── repository.ts    the only file that knows where the text comes from
+│   │   ├── repository.ts    the only file that knows where the text comes from: queries bible.db, one chapter at a time
+│   │   ├── bible-db.ts      app-side only: the bible.db asset, its copy and registration (never loaded by tests)
 │   │   ├── store.ts         persisted on device, key oliva.books.v1
 │   │   └── utils.ts
 │   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
 ├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
 ├── theme/                   design tokens (docs/brand/design-system.md)
-└── data/                    bundled JSON (bible/, plans/)
+└── data/                    bundled JSON: bible/bible-db.json (bible.db's copied name), plans/
+
+assets/bible/bible.db        the read-only Bible database, built by `npm run build:bible` (Expo's default Metro config bundles `.db` assets)
 ```
 
 ## Rules
@@ -62,4 +65,5 @@ On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`).
 ## Words
 
 - **books** is the domain (Bible text and the reader's progress through it). `src/data/bible/` keeps its name: it is the data set.
+- **version** is a Bible translation in `bible.db` (`jnd`, `aelf`). **Verse key** is a verse's address shared by every version (`EST.4.17a`); **verse id** is its last part (`17a`); **label** is what the reference shows.
 - **reading** stays a product word (reading plan, reading day) and a layout word (`readingTop`, `readingBottom`: the area between the bars). It is not a domain.
