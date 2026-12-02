@@ -27,3 +27,4 @@ export {
   verseNumber,
   withVerseRead,
 } from "./utils";
+export { BIBLE_DATABASE, initBibleDatabase } from "./bible-db";
