@@ -1,6 +1,6 @@
 ---
 title: Commentary corpus for verse analysis (design)
-status: approved 2026-12-02
+status: approved 2026-12-02 · built 2026-12-02 (Genesis 1)
 updated: 2026-12-02
 read-when: Before scraping a commentary, adding a source or a book to data/corpus/, or changing how an agent finds commentary for a verse.
 related:
@@ -108,7 +108,9 @@ three. Book folders use the 3-letter codes of `data/jnd.json`.
 Defaults: `GEN`, chapter `1`, every source in `sources.json`. Pages come from the cache when
 present; `--refresh` downloads them again. At most one request per second, with a plain
 User-Agent naming no person. A page that answers 404 is skipped and reported (a source may not
-comment on every chapter); any other error stops the run.
+comment on every chapter); any other error stops the run. A missing or empty `sources.json`, or a
+chapter the book does not have, stops it before any page is read. When a run stops partway, the
+index is still rebuilt from the chapter files on disk, so it never lists less than is there.
 
 ### `sources.json`
 
@@ -155,7 +157,8 @@ De nombreuses tentatives ont été faites pour définir le terme Dieu…
   not "2.42.").
 - `<a>` becomes its visible text; the URL is dropped. The text stays as the site wrote it
   (`Jn 1.1–3`, `1.22–25`).
-- `<em>`/`<i>` become `*…*`, `<strong>`/`<b>` become `**…**`. Clarke and Neuchâtel use them to mark
+- `<em>`/`<i>` become `*…*`, `<strong>`/`<b>` become `**…**`. Bold inside bold is one run; two runs
+  back to back are separated by a space (`**24.** **Que la terre…**`). Clarke and Neuchâtel use them to mark
   the words under discussion.
 - HTML entities decoded, including the Greek letter entities (`&alpha;`, `&Omega;`, `&sigmaf;`), so
   entity-written Greek is replaced like the rest; an unknown named entity stays as written and is
@@ -211,9 +214,8 @@ it wrong text to cite. The agent gets original-language facts from a lexicon, no
   links to text, emphasis, entities, the Hebrew and Greek placeholders including mixed lines.
 - The build fails if a section's verse range lies outside the chapter, or if a chapter file's line
   ranges in the index do not start at a `##` heading.
-- After a run it prints, per source, the sections written, the placeholders inserted, the network
-  requests made and any
-  unknown tags or entities.
+- After a run it prints, per source, the sections written, the placeholders inserted and any
+  unknown tags or entities, then the number of network requests made.
 
 ### Docs
 

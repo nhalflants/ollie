@@ -20,6 +20,24 @@ test("links become their text", () =>
 test("emphasis becomes Markdown with spaces moved outside", () =>
   assert.equal(htmlToText("<p><b>la terre - </b>suite <em>Elohim</em></p>").text, "**la terre -** suite *Elohim*"));
 
+test("back-to-back bold runs stay separate words", () =>
+  assert.equal(
+    htmlToText("<p><strong>24.</strong><strong>Que la terre fasse sortir.</strong> Cette</p>").text,
+    "**24.** **Que la terre fasse sortir.** Cette",
+  ));
+
+test("bold inside bold is one run", () =>
+  assert.equal(htmlToText("<p><strong>Il les <strong>créa</strong></strong>, et non</p>").text, "**Il les créa**, et non"));
+
+test("italic inside italic of another tag is one run", () =>
+  assert.equal(htmlToText("<p><em>a <i>b</i> c</em></p>").text, "*a b c*"));
+
+test("an entity left after decoding is reported", () => {
+  const r = htmlToText("<p>&amp;alpha; x</p>");
+  assert.equal(r.text, "&alpha; x");
+  assert.deepEqual(r.unknownEntities, ["alpha"]);
+});
+
 test("empty emphasis disappears", () => assert.equal(htmlToText("<p>a<strong> </strong>b</p>").text, "a b"));
 
 test("entities, nbsp and React comments", () =>

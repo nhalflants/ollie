@@ -7,7 +7,8 @@
 //   Defaults: GEN, chapter 1, every source in data/corpus/sources.json.
 //   Pages are cached in .cache/bible-strong/<source>/<book>/<chapter>.html (git-ignored); a second run
 //   is offline. --refresh downloads them again. At most one request per second (robots.txt asks
-//   ClaudeBot for Crawl-delay: 1). A 404 is skipped and reported; any other error stops the run.
+//   ClaudeBot for Crawl-delay: 1). A 404 is skipped and reported; any other error stops the run, and
+//   the index is still rebuilt from the chapter files on disk. Chapters are checked before any fetch.
 //
 // Output:
 //   data/corpus/sources.json  [{ id, title, author, language, rights, url }], in index order. A missing
@@ -135,61 +136,8 @@ function verseCounts(book) {
   return counts;
 }
 
-async function main() {
-  const sources = existsSync(SOURCES_FILE) ? readJson(SOURCES_FILE) : [];
-  const options = parseArgs(process.argv.slice(2), sources.map((s) => s.id));
-  const { book, chapters, refresh } = options;
-  const counts = verseCounts(book);
-  const report = [];
-  let sourcesChanged = false;
-
-  for (const id of options.sources) {
-    const source = sources.find((s) => s.id === id);
-    const totals = { id, chapters: 0, sections: 0, hebrew: 0, greek: 0, unknownTags: new Set(), unknownEntities: new Set() };
-    for (const chapter of chapters) {
-      if (!counts.has(chapter)) throw new Error(`${book} has no chapter ${chapter}`);
-      const url = source.url.replace("{book}", book.toLowerCase()).replace("{chapter}", chapter);
-      const html = await page(url, join(CACHE, id, book.toLowerCase(), `${chapter}.html`), refresh);
-      if (html === null) {
-        console.warn(`skip ${id} ${book} ${chapter}: 404`);
-        continue;
-      }
-      const parsed = parsePage(html);
-      for (const field of ["title", "author", "rights"]) {
-        if (!source[field]) {
-          source[field] = parsed[field];
-          sourcesChanged = true;
-        } else if (source[field] !== parsed[field]) {
-          console.warn(`${id}: ${field} on the site is now "${parsed[field]}"; sources.json keeps "${source[field]}"`);
-        }
-      }
-      if (!parsed.sections.length) {
-        console.warn(`skip ${id} ${book} ${chapter}: no sections on the page`);
-        continue;
-      }
-      const sections = parsed.sections.map(({ start, end, heading, html: body }) => {
-        const intro = start === 0 && end === 0;
-        if (!intro && !(start >= 1 && start <= end && end <= counts.get(chapter))) {
-          throw new Error(`${id} ${book} ${chapter}: section v${start}-${end} lies outside the chapter`);
-        }
-        const { text, hebrew, greek, unknownTags, unknownEntities } = htmlToText(body);
-        totals.hebrew += hebrew;
-        totals.greek += greek;
-        unknownTags.forEach((tag) => totals.unknownTags.add(tag));
-        unknownEntities.forEach((name) => totals.unknownEntities.add(name));
-        return { key: rangeKey(book, chapter, start, end), heading, text };
-      });
-      const markdown = renderChapter({ ...source, source: id, book, chapter, url }, sections);
-      writeIfChanged(join(CORPUS, "commentary", id, book, `${pad(chapter)}.md`), markdown);
-      totals.chapters++;
-      totals.sections += sections.length;
-    }
-    report.push(totals);
-  }
-
-  if (sourcesChanged) writeIfChanged(SOURCES_FILE, `${JSON.stringify(sources, null, 2)}\n`);
-
-  // Index: every chapter file of the book on disk, whichever run wrote it.
+// Index: every chapter file of the book on disk, whichever run wrote it.
+function writeIndex(book, sources) {
   const files = [];
   for (const { id } of sources) {
     const dir = join(CORPUS, "commentary", id, book);
@@ -204,6 +152,70 @@ async function main() {
     if (!line.startsWith("## ")) throw new Error(`index: ${entry.file} line ${entry.lines[0]} is not a heading`);
   }
   writeIfChanged(join(CORPUS, "index", `${book}.json`), `${JSON.stringify(index, null, 2)}\n`);
+  return index;
+}
+
+async function main() {
+  if (!existsSync(SOURCES_FILE)) fail("data/corpus/sources.json is missing: it lists the sources to scrape.");
+  const sources = readJson(SOURCES_FILE);
+  if (!Array.isArray(sources) || !sources.length) fail("data/corpus/sources.json lists no source.");
+  const options = parseArgs(process.argv.slice(2), sources.map((s) => s.id));
+  const { book, chapters, refresh } = options;
+  const counts = verseCounts(book);
+  const missing = chapters.filter((chapter) => !counts.has(chapter));
+  if (missing.length) throw new Error(`${book} has no chapter ${missing.join(", ")}`);
+  const report = [];
+  let sourcesChanged = false;
+  let index;
+
+  // Whatever happens, sources.json and the index match the chapter files on disk.
+  try {
+    for (const id of options.sources) {
+      const source = sources.find((s) => s.id === id);
+      const totals = { id, chapters: 0, sections: 0, hebrew: 0, greek: 0, unknownTags: new Set(), unknownEntities: new Set() };
+      for (const chapter of chapters) {
+        const url = source.url.replace("{book}", book.toLowerCase()).replace("{chapter}", chapter);
+        const html = await page(url, join(CACHE, id, book.toLowerCase(), `${chapter}.html`), refresh);
+        if (html === null) {
+          console.warn(`skip ${id} ${book} ${chapter}: 404`);
+          continue;
+        }
+        const parsed = parsePage(html);
+        for (const field of ["title", "author", "rights"]) {
+          if (!source[field]) {
+            source[field] = parsed[field];
+            sourcesChanged = true;
+          } else if (source[field] !== parsed[field]) {
+            console.warn(`${id}: ${field} on the site is now "${parsed[field]}"; sources.json keeps "${source[field]}"`);
+          }
+        }
+        if (!parsed.sections.length) {
+          console.warn(`skip ${id} ${book} ${chapter}: no sections on the page`);
+          continue;
+        }
+        const sections = parsed.sections.map(({ start, end, heading, html: body }) => {
+          const intro = start === 0 && end === 0;
+          if (!intro && !(start >= 1 && start <= end && end <= counts.get(chapter))) {
+            throw new Error(`${id} ${book} ${chapter}: section v${start}-${end} lies outside the chapter`);
+          }
+          const { text, hebrew, greek, unknownTags, unknownEntities } = htmlToText(body);
+          totals.hebrew += hebrew;
+          totals.greek += greek;
+          unknownTags.forEach((tag) => totals.unknownTags.add(tag));
+          unknownEntities.forEach((name) => totals.unknownEntities.add(name));
+          return { key: rangeKey(book, chapter, start, end), heading, text };
+        });
+        const markdown = renderChapter({ ...source, source: id, book, chapter, url }, sections);
+        writeIfChanged(join(CORPUS, "commentary", id, book, `${pad(chapter)}.md`), markdown);
+        totals.chapters++;
+        totals.sections += sections.length;
+      }
+      report.push(totals);
+    }
+  } finally {
+    if (sourcesChanged) writeIfChanged(SOURCES_FILE, `${JSON.stringify(sources, null, 2)}\n`);
+    index = writeIndex(book, sources);
+  }
 
   for (const t of report) {
     let unknown = t.unknownTags.size ? `, unknown tags: ${[...t.unknownTags].sort().join(" ")}` : "";

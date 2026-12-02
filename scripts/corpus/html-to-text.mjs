@@ -66,14 +66,17 @@ export function htmlToText(html) {
   const unknown = new Set();
   const unknownEntities = new Set();
   const openBlocks = [];
-  const emphasis = []; // { tag, start }
+  const emphasis = []; // { tag, marker, nested, start }
   let current = "";
+  let closedAt = -1; // where the last emphasis run closed, and its marker
+  let closedMarker = "";
 
   const flush = () => {
     const text = tidy(current);
     if (text) blocks.push({ li: openBlocks.includes("li"), text });
     current = "";
     emphasis.length = 0;
+    closedAt = -1;
   };
 
   const token = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>|[^<]+|</g;
@@ -96,18 +99,24 @@ export function htmlToText(html) {
         openBlocks.push(tag);
       }
     } else if (EMPHASIS[tag]) {
+      const marker = EMPHASIS[tag];
       if (!closing) {
-        emphasis.push({ tag, start: current.length });
+        // Bold inside bold (or italic inside italic) is one run: Markdown cannot nest the same marker.
+        const nested = emphasis.some((e) => e.marker === marker && !e.nested);
+        // Two runs back to back ("**24.****Que**") would merge their markers: separate them by a space.
+        if (!nested && closedAt === current.length && closedMarker === marker) current += " ";
+        emphasis.push({ tag, marker, nested, start: current.length });
         continue;
       }
       const at = emphasis.map((e) => e.tag).lastIndexOf(tag);
       if (at === -1) continue;
-      const { start } = emphasis[at];
-      emphasis.splice(at);
+      const { start, nested } = emphasis[at];
+      emphasis.splice(at, 1);
+      if (nested) continue;
       const inner = current.slice(start);
-      const [, lead, body, trail] = inner.match(/^([\s ]*)([\s\S]*?)([\s ]*)$/);
-      const marker = EMPHASIS[tag];
+      const [, lead, body, trail] = inner.match(/^(\s*)([\s\S]*?)(\s*)$/);
       current = current.slice(0, start) + (body ? `${lead}${marker}${body}${marker}${trail}` : inner);
+      if (body && !trail) [closedAt, closedMarker] = [current.length, marker];
     }
   }
   flush();
@@ -117,6 +126,9 @@ export function htmlToText(html) {
     if (i > 0) text += block.li && blocks[i - 1].li ? "\n" : "\n\n";
     text += block.li ? `- ${block.text}` : block.text;
   });
+
+  // An entity still in the text was escaped twice (&amp;alpha;): report it, it may hide Greek.
+  for (const [, name] of text.matchAll(/&(#x?[0-9a-f]+|[a-z][a-z0-9]*);/gi)) unknownEntities.add(name);
 
   const replaced = replaceScripts(text.normalize("NFC"));
   return { ...replaced, unknownTags: [...unknown].sort(), unknownEntities: [...unknownEntities].sort() };
