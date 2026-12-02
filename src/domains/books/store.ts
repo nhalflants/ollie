@@ -1,31 +1,34 @@
 // Books domain store: on-device reading state (features F3 "Reading progress rules", F15 offline-first):
-// which verses are read, private likes and the resume point.
+// which verses are read, private likes, the resume point and the Bible version being read.
+// Every verse address is a shared verse key ("GEN.1.1", "EST.4.17a"), the same in every version, so likes,
+// progress and the resume point survive a version switch (spec 2026-12-02-bible-database-design).
 // Persisted with the expo-sqlite localStorage polyfill; components subscribe with `useBookStore`.
-// Pure helpers on this state (countRead, isChapterFinished) live in utils.ts.
+// Pure helpers on this state (countRead, isChapterFinished, withVerseRead) live in utils.ts.
 
 import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
-import { fullMask, isChapterFinished } from "./utils";
+import { DEFAULT_VERSION, VERSION_IDS, type ChapterRef, type VersionId } from "./types";
+import { isChapterFinished, withVerseRead } from "./utils";
 
 const STORAGE_KEY = "oliva.books.v1";
 
 export type BookState = {
-  /**
-   * Per-chapter read bitset, keyed "GEN.1". Character i is "1" when verse i + 1 has been read.
-   * Stored as a string so it stays readable while debugging; swap for a packed bitset if size matters.
-   */
-  read: Record<string, string>;
-  /** Private likes (no counts in MVP), keyed "GEN.1.3". */
+  /** Verse ids read per chapter, keyed "EST.4": ["1", "2", "17a"]. Not a bitset: lettered verses don't fit one. */
+  read: Record<string, string[]>;
+  /** Private likes (no counts in MVP), keyed by verse key "GEN.1.3". Shared across versions. */
   likes: Record<string, true>;
-  /** Last settled verse, "GEN.1.3". */
+  /** Last settled verse key, "GEN.1.3". */
   resume: string | null;
+  /** The Bible version being read. */
+  version: VersionId;
 };
 
 const DEFAULT_STATE: BookState = {
   read: {},
   likes: {},
   resume: null,
+  version: DEFAULT_VERSION,
 };
 
 function load(): BookState {
@@ -33,7 +36,9 @@ function load(): BookState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const saved = JSON.parse(raw) as Partial<BookState>;
-    return { ...DEFAULT_STATE, ...saved };
+    const merged = { ...DEFAULT_STATE, ...saved };
+    if (!(VERSION_IDS as readonly string[]).includes(merged.version)) merged.version = DEFAULT_VERSION;
+    return merged;
   } catch {
     return DEFAULT_STATE;
   }
@@ -61,31 +66,34 @@ export function useBookStore<T>(selector: (s: BookState) => T): T {
 export const bookStore = {
   get: () => state,
 
-  markVerseRead(chapterKey: string, verse: number) {
-    const mask = state.read[chapterKey] ?? "";
-    if (mask[verse - 1] === "1") return;
-    const chars = mask.padEnd(verse, "0").split("");
-    chars[verse - 1] = "1";
-    update({ ...state, read: { ...state.read, [chapterKey]: chars.join("") } });
+  markVerseRead(ref: ChapterRef, id: string) {
+    const before = state.read[ref];
+    const after = withVerseRead(before, id);
+    if (after !== before) update({ ...state, read: { ...state.read, [ref]: after } });
   },
 
-  /** Marks every verse with text read (a plan day completed on arrival, F16). */
-  markChapterRead(chapterKey: string, verses: string[]) {
-    if (isChapterFinished(state.read[chapterKey], verses)) return;
-    update({ ...state, read: { ...state.read, [chapterKey]: fullMask(verses) } });
+  /** Marks every verse of the chapter read (a plan day completed on arrival, F16). `ids` are this version's verses. */
+  markChapterRead(ref: ChapterRef, ids: string[]) {
+    const before = state.read[ref];
+    if (isChapterFinished(before, ids)) return;
+    update({ ...state, read: { ...state.read, [ref]: [...new Set([...(before ?? []), ...ids])] } });
   },
 
   /** Returns the new like state. */
-  toggleLike(refKey: string): boolean {
+  toggleLike(key: string): boolean {
     const likes = { ...state.likes };
-    const on = !likes[refKey];
-    if (on) likes[refKey] = true;
-    else delete likes[refKey];
+    const on = !likes[key];
+    if (on) likes[key] = true;
+    else delete likes[key];
     update({ ...state, likes });
     return on;
   },
 
-  setResume(refKey: string) {
-    if (state.resume !== refKey) update({ ...state, resume: refKey });
+  setResume(key: string) {
+    if (state.resume !== key) update({ ...state, resume: key });
+  },
+
+  setVersion(version: VersionId) {
+    if (state.version !== version) update({ ...state, version });
   },
 };
