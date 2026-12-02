@@ -49,7 +49,7 @@
     "build:aelf": "node scripts/build-aelf.mjs",
     "validate:plans": "node scripts/validate-plans.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types \"src/**/*.test.ts\""
+    "test": "node --test --experimental-strip-types \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\""
   },
   "private": true
 }
