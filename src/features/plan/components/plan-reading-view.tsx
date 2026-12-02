@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { useCelebrationSheet } from "@/components/oliva/celebration";
-import { getBook, type BookCode } from "@/domains/books";
+import { bookName, useBookStore, type BookCode } from "@/domains/books";
 import { currentDay, dayChapters, planStatus, usePlanStore } from "@/domains/plans";
 import { VerseFeed, type EndSlideProps } from "@/features/read/components/verse-feed";
 import { chromeStore } from "@/features/read/stores/chrome-store";
@@ -12,13 +12,14 @@ import { OLIVA_SIZE } from "../constants";
 import { usePlanDaySession } from "../hooks/use-plan-day-session";
 import { DayCompleteSlide } from "./day-complete-slide";
 
-const bookName = (code: string) => getBook(code as BookCode).name;
 const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
 /** Plan reading, /plan/[id]/read (F16, spec 2026-12-01-plan-reading): the verse feed over day d's chapters. */
 export function PlanReadingView({ id }: { id: string }) {
   const colors = useColors();
   const reading = usePlanDaySession(id);
+  const version = useBookStore((s) => s.version);
+  const name = (code: string) => bookName(version, code as BookCode) ?? code;
   const progress = usePlanStore((s) => s.progress[id]);
   const sheet = useCelebrationSheet(OLIVA_SIZE);
   // Days whose page has played this session: a second arrival shows its final state.
@@ -37,7 +38,7 @@ export function PlanReadingView({ id }: { id: string }) {
   const upcoming = progress ? currentDay(plan, progress) : null;
   const next =
     !finished && upcoming !== null && upcoming !== day
-      ? `Jour ${upcoming} : ${dayChapters(plan.days[upcoming - 1], bookName)}`
+      ? `Jour ${upcoming} : ${dayChapters(plan.days[upcoming - 1], name)}`
       : null;
 
   const end = (p: EndSlideProps) => (

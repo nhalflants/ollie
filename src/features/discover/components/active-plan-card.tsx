@@ -12,7 +12,7 @@ import { PlanTree } from "@/components/plan-tree"
 import { PressableScale } from "@/components/pressable-scale"
 import { ProgressBar } from "@/components/progress-bar"
 import { ThemedText } from "@/components/themed-text"
-import { getBook, type BookCode } from "@/domains/books"
+import { bookName, useBookStore, type BookCode } from "@/domains/books"
 import {
   completedDays,
   currentDay,
@@ -27,7 +27,6 @@ import { radius, spacing, useColors } from "@/theme"
 const TREE_SIZE = 64
 /** Above this Dynamic Type scale the tree moves under the text, so the title keeps the full width. */
 const STACK_FONT_SCALE = 1.5
-const bookName = (code: string) => getBook(code as BookCode).name
 
 const openPlan = (id: string) =>
   router.push({ pathname: "/plan/[id]", params: { id } })
@@ -50,6 +49,8 @@ export function ActivePlanCard({
   style?: StyleProp<ViewStyle>
 }) {
   const colors = useColors()
+  const version = useBookStore((s) => s.version)
+  const name = (code: string) => bookName(version, code as BookCode) ?? code
   const day = currentDay(plan, progress) ?? plan.duration
   const next = nextChapter(plan, progress)
   const dayLabel = `Jour ${day} sur ${plan.duration}`
@@ -71,7 +72,7 @@ export function ActivePlanCard({
           <ThemedText variant="uiTitle">{plan.title}</ThemedText>
           {next ? (
             <ThemedText color={colors.text.secondary}>
-              Aujourd’hui : {dayChapters([next], bookName)} · {plan.commitment}{" "}
+              Aujourd’hui : {dayChapters([next], name)} · {plan.commitment}{" "}
               min
             </ThemedText>
           ) : null}

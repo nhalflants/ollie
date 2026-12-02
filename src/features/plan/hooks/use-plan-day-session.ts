@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { bookStore, getBook, parseChapterRef, type ChapterRef } from "@/domains/books";
+import { bookStore, getChapter, type ChapterRef } from "@/domains/books";
 import { currentDay, getPlan, planDayStart, planStatus, planStore, usePlanStore, type ReadingPlan } from "@/domains/plans";
 import type { ReadingSession } from "@/features/read/components/verse-feed";
 
@@ -29,14 +29,14 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
 
   // Where the day opens: read when the day changes, not on every progress change.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const start = useMemo(() => (plan && progress ? planDayStart(plan, progress, day) : { chapter: 0, verse: 1 }), [plan, day]);
+  const start = useMemo(() => (plan && progress ? planDayStart(plan, progress, day) : { chapter: 0, verse: null }), [plan, day]);
 
   const session = useMemo<Omit<ReadingSession, "end">>(
     () => ({
       chapters: plan?.days[day - 1] ?? [],
       start,
       onSettle: (key: string) => planStore.setResume(planId, key),
-      onVerseRead: (ref: ChapterRef, verse: number) => bookStore.markVerseRead(ref, verse),
+      onVerseRead: (ref: ChapterRef, id: string) => bookStore.markVerseRead(ref, id),
     }),
     [plan, day, start, planId],
   );
@@ -49,9 +49,11 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
     session,
     arrive: () => {
       planStore.completeDay(planId, day);
+      // Marked with the verses of the version being read; verse keys are shared, so another version sees them too.
+      const { version } = bookStore.get();
       for (const ref of plan.days[day - 1]) {
-        const parsed = parseChapterRef(ref);
-        if (parsed) bookStore.markChapterRead(ref, getBook(parsed.book).chapters[parsed.chapter - 1]);
+        const chapter = getChapter(version, ref);
+        if (chapter) bookStore.markChapterRead(ref, chapter.verses.map((v) => v.id));
       }
     },
     readAhead: () => {

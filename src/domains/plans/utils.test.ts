@@ -156,18 +156,26 @@ describe("completeDay", () => {
 
 describe("planDayStart", () => {
   test("resumes on the plan's own verse when it is in today's chapters", () => {
-    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.2.7" }), 1), { chapter: 1, verse: 7 });
+    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.2.7" }), 1), { chapter: 1, verse: "7" });
   });
   test("ignores a resume point from another day", () => {
-    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.3.4" }), 1), { chapter: 0, verse: 1 });
+    assert.deepEqual(planDayStart(twoDay, doneThrough(0, { resume: "JHN.3.4" }), 1), { chapter: 0, verse: null });
   });
   test("opens on the day's first unfinished chapter", () => {
     const entry = { ...doneThrough(0), done: { "JHN.1": T0 } };
-    assert.deepEqual(planDayStart(twoDay, entry, 1), { chapter: 1, verse: 1 });
+    assert.deepEqual(planDayStart(twoDay, entry, 1), { chapter: 1, verse: null });
   });
-  test("missing resume opens on verse 1", () => {
+  test("missing resume opens on the first verse", () => {
     const legacy: Partial<PlanProgress> = { ...doneThrough(0) };
     delete legacy.resume;
-    assert.deepEqual(planDayStart(twoDay, legacy as PlanProgress, 2), { chapter: 0, verse: 1 });
+    assert.deepEqual(planDayStart(twoDay, legacy as PlanProgress, 2), { chapter: 0, verse: null });
+  });
+  test("planDayStart reopens on a lettered resume verse", () => {
+    const esther: ReadingPlan = { ...makePlan("esther", 1), days: [["EST.4" as ChapterRef]] };
+    assert.deepEqual(planDayStart(esther, doneThrough(0, { resume: "EST.4.17a" }), 1), { chapter: 0, verse: "17a" });
+  });
+  test("planDayStart ignores a malformed resume", () => {
+    const esther: ReadingPlan = { ...makePlan("esther", 1), days: [["EST.4" as ChapterRef]] };
+    assert.deepEqual(planDayStart(esther, doneThrough(0, { resume: "EST.4.x" }), 1), { chapter: 0, verse: null });
   });
 });

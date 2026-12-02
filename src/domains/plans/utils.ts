@@ -49,20 +49,26 @@ export function completeDay(plan: ReadingPlan, entry: PlanProgress, day: number,
   return next;
 }
 
+/** A verse id in a verse key: "17", "17a" (spec 2026-12-02-bible-database-design). */
+const VERSE_ID = /^\d+[a-z]?$/;
+
 /**
- * Where a plan day's reading opens: `chapter` is an index into plan.days[day - 1]. The plan's own resume point when
- * it is in that day, otherwise the day's first unfinished chapter, verse 1.
+ * Where a plan day's reading opens: `chapter` is an index into plan.days[day - 1], `verse` a verse id.
+ * The plan's own resume point when it is in that day, otherwise the day's first unfinished chapter on its first verse (null).
  */
-export function planDayStart(plan: ReadingPlan, progress: PlanProgress, day: number): { chapter: number; verse: number } {
+export function planDayStart(
+  plan: ReadingPlan,
+  progress: PlanProgress,
+  day: number,
+): { chapter: number; verse: string | null } {
   const refs = plan.days[day - 1] ?? [];
   if (progress.resume) {
-    const [book, chapter, verse] = progress.resume.split(".");
+    const [book, chapter, id, ...rest] = progress.resume.split(".");
     const index = refs.findIndex((ref) => ref === `${book}.${chapter}`);
-    const v = Number(verse);
-    if (index !== -1 && Number.isInteger(v) && v >= 1) return { chapter: index, verse: v };
+    if (index !== -1 && rest.length === 0 && VERSE_ID.test(id ?? "")) return { chapter: index, verse: id };
   }
   const unfinished = refs.findIndex((ref) => !(ref in progress.done));
-  return { chapter: Math.max(0, unfinished), verse: 1 };
+  return { chapter: Math.max(0, unfinished), verse: null };
 }
 
 /** True when every chapter of the plan is done. */

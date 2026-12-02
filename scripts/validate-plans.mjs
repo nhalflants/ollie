@@ -2,12 +2,15 @@
 //
 // Usage:  node scripts/validate-plans.mjs [path/to/plan-groups.json]
 // Fails on: duplicate or non-kebab-case ids, missing text fields, duration ≠ days.length,
-//           empty days, chapter refs missing from data/jnd.json, books not bundled in src/data/bible/.
+//           empty days, chapter refs missing from any Bible version (scripts/bible-db/sources.mjs):
+//           a plan must read the same in every version.
 // Warns when a plan's daily commitment is far from the reading-time estimate.
 
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { SOURCES } from "./bible-db/sources.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const file = process.argv[2] ?? join(root, "src/data/plans/plan-groups.json");
@@ -18,9 +21,16 @@ const WORDS_PER_MINUTE = 200;
 const COMMITMENT_TOLERANCE = 0.5;
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const REF = /^([A-Z0-9]{3})\.([1-9]\d*)$/;
+const REF = /^([A-Z0-9]{3})\.(\d+)$/;
 
-// Words per chapter, keyed "JHN.1", from the whole Bible.
+// Chapters of each version, keyed "JHN.1".
+const chaptersBySource = SOURCES.map(({ id, file }) => ({
+  id,
+  file,
+  chapters: new Set(JSON.parse(readFileSync(join(root, file), "utf8")).verses.map((v) => `${v.code}.${v.chapter}`)),
+}));
+
+// Words per chapter, keyed "JHN.1", from the JND text.
 const words = new Map();
 for (const v of JSON.parse(readFileSync(join(root, "data/jnd.json"), "utf8")).verses) {
   const key = `${v.code}.${v.chapter}`;
@@ -83,12 +93,10 @@ for (const [g, group] of (Array.isArray(groups) ? groups : []).entries()) {
           errors.push(`${at}: day ${d + 1}: "${ref}" is not a chapter ref like "JHN.1".`);
           continue;
         }
-        if (!words.has(ref)) {
-          errors.push(`${at}: day ${d + 1}: ${ref} doesn't exist in data/jnd.json.`);
+        const missing = chaptersBySource.filter((source) => !source.chapters.has(ref));
+        if (missing.length > 0) {
+          for (const source of missing) errors.push(`${at}: day ${d + 1}: ${ref} doesn't exist in ${source.id} (${source.file}).`);
           continue;
-        }
-        if (!existsSync(join(root, "src/data/bible", `${match[1]}.json`))) {
-          errors.push(`${at}: ${match[1]} isn't bundled. Add it to "build:bible" and run it, then add it to book.ts.`);
         }
         planWords += words.get(ref);
       }
