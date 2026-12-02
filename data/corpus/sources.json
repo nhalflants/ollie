@@ -1,0 +1,26 @@
+[
+  {
+    "id": "aquifer-fr",
+    "title": "Tyndale Open Study Notes",
+    "author": "Tyndale House Publishers",
+    "language": "fr",
+    "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+    "url": "https://bible-strong.app/commentary/fr/aquifer-fr/{book}/{chapter}"
+  },
+  {
+    "id": "acbc",
+    "title": "Adam Clarke Bible Commentary",
+    "author": "Adam Clarke",
+    "language": "fr",
+    "rights": "Domaine public",
+    "url": "https://bible-strong.app/commentary/fr/acbc/{book}/{chapter}"
+  },
+  {
+    "id": "bible-annotee",
+    "title": "Bible Annotée de Neuchâtel",
+    "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+    "language": "fr",
+    "rights": "ThéoTeX · tous droits réservés",
+    "url": "https://bible-strong.app/commentary/fr/bible-annotee/{book}/{chapter}"
+  }
+]

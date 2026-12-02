@@ -27,6 +27,18 @@ test("entities, nbsp and React comments", () =>
 
 test("numeric entities", () => assert.equal(htmlToText("<p>&#233;t&#xE9; &amp; &lt;b&gt;</p>").text, "été & <b>"));
 
+test("Greek written as named entities is decoded, then replaced", () => {
+  const r = htmlToText("<p>du &sigma;&tau;&epsilon;&rho;&epsilon;&omega;&mu;&alpha; des Septante, le &Epsilon;&rho;&epsilon;&beta;&omicron;&sigmaf; Erebus</p>");
+  assert.equal(r.text, "du [Greek] des Septante, le [Greek] Erebus");
+  assert.equal(r.greek, 2);
+});
+
+test("unknown named entities are kept and reported", () => {
+  const r = htmlToText("<p>a &bogus; b &amp; c</p>");
+  assert.equal(r.text, "a &bogus; b & c");
+  assert.deepEqual(r.unknownEntities, ["bogus"]);
+});
+
 test("Hebrew run with spaces is one placeholder", () => {
   const r = htmlToText("<p><b>terre - </b>הארץ ואת השמים את אלהים ברא בראשית Bereshith bara</p>");
   assert.equal(r.text, "**terre -** [Hebrew] Bereshith bara");

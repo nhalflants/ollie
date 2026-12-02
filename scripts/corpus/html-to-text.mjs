@@ -9,18 +9,29 @@ const KNOWN_TAGS = new Set(["p", "li", "ul", "ol", "br", "a", "em", "i", "strong
 const BLOCK_TAGS = new Set(["p", "li", "div", "ul", "ol"]);
 const EMPHASIS = { em: "*", i: "*", strong: "**", b: "**" };
 
+// Named entities are case-sensitive. Adam Clarke's Greek is written as HTML Greek entities (&Pi;&epsilon;…).
+const GREEK_NAMES = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa",
+  "Lambda", "Mu", "Nu", "Xi", "Omicron", "Pi", "Rho", null, "Sigma", "Tau", "Upsilon", "Phi", "Chi", "Psi", "Omega"];
 const ENTITIES = {
   amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
   rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»", ndash: "–", mdash: "—", hellip: "…",
+  sigmaf: "ς", thetasym: "ϑ", upsih: "ϒ", piv: "ϖ",
 };
+GREEK_NAMES.forEach((name, i) => {
+  if (!name) return; // U+03A2 is unassigned; its lowercase slot is final sigma (sigmaf, above)
+  ENTITIES[name] = String.fromCodePoint(0x391 + i);
+  ENTITIES[name.toLowerCase()] = String.fromCodePoint(0x3b1 + i);
+});
 
-function decodeEntities(text) {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name) => {
+function decodeEntities(text, unknown) {
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, (whole, name) => {
     if (name[0] === "#") {
       const code = name[1] === "x" || name[1] === "X" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
       return code === 0xa0 ? " " : String.fromCodePoint(code);
     }
-    return ENTITIES[name.toLowerCase()] ?? whole;
+    if (name in ENTITIES) return ENTITIES[name];
+    unknown.add(name);
+    return whole;
   });
 }
 
@@ -53,6 +64,7 @@ const tidy = (text) =>
 export function htmlToText(html) {
   const blocks = []; // { li: boolean, text: string }
   const unknown = new Set();
+  const unknownEntities = new Set();
   const openBlocks = [];
   const emphasis = []; // { tag, start }
   let current = "";
@@ -68,7 +80,7 @@ export function htmlToText(html) {
   for (const [whole, closing, rawTag] of html.matchAll(token)) {
     if (whole.startsWith("<!--")) continue;
     if (!rawTag) {
-      current += decodeEntities(whole.replace(/[\r\n\t]+/g, " "));
+      current += decodeEntities(whole.replace(/[\r\n\t]+/g, " "), unknownEntities);
       continue;
     }
     const tag = rawTag.toLowerCase();
@@ -107,5 +119,5 @@ export function htmlToText(html) {
   });
 
   const replaced = replaceScripts(text.normalize("NFC"));
-  return { ...replaced, unknownTags: [...unknown].sort() };
+  return { ...replaced, unknownTags: [...unknown].sort(), unknownEntities: [...unknownEntities].sort() };
 }
