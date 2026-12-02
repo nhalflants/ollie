@@ -12,7 +12,7 @@ export {
   type VerseRef,
   type VersionId,
 } from "./types";
-export { bibleChapters, getBook } from "./repository";
+export { bibleChapters, bookName, getChapter, registerBibleDatabase, type BibleDb } from "./repository";
 export { bookStore, useBookStore, type BookState } from "./store";
 export {
   chapterRef,
