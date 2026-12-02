@@ -1,0 +1,332 @@
+{
+  "reference": "GEN.1.1",
+  "display_reference": "Genèse 1:1",
+  "translation": {
+    "id": "jnd",
+    "name": "Bible J. N. Darby"
+  },
+  "language": "fr",
+  "verse_text": "Au commencement Dieu créa les cieux et la terre.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le premier verset de la Bible pose le fondement de tout le reste : avant toute chose, il y a Dieu, et tout ce qui existe vient de lui. « Au commencement » ne désigne pas un moment d’une histoire déjà en cours, mais le commencement absolu, celui du temps lui-même. « Les cieux et la terre » est une manière hébraïque de dire « tout » : l’univers entier. Les commentateurs lisent ce verset de deux façons : comme un titre qui résume le récit (Tyndale), ou comme le premier acte, par lequel Dieu pose la matière que le verset 2 montre encore informe et que les versets 3 à 31 mettent en ordre (Bible annotée). Dans les deux cas, le message est le même : le monde n’est ni éternel ni né de lui-même ; il a un Auteur.",
+      "confidence": 0.85,
+      "source_ids": [
+        "aquifer-gen1-1",
+        "annotee-gen1-1-2",
+        "aquifer-gen1",
+        "sc-gen1-context"
+      ]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "La Genèse s’adresse d’abord à Israël, un petit peuple entouré de grandes civilisations qui avaient leurs propres récits d’origine. Dans l’épopée babylonienne Enuma Elish, les dieux naissent eux-mêmes des eaux primordiales, puis Marduk façonne le ciel et la terre à partir du corps de la déesse Tiamat qu’il a vaincue. En Égypte, plusieurs récits font surgir le monde, et les dieux avec lui, d’un océan originel. Genèse 1:1 tranche nettement : Dieu n’a ni naissance, ni généalogie, ni rival, et le monde n’est pas fait d’une substance divine. Les astres que les peuples voisins adoraient (Deutéronome 4:19) ne sont que des créatures. L’auteur et la date du livre font débat : la tradition l’attribue à Moïse, beaucoup de chercheurs modernes situent sa rédaction finale plus tard.",
+      "confidence": 0.7,
+      "source_ids": [
+        "aquifer-gen1",
+        "annotee-intro",
+        "acbc-gen1-1",
+        "sc-deu4-19",
+        "mk-ane",
+        "mk-composition"
+      ]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "En hébreu, le verset tient en sept mots : Bereshit bara Elohim et hashamayim ve’et ha’arets. Bereshit n’a pas d’article, ce qui a permis à certains lecteurs juifs, dès Rashi au XIe siècle, et à quelques traductions modernes de lire « Au commencement, quand Dieu créa… ». La Bible annotée défend au contraire, comme Darby, une phrase complète. Le verbe bara, dans la forme employée ici, a toujours Dieu pour sujet dans la Bible : l’homme fait ou forme, seul Dieu « crée » en ce sens. Enfin, Elohim est un pluriel, mais il est suivi d’un verbe au singulier : l’auteur parle d’un seul Dieu. La grammaire seule ne dit pas pourquoi ce nom est au pluriel.",
+      "confidence": 0.75,
+      "source_ids": [
+        "annotee-gen1-1-2",
+        "aquifer-gen1-1",
+        "acbc-gen1-1",
+        "mk-hebrew"
+      ],
+      "terms": [
+        {
+          "original": "בְּרֵאשִׁית",
+          "transliteration": "bereshit",
+          "lemma": "רֵאשִׁית",
+          "strongs": "H7225",
+          "grammar": "préposition בְּ (« en ») suivie d’un nom féminin singulier, sans article",
+          "gloss": "au commencement"
+        },
+        {
+          "original": "בָּרָא",
+          "transliteration": "bara",
+          "lemma": "בָּרָא",
+          "strongs": "H1254",
+          "grammar": "verbe, qal accompli, 3e personne du masculin singulier",
+          "gloss": "créa ; dans cette forme, une action réservée à Dieu"
+        },
+        {
+          "original": "אֱלֹהִים",
+          "transliteration": "Elohim",
+          "lemma": "אֱלֹהִים",
+          "strongs": "H430",
+          "grammar": "nom masculin pluriel, sujet d’un verbe au singulier",
+          "gloss": "Dieu, le seul vrai Dieu"
+        },
+        {
+          "original": "הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+          "transliteration": "hashamayim ve’et ha’arets",
+          "lemma": null,
+          "strongs": null,
+          "grammar": "deux noms avec article reliés par « et » ; אֵת marque le complément d’objet",
+          "gloss": "les cieux et la terre : l’univers tout entier"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "not_applicable",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le premier livre de la Bible tire ses deux noms de ses premières lignes. En hébreu, on l’appelle Bereshit, d’après son premier mot : « Au commencement ». Le nom « Genèse » vient du grec genesis, « origine », le mot qu’emploie la traduction grecque des Septante en Genèse 2:4, là où Darby traduit « les générations des cieux et de la terre ».",
+      "confidence": 0.8,
+      "source_ids": [
+        "mk-titles",
+        "sc-gen2-4"
+      ]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset dit d’abord qui est Dieu : il existe avant toutes choses, ne dépend de rien, et tout dépend de lui. Le Créateur et sa création sont distincts : le monde n’est pas divin, mais il n’est pas mauvais non plus (1:31). L’idée d’une création « à partir de rien » n’est pas formulée ici ; l’Écriture l’exprimera plus tard (Hébreux 11:3 ; Romains 4:17), et Clarke comme la Bible annotée la jugent impliquée par le mot « commencement ». Le Nouveau Testament relit ce verset à la lumière du Christ, la Parole par qui tout a été fait (Jean 1:1-3 ; Colossiens 1:16). Les Pères de l’Église et Clarke voyaient dans le pluriel Elohim une allusion à la Trinité ; la Bible annotée y voit plutôt la plénitude des perfections divines. Enfin, le Dieu du commencement promet de nouveaux cieux et une nouvelle terre (Ésaïe 65:17 ; Apocalypse 21:1).",
+      "confidence": 0.8,
+      "source_ids": [
+        "acbc-gen1-1",
+        "annotee-gen1-1-2",
+        "aquifer-gen1-1",
+        "sc-gen1-context",
+        "sc-heb11-3",
+        "sc-rom4-17",
+        "sc-jhn1-1-3",
+        "sc-col1-16",
+        "sc-isa65-17",
+        "sc-rev21-1"
+      ]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "JHN.1.1-3",
+      "text": "Au commencement était la Parole ; et la Parole était auprès de Dieu ; et la Parole était Dieu. Elle était au commencement auprès de Dieu. Toutes choses furent faites par elle, et sans elle pas une seule chose ne fut faite de ce qui a été fait.",
+      "relationship": "Jean ouvre son Évangile par les mêmes mots, « Au commencement », et révèle que la Parole, présente auprès de Dieu, est celle par qui toutes choses ont été faites."
+    },
+    {
+      "reference": "HEB.11.3",
+      "text": "Par la foi, nous comprenons que les mondes ont été formés par la parole de Dieu, de sorte que ce qui se voit n’a pas été fait de choses qui paraissent.",
+      "relationship": "Dit explicitement ce que Genèse 1:1 laisse entendre : le monde visible n’a pas été tiré de choses visibles, mais formé par la parole de Dieu, et c’est par la foi qu’on le comprend."
+    },
+    {
+      "reference": "PSA.33.6",
+      "text": "Les cieux ont été faits par la parole de l’Éternel, et toute leur armée par l’esprit de sa bouche.",
+      "relationship": "Le psalmiste chante la création des cieux par la parole de l’Éternel et fait le lien entre le verset 1 et les « Dieu dit » qui rythment la suite du chapitre."
+    },
+    {
+      "reference": "JER.10.11-12",
+      "text": "Vous leur direz ainsi : Les dieux qui n’ont pas fait les cieux et la terre, ceux-là périront de la terre et de dessous les cieux. C’est lui qui a fait la terre par sa puissance, qui a établi le monde par sa sagesse, et qui, par son intelligence, a étendu les cieux.",
+      "relationship": "Reprend l’affirmation de Genèse 1:1 contre l’idolâtrie : faire les cieux et la terre est ce qui distingue le vrai Dieu des dieux des nations."
+    },
+    {
+      "reference": "PSA.121.2",
+      "text": "Mon secours [vient] d’auprès de l’Éternel, qui a fait les cieux et la terre.",
+      "relationship": "Montre comment Israël priait cette vérité : celui qui a fait les cieux et la terre est assez grand pour secourir celui qui l’appelle."
+    },
+    {
+      "reference": "ISA.65.17",
+      "text": "Car voici, je crée de nouveaux cieux et une nouvelle terre, et on ne se souviendra plus de ceux qui ont précédé, et ils ne monteront pas au cœur.",
+      "relationship": "Emploie le même verbe « créer » (bara) et la même paire « cieux et terre » pour annoncer une création nouvelle : le Dieu du commencement est aussi celui de l’accomplissement."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Si tout ce qui existe vient de Dieu, ta vie fait partie de son œuvre ; elle n’est pas le fruit du hasard. Ce verset t’invite à regarder le ciel d’un soir ou la terre sous tes pas comme l’ouvrage de quelqu’un, et à lui en rendre grâce. Il remet aussi tes inquiétudes à leur place : rien de ce qui t’effraie n’est plus grand que celui qui a fait les cieux et la terre. Le psalmiste en tirait une prière : « Mon secours [vient] d’auprès de l’Éternel, qui a fait les cieux et la terre ». Aujourd’hui, confie ta journée à celui qui était là au commencement.",
+    "confidence": 0.75,
+    "source_ids": [
+      "sc-psa121-2"
+    ]
+  },
+  "sources": [
+    {
+      "id": "annotee-intro",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse, Introduction",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "ThéoTeX · tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/001.md:11-49",
+      "supports": "Rien de comparable dans les récits d’origine des peuples voisins, marqués par le polythéisme ou le panthéisme ; le but du récit est religieux et non scientifique."
+    },
+    {
+      "id": "aquifer-gen1",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 1:1-31",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/001.md:11-13",
+      "supports": "Genèse 1 enseigne à Israël que le monde a été créé par le seul vrai Dieu, et non par les dieux des nations environnantes."
+    },
+    {
+      "id": "aquifer-gen1-1",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 1:1",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/001.md:15-17",
+      "supports": "Le verset résume le récit de la création ; Elohim est pluriel avec des verbes au singulier ; Dieu est toujours le sujet du verbe « créer » (bara), employé aussi en Ésaïe 43:1 et 65:17 ; « les cieux et la terre » désignent l’ensemble du cosmos."
+    },
+    {
+      "id": "acbc-gen1-1",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 1:1",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/001.md:11-56",
+      "supports": "Translittération du verset ; « au commencement » comme commencement du temps ; bara comme passage du néant à l’existence ; lecture trinitaire du pluriel Elohim (vue de Clarke) ; attribution du texte à Moïse."
+    },
+    {
+      "id": "annotee-gen1-1-2",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 1:1-2",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "ThéoTeX · tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/001.md:51-81",
+      "supports": "Le verset 1 est une proposition indépendante et non subordonnée ; Bereshit désigne le commencement absolu ; Elohim pluriel avec verbe singulier, lu par les Pères comme allusion à la Trinité et par les auteurs comme pluralité des perfections ; bara au qal a toujours Dieu pour sujet ; « les cieux et la terre » = l’univers ; le verset 1 comme premier acte plutôt que titre ; création de la matière impliquée par l’idée de commencement."
+    },
+    {
+      "id": "sc-gen1-context",
+      "kind": "scripture",
+      "title": "Genèse 1:2-31",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.2-31",
+      "supports": "Contexte littéraire : la terre informe du verset 2, l’œuvre ordonnatrice des versets 3 à 31 et le « très bon » du verset 31."
+    },
+    {
+      "id": "sc-deu4-19",
+      "kind": "scripture",
+      "title": "Deutéronome 4:19",
+      "author": null,
+      "rights": null,
+      "locator": "DEU.4.19",
+      "supports": "Mise en garde contre le culte du soleil, de la lune et des étoiles, que pratiquaient les peuples."
+    },
+    {
+      "id": "sc-gen2-4",
+      "kind": "scripture",
+      "title": "Genèse 2:4",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.4",
+      "supports": "« les générations des cieux et de la terre », le passage que la Septante rend par genesis."
+    },
+    {
+      "id": "sc-heb11-3",
+      "kind": "scripture",
+      "title": "Hébreux 11:3",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.11.3",
+      "supports": "Le monde visible n’a pas été fait de choses visibles."
+    },
+    {
+      "id": "sc-rom4-17",
+      "kind": "scripture",
+      "title": "Romains 4:17",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.4.17",
+      "supports": "Dieu appelle les choses qui ne sont point comme si elles étaient."
+    },
+    {
+      "id": "sc-jhn1-1-3",
+      "kind": "scripture",
+      "title": "Jean 1:1-3",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.1.1-3",
+      "supports": "La Parole, au commencement auprès de Dieu, par qui toutes choses ont été faites."
+    },
+    {
+      "id": "sc-col1-16",
+      "kind": "scripture",
+      "title": "Colossiens 1:16",
+      "author": null,
+      "rights": null,
+      "locator": "COL.1.16",
+      "supports": "Toutes choses, dans les cieux et sur la terre, ont été créées par le Christ et pour lui."
+    },
+    {
+      "id": "sc-isa65-17",
+      "kind": "scripture",
+      "title": "Ésaïe 65:17",
+      "author": null,
+      "rights": null,
+      "locator": "ISA.65.17",
+      "supports": "Promesse de nouveaux cieux et d’une nouvelle terre, avec le verbe « créer »."
+    },
+    {
+      "id": "sc-rev21-1",
+      "kind": "scripture",
+      "title": "Apocalypse 21:1",
+      "author": null,
+      "rights": null,
+      "locator": "REV.21.1",
+      "supports": "Vision du nouveau ciel et de la nouvelle terre."
+    },
+    {
+      "id": "sc-psa121-2",
+      "kind": "scripture",
+      "title": "Psaumes 121:2",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.121.2",
+      "supports": "Le Créateur des cieux et de la terre comme source de secours ; citation reprise dans l’application."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits de création du Proche-Orient ancien (Enuma Elish, cosmogonies égyptiennes), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans l’Enuma Elish, les dieux naissent des eaux primordiales et Marduk forme le ciel et la terre du corps de Tiamat ; en Égypte, le monde et les dieux surgissent d’un océan originel."
+    },
+    {
+      "id": "mk-composition",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de la recherche sur la composition du Pentateuque, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Beaucoup de chercheurs modernes situent la rédaction finale de la Genèse après l’époque de Moïse ; la question reste débattue."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique et de la grammaire hébraïques (tradition BDB/HALOT, numéros Strong) et de l’histoire de l’interprétation juive, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture hébraïque, lemmes, numéros Strong et analyses grammaticales des termes ; le verset compte sept mots en hébreu ; Rashi et certaines traductions modernes lisent le verset 1 comme une proposition temporelle."
+    },
+    {
+      "id": "mk-titles",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des titres des livres bibliques (tradition hébraïque et Septante), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le titre hébreu Bereshit vient du premier mot ; le titre « Genèse » vient du grec genesis, employé par la Septante en Genèse 2:4."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-02",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Relecture critique : écarté les étymologies arabes d’Elohim (Clarke, Bible annotée) et le sens premier « tailler » de bara (Bible annotée), jugés datés ou spéculatifs ; écarté la lecture cabalistique de la particule eth comme « substance » (Clarke) et ses développements astronomiques sur le système solaire (obsolètes). Le désaccord entre Tyndale (verset 1 = résumé du récit) et la Bible annotée (verset 1 = premier acte) est présenté sans trancher. La lecture trinitaire du pluriel Elohim est attribuée à ceux qui la défendent et mise en regard de la lecture de la Bible annotée. L’hypothèse de la ruine et restauration entre les versets 1 et 2, discutée par la Bible annotée, est laissée de côté : elle concerne surtout le verset 2. « Vie aux temps bibliques » est marquée not_applicable : le verset ne mentionne aucune réalité de la vie quotidienne, et tout contenu aurait été générique. À vérifier par un éditeur : le résumé de l’Enuma Elish et des cosmogonies égyptiennes, la mention de Rashi, l’origine du titre « Genèse » (Septante, Genèse 2:4), les numéros Strong et l’analyse grammaticale des termes, le compte de sept mots hébreux."
+  }
+}

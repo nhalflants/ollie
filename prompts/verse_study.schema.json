@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prompts/verse_study.schema.json",
+  "title": "Bible Verse Study",
+  "description": "What the biblical-researcher agent (.claude/agents/biblical-researcher.md) writes for one verse, following prompts/biblical_researcher.md. Checked by scripts/validate-study.mjs, which also checks every quoted verse against data/jnd.json and every corpus locator against data/corpus/index/.",
+  "type": "object",
+  "required": ["reference", "display_reference", "translation", "language", "verse_text", "sections", "cross_references", "application", "sources", "generated"],
+  "additionalProperties": false,
+  "properties": {
+    "reference": { "type": "string", "description": "Verse key, e.g. GEN.1.1", "pattern": "^[1-3]?[A-Z]{2,3}\\.\\d+\\.\\d+$" },
+    "display_reference": { "type": "string", "description": "e.g. Genèse 1:1" },
+    "translation": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": { "id": { "const": "jnd" }, "name": { "type": "string" } }
+    },
+    "language": { "type": "string", "description": "Language of the explanatory content (BCP 47), fr by default.", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+    "verse_text": { "type": "string", "description": "The verse exactly as in data/jnd.json. Kept apart from all explanation." },
+    "sections": {
+      "type": "object",
+      "required": ["biblical_meaning", "historical_context", "original_language", "life_in_biblical_times", "did_you_know", "theological_significance"],
+      "additionalProperties": false,
+      "properties": {
+        "biblical_meaning": { "$ref": "#/$defs/section" },
+        "historical_context": { "$ref": "#/$defs/section" },
+        "original_language": { "$ref": "#/$defs/originalLanguage" },
+        "life_in_biblical_times": { "$ref": "#/$defs/section" },
+        "did_you_know": { "$ref": "#/$defs/section" },
+        "theological_significance": { "$ref": "#/$defs/section" }
+      }
+    },
+    "cross_references": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["reference", "text", "relationship"],
+        "additionalProperties": false,
+        "properties": {
+          "reference": { "type": "string", "description": "Verse key or range in one chapter, e.g. JHN.1.1-3", "pattern": "^[1-3]?[A-Z]{2,3}\\.\\d+\\.\\d+(-\\d+)?$" },
+          "text": { "type": "string", "description": "Exact Darby text from `node scripts/study-context.mjs --text <KEY>`." },
+          "relationship": { "type": "string", "description": "One or two sentences on how it illuminates the verse." }
+        }
+      }
+    },
+    "application": { "$ref": "#/$defs/section" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "locator"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "description": "Referenced from a section's source_ids." },
+          "kind": {
+            "enum": ["corpus", "scripture", "model_knowledge"],
+            "description": "corpus: a section of data/corpus (locator = file:lines from the index). scripture: a Bible passage (locator = verse key). model_knowledge: the agent's own knowledge, not checked against the corpus (locator = null); editors must review these."
+          },
+          "title": { "type": "string" },
+          "author": { "type": ["string", "null"] },
+          "rights": { "type": ["string", "null"] },
+          "locator": { "type": ["string", "null"] },
+          "supports": { "type": "string", "description": "The claim(s) this source backs." }
+        }
+      }
+    },
+    "generated": {
+      "type": "object",
+      "required": ["by", "date", "role_prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "by": { "const": "biblical-researcher" },
+        "date": { "type": "string", "format": "date" },
+        "role_prompt": { "const": "prompts/biblical_researcher.md" },
+        "review_notes": { "type": "string", "description": "What the self-review (role §7) changed or left uncertain." }
+      }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["status", "content", "confidence", "source_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["ok", "insufficient_evidence", "not_applicable"] },
+        "content": { "type": ["string", "null"], "description": "null unless status is ok." },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "source_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "originalLanguage": {
+      "allOf": [{ "$ref": "#/$defs/section" }],
+      "type": "object",
+      "required": ["status", "content", "confidence", "source_ids", "terms"],
+      "additionalProperties": false,
+      "properties": {
+        "status": true,
+        "content": true,
+        "confidence": true,
+        "source_ids": true,
+        "terms": {
+          "type": "array",
+          "description": "The words the section discusses, for the app's Original word chip.",
+          "items": {
+            "type": "object",
+            "required": ["original", "transliteration", "gloss"],
+            "additionalProperties": false,
+            "properties": {
+              "original": { "type": "string", "description": "Hebrew, Aramaic or Greek script." },
+              "transliteration": { "type": "string" },
+              "lemma": { "type": ["string", "null"] },
+              "strongs": { "type": ["string", "null"], "pattern": "^[HG]\\d{1,4}$" },
+              "grammar": { "type": ["string", "null"] },
+              "gloss": { "type": "string", "description": "Meaning in this verse." }
+            }
+          }
+        }
+      }
+    }
+  }
+}
