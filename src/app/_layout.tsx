@@ -1,3 +1,4 @@
+import { QueryClientProvider } from "@tanstack/react-query"
 import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
 import {
@@ -14,6 +15,7 @@ import { useColorScheme } from "react-native"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 
 import { BIBLE_DATABASE, initBibleDatabase } from "@/domains/books"
+import { queryClient, useQueryFocusAndOnline } from "@/lib/query-client"
 import { dark, fontAssets, light, type ColorTokens } from "@/theme"
 
 SplashScreen.preventAutoHideAsync()
@@ -54,6 +56,7 @@ function HideSplash() {
 export default function RootLayout() {
   const scheme = useColorScheme() === "dark" ? "dark" : "light"
   const [fontsLoaded, fontError] = useFonts(fontAssets)
+  useQueryFocusAndOnline()
   const ready = fontsLoaded || fontError != null
 
   if (!ready) return null
@@ -67,38 +70,40 @@ export default function RootLayout() {
         onInit={initBibleDatabase}
       >
         <HideSplash />
-        <ThemeProvider value={themes[scheme]}>
-          <StatusBar style="auto" />
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen
-              name="plan/[id]/index"
-              options={{
-                presentation: "formSheet",
-                // Transparent header: it only carries the close button (PlanView's Stack.Toolbar).
-                headerShown: true,
-                headerTransparent: true,
-                headerShadowVisible: false,
-                title: "",
-                sheetGrabberVisible: false,
-                sheetAllowedDetents: [1],
-                contentStyle: {
-                  backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
-                },
-              }}
-            />
-            {/* Plan reading (F16): full screen, no tab bar; « Terminé » goes back to the sheet or the tab it came from. */}
-            <Stack.Screen
-              name="plan/[id]/read"
-              options={{
-                presentation: "fullScreenModal",
-                contentStyle: {
-                  backgroundColor: (scheme === "dark" ? dark : light).bg.app,
-                },
-              }}
-            />
-          </Stack>
-        </ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider value={themes[scheme]}>
+            <StatusBar style="auto" />
+            <Stack screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen
+                name="plan/[id]/index"
+                options={{
+                  presentation: "formSheet",
+                  // Transparent header: it only carries the close button (PlanView's Stack.Toolbar).
+                  headerShown: true,
+                  headerTransparent: true,
+                  headerShadowVisible: false,
+                  title: "",
+                  sheetGrabberVisible: false,
+                  sheetAllowedDetents: [1],
+                  contentStyle: {
+                    backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
+                  },
+                }}
+              />
+              {/* Plan reading (F16): full screen, no tab bar; « Terminé » goes back to the sheet or the tab it came from. */}
+              <Stack.Screen
+                name="plan/[id]/read"
+                options={{
+                  presentation: "fullScreenModal",
+                  contentStyle: {
+                    backgroundColor: (scheme === "dark" ? dark : light).bg.app,
+                  },
+                }}
+              />
+            </Stack>
+          </ThemeProvider>
+        </QueryClientProvider>
       </SQLiteProvider>
     </GestureHandlerRootView>
   )
