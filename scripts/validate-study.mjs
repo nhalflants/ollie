@@ -101,6 +101,7 @@ export function validateStudy(study) {
     for (const k of Object.keys(sec)) if (!["status", "content", "confidence", "source_ids", ...extra].includes(k)) err(`${at}: unknown key "${k}"`);
     if (!STATUSES.includes(sec.status)) err(`${at}: status must be one of ${STATUSES.join(", ")}`);
     if (sec.status === "ok" && !isStr(sec.content)) err(`${at}: status ok needs content`);
+    if (sec.status === "ok" && typeof sec.confidence !== "number") err(`${at}: status ok needs a confidence`);
     if (sec.status !== "ok" && sec.content !== null) err(`${at}: content must be null when status is ${sec.status}`);
     if (sec.confidence !== null && !(typeof sec.confidence === "number" && sec.confidence >= 0 && sec.confidence <= 1)) err(`${at}: confidence must be 0–1 or null`);
     if (!Array.isArray(sec.source_ids)) err(`${at}: source_ids must be an array`);
@@ -134,6 +135,11 @@ export function validateStudy(study) {
     if (c?.reference === study.reference) err(`${at}: cites the verse itself`);
     if (seen.has(c?.reference)) err(`${at}: listed twice`);
     seen.add(c?.reference);
+    try {
+      if (parseKey(c.reference).from === null) err(`${at}: must name a verse or a range, not a whole chapter`);
+    } catch {
+      // textFor below reports a malformed key.
+    }
     try {
       const expected = textFor(c.reference);
       if (c.text !== expected) err(`${at}: text differs from data/jnd.json (expected "${expected}")`);

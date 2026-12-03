@@ -90,3 +90,15 @@ test("unknown source ids and bad Strong's numbers are errors", () => {
   assert.ok(errors.includes('biblical_meaning: unknown source id "nope"'));
   assert.ok(errors.some((e) => e.includes('strongs "1254"')));
 });
+
+test("a cross-reference must name a verse or a range, not a whole chapter", () => {
+  const s = study();
+  s.cross_references[0] = { reference: "HEB.11", text: "…", relationship: "Le chapitre de la foi." };
+  assert.ok(validateStudy(s).errors.includes("cross_references[0] (HEB.11): must name a verse or a range, not a whole chapter"));
+});
+
+test("an ok section needs a confidence", () => {
+  const s = study();
+  s.sections.biblical_meaning.confidence = null;
+  assert.ok(validateStudy(s).errors.includes("biblical_meaning: status ok needs a confidence"));
+});
