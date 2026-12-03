@@ -1,0 +1,221 @@
+{
+  "reference": "GEN.3.6",
+  "display_reference": "Genèse 3:6",
+  "translation": { "id": "jnd", "name": "J. N. Darby (français)" },
+  "language": "fr",
+  "verse_text": "Et la femme vit que l’arbre était bon à manger, et qu’il était un plaisir pour les yeux, et que l’arbre était désirable pour rendre intelligent ; et elle prit de son fruit et en mangea ; et elle en donna aussi à son mari [pour qu’il en mange] avec elle, et il en mangea.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset est le moment de la chute. La femme regarde l’arbre interdit et le juge selon ses propres yeux. Il est bon à manger, beau à voir et utile pour devenir sage. Le récit ne dit pas ce qui se passe dans son cœur. On comprend pourtant que sa confiance en la bonté de Dieu s’est affaiblie. Elle prend le fruit, en mange, puis le donne à son mari. Il mange à son tour. Le verset est rapide et sans commentaire. Les gestes sont simples, mais ils sont graves : l’être humain décide lui-même de ce qui est bon, alors que Dieu l’avait déjà dit. Les deux sont responsables. Le mot « avec elle » peut aussi se comprendre ainsi : l’homme était à côté d’elle, ou il était simplement son compagnon.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-6", "tyndale-3-6", "gen-2-16-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les peuples voisins d’Israël avaient aussi des récits sur la perte de la vie éternelle. Dans une épopée de Mésopotamie, un serpent vole à Gilgamesh la plante qui rend immortel. La Genèse raconte autre chose. Ici, la perte vient d’un choix libre de l’homme et de la femme, qui désobéissent à un ordre clair. Elle ne vient ni d’un caprice des dieux ni d’un vol. Dans le monde ancien, la sagesse était un bien précieux, que l’on attribuait aux dieux. Chercher à l’obtenir contre leur volonté était donc une faute grave.",
+      "confidence": 0.5,
+      "source_ids": ["model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'tov' veut dire « bon ». Il revient tout au long du chapitre 1, où Dieu voit que sa création est bonne. Ici, c’est la femme qui voit que l’arbre est bon. Elle prend la place de Dieu pour juger. Le mot 'nechmad' (désirable) vient d’un verbe qui veut dire « convoiter ». Ce même verbe sert dans les dix commandements pour interdire de convoiter. Il montre que le désir devient ici une faute. Le verbe 'haskil' (rendre intelligent) parle d’une sagesse qui sert à bien agir. Elle ne vient pas de Dieu, mais de la femme qui la prend pour elle-même.",
+      "confidence": 0.6,
+      "source_ids": ["model-hebrew", "tyndale-3-6", "bible-annotee-3-6"],
+      "terms": [
+        {
+          "original": "טוֹב",
+          "transliteration": "tov",
+          "lemma": "טוֹב",
+          "strongs": "H2896",
+          "grammar": "adjectif",
+          "gloss": "bon"
+        },
+        {
+          "original": "נֶחְמָד",
+          "transliteration": "nechmad",
+          "lemma": "חָמַד",
+          "strongs": "H2530",
+          "grammar": "participe de la forme passive du verbe « convoiter »",
+          "gloss": "désirable"
+        },
+        {
+          "original": "לְהַשְׂכִּיל",
+          "transliteration": "lehaskil",
+          "lemma": "שָׂכַל",
+          "strongs": "H7919",
+          "grammar": "verbe à la forme causative, précédé de « pour »",
+          "gloss": "rendre intelligent, donner du discernement"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans le monde ancien, on mangeait les fruits frais, cueillis sur l’arbre. Un jardin planté d’arbres fruitiers était un signe d’abondance. Partager un repas était un acte de communion entre deux personnes. Quand la femme donne le fruit à son mari, elle ne lui offre pas seulement de la nourriture. Elle l’associe à son choix. Les deux mangent ensemble, et la faute devient celle du couple.",
+      "confidence": 0.45,
+      "source_ids": ["model-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le texte ne dit jamais que le fruit était une pomme. Il parle seulement du « fruit » de l’arbre. L’image de la pomme est venue plus tard. Elle vient sans doute d’un jeu de mots en latin, où un même mot veut dire « mal » et « pomme ». Le récit ne nomme pas le fruit : ce qui compte, c’est l’ordre de Dieu.",
+      "confidence": 0.6,
+      "source_ids": ["model-apple"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre comment naît le péché. Il commence par un regard, puis un désir, puis un geste. Les trois attraits du verset se retrouvent dans le Nouveau Testament. Il parle de la convoitise de la chair, de celle des yeux et de l’orgueil de la vie. La désobéissance d’un seul a des suites pour tous les humains. Le Nouveau Testament la met en face de l’obéissance du Christ, appelé le dernier Adam. Ce lien est bien établi dans l’ensemble de la Bible, mais le verset lui-même ne le dit pas. On peut aussi lire ce récit comme l’image d’une tendance qui touche chaque personne : mettre sa volonté à la place de celle de Dieu.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-3-6", "acbc-3-6", "tyndale-3-6", "1jn-2-16", "rom-5-19", "1co-15-22"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.9",
+      "text": "Et l’Éternel Dieu fit croître du sol tout arbre agréable à voir et bon à manger, et l’arbre de vie au milieu du jardin, et l’arbre de la connaissance du bien et du mal.",
+      "relationship": "Les mots « agréable à voir » et « bon à manger » décrivent déjà les arbres que Dieu a donnés. L’arbre interdit semble donc avoir le même attrait que les autres."
+    },
+    {
+      "reference": "GEN.2.16-17",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ; mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C’est l’ordre que le geste du verset 6 désobéit. Il montre aussi la grande liberté que Dieu avait donnée."
+    },
+    {
+      "reference": "GEN.3.17",
+      "text": "Et à Adam il dit : Parce que tu as écouté la voix de ta femme et que tu as mangé de l’arbre au sujet duquel je t’ai commandé, disant : Tu n’en mangeras pas, – maudit est le sol à cause de toi ; tu en mangeras [en travaillant] péniblement tous les jours de ta vie.",
+      "relationship": "Dieu tient l’homme pour responsable de son propre acte. Il ne peut pas se cacher derrière sa femme."
+    },
+    {
+      "reference": "1JN.2.16",
+      "text": "parce que tout ce qui est dans le monde, la convoitise de la chair, et la convoitise des yeux, et l’orgueil de la vie, n’est pas du Père, mais est du monde ;",
+      "relationship": "Les trois attraits de ce verset (bon à manger, agréable à voir, désirable pour devenir sage) rappellent ces trois formes de convoitise."
+    },
+    {
+      "reference": "1TI.2.14",
+      "text": "et Adam n’a pas été trompé ; mais la femme, ayant été trompée, est tombée dans la transgression ;",
+      "relationship": "Ce verset du Nouveau Testament revient sur le rôle de la femme dans la chute. Il confirme que le récit est pris comme un fait réel."
+    },
+    {
+      "reference": "ROM.5.19",
+      "text": "Car comme par la désobéissance d’un seul homme plusieurs ont été constitués pécheurs, ainsi aussi par l’obéissance d’un seul, plusieurs seront constitués justes.",
+      "relationship": "Il lit le geste d’Adam comme celui qui a des suites pour tous. Il le met en face de l’obéissance du Christ."
+    },
+    {
+      "reference": "1CO.15.22",
+      "text": "car, comme dans l’Adam tous meurent, de même aussi dans le Christ tous seront rendus vivants ;",
+      "relationship": "Il relie la mort, annoncée en Genèse 2.17, à la désobéissance d’Adam. Il place l’espérance dans le Christ."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "La femme a d’abord regardé, puis désiré, puis pris. Tu connais peut-être ce chemin. Une envie commence par un regard, et le cœur s’habitue à l’idée avant que la main n’agisse. Demande-toi : en quoi est-ce que je doute de la bonté de Dieu ? Qu’est-ce que je veux décider seul, alors qu’il a déjà parlé ? Le verset rappelle aussi que nos choix touchent ceux qui nous entourent. Qui est-ce que j’entraîne avec moi, pour le bien ou pour le mal ? Tu peux apporter cela à Dieu avec confiance, car le Christ est venu là où Adam a échoué.",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-3-6", "rom-5-19"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-6",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:6",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:49-70",
+      "supports": "Affaiblissement de la confiance en Dieu ; trois convoitises ; sens de « avec elle » ; geste de l’homme qui achève la chute ; pente permanente de la race."
+    },
+    {
+      "id": "tyndale-3-6",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:6",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers, CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:27-29",
+      "supports": "La femme se donne le droit de définir le bien ; convoitise de la sagesse ; l’homme est aussi coupable ; lien avec le dernier Adam."
+    },
+    {
+      "id": "acbc-3-6",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:6",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:62-89",
+      "supports": "Les trois attraits du fruit comme source de la convoitise de la chair, des yeux et de l’orgueil de la vie."
+    },
+    {
+      "id": "gen-2-16-17",
+      "kind": "scripture",
+      "title": "Genèse 2:16-17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16-17",
+      "supports": "L’ordre de Dieu qui est désobéi."
+    },
+    {
+      "id": "1jn-2-16",
+      "kind": "scripture",
+      "title": "1 Jean 2:16",
+      "author": null,
+      "rights": null,
+      "locator": "1JN.2.16",
+      "supports": "Trois formes de convoitise."
+    },
+    {
+      "id": "rom-5-19",
+      "kind": "scripture",
+      "title": "Romains 5:19",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.5.19",
+      "supports": "Désobéissance d’un seul et obéissance du Christ."
+    },
+    {
+      "id": "1co-15-22",
+      "kind": "scripture",
+      "title": "1 Corinthiens 15:22",
+      "author": null,
+      "rights": null,
+      "locator": "1CO.15.22",
+      "supports": "Mort en Adam, vie dans le Christ."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance de la littérature de Mésopotamie (épopée de Gilgamesh, plante d’immortalité volée par un serpent), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Parallèle du serpent et de la perte de l’immortalité ; sagesse attribuée aux dieux."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de tov, nechmad (même verbe que chamad en Dt 5.21), haskil ; numéros Strong et formes."
+    },
+    {
+      "id": "model-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de la vie quotidienne dans le Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Fruits frais, jardins d’arbres, repas partagé comme communion."
+    },
+    {
+      "id": "model-apple",
+      "kind": "model_knowledge",
+      "title": "Connaissance de l’histoire de l’image de la pomme (jeu de mots latin malum), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le texte hébreu ne nomme pas le fruit ; la pomme vient d’une tradition tardive."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Sections relues pour retirer les noms d’interprètes et raccourcir les phrases. Incertain : l’origine de l’image de la pomme, le parallèle de Gilgamesh et les détails de vie quotidienne reposent sur la connaissance du modèle et sont à vérifier par un éditeur. L’astuce sur « avec elle » est tirée du corpus."
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "reference": "GEN.3.20",
+  "display_reference": "Genèse 3:20",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’homme appela sa femme du nom d’Ève, parce qu’elle était la mère de tous les vivants.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Adam vient d’entendre Dieu dire : « tu es poussière et tu retourneras à la poussière ». Sa première réaction est de donner un nom à sa femme. Ce nom veut dire « vie ». Il regarde la mort en face, mais il garde les yeux sur la vie. Dieu a annoncé que la femme enfanterait (3.16). Adam comprend que l’humanité continuera par elle. Le verset peut aussi être lu autrement. Adam affirme alors son autorité sur sa femme, en lui donnant un nom, comme pour les animaux. Les deux lectures peuvent se tenir ensemble. Le texte explique le nom lui-même : elle est « la mère de tous les vivants ».",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-3-20", "tyn-gen-3-20", "scr-gen-3-16", "scr-gen-2-23"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde de la Bible, un nom dit souvent ce que vit une personne ou ce qu’elle représente. Donner un nom est un geste qui compte. Adam a déjà nommé les animaux, puis la femme comme « Isha », prise de l’homme (2.23). Ici, il lui donne un nom personnel. Le nom naît d’une promesse de Dieu et non d’une simple impression. Ce verset se place au moment où le jugement vient d’être prononcé. Il prépare le départ du jardin, qui suit aussitôt.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-3-20", "tyn-gen-3-20", "scr-gen-2-23"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le nom hébreu 'Chavvah' (Ève) est proche du mot 'chay', qui veut dire « vivant ». Il est aussi proche du verbe 'chayah', « vivre ». Le nom sonne donc comme « vie ». Le verset s’explique lui-même : elle est la mère de tous les 'chay', les vivants. Le verbe 'qara' veut dire « appeler » ou « nommer ». Dans ce récit, nommer exprime la manière dont on voit quelqu’un. Ce mot montre ici qu’Adam voit en sa femme la source de la vie qui continue. Le lien entre le nom et le mot « vivant » est très probable, mais il reste une explication par le son.",
+      "confidence": 0.7,
+      "source_ids": ["ac-gen-3-20", "tyn-gen-3-20", "mk-hebrew"],
+      "terms": [
+        { "original": "חַוָּה", "transliteration": "Chavvah", "lemma": "חַוָּה", "strongs": "H2332", "grammar": "nom propre féminin", "gloss": "Ève, nom proche de « vie »" },
+        { "original": "חַי", "transliteration": "chay", "lemma": "חַי", "strongs": "H2416", "grammar": "adjectif, pluriel dans ce verset", "gloss": "vivant, les vivants" },
+        { "original": "קָרָא", "transliteration": "qara", "lemma": "קָרָא", "strongs": "H7121", "grammar": "verbe", "gloss": "appeler, nommer" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans une famille de l’Antiquité, les enfants étaient la vie de la maison. Ils travaillaient aux champs et gardaient les troupeaux. Plus tard, ils s’occupaient de leurs parents âgés. Une femme qui enfantait assurait ainsi l’avenir de la famille. Les naissances étaient dangereuses, et beaucoup d’enfants mouraient jeunes. Appeler sa femme « vie » avait donc un sens très concret. Les souffrances annoncées en 3.16 pesaient sur cette vie qui continue.",
+      "confidence": 0.5,
+      "source_ids": ["scr-gen-3-16", "mk-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Au verset précédent, Dieu rappelle à l’homme qu’il vient du sol. Le mot hébreu pour « sol » est 'adamah', proche de « Adam ». Aussitôt après, Adam nomme sa femme « vie ». L’homme est nommé d’après la terre, et la femme d’après la vie. Le texte place le nom de la vie juste après la sentence de mort.",
+      "confidence": 0.65,
+      "source_ids": ["mk-hebrew", "ba-gen-3-20"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "La mort est entrée par le péché (Rm 5.12). Pourtant, dès ce moment, la vie garde le dernier mot dans le récit. Dieu n’efface pas l’humanité. Il promet une descendance (3.15). Le nom d’Ève peut se lire comme un acte de foi : Adam croit à ce que Dieu vient de dire. Il peut aussi se lire plus sobrement, comme un simple constat. Le Nouveau Testament parle d’un Fils « né de femme ». Il est venu apporter la vie (Ga 4.4 ; 2 Tm 1.10). Le verset ne le dit pas lui-même. Ce lien vient de l’ensemble de la Bible.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-3-20", "ac-gen-3-20", "scr-gen-3-15", "scr-rom-5-12", "scr-gal-4-4", "scr-2ti-1-10"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.15",
+      "text": "et je mettrai inimitié entre toi et la femme, et entre ta semence et sa semence. Elle te brisera la tête, et toi tu lui briseras le talon.",
+      "relationship": "Dieu promet une descendance à la femme. Cette promesse donne un sens au nom « vie »."
+    },
+    {
+      "reference": "GEN.3.16",
+      "text": "À la femme il dit : Je rendrai très grandes tes souffrances et ta grossesse ; en travail tu enfanteras des enfants, et ton désir sera [tourné] vers ton mari, et lui dominera sur toi.",
+      "relationship": "Dieu annonce que la femme enfantera. Adam tire de cette parole le nom d’Ève."
+    },
+    {
+      "reference": "GEN.2.23",
+      "text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+      "relationship": "Adam avait déjà nommé la femme. Ce premier nom la décrit par rapport à lui. Le second la décrit par la vie."
+    },
+    {
+      "reference": "ROM.5.12",
+      "text": "C’est pourquoi, comme par un seul homme le péché est entré dans le monde, et par le péché la mort, et qu’ainsi la mort a passé à tous les hommes, en ce que tous ont péché…",
+      "relationship": "Ce verset montre la mort qui touche tous les hommes. Le nom d’Ève répond à cette mort par la vie qui se transmet."
+    },
+    {
+      "reference": "GAL.4.4",
+      "text": "mais, quand l’accomplissement du temps est venu, Dieu a envoyé son Fils, né de femme, né sous [la] loi,",
+      "relationship": "Le Fils est « né de femme ». Cela rejoint la promesse faite à la descendance de la femme."
+    },
+    {
+      "reference": "2TI.1.10",
+      "text": "mais qui a été manifestée maintenant par l’apparition de notre Sauveur Jésus Christ, qui a annulé la mort et a fait luire la vie et l’incorruptibilité par l’évangile ;",
+      "relationship": "Christ a annulé la mort et fait luire la vie. C’est l’aboutissement de l’espérance de vie née dans ce verset."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Adam vient d’entendre le pire, et il choisit un nom qui parle de vie. Il s’appuie sur ce que Dieu a promis. Quand tu traverses une perte ou une épreuve, qu’est-ce que Dieu t’a dit et que tu peux garder ? Quels mots utilises-tu pour parler de ceux que tu aimes ? Tu peux choisir des mots qui les encouragent. Tu peux aussi remercier Dieu pour la vie reçue, même fragile, et demander la foi pour espérer ce qu’il promet.",
+    "confidence": 0.7,
+    "source_ids": ["ba-gen-3-20", "scr-gen-3-15"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-3-20",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:20-24",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:216-228",
+      "supports": "Le nom Ève signifie « vie », vient de la promesse d’enfanter (3.16), peut se lire comme un acte de foi ; lien avec les noms donnés plus tôt."
+    },
+    {
+      "id": "tyn-gen-3-20",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:20",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:75-77",
+      "supports": "Le nom sonne comme le verbe de l’enfantement ; espoir après l’annonce de la mort ; autre lecture comme acte d’autorité d’Adam."
+    },
+    {
+      "id": "ac-gen-3-20",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:20",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:165-173",
+      "supports": "Le nom hébreu répond au mot « vivant » ; sursis et lien avec la promesse d’une descendance qui apporte la vie. Seule la partie qui tient encore a été utilisée."
+    },
+    {
+      "id": "scr-gen-3-15",
+      "kind": "scripture",
+      "title": "Genèse 3:15",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.15",
+      "supports": "Promesse d’une descendance de la femme."
+    },
+    {
+      "id": "scr-gen-3-16",
+      "kind": "scripture",
+      "title": "Genèse 3:16",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.16",
+      "supports": "Annonce de l’enfantement ; souffrances et domination."
+    },
+    {
+      "id": "scr-gen-2-23",
+      "kind": "scripture",
+      "title": "Genèse 2:23",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.23",
+      "supports": "Premier nom donné à la femme."
+    },
+    {
+      "id": "scr-rom-5-12",
+      "kind": "scripture",
+      "title": "Romains 5:12",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "ROM.5.12",
+      "supports": "La mort est entrée par le péché."
+    },
+    {
+      "id": "scr-gal-4-4",
+      "kind": "scripture",
+      "title": "Galates 4:4",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GAL.4.4",
+      "supports": "Le Fils est né de femme."
+    },
+    {
+      "id": "scr-2ti-1-10",
+      "kind": "scripture",
+      "title": "2 Timothée 1:10",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "2TI.1.10",
+      "supports": "Christ a annulé la mort et fait luire la vie."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Formes hébraïques Chavvah, chay, chayah, qara et numéros de Strong ; lien entre adam et adamah (déjà visible dans Gn 3.19)."
+    },
+    {
+      "id": "mk-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of family life in the ancient Near East, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rôle des enfants dans la famille ; risques de l’accouchement et mortalité infantile."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le nom d’Ève est présenté comme lié à « vie » par le son, sans en faire une preuve. Deux lectures du geste (foi ou autorité) sont données sans les attribuer. Le lien avec Christ est signalé comme venant de l’ensemble de la Bible. La section sur la vie quotidienne et le contexte historique reposent surtout sur des connaissances générales : confiance plus basse. Les points de Clarke sur le « sursis » ont été réduits à l’essentiel."
+  }
+}

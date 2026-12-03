@@ -1,0 +1,195 @@
+{
+  "reference": "GEN.3.7",
+  "display_reference": "Genèse 3:7",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le serpent avait promis : « vos yeux seront ouverts ». Le verset 7 montre que c'est vrai, mais pas comme ils l'attendaient. Ils ne deviennent pas « comme Dieu ». Ils voient surtout qu'ils sont nus. Avant la faute, ils étaient nus sans honte. Maintenant, la honte apparaît, et elle est le premier effet de la désobéissance. Leur réaction est de se couvrir eux-mêmes avec des feuilles. Ils veulent cacher quelque chose qu'ils sentent, mais qu'un vêtement ne peut pas atteindre. La rupture touche leur relation l'un avec l'autre, et aussi leur relation avec Dieu. Le verset suivant le confirme : ils se cachent de Dieu.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-3-7", "tyndale-3-7", "scr-gen-2-25", "scr-gen-3-5"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce récit s'adresse d'abord à Israël, qui vivait parmi des peuples aux dieux nombreux. Dans plusieurs de leurs récits, l'homme est fait pour servir les dieux, et les dieux ont leurs propres querelles. Ici, le couple ne subit pas le caprice d'un dieu. Il choisit de désobéir à un Dieu bon, et le texte en montre la suite. La honte de la nudité est donc présentée comme un fruit de la faute humaine, pas comme l'état normal de la création. Dans le monde ancien, la nudité était souvent liée à la honte, à la captivité ou à la pauvreté. Le lecteur d'alors comprenait tout de suite la gravité de ce que les deux découvrent.",
+      "confidence": 0.5,
+      "source_ids": ["model-ane-context", "scr-gen-2-25"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'yada' veut dire « connaître ». Il parle d'une connaissance vécue, par expérience, pas seulement d'une information. Ils ne l'apprennent pas par une leçon : ils le vivent, et cela les blesse. Le mot 'erom' veut dire « nu ». Il ressemble beaucoup à 'arum', le mot traduit par « rusé » au verset 1. Ce jeu de sons relie la ruse du serpent à la nudité du couple. Le mot 'chagorot' désigne des ceintures, donc de simples pagnes. Ce sont des vêtements très modestes, faits à la hâte. Ils montrent un effort humain réel, mais limité.",
+      "confidence": 0.65,
+      "source_ids": ["model-hebrew-lexicon"],
+      "terms": [
+        { "original": "יָדַע", "transliteration": "yada", "lemma": "יָדַע", "strongs": "H3045", "grammar": "verbe", "gloss": "connaître, découvrir par expérience" },
+        { "original": "עֵירֹם", "transliteration": "erom", "lemma": "עֵירֹם", "strongs": "H5903", "grammar": "adjectif", "gloss": "nu" },
+        { "original": "חֲגֹרֹת", "transliteration": "chagorot", "lemma": "חֲגוֹרָה", "strongs": "H2290", "grammar": "nom pluriel", "gloss": "ceintures, pagnes" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Le figuier est un arbre très courant au Proche-Orient. Ses feuilles sont larges, lobées et rugueuses. On les trouve facilement et elles se plient bien. Coudre exige un geste précis, avec un fil ou une fibre, et un objet pour percer. Le texte ne dit pas comment ils s'y prennent. Il dit seulement qu'ils font des ceintures qui couvrent le bas du corps. Dans la vie d'alors, un simple pagne de ce genre était le vêtement de base de ceux qui travaillaient durement. La différence avec les vêtements de peau du verset 21 est nette. Les premiers sont fragiles et faits par l'homme. Les seconds sont solides et donnés par Dieu.",
+      "confidence": 0.5,
+      "source_ids": ["bible-annotee-3-7", "model-daily-life", "scr-gen-3-21"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le verset 1 dit que le serpent est « rusé » : en hébreu 'arum'. Le verset 7 dit que le couple est « nu » : 'erom'. Les deux mots sont presque identiques. Le texte original joue ainsi sur les sons : la ruse du serpent aboutit à la nudité de ceux qu'il a trompés. Cette ironie se perd dans la traduction.",
+      "confidence": 0.7,
+      "source_ids": ["model-hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre ce que fait le péché. Il promet de grandir l'homme et il le laisse honteux. La connaissance du mal ne rend pas libre : elle fait voir sa misère. Le couple cherche aussitôt à se couvrir par ses propres moyens. L'Écriture reprend ce thème ailleurs : l'homme ne peut pas effacer sa honte seul. Au verset 21, c'est Dieu qui fait des vêtements et qui les en revêt. Plus tard, la Bible parle de « vêtements du salut » et de « vêtements blancs » que Dieu donne. Le lien est naturel, mais le verset lui-même ne le dit pas. On peut aussi lire dans la honte un signe de la conscience qui s'éveille. Les deux lectures disent la même chose : l'innocence est perdue, et il faut que Dieu agisse.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-3-7", "acbc-3-7", "scr-gen-3-21", "scr-isa-61-10", "scr-rev-3-18"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.25",
+      "text": "Et ils étaient tous deux nus, l’homme et sa femme, et ils n’en avaient pas honte.",
+      "relationship": "Ce verset montre l'état d'avant la faute : nus et sans honte. Le verset 3:7 en est le contraire."
+    },
+    {
+      "reference": "GEN.3.5",
+      "text": "car Dieu sait qu’au jour où vous en mangerez vos yeux seront ouverts, et vous serez comme Dieu, connaissant le bien et le mal.",
+      "relationship": "C'est la promesse du serpent. Les yeux s'ouvrent bien, mais ils voient leur honte, pas une gloire divine."
+    },
+    {
+      "reference": "GEN.3.10-11",
+      "text": "Et il dit : J’ai entendu ta voix dans le jardin, et j’ai eu peur, car je suis nu, et je me suis caché. Et l’Éternel Dieu dit : Qui t’a montré que tu étais nu ? As-tu mangé de l’arbre dont je t’ai commandé de ne pas manger ?",
+      "relationship": "Malgré leurs ceintures, l'homme se dit encore « nu ». Les feuilles n'ont pas réglé sa honte devant Dieu."
+    },
+    {
+      "reference": "GEN.3.21",
+      "text": "Et l’Éternel Dieu fit à Adam et à sa femme des vêtements de peau, et les revêtit.",
+      "relationship": "Dieu remplace les feuilles par des vêtements qu'il fait lui-même. Ce que l'homme ne peut pas faire, Dieu le fait."
+    },
+    {
+      "reference": "ISA.61.10",
+      "text": "Je me réjouirai avec joie en l’Éternel, mon âme s’égaiera en mon Dieu ; car il m’a revêtu des vêtements du salut, il m’a couvert de la robe de la justice, comme un fiancé se pare de son turban et comme une fiancée s’orne de ses joyaux.",
+      "relationship": "Le vêtement donné par Dieu devient une image du salut. Il répond à la honte du verset 7."
+    },
+    {
+      "reference": "REV.3.18",
+      "text": "je te conseille d’acheter de moi de l’or passé au feu, afin que tu deviennes riche, et des vêtements blancs, afin que tu sois vêtu et que la honte de ta nudité ne paraisse pas, et un collyre pour oindre tes yeux, afin que tu voies.",
+      "relationship": "Ce verset reprend la nudité, la honte et les yeux qui voient. Le Christ offre ici ce que les feuilles ne pouvaient pas donner."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu te sens honteux, que fais-tu d'abord ? Adam et Ève cousent des feuilles. Nous aussi, nous cachons nos fautes par des excuses, du travail ou une belle image de nous-mêmes. Ce verset t'invite à t'arrêter. Qu'est-ce que je cherche à couvrir ? Pourquoi est-ce que je ne le montre pas à Dieu ? Dieu ne fuit pas celui qui se cache : au verset suivant, il vient vers lui. Tu peux lui dire la vérité sur toi sans te défendre. Ce qui nous couvre vraiment vient de lui, pas de nos efforts.",
+    "confidence": 0.75,
+    "source_ids": ["tyndale-3-7", "scr-gen-3-21"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-7",
+      "kind": "corpus",
+      "title": "Genèse 3:7 — Bible Annotée de Neuchâtel",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:72-80",
+      "supports": "La promesse du serpent se réalise de façon ironique ; la honte est le premier effet de la chute ; les feuilles de figuier ordinaires suffisaient pour les ceintures."
+    },
+    {
+      "id": "tyndale-3-7",
+      "kind": "corpus",
+      "title": "Genèse 3:7 — Tyndale Open Study Notes",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:31-33",
+      "supports": "La honte s'oppose à l'innocence de 2.25 ; la relation est brisée entre eux et avec Dieu ; les feuilles couvrent le corps mais pas la honte."
+    },
+    {
+      "id": "acbc-3-7",
+      "kind": "corpus",
+      "title": "Genèse 3:7 — Adam Clarke Bible Commentary",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:91-111",
+      "supports": "Les yeux s'ouvrent pour voir la misère et la perte de l'innocence, non la grandeur promise."
+    },
+    {
+      "id": "scr-gen-2-25",
+      "kind": "scripture",
+      "title": "Genèse 2:25",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.25",
+      "supports": "Nus sans honte avant la faute."
+    },
+    {
+      "id": "scr-gen-3-5",
+      "kind": "scripture",
+      "title": "Genèse 3:5",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.5",
+      "supports": "La promesse du serpent : yeux ouverts, être comme Dieu."
+    },
+    {
+      "id": "scr-gen-3-21",
+      "kind": "scripture",
+      "title": "Genèse 3:21",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.21",
+      "supports": "Dieu fait lui-même des vêtements de peau."
+    },
+    {
+      "id": "scr-isa-61-10",
+      "kind": "scripture",
+      "title": "Ésaïe 61:10",
+      "author": null,
+      "rights": null,
+      "locator": "ISA.61.10",
+      "supports": "Les vêtements du salut donnés par Dieu."
+    },
+    {
+      "id": "scr-rev-3-18",
+      "kind": "scripture",
+      "title": "Apocalypse 3:18",
+      "author": null,
+      "rights": null,
+      "locator": "REV.3.18",
+      "supports": "Vêtements blancs offerts pour que la honte de la nudité ne paraisse pas."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus: yada, erom, chagorot, and the arum/erom sound play between Gen 3:1 and 3:7",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens des mots hébreux yada, erom, chagorot ; ressemblance entre arum (rusé) et erom (nu)."
+    },
+    {
+      "id": "model-ane-context",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern creation traditions and attitudes to nakedness, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Contraste avec les récits voisins où l'homme sert les dieux ; nudité liée à la honte ou à la captivité dans le monde ancien."
+    },
+    {
+      "id": "model-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Near Eastern plants and clothing, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le figuier commun, ses feuilles larges ; le pagne comme vêtement de base des travailleurs."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les sections historique et vie quotidienne reposent surtout sur des connaissances générales, donc confiance basse (0,5) : à vérifier par un éditeur. Je n'ai pas repris l'explication de la honte comme domination du corps sur l'âme, trop propre à une seule lecture. Le lien avec Ésaïe 61 et Apocalypse 3 est présenté comme un rapprochement, pas comme un enseignement du verset. Le jeu de mots arum/erom est établi mais vient de ma connaissance de l'hébreu, pas du corpus."
+  }
+}

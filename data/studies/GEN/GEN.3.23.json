@@ -1,0 +1,177 @@
+{
+  "reference": "GEN.3.23",
+  "display_reference": "Genèse 3:23",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu le mit hors du jardin d’Éden, pour labourer le sol, d’où il avait été pris :",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu envoie l'homme hors du jardin. C'est la suite du jugement du chapitre 3. L'homme ne peut plus rester près de l'arbre de vie, comme le dit le verset précédent. Le verset donne aussi une tâche à l'homme : labourer le sol. Ce sol est celui dont il a été tiré. Le travail de la terre existait déjà avant la chute. Mais il devient plus dur, car le sol est maudit. Le jardin était un don. Dehors, l'homme retrouve la condition de son origine : il vient de la terre et il doit la travailler. L'expulsion est un jugement. Elle garde aussi l'homme d'une vie sans fin dans la rupture avec Dieu.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-3-23", "tyndale-gen-3-23", "scripture-gen-3-17-19"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde ancien, un jardin entouré d'eau et d'arbres évoquait le séjour des dieux et des rois. Le jardin d'Éden se comprend bien ainsi : c'est un lieu où Dieu est présent. Plus tard, le Tabernacle et le Temple reprennent cette idée. Seuls certains hommes y entrent, et à des moments fixés. Le péché oblige à garder une distance devant la sainteté de Dieu. Le verset prépare cette logique : l'accès à Dieu devient une question de limite et de pureté.",
+      "confidence": 0.6,
+      "source_ids": ["tyndale-gen-3-23", "scripture-lev-16-2", "model-ane-garden"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'shalach' veut dire « envoyer ». Ici, Dieu « envoie » l'homme dehors. Ce n'est pas un simple rejet. Le verset suivant emploie un verbe plus dur, qui veut dire « chasser ». Le verbe 'abad' veut dire « travailler », et aussi « servir ». C'est le même verbe qu'en 2.15, où l'homme « cultivait » le jardin. Le travail revient donc, mais sur un sol hostile. Le mot 'adamah' veut dire « sol ». Il ressemble au mot 'adam', « l'homme ». Le jeu de mots rappelle que l'homme vient du sol et y retournera.",
+      "confidence": 0.7,
+      "source_ids": ["model-hebrew-lexicon", "scripture-gen-2-15-3-24"],
+      "terms": [
+        { "original": "שָׁלַח", "transliteration": "shalach", "lemma": "שָׁלַח", "strongs": "H7971", "grammar": "verbe", "gloss": "envoyer, renvoyer" },
+        { "original": "עָבַד", "transliteration": "abad", "lemma": "עָבַד", "strongs": "H5647", "grammar": "verbe", "gloss": "travailler, servir" },
+        { "original": "אֲדָמָה", "transliteration": "adamah", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom", "gloss": "sol, terre cultivable" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Labourer le sol était le travail de presque tout le monde. On préparait la terre avec un araire, une charrue simple tirée par des bœufs. On semait, puis on attendait la pluie. Les récoltes dépendaient de l'eau, et elles pouvaient manquer. Ce travail se faisait en famille, sous le soleil, avec peu de moyens. Ainsi, les premiers lecteurs connaissaient bien ce que le verset décrit : un sol qui ne donne son fruit qu'avec effort.",
+      "confidence": 0.65,
+      "source_ids": ["bible-annotee-gen-3-23", "model-farming"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le premier travail de l'homme n'est pas une punition. En 2.15, Dieu le place dans le jardin pour le cultiver et le garder. En 3.23, il labourera aussi, mais dehors. Le verbe est le même dans les deux cas. Ce qui change, c'est le sol, devenu dur, et la présence de Dieu, devenue plus lointaine.",
+      "confidence": 0.8,
+      "source_ids": ["scripture-gen-2-15-3-24", "model-hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché a un coût réel. L'homme perd la proximité avec Dieu. Le jugement garde pourtant de la grâce : Dieu a vêtu l'homme, et il le garde de vivre toujours dans cet état brisé. La Bible reprend ensuite le thème de l'accès à Dieu. Le Tabernacle et le Temple limitent l'entrée. À la fin de l'Écriture, l'arbre de vie est de nouveau offert. Ce verset peut donc se lire comme un point de départ : un chemin fermé, qui sera rouvert plus tard. Le texte lui-même ne parle pas encore de ce retour.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen-3-23", "scripture-lev-16-2", "scripture-rev-22-14"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.15",
+      "text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+      "relationship": "Le travail de l'homme existait avant la chute. Après l'expulsion, il continue, mais hors du jardin."
+    },
+    {
+      "reference": "GEN.2.5",
+      "text": "et tout arbuste des champs avant qu’il soit sur la terre, et toute herbe des champs avant qu’elle croisse ; car l’Éternel Dieu n’avait pas fait pleuvoir sur la terre, et il n’y avait pas d’homme pour travailler le sol ;",
+      "relationship": "Avant l'homme, il manquait quelqu'un pour travailler le sol. L'expulsion place l'homme dans cette tâche."
+    },
+    {
+      "reference": "GEN.3.19",
+      "text": "À la sueur de ton visage tu mangeras du pain, jusqu’à ce que tu retournes au sol, car c’est de lui que tu as été pris ; car tu es poussière et tu retourneras à la poussière.",
+      "relationship": "Cette parole explique le « d'où il avait été pris » de notre verset : l'homme revient à son origine."
+    },
+    {
+      "reference": "GEN.3.24",
+      "text": "il chassa l’homme, et plaça à l’orient du jardin d’Éden les chérubins et la lame de l’épée qui tournait çà et là, pour garder le chemin de l’arbre de vie.",
+      "relationship": "Ce verset finit la scène. Il montre que le chemin vers l'arbre de vie est gardé."
+    },
+    {
+      "reference": "LEV.16.2",
+      "text": "et l’Éternel dit à Moïse : Dis à Aaron, ton frère, qu’il n’entre pas en tout temps dans le lieu saint, au-dedans du voile, devant le propitiatoire qui est sur l’arche, afin qu’il ne meure pas ; car j’apparais dans la nuée sur le propitiatoire.",
+      "relationship": "Dans le sanctuaire aussi, l'accès à la présence de Dieu est limité à cause du péché."
+    },
+    {
+      "reference": "REV.22.14",
+      "text": "Bienheureux ceux qui lavent leurs robes, afin qu’ils aient droit à l’arbre de vie et qu’ils entrent par les portes dans la cité.",
+      "relationship": "L'arbre de vie, fermé en Genèse 3, est de nouveau accessible à la fin de la Bible."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset peut te rappeler que ton travail n'est pas une erreur. Il est fatigant, mais Dieu l'a confié à l'homme dès l'origine. Quand ta tâche te pèse, tu peux la lui présenter. Le verset invite aussi à la vérité sur toi-même : tu viens de la terre et tu as besoin de Dieu. Que fais-tu quand tu te sens loin de lui ? Tu peux reconnaître ce qui te sépare de lui, puis revenir vers lui avec confiance. Il a fermé un chemin, mais il n'a pas abandonné l'homme.",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-gen-3-23", "tyndale-gen-3-23"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-3-23",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:23",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:250-254",
+      "supports": "Dans le jardin, l'homme vivait par grâce ; dehors, il retrouve la condition de son origine et doit labourer le sol, qui demande travail et eau."
+    },
+    {
+      "id": "tyndale-gen-3-23",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:23",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:87-89",
+      "supports": "Le jardin comme sanctuaire ; le péché demande l'expulsion ; le même principe limite l'accès au Tabernacle et au Temple."
+    },
+    {
+      "id": "scripture-gen-3-17-19",
+      "kind": "scripture",
+      "title": "Genèse 3:17-19",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.17-19",
+      "supports": "Le sol est maudit, le travail devient pénible, et l'homme retourne à la poussière."
+    },
+    {
+      "id": "scripture-gen-2-15-3-24",
+      "kind": "scripture",
+      "title": "Genèse 2:15 et 3:24",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.15",
+      "supports": "Le travail du sol avant la chute (2.15) ; le verbe plus dur « chasser » au verset 24."
+    },
+    {
+      "id": "scripture-lev-16-2",
+      "kind": "scripture",
+      "title": "Lévitique 16:2",
+      "author": null,
+      "rights": null,
+      "locator": "LEV.16.2",
+      "supports": "L'accès au lieu saint est limité pour que l'homme ne meure pas."
+    },
+    {
+      "id": "scripture-rev-22-14",
+      "kind": "scripture",
+      "title": "Apocalypse 22:14",
+      "author": null,
+      "rights": null,
+      "locator": "REV.22.14",
+      "supports": "L'accès à l'arbre de vie est de nouveau donné."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de shalach, abad et adamah ; lien entre adam et adamah ; numéros de Strong."
+    },
+    {
+      "id": "model-ane-garden",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern garden and sanctuary imagery, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Un jardin arrosé et planté d'arbres évoque dans le monde ancien le séjour des dieux et des rois."
+    },
+    {
+      "id": "model-farming",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Israelite agriculture, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Labour à l'araire tiré par des bœufs ; récoltes dépendantes de la pluie."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Tyndale and Bible annotée both read directly on this verse and led. Historical context and life sections rest partly on model knowledge, so confidence is lower. The link from verse to Revelation 22 is framed as a possible reading, not as what the verse itself says. The sentence 'l'expulsion garde l'homme d'une vie sans fin dans la rupture' rests on verse 22, not on verse 23 alone."
+  }
+}

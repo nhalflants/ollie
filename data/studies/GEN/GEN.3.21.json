@@ -1,0 +1,186 @@
+{
+  "reference": "GEN.3.21",
+  "display_reference": "Genèse 3:21",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu fit à Adam et à sa femme des vêtements de peau, et les revêtit.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu vient de prononcer les conséquences de la faute. Pourtant, il s'occupe lui-même d'Adam et d'Ève. Il leur fait des vêtements et il les habille de ses mains. Les feuilles de figuier cousues par les humains étaient fragiles. Les vêtements de peau sont plus solides. Ils les protégeront dans le monde dur qui les attend hors du jardin. Le verset montre un Dieu juste, mais aussi proche et attentif. Il ne laisse pas les coupables seuls avec leur honte. Il peut aussi suggérer qu'un animal a dû mourir pour fournir ces peaux. Le texte ne le dit pas. Mais le geste de Dieu rappelle que la faute a un coût, et que Dieu pourvoit.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-21", "tyndale-3-21", "clarke-3-21", "scripture-gen-3-7"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce verset ouvre la fin du récit de la chute, juste avant le départ du jardin. Dans le monde ancien, on portait des vêtements de laine, de lin ou de peau. La peau était courante chez les bergers et les voyageurs. Elle résistait au froid, aux épines et aux pierres. Cela correspond à la vie qui attend le couple : travail du sol, ronces et chaleur (v. 17-19). Le texte est sobre. Il ne décrit ni l'animal, ni la façon de préparer la peau.",
+      "confidence": 0.55,
+      "source_ids": ["tyndale-3-21", "model-knowledge-daily-life", "scripture-gen-3-7"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'ketonet' désigne une tunique portée près du corps. C'est un vêtement ordinaire, long et simple. Ici, Dieu en fait un vêtement durable. Le mot 'or' veut dire « peau », celle d'un animal. Il montre que ces habits viennent d'un être vivant, pas de plantes comme les feuilles du verset 7. Le verbe 'labash' veut dire « vêtir ». Ici, Dieu est celui qui habille. Adam et Ève ne se couvrent pas eux-mêmes cette fois. Ils reçoivent le vêtement de la main de Dieu.",
+      "confidence": 0.7,
+      "source_ids": ["model-knowledge-hebrew", "bible-annotee-3-21"],
+      "terms": [
+        { "original": "כֻּתֹּנֶת", "transliteration": "ketonet", "lemma": "כֻּתֹּנֶת", "strongs": "H3801", "grammar": "nom, mot lié à la forme au pluriel dans ce verset", "gloss": "tunique, vêtement porté près du corps" },
+        { "original": "עוֹר", "transliteration": "'or", "lemma": "עוֹר", "strongs": "H5785", "grammar": "nom", "gloss": "peau (d'un animal)" },
+        { "original": "לָבַשׁ", "transliteration": "labash", "lemma": "לָבַשׁ", "strongs": "H3847", "grammar": "verbe, forme où Dieu fait vêtir quelqu'un", "gloss": "vêtir, habiller quelqu'un" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans la vie quotidienne, la tunique était le vêtement de base, pour les hommes comme pour les femmes. On la portait au travail et à la maison. Les peaux d'animaux servaient aussi à faire des outres, des tentes et des sandales. Un berger savait écorcher une bête, tanner la peau et la coudre. Ce travail demandait du temps et des outils. Dans ce verset, c'est Dieu qui fait ce travail d'artisan pour ceux qu'il aime encore. Ce détail rend la scène très concrète.",
+      "confidence": 0.5,
+      "source_ids": ["model-knowledge-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans la Bible, c'est la première fois que Dieu habille quelqu'un. Plus tard, le mot « vêtir » revient pour parler du pardon. Dieu ôte les habits sales d'un grand prêtre et le revêt d'habits de fête (Zacharie 3:4). Le père de la parabole habille son fils perdu de la plus belle robe (Luc 15:22). Ce premier vêtement annonce un thème qui traverse toute la Bible.",
+      "confidence": 0.7,
+      "source_ids": ["scripture-zec-3-4", "scripture-luk-15-22"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que Dieu juge, mais aussi qu'il prend soin. Le péché a rendu l'homme honteux. Dieu ne le rejette pas sans lui donner de quoi vivre. On peut y voir seulement un acte de bonté et de protection. On peut aussi y voir une annonce du sacrifice : un être vivant meurt pour couvrir la honte de l'homme. Le texte n'affirme pas cela clairement, c'est une lecture qui vient de l'ensemble de la Bible. Elle s'appuie sur l'idée que le pardon coûte la vie (Hébreux 9:22). Le Nouveau Testament dit que les croyants sont « revêtus » du Christ (Galates 3:27).",
+      "confidence": 0.65,
+      "source_ids": ["clarke-3-21", "bible-annotee-3-21", "scripture-heb-9-22", "scripture-gal-3-27"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.7",
+      "text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+      "relationship": "L'homme et la femme essaient d'abord de couvrir leur honte eux-mêmes. Au verset 21, Dieu donne un vêtement plus solide."
+    },
+    {
+      "reference": "ZEC.3.4",
+      "text": "Et [l’Ange] prit la parole et parla à ceux qui se tenaient devant lui, disant : Ôtez de dessus lui les vêtements sales. Et il lui dit : Regarde, j’ai fait passer de dessus toi ton iniquité, et je te revêts d’habits de fête.",
+      "relationship": "Ici aussi, Dieu change les habits d'un coupable. Le vêtement est le signe du pardon."
+    },
+    {
+      "reference": "ISA.61.10",
+      "text": "Je me réjouirai avec joie en l’Éternel, mon âme s’égaiera en mon Dieu ; car il m’a revêtu des vêtements du salut, il m’a couvert de la robe de la justice, comme un fiancé se pare de son turban et comme une fiancée s’orne de ses joyaux.",
+      "relationship": "Le salut est comparé à un vêtement que Dieu donne. Il ne vient pas de l'effort de l'homme."
+    },
+    {
+      "reference": "LUK.15.22",
+      "text": "Mais le père dit à ses esclaves : Apportez dehors la plus belle robe, et l’en revêtez ; et mettez un anneau à sa main et des sandales à ses pieds ;",
+      "relationship": "Comme Dieu avec Adam et Ève, le père accueille celui qui a failli et le revêt lui-même."
+    },
+    {
+      "reference": "HEB.9.22",
+      "text": "Et presque toutes choses sont purifiées par du sang, selon la loi ; et sans effusion de sang il n’y a pas de rémission.",
+      "relationship": "Si les peaux viennent d'un animal mort, ce geste annonce le lien biblique entre pardon et sang versé. Le verset 21 ne le dit pas lui-même."
+    },
+    {
+      "reference": "GAL.3.27",
+      "text": "Car vous tous qui avez été baptisés pour Christ, vous avez revêtu Christ :",
+      "relationship": "Le Nouveau Testament reprend l'image du vêtement pour dire que le croyant est couvert par le Christ."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu as échoué, tu as peut-être envie de te cacher ou de te couvrir toi-même. Adam et Ève ont fait cela avec des feuilles. Dieu leur a offert mieux. Il vient vers toi, même après une faute. Qu'est-ce que tu essaies de cacher devant lui ? Peux-tu lui dire la vérité et recevoir son pardon ? Ce verset ne dit pas que les conséquences disparaissent. Les deux sont chassés du jardin. Mais Dieu reste proche et prend soin de toi dans ce qui suit.",
+    "confidence": 0.75,
+    "source_ids": ["bible-annotee-3-21", "tyndale-3-21"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-21",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:21",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:230-232",
+      "supports": "Des vêtements plus durables remplacent les feuilles ; signe du soin de Dieu comme un père."
+    },
+    {
+      "id": "tyndale-3-21",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:21",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:79-81",
+      "supports": "Vêtements plus substantiels donnés avec miséricorde avant l'expulsion vers un milieu hostile."
+    },
+    {
+      "id": "clarke-3-21",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:21",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:175-177",
+      "supports": "Lecture possible : les peaux viennent d'un animal offert en sacrifice, image du sacrifice du Christ. Lecture déduite, non affirmée par le texte."
+    },
+    {
+      "id": "scripture-gen-3-7",
+      "kind": "scripture",
+      "title": "Genèse 3:7",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.7",
+      "supports": "Les feuilles de figuier cousues par l'homme et la femme."
+    },
+    {
+      "id": "scripture-zec-3-4",
+      "kind": "scripture",
+      "title": "Zacharie 3:4",
+      "author": null,
+      "rights": null,
+      "locator": "ZEC.3.4",
+      "supports": "Dieu ôte les habits sales et revêt d'habits de fête."
+    },
+    {
+      "id": "scripture-luk-15-22",
+      "kind": "scripture",
+      "title": "Luc 15:22",
+      "author": null,
+      "rights": null,
+      "locator": "LUK.15.22",
+      "supports": "Le père revêt son fils qui revient."
+    },
+    {
+      "id": "scripture-heb-9-22",
+      "kind": "scripture",
+      "title": "Hébreux 9:22",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.9.22",
+      "supports": "Le pardon est lié au sang versé."
+    },
+    {
+      "id": "scripture-gal-3-27",
+      "kind": "scripture",
+      "title": "Galates 3:27",
+      "author": null,
+      "rights": null,
+      "locator": "GAL.3.27",
+      "supports": "Les croyants ont revêtu le Christ."
+    },
+    {
+      "id": "model-knowledge-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de ketonet, 'or et labash ; script et numéros de Strong."
+    },
+    {
+      "id": "model-knowledge-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Near Eastern clothing and leatherwork, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Usage des tuniques et des peaux ; travail du cuir par les bergers."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le texte ne dit pas qu'un animal a été sacrifié : présenté comme une lecture possible, pas comme un fait. Sections historique et vie quotidienne reposent surtout sur des connaissances générales (confiance basse), à vérifier. Strong's H3801, H5785, H3847 donnés de mémoire ; à vérifier par un éditeur."
+  }
+}

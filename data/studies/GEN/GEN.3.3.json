@@ -1,0 +1,199 @@
+{
+  "reference": "GEN.3.3",
+  "display_reference": "Genèse 3:3",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "mais du fruit de l’arbre qui est au milieu du jardin, Dieu a dit : Vous n’en mangerez point, et vous n’y toucherez point, de peur que vous ne mouriez.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "La femme répond au serpent. Il a laissé entendre que Dieu interdit tous les arbres. Elle corrige : un seul arbre est interdit, celui du milieu du jardin. Elle sait que cet ordre vient de Dieu et elle le redit presque comme il a été donné. Pourtant, sa réponse diffère un peu de l'ordre de Dieu. Elle ajoute « vous n'y toucherez point ». Elle dit aussi « de peur que vous ne mouriez », là où Dieu avait dit « tu mourras certainement ». Ces écarts peuvent venir d'une consigne transmise par Adam. On peut aussi y voir un ordre qui s'adoucit déjà dans son cœur. Dans les deux cas, elle entre en conversation avec le serpent, et cela ouvre la porte à la tentation.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-3", "tyndale-3-2-3", "gen-2-16-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le récit est écrit pour un peuple qui connaît des mythes très différents sur l'origine du mal. Ici, aucun dieu rival n'est en cause. Le mal arrive par une parole qui met en doute celle de Dieu. L'ordre de l'arbre a été donné à l'homme avant la création de la femme (2.16-17). Elle l'a donc reçu par lui. Dans le monde ancien, un ordre important passait souvent de bouche en bouche dans la famille. Cela explique que de petites différences puissent apparaître entre ce que Dieu dit et ce qui est répété.",
+      "confidence": 0.5,
+      "source_ids": ["gen-2-16-17", "bible-annotee-3-1-7", "model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'naga' veut dire « toucher ». Il peut dire un simple contact, mais aussi « atteindre » ou « frapper ». Dans le texte de l'ordre de Dieu (2.17), ce verbe n'apparaît pas. Il est propre à la réponse de la femme. Il montre une barrière qu'elle a ajoutée ou reçue. Le verbe 'mut' veut dire « mourir ». Dans l'ordre de Dieu, il est répété pour insister : « mourir, tu mourras ». Chez la femme, il est dit une seule fois et précédé de « de peur que ». La mort paraît alors plus lointaine, comme un risque et non une certitude. Cela prépare la réponse du serpent : « Vous ne mourrez point certainement. »",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-3-2-3", "bible-annotee-3-3", "model-hebrew"],
+      "terms": [
+        {
+          "original": "נָגַע",
+          "transliteration": "naga",
+          "lemma": "נָגַע",
+          "strongs": "H5060",
+          "grammar": "verbe",
+          "gloss": "toucher, atteindre"
+        },
+        {
+          "original": "מוּת",
+          "transliteration": "mut",
+          "lemma": "מוּת",
+          "strongs": "H4191",
+          "grammar": "verbe",
+          "gloss": "mourir"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans toute la conversation avec le serpent, le texte hébreu dit seulement « Dieu » (Elohim). Il ne dit pas « l'Éternel Dieu » comme avant et après. Le nom personnel de Dieu, celui de l'alliance, disparaît de leurs paroles. Le serpent et la femme parlent de Dieu de loin, comme d'un sujet de discussion, et non comme de quelqu'un qu'ils connaissent.",
+      "confidence": 0.6,
+      "source_ids": ["gen-3-1-5", "model-hebrew"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que la parole de Dieu est le lieu où se joue la tentation. Le serpent ne demande pas d'abord de désobéir. Il demande de douter de ce que Dieu a dit et de sa bonté. La Bible garde ensuite ce lien entre la parole de Dieu et la vie : on ne doit rien y ajouter ni rien y retirer. Elle dit aussi que le péché a la mort pour salaire. Le Christ, tenté à son tour, répond par ce qui est écrit. Ainsi, ce que la femme a affaibli, il le tient ferme. Cette lecture du lien avec le Christ s'appuie sur l'ensemble de la Bible, non sur ce seul verset.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-3-2-3", "deu-4-2", "rom-6-23", "mat-4-1-4"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.16-17",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ; mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'ordre d'origine. On y voit la grande liberté donnée, l'arbre interdit et la mort certaine, que la femme redit un peu différemment."
+    },
+    {
+      "reference": "DEU.4.2",
+      "text": "Vous n’ajouterez rien à la parole que je vous commande, et vous n’en retrancherez rien, afin de garder les commandements de l’Éternel, votre Dieu, que je vous commande.",
+      "relationship": "Cette règle demande de ne rien ajouter à la parole de Dieu et de ne rien en retrancher. Elle éclaire les petits écarts de la réponse de la femme."
+    },
+    {
+      "reference": "PRO.30.6",
+      "text": "N’ajoute pas à ses paroles, de peur qu’il ne te reprenne, et que tu ne sois trouvé menteur.",
+      "relationship": "Ce proverbe avertit contre le fait d'ajouter aux paroles de Dieu, même avec de bonnes intentions."
+    },
+    {
+      "reference": "MAT.4.1-4",
+      "text": "Alors Jésus fut emmené dans le désert par l’Esprit pour être tenté par le diable. Et ayant jeûné 40 jours et 40 nuits, après cela il eut faim. Et le tentateur, s’approchant de lui, dit : Si tu es Fils de Dieu, dis que ces pierres deviennent des pains. Mais lui, répondant, dit : Il est écrit : « L’homme ne vivra pas de pain seulement, mais de toute parole qui sort de la bouche de Dieu ».",
+      "relationship": "Jésus, tenté à son tour, répond par la parole de Dieu citée telle qu'elle est écrite."
+    },
+    {
+      "reference": "GEN.3.22",
+      "text": "Et l’Éternel Dieu dit : Voici, l’homme est devenu comme l’un de nous, pour connaître le bien et le mal ; et maintenant, – afin qu’il n’avance pas sa main et ne prenne aussi de l’arbre de vie et n’en mange et ne vive à toujours… !",
+      "relationship": "Ce verset montre ce que la mort annoncée signifie : l'homme est écarté de l'arbre de vie."
+    },
+    {
+      "reference": "ROM.6.23",
+      "text": "Car les gages du péché, c’est la mort ; mais le don de grâce de Dieu, c’est la vie éternelle dans le christ Jésus, notre Seigneur.",
+      "relationship": "Ce verset confirme que la mort est bien le résultat du péché, et il annonce le don de vie en Christ."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Tu connais peut-être des paroles de Dieu que tu redis de mémoire, parfois de travers. Prends le temps de relire le texte lui-même. Demande-toi : « Qu'est-ce que Dieu a vraiment dit ? » Ensuite, regarde comment tu réponds quand un doute te vient sur sa bonté. La femme a répondu, puis elle a continué la discussion. Tu peux choisir de ne pas débattre avec chaque doute. Tu peux le porter à Dieu dans la prière, avec sa parole ouverte devant toi.",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-3-3", "mat-4-1-4"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-3",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 3:3",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:31-33",
+      "supports": "Ajout « vous n'y toucherez pas », qui peut venir d'Adam ; entrer en discussion avec le serpent donne accès à la séduction."
+    },
+    {
+      "id": "bible-annotee-3-1-7",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 3:1-7",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:11-25",
+      "supports": "L'ordre a été donné avant la création de la femme ; elle l'a reçu par Adam."
+    },
+    {
+      "id": "tyndale-3-2-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 3:2-3",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:19-21",
+      "supports": "Écarts de la réponse : interdiction de toucher ajoutée, certitude de la mort atténuée."
+    },
+    {
+      "id": "gen-2-16-17",
+      "kind": "scripture",
+      "title": "Genèse 2:16-17, l'ordre d'origine",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16-17",
+      "supports": "Texte de l'ordre, donné à l'homme avant la création de la femme."
+    },
+    {
+      "id": "gen-3-1-5",
+      "kind": "scripture",
+      "title": "Genèse 3:1-5, le dialogue avec le serpent",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.1-5",
+      "supports": "Dans ces versets, seul « Dieu » est employé."
+    },
+    {
+      "id": "deu-4-2",
+      "kind": "scripture",
+      "title": "Deutéronome 4:2",
+      "author": null,
+      "rights": null,
+      "locator": "DEU.4.2",
+      "supports": "Ne rien ajouter ni retrancher à la parole de Dieu."
+    },
+    {
+      "id": "rom-6-23",
+      "kind": "scripture",
+      "title": "Romains 6:23",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.6.23",
+      "supports": "La mort comme résultat du péché ; le don de vie en Christ."
+    },
+    {
+      "id": "mat-4-1-4",
+      "kind": "scripture",
+      "title": "Matthieu 4:1-4",
+      "author": null,
+      "rights": null,
+      "locator": "MAT.4.1-4",
+      "supports": "Jésus répond à la tentation par la parole écrite."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon and text knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de naga et de mut ; absence de naga en Genèse 2:17 ; mut répété en 2:17 ; emploi de « Elohim » seul en 3:1-5 ; formule hébraïque de la crainte."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Near Eastern oral transmission and creation myths, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Contraste avec les mythes voisins sur l'origine du mal ; transmission orale des ordres dans la famille."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « Vie au temps de la Bible » mise à null : rien de concret dans le verset ni dans le corpus. Le contexte historique repose surtout sur des connaissances générales (confiance basse). La lecture des écarts de la femme est présentée comme deux possibilités. Le lien avec le Christ est signalé comme venant de la Bible entière. À vérifier par un éditeur : l'usage de « Elohim » seul en 3:1-5 et l'absence du verbe « toucher » en 2:17."
+  }
+}

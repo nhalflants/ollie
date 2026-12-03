@@ -1,0 +1,113 @@
+{
+  "reference": "GEN.3.12",
+  "display_reference": "Genèse 3:12",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’homme dit : La femme que tu [m’]as donnée [pour être] avec moi, – elle, m’a donné de l’arbre, et j’en ai mangé.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu vient de demander à l'homme : « As-tu mangé de l'arbre ? ». La réponse d'Adam contient un aveu : « j'en ai mangé ». Mais cet aveu arrive en dernier, après une longue excuse.\n\nAdam désigne d'abord la femme. Puis il désigne Dieu : c'est lui qui l'a donnée. Dans sa phrase, la faute est celle des autres. Il présente son acte comme la suite normale de ce qu'on lui a donné.\n\nLe verset montre le premier réflexe de l'homme après le péché : se couvrir, comme les feuilles de figuier. L'union du couple, joyeuse en Genèse 2, devient un lieu d'accusation. La question de Dieu n'est pas un piège. Elle laisse à l'homme la possibilité de dire simplement : « J'ai péché ».",
+      "confidence": 0.85,
+      "source_ids": ["ba-3-12", "tyn-3-12", "scr-gen-3-6"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le récit se passe avant toute histoire datée, dans le jardin d'Éden. Il n'y a ni roi, ni ville, ni loi écrite. Le texte parle du plus ancien des liens humains : le couple.\n\nLe peuple d'Israël a reçu ce récit comme une explication de son monde. Il y voyait pourquoi les relations sont brisées et pourquoi il faut se tenir devant Dieu. Dans les récits voisins de l'Orient ancien, les ennuis de l'homme viennent souvent de querelles entre dieux. Ici, la cause est le choix de l'homme et de la femme. Le texte les tient pour responsables.\n\nLa scène se déroule « au frais du jour », quand Dieu passe dans le jardin. C'est un moment de rencontre qui devient un moment de jugement.",
+      "confidence": 0.5,
+      "source_ids": ["ba-3-8-19", "mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'natan' veut dire « donner ». Il apparaît deux fois dans le verset : Dieu a donné la femme, la femme a donné le fruit. Adam suit la chaîne des dons pour s'éloigner de lui-même. Ce verbe montre qu'il se voit comme un simple receveur.\n\nLe petit mot 'immadi' veut dire « avec moi ». Il décrit la femme comme une compagne à ses côtés. Ce mot rappelle que Dieu l'avait donnée pour accompagner l'homme, pas pour l'entraîner dans le péché.\n\nLe verbe 'akal' veut dire « manger ». Il vient à la fin de la phrase : « j'en ai mangé ». Le mot est court et direct. Adam reconnaît le fait, mais sans dire « j'ai désobéi » ni « j'ai eu tort ».",
+      "confidence": 0.7,
+      "source_ids": ["ba-3-12", "ac-3-12", "mk-hebrew"],
+      "terms": [
+        { "original": "נָתַן", "transliteration": "natan", "lemma": "נָתַן", "strongs": "H5414", "grammar": "verbe, 'tu as donné' et 'elle m'a donné'", "gloss": "donner" },
+        { "original": "עִמָּדִי", "transliteration": "immadi", "lemma": "עִם", "strongs": "H5973", "grammar": "préposition avec suffixe de la 1re personne du singulier", "gloss": "avec moi, à mes côtés" },
+        { "original": "אָכַל", "transliteration": "akal", "lemma": "אָכַל", "strongs": "H398", "grammar": "verbe, 'j'ai mangé'", "gloss": "manger" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans le chapitre 2, Adam accueillait sa femme par un cri de joie : « os de mes os et chair de ma chair ». Au chapitre 3, il parle d'elle comme de « la femme que tu m'as donnée », sans même dire son nom. En quelques versets, le chant d'amour est devenu une mise en accusation. Le nom « Ève » ne viendra qu'au verset 20.",
+      "confidence": 0.8,
+      "source_ids": ["scr-gen-2-23", "scr-gen-3-12-20"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le verset montre que le péché abîme les relations. Adam se sépare de Dieu, puis de sa femme. Il n'est plus « un » avec elle : il la montre du doigt.\n\nL'excuse d'Adam touche aussi à la bonté de Dieu. En disant « la femme que tu m'as donnée », il laisse entendre que Dieu a une part de faute. Or Dieu avait donné la femme comme une aide, et le texte n'accuse jamais Dieu. Le Nouveau Testament dit que Dieu ne tente personne : chacun est attiré par son propre désir.\n\nLe reste de la Bible répond à ce réflexe. Celui qui cache ses fautes ne s'en sort pas. Celui qui les avoue trouve le pardon. Le verset prépare la suite : Dieu ne détruit pas l'homme, mais il parle de promesse dès le verset 15.",
+      "confidence": 0.75,
+      "source_ids": ["ba-3-8-19", "tyn-3-12", "scr-jas-1-13", "scr-pro-28-13"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.6",
+      "text": "Et la femme vit que l’arbre était bon à manger, et qu’il était un plaisir pour les yeux, et que l’arbre était désirable pour rendre intelligent ; et elle prit de son fruit et en mangea ; et elle en donna aussi à son mari [pour qu’il en mange] avec elle, et il en mangea.",
+      "relationship": "Le verset 6 raconte ce qu'Adam résume ici. Il mangea avec elle : il n'était pas absent, et il n'a pas été forcé."
+    },
+    {
+      "reference": "GEN.3.13",
+      "text": "Et l’Éternel Dieu dit à la femme : Qu’est-ce que tu as fait ? Et la femme dit : Le serpent m’a séduite, et j’en ai mangé.",
+      "relationship": "La femme fait comme l'homme : elle avoue en reportant la faute sur un autre. Le réflexe passe d'une personne à l'autre."
+    },
+    {
+      "reference": "GEN.2.18",
+      "text": "Et l’Éternel Dieu dit : Il n’est pas bon que l’homme soit seul ; je lui ferai une aide qui lui corresponde.",
+      "relationship": "Dieu avait donné la femme comme une aide. Adam reprend ce don pour s'excuser, alors qu'il était un bien."
+    },
+    {
+      "reference": "GEN.2.23",
+      "text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+      "relationship": "Ce cri de joie montre le contraste. Le lien d'amour est devenu un lien d'accusation."
+    },
+    {
+      "reference": "PRO.28.13",
+      "text": "Celui qui cache ses transgressions ne prospérera point, mais celui qui les confesse et les abandonne obtiendra miséricorde.",
+      "relationship": "Ce proverbe donne le chemin opposé à celui d'Adam : avouer sans détour et changer de route."
+    },
+    {
+      "reference": "1JN.1.9",
+      "text": "Si nous confessons nos péchés, il est fidèle et juste pour nous pardonner nos péchés et nous purifier de toute iniquité.",
+      "relationship": "Ce que l'homme n'a pas fait au jardin reste possible : confesser, et recevoir le pardon."
+    },
+    {
+      "reference": "JAS.1.13-14",
+      "text": "Que nul, quand il est tenté, ne dise : Je suis tenté par Dieu ; – car Dieu ne peut être tenté par le mal, et lui ne tente personne. Mais chacun est tenté, étant attiré et amorcé par sa propre convoitise ;",
+      "relationship": "Ce texte répond à l'excuse « la femme que tu m'as donnée ». Dieu ne pousse personne au mal."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu as mal agi, quelle est ta première phrase ? Souvent, on commence par « mais » : « mais il m'a énervé », « mais je n'avais pas le temps ».\n\nCette semaine, essaie de dire une fois, sans « mais » : « J'ai mal agi ». Dis-le à Dieu, puis à la personne concernée si c'est nécessaire.\n\nQui désignes-tu du doigt quand tu es pris en faute ? Dieu ne cherche pas à t'humilier. Comme au jardin, il pose une question pour t'ouvrir la porte. Tu peux lui répondre simplement, et il promet de pardonner.",
+    "confidence": 0.75,
+    "source_ids": ["tyn-3-12", "scr-1jn-1-9"]
+  },
+  "sources": [
+    { "id": "ba-3-12", "kind": "corpus", "title": "Bible Annotée — Genèse 3:12", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/003.md:104-108", "supports": "Adam avoue mais renvoie la faute à sa femme puis à Dieu ; le texte dit littéralement « donnée avec moi »." },
+    { "id": "ba-3-8-19", "kind": "corpus", "title": "Bible Annotée — Genèse 3:8-19, le jugement", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/003.md:82-94", "supports": "L'enquête de Dieu est un acte de miséricorde autant que de justice ; la visite de Dieu, source de joie, devient une source de crainte ; Dieu passe dans le jardin au moment de la brise du soir." },
+    { "id": "tyn-3-12", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 3:12", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/003.md:43-45", "supports": "Adam reste évasif au lieu de confesser son péché ; il blâme la femme et Dieu." },
+    { "id": "ac-3-12", "kind": "corpus", "title": "Adam Clarke Bible Commentary — Genèse 3:12", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/003.md:121-123", "supports": "Le mot 'immadi' signifie « pour être ma compagne » ; Adam reconnaît sa transgression en rejetant la faute ; sans confession, pas de repentance." },
+    { "id": "scr-gen-3-6", "kind": "scripture", "title": "Genèse 3:6", "author": null, "rights": null, "locator": "GEN.3.6", "supports": "Adam était avec elle et a mangé." },
+    { "id": "scr-gen-2-23", "kind": "scripture", "title": "Genèse 2:23", "author": null, "rights": null, "locator": "GEN.2.23", "supports": "Le cri de joie d'Adam devant la femme." },
+    { "id": "scr-gen-3-12-20", "kind": "scripture", "title": "Genèse 3:20", "author": null, "rights": null, "locator": "GEN.3.20", "supports": "Adam nomme sa femme Ève au verset 20." },
+    { "id": "scr-jas-1-13", "kind": "scripture", "title": "Jacques 1:13-14", "author": null, "rights": null, "locator": "JAS.1.13-14", "supports": "Dieu ne tente personne ; chacun est attiré par son propre désir." },
+    { "id": "scr-pro-28-13", "kind": "scripture", "title": "Proverbes 28:13", "author": null, "rights": null, "locator": "PRO.28.13", "supports": "Celui qui confesse obtient miséricorde." },
+    { "id": "scr-1jn-1-9", "kind": "scripture", "title": "1 Jean 1:9", "author": null, "rights": null, "locator": "1JN.1.9", "supports": "Dieu pardonne à celui qui confesse." },
+    { "id": "mk-ane", "kind": "model_knowledge", "title": "General knowledge of Ancient Near Eastern myths, where human troubles often come from conflicts among gods; not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Contraste entre les récits voisins et le texte de la Genèse, où la responsabilité revient à l'homme et à la femme." },
+    { "id": "mk-hebrew", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Sens de natan, 'im et akal ; script hébreu et numéros de Strong." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « vie à l'époque biblique » mise à null : le verset ne décrit aucune coutume précise et rien dans le corpus ne l'appuie. Le contexte historique repose peu sur le corpus (confiance 0,5) ; la comparaison avec les récits voisins vient des connaissances du modèle. Le lien avec le verset 15 (promesse) est une lecture de contexte, à vérifier par un éditeur. Les formes hébraïques et numéros de Strong sont donnés de mémoire."
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "reference": "GEN.3.19",
+  "display_reference": "Genèse 3:19",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "À la sueur de ton visage tu mangeras du pain, jusqu’à ce que tu retournes au sol, car c’est de lui que tu as été pris ; car tu es poussière et tu retourneras à la poussière.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset termine la sentence que Dieu prononce sur l'homme. Il contient deux peines. La première est le travail pénible : l'homme devra peiner pour obtenir son pain. La seconde est la mort : il retournera au sol d'où il a été pris. Ces deux peines répondent à la faute. L'homme a mangé ce qui était interdit. Il devra maintenant gagner sa nourriture avec effort. Il a voulu être comme Dieu. Il est rappelé qu'il est poussière. Dieu ne maudit pas l'homme lui-même, mais le sol. Dieu avait annoncé la mort comme conséquence de ce fruit (2.17). Le verset dit donc que la mort n'était pas le plan de départ. Elle est la suite de la désobéissance.",
+      "confidence": 0.85,
+      "source_ids": ["c-bible-annotee-17-19", "c-tyndale-17-19", "c-acbc-19", "s-gen-2-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le texte s'adresse d'abord à un peuple de paysans. Dans le pays d'Israël, la terre donne peu sans effort. Elle dépend de la pluie, qui peut manquer, et les cailloux et les ronces la rendent dure à travailler. Pour ces lecteurs, « la sueur du visage » décrit leur vie de tous les jours. Le verset explique pourquoi ce travail est si dur. Il dit aussi que cette dureté n'était pas là au début. Elle vient d'une rupture avec Dieu. Le verset 18 parle déjà des épines et des ronces : le champ lui-même résiste à l'homme.",
+      "confidence": 0.6,
+      "source_ids": ["c-tyndale-17-19", "c-bible-annotee-17-19", "m-agri"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'zéah' veut dire « sueur ». Il n'apparaît qu'ici dans la Bible. Il rend l'effort du travail très concret. Le mot 'léhem' veut dire « pain », mais aussi « nourriture » en général. Il montre que toute la subsistance de l'homme est en jeu. Le mot 'aphar' veut dire « poussière ». C'est la matière dont l'homme est fait selon Genèse 2:7. Le verset reprend ce mot pour rappeler son origine. Le verbe 'shouv' veut dire « retourner ». Il revient deux fois. L'homme retourne au sol, et il retourne à la poussière. Cela fait de la mort un retour à l'origine. Le mot 'adama' (le sol) ressemble au mot 'adam' (l'homme). Le jeu de sons rappelle que l'homme est lié à la terre.",
+      "confidence": 0.7,
+      "source_ids": ["m-hebrew", "s-gen-2-7"],
+      "terms": [
+        { "original": "זֵעָה", "transliteration": "zéah", "lemma": "זֵעָה", "strongs": "H2188", "grammar": "nom féminin", "gloss": "sueur" },
+        { "original": "לֶחֶם", "transliteration": "léhem", "lemma": "לֶחֶם", "strongs": "H3899", "grammar": "nom masculin", "gloss": "pain, nourriture" },
+        { "original": "עָפָר", "transliteration": "aphar", "lemma": "עָפָר", "strongs": "H6083", "grammar": "nom masculin", "gloss": "poussière" },
+        { "original": "שׁוּב", "transliteration": "shouv", "lemma": "שׁוּב", "strongs": "H7725", "grammar": "verbe", "gloss": "retourner" },
+        { "original": "אֲדָמָה", "transliteration": "adama", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom féminin", "gloss": "sol, terre cultivable" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Le pain était la base du repas. Dans les familles d'Israël, on mangeait surtout du pain d'orge ou de blé. Il demandait de longs mois de travail. Il fallait labourer, semer, attendre la pluie, moissonner, battre le grain, puis le moudre. Le travail se faisait en plein soleil, et chaque récolte restait incertaine. Une mauvaise année pouvait amener la faim. Dire « tu mangeras du pain à la sueur de ton visage » rappelait donc un fait connu de tous. Chaque miche de pain venait d'un effort.",
+      "confidence": 0.6,
+      "source_ids": ["m-agri"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu « sueur » ne se trouve qu'ici dans toute la Bible. Et la boucle est fermée avec Genèse 2:7. L'homme y est formé avec la « poussière du sol ». Ici, il y retourne. Le verset reprend presque mot pour mot le début de son histoire.",
+      "confidence": 0.65,
+      "source_ids": ["m-hebrew", "s-gen-2-7"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le verset montre que la mort entre dans le monde à cause du péché. Le Nouveau Testament le reprend : par un seul homme, la mort est passée à tous. Mais ce jugement n'est pas sans espoir. Dieu limite la peine : il maudit le sol, pas l'homme. Le travail reste possible, et il reste un chemin vers la vie. Le Nouveau Testament y voit l'annonce d'un autre Adam. Dans le Christ, tous seront rendus vivants. Il parle aussi d'une création qui attend d'être libérée de la corruption. On peut aussi lire ce verset comme une simple description de la condition humaine. Il dit alors que l'homme est fragile et dépend de Dieu.",
+      "confidence": 0.8,
+      "source_ids": ["c-bible-annotee-8-19", "c-tyndale-17-19", "s-rom-5-12", "s-1co-15-21", "s-rom-8-20"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.7",
+      "text": "Et l’Éternel Dieu forma l’homme, poussière du sol, et souffla dans ses narines une respiration de vie, et l’homme devint une âme vivante.",
+      "relationship": "Ce verset donne l'origine de l'homme : il est tiré de la poussière du sol. Genèse 3:19 y revient pour dire où il retourne."
+    },
+    {
+      "reference": "GEN.2.17",
+      "text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "Dieu avait annoncé la mort comme suite de la désobéissance. Le verset 19 dit comment elle se réalise."
+    },
+    {
+      "reference": "PSA.103.14",
+      "text": "Car il sait de quoi nous sommes formés, il se souvient que nous sommes poussière.",
+      "relationship": "Le psaume reprend l'idée de la poussière, mais pour parler de la compassion de Dieu envers notre faiblesse."
+    },
+    {
+      "reference": "ECC.12.7",
+      "text": "et que la poussière retourne à la terre, comme elle y avait été, et que l’esprit retourne à Dieu qui l’a donné.",
+      "relationship": "Ce verset reprend le retour à la terre et ajoute que l'esprit retourne à Dieu."
+    },
+    {
+      "reference": "ROM.5.12",
+      "text": "C’est pourquoi, comme par un seul homme le péché est entré dans le monde, et par le péché la mort, et qu’ainsi la mort a passé à tous les hommes, en ce que tous ont péché…",
+      "relationship": "Paul lit la mort de Genèse 3 comme une réalité qui touche tous les hommes."
+    },
+    {
+      "reference": "1CO.15.21-22",
+      "text": "Car puisque la mort est par l’homme, c’est par l’homme aussi qu’est la résurrection des morts ; car, comme dans l’Adam tous meurent, de même aussi dans le Christ tous seront rendus vivants ;",
+      "relationship": "La mort venue par Adam trouve sa réponse dans la résurrection par le Christ."
+    },
+    {
+      "reference": "ROM.8.20-21",
+      "text": "Car la création a été assujettie à la vanité (non de sa volonté, mais à cause de celui qui l’a assujettie), dans l’espérance que la création elle-même aussi sera affranchie de la servitude de la corruption, pour [jouir de] la liberté de la gloire des enfants de Dieu.",
+      "relationship": "Ce passage lie la souffrance de la création à la chute, et il annonce sa libération."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset t'invite à regarder deux réalités en face : ton travail et ta fin. Quand ta journée est dure, tu peux y voir une trace de ce monde brisé, sans la prendre pour un abandon de Dieu. Et rappelle-toi que tu es poussière. Cela ne doit pas t'écraser. Cela peut te rendre humble et reconnaissant pour chaque jour reçu. Qu'est-ce que je cherche à contrôler alors que je dépends de Dieu ? Comment puis-je vivre aujourd'hui en pensant à l'espérance en Christ ?",
+    "confidence": 0.75,
+    "source_ids": ["s-1co-15-21", "s-psa-103-14"]
+  },
+  "sources": [
+    {
+      "id": "c-bible-annotee-17-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:17-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:186-198",
+      "supports": "Les deux peines (travail et mort) correspondent à la faute ; Dieu maudit le sol et non l'homme."
+    },
+    {
+      "id": "c-bible-annotee-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Le jugement est aussi un acte de miséricorde, car le pire aurait été l'abandon de Dieu."
+    },
+    {
+      "id": "c-tyndale-17-19",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:17-19",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:67-69",
+      "supports": "Le jugement touche la capacité d'obtenir de la nourriture ; le péché a des effets sur toute la création."
+    },
+    {
+      "id": "c-acbc-19",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:19",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:153-163",
+      "supports": "Lien entre la mort annoncée en 2.17 et le retour à la poussière ; l'homme n'était pas fait pour mourir au départ."
+    },
+    {
+      "id": "s-gen-2-7",
+      "kind": "scripture",
+      "title": "Genèse 2:7",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.7",
+      "supports": "L'homme est formé de la poussière du sol."
+    },
+    {
+      "id": "s-gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "La mort annoncée comme suite de la désobéissance."
+    },
+    {
+      "id": "s-psa-103-14",
+      "kind": "scripture",
+      "title": "Psaumes 103:14",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.103.14",
+      "supports": "Dieu se souvient que nous sommes poussière."
+    },
+    {
+      "id": "s-rom-5-12",
+      "kind": "scripture",
+      "title": "Romains 5:12",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.5.12",
+      "supports": "La mort entre dans le monde par le péché."
+    },
+    {
+      "id": "s-1co-15-21",
+      "kind": "scripture",
+      "title": "1 Corinthiens 15:21-22",
+      "author": null,
+      "rights": null,
+      "locator": "1CO.15.21-22",
+      "supports": "Dans le Christ, tous seront rendus vivants."
+    },
+    {
+      "id": "s-rom-8-20",
+      "kind": "scripture",
+      "title": "Romains 8:20-21",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.8.20-21",
+      "supports": "La création soumise à la corruption attend sa libération."
+    },
+    {
+      "id": "m-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de zéah (seule occurrence en Gn 3:19), léhem, aphar, shouv, adama/adam."
+    },
+    {
+      "id": "m-agri",
+      "kind": "model_knowledge",
+      "title": "General knowledge of farming in ancient Israel (rain-fed grain, barley and wheat bread), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Culture des céréales sous la pluie, étapes du travail du pain, risque de mauvaise récolte."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les remarques médicales et la thèse de l'arbre de vie comme seul soutien de l'immortalité ont été écartées (science datée, spéculatif). Le caractère unique de zéah repose sur ma connaissance de l'hébreu et doit être vérifié. Les sections historique et vie quotidienne reposent surtout sur des connaissances générales, d'où une confiance plus basse. La lecture « simple condition humaine » est signalée en théologie comme alternative."
+  }
+}

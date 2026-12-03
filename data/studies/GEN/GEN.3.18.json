@@ -1,0 +1,196 @@
+{
+  "reference": "GEN.3.18",
+  "display_reference": "Genèse 3:18",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et il te fera germer des épines et des ronces, et tu mangeras l’herbe des champs.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset continue la sentence donnée à Adam. Dieu a maudit le sol à cause de lui. Maintenant, on voit le résultat : la terre donne d’elle-même des plantes qui gênent, des épines et des ronces. L’homme ne les a pas semées. Il devra les combattre pour obtenir sa nourriture. Il mangera « l’herbe des champs », c’est-à-dire les plantes cultivées, comme les céréales et les légumes. Ce n’est plus le fruit des arbres du jardin, offert sans effort. Le travail existait déjà avant la chute. Ce qui change, c’est qu’il devient pénible, et que la terre résiste. La punition répond à la faute : l’homme a mangé ce qu’il ne devait pas, il aura du mal à se nourrir. Dieu ne maudit pas l’homme lui-même, mais le sol.",
+      "confidence": 0.85,
+      "source_ids": ["ba-3-18", "ba-3-17-19", "tyn-3-17-19", "scr-gen-2-15", "scr-gen-1-29"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les premiers lecteurs étaient des agriculteurs. Dans le pays d’Israël, le sol est souvent sec et pierreux. Le champ de blé dépend de la pluie, qui n’est pas sûre. Les épines et les chardons poussent vite dans les terres travaillées. Ils étouffent le blé et obligent à sarcler sans cesse. Ce verset explique donc une expérience que tous connaissaient : la terre ne donne rien sans effort. Il en donne la raison. Ce n’est pas un hasard ni la faute d’un dieu de la nature. C’est la suite de ce qui s’est passé entre l’homme et Dieu au début.",
+      "confidence": 0.6,
+      "source_ids": ["acbc-3-18", "mk-agri"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'tsamach' veut dire « pousser » ou « germer ». Ici, le sol est le sujet : c’est lui qui fait germer. Dans la création, la terre faisait pousser des arbres bons à manger. Maintenant, elle fait pousser autre chose. Le mot 'qots' désigne l’épine, la plante qui pique. Le mot 'dardar' désigne le chardon ou la ronce. Les deux mots vont ensemble et se complètent. Ils montrent un champ envahi. Le mot 'eseb' veut dire « herbe » ou « plante verte ». Dans ce verset, il désigne la nourriture de l’homme qui travaille la terre. Il ne s’agit pas de brouter comme un animal.",
+      "terms": [
+        { "original": "צָמַח", "transliteration": "tsamach", "lemma": "צָמַח", "strongs": "H6779", "grammar": "verbe, forme causative", "gloss": "faire pousser, faire germer" },
+        { "original": "קוֹץ", "transliteration": "qots", "lemma": "קוֹץ", "strongs": "H6975", "grammar": "nom", "gloss": "épine" },
+        { "original": "דַּרְדַּר", "transliteration": "dardar", "lemma": "דַּרְדַּר", "strongs": "H1863", "grammar": "nom", "gloss": "chardon, ronce" },
+        { "original": "עֵשֶׂב", "transliteration": "eseb", "lemma": "עֵשֶׂב", "strongs": "H6212", "grammar": "nom", "gloss": "herbe, plante des champs" }
+      ],
+      "confidence": 0.65,
+      "source_ids": ["mk-hebrew", "ba-3-18"]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Un paysan préparait son champ avec une charrue de bois tirée par des bœufs. Il semait à la main. Ensuite, il devait arracher les mauvaises herbes avec une houe, souvent sous un soleil fort. Les ronces et les épines servaient aussi à faire des haies autour des vignes. Mais dans un champ de blé, elles étaient un fléau. Le pain était la base du repas, et chaque famille dépendait de sa récolte. Une mauvaise année voulait dire la faim. Les mots « tu mangeras l’herbe des champs » parlent de ce quotidien : on mange ce que la terre veut bien donner.",
+      "confidence": 0.55,
+      "source_ids": ["mk-agri", "tyn-3-17-19"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le père de Noé lui a donné son nom en pensant à cette malédiction du sol. Il a dit : « Celui-ci nous consolera de notre ouvrage. » Il parlait du travail de leurs mains, à cause du sol que l’Éternel a maudit. Genèse 3:18 pèse donc sur toute la génération suivante. Les gens attendaient déjà un soulagement.",
+      "confidence": 0.8,
+      "source_ids": ["scr-gen-5-29"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché de l’homme touche aussi la création. La terre n’est plus en accord avec lui. En même temps, Dieu ne l’abandonne pas : il le fait vivre de son travail. La sentence est juste, mais elle laisse la porte ouverte. Plus tard, le Nouveau Testament dit que la création attend d’être libérée de la corruption. Les épines reviennent dans un autre texte, qui parle d’une terre près de la malédiction. Elles sont le signe d’un monde brisé. Le travail n’est pas la punition en soi. La punition, c’est sa peine. Le texte n’annonce pas encore la fin de cette situation.",
+      "confidence": 0.7,
+      "source_ids": ["ba-3-17-19", "tyn-3-17-19", "scr-rom-8", "scr-heb-6-8"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.17",
+      "text": "Et à Adam il dit : Parce que tu as écouté la voix de ta femme et que tu as mangé de l’arbre au sujet duquel je t’ai commandé, disant : Tu n’en mangeras pas, – maudit est le sol à cause de toi ; tu en mangeras [en travaillant] péniblement tous les jours de ta vie.",
+      "relationship": "C’est la malédiction du sol dont les épines et les ronces sont la suite directe."
+    },
+    {
+      "reference": "GEN.2.15",
+      "text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+      "relationship": "L’homme devait déjà travailler la terre avant la chute. Ce qui change en 3.18, c’est la peine que ce travail demande."
+    },
+    {
+      "reference": "GEN.1.29",
+      "text": "Et Dieu dit : Voici, je vous ai donné toute plante portant semence, qui est sur la face de toute la terre, et tout arbre dans lequel il y a un fruit d’arbre, portant semence ; [cela] vous sera pour nourriture ;",
+      "relationship": "Au début, la terre donnait la nourriture avec abondance. Le contraste montre ce que le péché a changé."
+    },
+    {
+      "reference": "GEN.5.29",
+      "text": "et il appela son nom Noé, disant : Celui-ci nous consolera à l’égard de notre ouvrage et du travail de nos mains, à cause du sol que l’Éternel a maudit.",
+      "relationship": "Un père voit encore le sol maudit dans sa vie de tous les jours et espère un soulagement."
+    },
+    {
+      "reference": "ROM.8.19-22",
+      "text": "Car la vive attente de la création attend la révélation des fils de Dieu. Car la création a été assujettie à la vanité (non de sa volonté, mais à cause de celui qui l’a assujettie), dans l’espérance que la création elle-même aussi sera affranchie de la servitude de la corruption, pour [jouir de] la liberté de la gloire des enfants de Dieu. Car nous savons que toute la création ensemble soupire et est en travail jusqu’à maintenant ;",
+      "relationship": "Le Nouveau Testament dit que la création souffre à cause de l’homme, mais qu’elle garde l’espérance d’être libérée."
+    },
+    {
+      "reference": "HEB.6.8",
+      "text": "mais si elle porte des épines et des chardons, elle est réprouvée et près de la malédiction, et sa fin est d’être brûlée.",
+      "relationship": "Les épines et les chardons y sont encore le signe d’une terre qui ne porte pas de bon fruit."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ton travail est parfois dur, et les résultats tardent. Ce verset te dit que cette peine fait partie d’un monde blessé. Tu n’as pas à te sentir coupable de chaque difficulté. Il te dit aussi que Dieu reste présent : il t’a laissé de quoi vivre. Qu’est-ce qui te fatigue le plus dans ton travail en ce moment ? Peux-tu le confier à Dieu ? Tu peux aussi travailler sans te laisser dévorer par l’inquiétude, car tu n’es pas seul. Et tu peux rester humble : la terre ne t’obéit pas, ta réussite ne dépend pas seulement de toi.",
+    "confidence": 0.7,
+    "source_ids": ["ba-3-18", "scr-gen-2-15"]
+  },
+  "sources": [
+    {
+      "id": "ba-3-18",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:18",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:200-214",
+      "supports": "Les « plantes des champs » sont les céréales et les légumes ; le travail existait déjà, ce qui est nouveau est sa peine ; lien avec Romains 8."
+    },
+    {
+      "id": "ba-3-17-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:17-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:186-198",
+      "supports": "Dieu maudit le sol et non l’homme ; la peine correspond à la faute ; épines et chardons comme gêne pour le travail ; miséricorde dans le jugement."
+    },
+    {
+      "id": "tyn-3-17-19",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:17-19",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:67-69",
+      "supports": "Le jugement touche la capacité de se nourrir, avec une productivité réduite ; le péché a des effets sur toute la création."
+    },
+    {
+      "id": "acbc-3-18",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:18",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:141-151",
+      "supports": "Les épines et les chardons se multiplient vite, étouffent les bonnes plantes et sont difficiles à arracher."
+    },
+    {
+      "id": "scr-gen-2-15",
+      "kind": "scripture",
+      "title": "Genèse 2:15",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.15",
+      "supports": "L’homme devait cultiver le jardin avant la chute."
+    },
+    {
+      "id": "scr-gen-1-29",
+      "kind": "scripture",
+      "title": "Genèse 1:29",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.29",
+      "supports": "La nourriture donnée à l’homme au commencement."
+    },
+    {
+      "id": "scr-gen-5-29",
+      "kind": "scripture",
+      "title": "Genèse 5:29",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.5.29",
+      "supports": "Le nom de Noé exprime l’attente d’un soulagement du sol maudit."
+    },
+    {
+      "id": "scr-rom-8",
+      "kind": "scripture",
+      "title": "Romains 8:19-22",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.8.19-22",
+      "supports": "La création attend d’être libérée de la corruption."
+    },
+    {
+      "id": "scr-heb-6-8",
+      "kind": "scripture",
+      "title": "Hébreux 6:8",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.6.8",
+      "supports": "Épines et chardons comme signe d’une terre près de la malédiction."
+    },
+    {
+      "id": "mk-agri",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Israelite dry-land farming (plough, hoe, hand sowing, rainfall dependence), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Agriculture dans le pays d’Israël : charrue, houe, semis à la main, dépendance de la pluie, épines dans les champs."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de tsamach, qots, dardar et eseb ; numéros de Strong."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Sections kept short. Clarke's seed-multiplication arithmetic and dated botany left out. The reading of « herbe des champs » as cultivated crops follows the corpus; it can also mean wild plants, so the contrast with the garden is stated without more. Hebrew words and Strong's numbers come from model knowledge and should be checked. The historical and daily-life sections rest partly on general knowledge, so confidence is lower."
+  }
+}

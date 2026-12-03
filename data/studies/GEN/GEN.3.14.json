@@ -1,0 +1,223 @@
+{
+  "reference": "GEN.3.14",
+  "display_reference": "Genèse 3:14",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu dit au serpent : Parce que tu as fait cela, tu es maudit par-dessus tout le bétail et par-dessus toutes les bêtes des champs ; tu marcheras sur ton ventre, et tu mangeras la poussière tous les jours de ta vie ;",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu juge d'abord le serpent. Il ne lui pose aucune question, comme il l'a fait à l'homme et à la femme. Le serpent n'a personne à accuser. Sa faute est claire : « tu as fait cela ».\n\nLa sentence a trois parties. Le serpent est maudit entre tous les animaux. Il ira sur son ventre. Il mangera la poussière. Ces images disent l'humiliation et la défaite.\n\nCe verset peut être lu de deux façons. On peut y voir un changement réel dans le corps de l'animal. On peut aussi y voir une image : le serpent rampant montre la chute de l'ennemi invisible qui a parlé par lui. Les deux lectures s'accordent sur l'essentiel : le tentateur est vaincu et abaissé. Le verset suivant annonce la lutte à venir.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-14-15", "aquifer-3-14", "aquifer-3-14-19", "acbc-3-14", "scr-psa-72-9", "scr-mic-7-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Autour d'Israël, le serpent avait souvent un rôle positif. En Égypte, le cobra dressé orne la couronne des pharaons. En Mésopotamie, un serpent vole la plante de vie dans le récit de Gilgamesh. Dans le monde cananéen, il évoque la fertilité et la vie.\n\nLa Genèse suit un autre chemin. Ici, le serpent n'est ni un dieu ni un protecteur. C'est une créature que Dieu a faite, et Dieu la juge. Un lecteur de l'époque comprenait que le serpent ne méritait aucun culte.",
+      "confidence": 0.5,
+      "source_ids": ["mk-ane-serpent", "scr-gen-3-17"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'arur' veut dire « maudit ». Il désigne celui que Dieu sépare et met à part, sous sa condamnation. Le sol recevra le même mot au verset 17. Ce rapprochement montre que la faute touche toute la création.\n\nLe mot 'nachash' (serpent) est le nom de l'animal. Le texte ne le remplace pas ici par un autre nom.\n\nLe mot 'gachon' veut dire « ventre ». Il dit que le serpent ira collé au sol, sans se relever. Le mot 'aphar' (poussière) évoque la terre la plus basse. Manger la poussière, dans la Bible, c'est être vaincu et humilié.",
+      "confidence": 0.65,
+      "source_ids": ["mk-hebrew-lexicon", "bible-annotee-3-14-15", "aquifer-3-14", "scr-gen-3-17"],
+      "terms": [
+        { "original": "אָרוּר", "transliteration": "arur", "lemma": "אָרַר", "strongs": "H779", "grammar": null, "gloss": "maudit, placé sous la condamnation de Dieu" },
+        { "original": "נָחָשׁ", "transliteration": "nachash", "lemma": "נָחָשׁ", "strongs": "H5175", "grammar": null, "gloss": "serpent" },
+        { "original": "גָּחוֹן", "transliteration": "gachon", "lemma": "גָּחוֹן", "strongs": "H1512", "grammar": null, "gloss": "ventre" },
+        { "original": "עָפָר", "transliteration": "aphar", "lemma": "עָפָר", "strongs": "H6083", "grammar": null, "gloss": "poussière, terre" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Les paysans et les bergers du Proche-Orient rencontraient des serpents dans les champs, les pierres et les murs. Une morsure pouvait tuer. On craignait cet animal qui surgit sans bruit à ras du sol.\n\nDans ce monde, vaincre un ennemi, c'était le mettre à terre. Les vaincus se courbaient et touchaient le sol devant le vainqueur. « Lécher la poussière » était une image connue pour dire la défaite, comme le montrent les Psaumes et le prophète Michée. Les premiers lecteurs comprenaient donc tout de suite la honte décrite ici.",
+      "confidence": 0.6,
+      "source_ids": ["aquifer-3-14", "scr-psa-72-9", "scr-mic-7-17", "mk-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Au verset 1, le serpent est dit « rusé ». En hébreu, ce mot est 'arum'. Au verset 14, il est « maudit » : 'arur'. Les deux mots se ressemblent beaucoup à l'oreille. Le texte joue sur ce son : celui qui était le plus malin devient le plus maudit.",
+      "confidence": 0.8,
+      "source_ids": ["mk-hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu juste. Il juge chacun selon sa faute, et il commence par le tentateur. Aucun mal n'échappe à son regard.\n\nLe texte ne dit pas ici que le serpent est Satan. Plus tard, la Bible l'appelle « le serpent ancien » (Apocalypse 12.9). Elle montre ainsi que l'ennemi se cachait derrière l'animal.\n\nLa malédiction ne tombe pas sur l'homme et la femme. Dieu les juge ensuite, mais il leur laisse l'espérance du verset 15. Ce passage annonce que le mal ne gagnera pas : Dieu écrasera Satan. Le Nouveau Testament y voit la victoire de Dieu en Christ, mais le verset 14 seul ne le dit pas encore.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-3-8-19", "bible-annotee-3-14-15", "aquifer-3-14", "scr-rev-12-9", "scr-rom-16-20", "scr-gen-3-15"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.15",
+      "text": "et je mettrai inimitié entre toi et la femme, et entre ta semence et sa semence. Elle te brisera la tête, et toi tu lui briseras le talon.",
+      "relationship": "La suite directe de la sentence. Après l'humiliation du serpent, Dieu annonce une lutte dont le serpent sortira vaincu."
+    },
+    {
+      "reference": "GEN.3.17",
+      "text": "Et à Adam il dit : Parce que tu as écouté la voix de ta femme et que tu as mangé de l’arbre au sujet duquel je t’ai commandé, disant : Tu n’en mangeras pas, – maudit est le sol à cause de toi ; tu en mangeras [en travaillant] péniblement tous les jours de ta vie.",
+      "relationship": "Le sol est maudit, comme le serpent. L'homme, lui, n'est pas maudit en personne. La faute touche toute la création."
+    },
+    {
+      "reference": "PSA.72.9",
+      "text": "Les habitants du désert se courberont devant lui, et ses ennemis lécheront la poussière.",
+      "relationship": "« Lécher la poussière » y dit la défaite des ennemis du roi. Cela éclaire l'image du serpent humilié."
+    },
+    {
+      "reference": "MIC.7.17",
+      "text": "Elles lécheront la poussière comme le serpent ; comme les bêtes rampantes de la terre, elles sortiront en tremblant de leurs lieux cachés ; elles viendront avec frayeur vers l’Éternel, notre Dieu, et elles te craindront.",
+      "relationship": "Les nations vaincues sont comparées au serpent qui lèche la poussière. L'image de notre verset est devenue le signe d'une défaite."
+    },
+    {
+      "reference": "REV.12.9",
+      "text": "Et le grand dragon fut précipité, le serpent ancien, celui qui est appelé diable et Satan, celui qui séduit la terre habitée tout entière, – il fut précipité sur la terre, et ses anges furent précipités avec lui.",
+      "relationship": "Le dernier livre de la Bible nomme celui qui se cachait derrière le serpent et annonce sa chute."
+    },
+    {
+      "reference": "ROM.16.20",
+      "text": "Or le Dieu de paix brisera bientôt Satan sous vos pieds. Que la grâce de notre seigneur Jésus Christ soit avec vous !",
+      "relationship": "La victoire sur l'ennemi, annoncée en Genèse 3, est promise ici aux croyants."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu ne laisse pas la tromperie sans réponse. Il voit qui a trompé, et il juge. Tu peux donc lui confier les mensonges dont tu as souffert.\n\nCe verset te dit aussi de rester sur tes gardes. Le serpent parlait de façon aimable. Demande-toi : quelle voix douce me détourne de ce que Dieu a dit ?\n\nEnfin, l'ennemi n'a pas le dernier mot. Où as-tu besoin de croire que Dieu est plus fort que ce qui te fait peur ?",
+    "confidence": 0.7,
+    "source_ids": ["aquifer-3-14-19", "scr-rom-16-20"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-14-15",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:14-15",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:120-140",
+      "supports": "Le jugement vise l'ennemi invisible à travers le serpent ; lecture physique ou symbolique ; « entre toutes les bêtes, tu es le maudit » ; ramper et manger la poussière comme signes d'abjection."
+    },
+    {
+      "id": "bible-annotee-3-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Le jugement est à la fois justice et miséricorde envers l'homme."
+    },
+    {
+      "id": "aquifer-3-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:14",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:55-57",
+      "supports": "L'animal créé est maudit, comme le sol ; ramper dans la poussière dit l'humiliation et la défaite."
+    },
+    {
+      "id": "aquifer-3-14-19",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:14-19",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:51-53",
+      "supports": "Les jugements suivent l'ordre des fautes ; Dieu juge avec cohérence et proportion."
+    },
+    {
+      "id": "acbc-3-14",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:14",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:125-127",
+      "supports": "Le serpent n'est pas interrogé : sa faute n'a pas d'excuse ; le serpent est abaissé. Seule l'idée générale a été retenue."
+    },
+    {
+      "id": "scr-psa-72-9",
+      "kind": "scripture",
+      "title": "Psaumes 72:9",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.72.9",
+      "supports": "Lécher la poussière dit la défaite des ennemis."
+    },
+    {
+      "id": "scr-mic-7-17",
+      "kind": "scripture",
+      "title": "Michée 7:17",
+      "author": null,
+      "rights": null,
+      "locator": "MIC.7.17",
+      "supports": "Les vaincus lèchent la poussière comme le serpent."
+    },
+    {
+      "id": "scr-gen-3-17",
+      "kind": "scripture",
+      "title": "Genèse 3:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.17",
+      "supports": "Le sol reçoit aussi la malédiction ; l'homme n'est pas maudit en personne."
+    },
+    {
+      "id": "scr-gen-3-15",
+      "kind": "scripture",
+      "title": "Genèse 3:15",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.15",
+      "supports": "L'espérance d'une victoire sur le serpent."
+    },
+    {
+      "id": "scr-rev-12-9",
+      "kind": "scripture",
+      "title": "Apocalypse 12:9",
+      "author": null,
+      "rights": null,
+      "locator": "REV.12.9",
+      "supports": "Le serpent ancien est identifié au diable et à Satan."
+    },
+    {
+      "id": "scr-rom-16-20",
+      "kind": "scripture",
+      "title": "Romains 16:20",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.16.20",
+      "supports": "Dieu brisera Satan ; promesse aux croyants."
+    },
+    {
+      "id": "mk-ane-serpent",
+      "kind": "model_knowledge",
+      "title": "Ancient Near Eastern knowledge (Egyptian uraeus, Gilgamesh epic, Canaanite serpent imagery), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le serpent avait souvent un sens positif ou divin chez les voisins d'Israël."
+    },
+    {
+      "id": "mk-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de arur, nachash, gachon, aphar ; jeu de sons entre arum (Gn 3.1) et arur (Gn 3.14) ; manger la poussière comme image de défaite."
+    },
+    {
+      "id": "mk-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of daily life in the ancient Near East (farming, shepherding, submission gestures), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rencontre fréquente des serpents par les paysans ; gestes de soumission du vaincu au sol."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "J'ai évité les affirmations sur un changement physique du serpent et présenté deux lectures. J'ai écarté l'idée d'un serpent doué de parole puis privé de ce don, trop spéculative. Les sections historique, vie quotidienne et langue reposent en partie sur des connaissances propres : confiance réduite, à relire. Le jeu de sons arum/arur est solide mais hors corpus."
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "reference": "GEN.3.16",
+  "display_reference": "Genèse 3:16",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "À la femme il dit : Je rendrai très grandes tes souffrances et ta grossesse ; en travail tu enfanteras des enfants, et ton désir sera [tourné] vers ton mari, et lui dominera sur toi.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu parle à la femme après la faute. Il lui annonce deux conséquences. La première touche la maternité : mettre au monde des enfants, ce qui était une bénédiction, devient aussi source de douleur. La seconde touche le couple : la relation entre la femme et son mari sera marquée par un déséquilibre. Ce verset décrit ce que le péché abîme. Il ne dit pas ce que Dieu veut pour le mariage. Au début, l'homme et la femme étaient unis (Genèse 2.24). Maintenant, un élément de conflit entre dans leur relation. Les mots « ton désir sera tourné vers ton mari » peuvent se lire de deux façons. Ils peuvent dire un attachement fort, que rien ne décourage. Ils peuvent aussi dire une envie de contrôler, qui provoque une lutte. Le texte laisse les deux lectures ouvertes.",
+      "confidence": 0.8,
+      "source_ids": ["acbc-3-16", "ba-3-16", "tyn-3-16", "tyn-3-14-19", "scr-gen-2-24"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde ancien, l'accouchement était un moment très dangereux. Il n'y avait ni médecin ni soins modernes. Beaucoup de femmes et de nouveau-nés mouraient à cette occasion. Les familles avaient besoin de beaucoup d'enfants pour travailler la terre et assurer l'avenir. Une mère portait donc de lourdes attentes, et elle risquait sa vie. Dans les sociétés qui entouraient Israël, le mari avait en général l'autorité sur la maison. Le verset décrit cette réalité comme une conséquence de la chute, et non comme un ordre donné dès la création.",
+      "confidence": 0.6,
+      "source_ids": ["mk-history", "ba-3-16"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'itstsabon' veut dire « peine » ou « souffrance ». C'est le même mot que Dieu emploie pour l'homme au verset 17, quand il parle de son travail pénible. La femme et l'homme sont donc touchés par la même sorte de peine. Le mot 'teshuqah' veut dire « désir » ou « élan vers quelqu'un ». Il est très rare dans la Bible. On le retrouve en Genèse 4.7, où le péché a un désir envers Caïn, et dans le Cantique des cantiques. Le sens dépend donc du contexte. Le verbe 'mashal' veut dire « dominer » ou « gouverner ». Il décrit un pouvoir exercé sur quelqu'un. Ici, il annonce un rapport inégal, et non un ordre de Dieu à imiter.",
+      "confidence": 0.65,
+      "source_ids": ["mk-hebrew", "scr-gen-4-7", "ba-3-16"],
+      "terms": [
+        { "original": "עִצָּבוֹן", "transliteration": "itstsabon", "lemma": "עִצָּבוֹן", "strongs": "H6093", "grammar": "nom", "gloss": "peine, souffrance" },
+        { "original": "תְּשׁוּקָה", "transliteration": "teshuqah", "lemma": "תְּשׁוּקָה", "strongs": "H8669", "grammar": "nom", "gloss": "désir, élan vers quelqu'un" },
+        { "original": "מָשַׁל", "transliteration": "mashal", "lemma": "מָשַׁל", "strongs": "H4910", "grammar": "verbe", "gloss": "dominer, gouverner" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Une femme d'Israël vivait dans une maison de famille élargie. Elle cuisait le pain, moulait le grain, tissait et portait l'eau. Elle élevait aussi les enfants. Ces tâches étaient lourdes, avec ou sans grossesse. Pour accoucher, elle était souvent aidée par d'autres femmes, qu'on appelait sages-femmes (Exode 1.15). Un enfant né, surtout un garçon, donnait à la mère une place respectée dans la famille. Le mariage plaçait la femme sous l'autorité de son mari, mais ses droits variaient selon les lieux et les époques.",
+      "confidence": 0.55,
+      "source_ids": ["mk-life", "ba-3-16"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu pour « désir » (teshuqah) se retrouve presque mot pour mot en Genèse 4.7. Là, le péché désire Caïn, mais Caïn doit dominer sur lui. Les deux phrases se ressemblent beaucoup. Cela invite à lire le désir de Genèse 3.16 comme une tension, et pas seulement comme de la tendresse.",
+      "confidence": 0.7,
+      "source_ids": ["scr-gen-4-7", "mk-hebrew"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché blesse d'abord les relations. Il abîme le lien avec Dieu, puis le lien entre l'homme et la femme. Pourtant, Dieu ne retire pas la promesse de la vie. Les enfants naîtront. Le verset 15 annonçait déjà un descendant qui vaincra le serpent. La douleur de l'enfantement est liée à cet espoir. Le Nouveau Testament parle de « douleurs d'enfantement » pour dire que le monde attend d'être libéré (Romains 8.22). En Christ, la relation entre mari et femme peut être restaurée. Elle est appelée à vivre dans une soumission réciproque et dans un amour qui se donne (Éphésiens 5.21-25). Le verset décrit donc une conséquence de la chute, et non un modèle voulu par Dieu.",
+      "confidence": 0.7,
+      "source_ids": ["tyn-3-16", "tyn-3-14-19", "scr-rom-8-22", "scr-eph-5", "scr-gen-3-15"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.4.7",
+      "text": "Si tu fais bien, ne seras-tu pas agréé ? Et si tu ne fais pas bien, le péché est couché à la porte. Et son désir sera [tourné] vers toi, et toi tu domineras sur lui.",
+      "relationship": "Les mots « désir » et « dominer » reviennent ici. Ils montrent une tension entre deux parties, où l'une cherche à prendre le dessus."
+    },
+    {
+      "reference": "GEN.2.24",
+      "text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+      "relationship": "Ce verset montre l'unité voulue au départ. Le jugement de Genèse 3.16 décrit ce qui l'abîme."
+    },
+    {
+      "reference": "GEN.1.28",
+      "text": "Et Dieu les bénit ; et Dieu leur dit : Fructifiez, et multipliez, et remplissez la terre et l’assujettissez ; et dominez sur les poissons de la mer, et sur les oiseaux des cieux, et sur tout être vivant qui se meut sur la terre.",
+      "relationship": "Avoir des enfants était une bénédiction. Après la chute, cette même mission passe par la douleur."
+    },
+    {
+      "reference": "JHN.16.21",
+      "text": "La femme, quand elle enfante, a de la tristesse, parce que son heure est venue ; mais après qu’elle a donné le jour à l’enfant, il ne lui souvient plus de son angoisse, à cause de la joie qu’elle a de ce qu’un homme est né dans le monde.",
+      "relationship": "Jésus reprend l'image de l'accouchement : la douleur passe, et la joie d'une vie nouvelle demeure."
+    },
+    {
+      "reference": "ROM.8.22",
+      "text": "Car nous savons que toute la création ensemble soupire et est en travail jusqu’à maintenant ;",
+      "relationship": "L'image du travail d'enfantement s'étend à toute la création, qui attend sa libération."
+    },
+    {
+      "reference": "EPH.5.21-25",
+      "text": "étant soumis les uns aux autres dans la crainte de Christ. Femmes, soyez soumises à vos propres maris comme au Seigneur ; parce que le mari est le chef de la femme, comme aussi le Christ est le chef de l’assemblée, lui, le sauveur du corps. Mais comme l’assemblée est soumise au Christ, ainsi que les femmes le soient aussi à leurs maris en toutes choses. Maris, aimez vos propres femmes, comme aussi le Christ a aimé l’assemblée et s’est livré lui-même pour elle,",
+      "relationship": "En Christ, la relation du couple est appelée à être guérie par un amour qui se donne, et non par la domination."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te rappelle que nos relations les plus proches portent encore la trace de la chute. Où y a-t-il de la lutte ou du contrôle dans ta relation la plus proche ? Dieu n'a pas voulu cela au départ. Tu peux choisir de servir l'autre plutôt que de le dominer ou de te laisser dominer. Si tu as connu la douleur, dans une naissance ou dans un deuil, ce verset montre que Dieu la voit. Il n'a pas abandonné ceux qui souffrent. Demande-lui de t'aider à aimer comme Christ a aimé.",
+    "confidence": 0.7,
+    "source_ids": ["tyn-3-16", "scr-eph-5"]
+  },
+  "sources": [
+    {
+      "id": "acbc-3-16",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:16",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:133-135",
+      "supports": "Douleurs multipliées pendant la grossesse et l'accouchement ; soumission de la femme décrite comme part du châtiment."
+    },
+    {
+      "id": "ba-3-16",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:16",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:176-184",
+      "supports": "Deux conséquences : peine liée à la maternité et au travail domestique, relation modifiée avec le mari ; maternité autrefois vocation et joie."
+    },
+    {
+      "id": "tyn-3-16",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:16",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:63-65",
+      "supports": "Un conflit entre dans le mariage ; la vie nouvelle en Christ restaure la relation."
+    },
+    {
+      "id": "tyn-3-14-19",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:14-19",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:51-53",
+      "supports": "Chaque sanction touche une relation et est proportionnée à la faute."
+    },
+    {
+      "id": "scr-gen-2-24",
+      "kind": "scripture",
+      "title": "Genèse 2:24",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.24",
+      "supports": "L'unité du couple avant la chute."
+    },
+    {
+      "id": "scr-gen-4-7",
+      "kind": "scripture",
+      "title": "Genèse 4:7",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.4.7",
+      "supports": "Même mots « désir » et « dominer » dans un autre contexte."
+    },
+    {
+      "id": "scr-gen-3-15",
+      "kind": "scripture",
+      "title": "Genèse 3:15",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.15",
+      "supports": "Promesse d'un descendant qui vaincra le serpent."
+    },
+    {
+      "id": "scr-rom-8-22",
+      "kind": "scripture",
+      "title": "Romains 8:22",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.8.22",
+      "supports": "Image du travail d'enfantement appliquée à la création."
+    },
+    {
+      "id": "scr-eph-5",
+      "kind": "scripture",
+      "title": "Éphésiens 5:21-25",
+      "author": null,
+      "rights": null,
+      "locator": "EPH.5.21-25",
+      "supports": "Restauration de la relation du couple en Christ."
+    },
+    {
+      "id": "mk-history",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient childbirth risks and household authority in the ancient Near East, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dangers de l'accouchement, besoin d'enfants, autorité du mari dans les sociétés voisines."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de itstsabon, teshuqah, mashal ; emploi de teshuqah en Genèse 4.7 et dans le Cantique."
+    },
+    {
+      "id": "mk-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of household life in ancient Israel, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Tâches domestiques des femmes, aide des sages-femmes, rôle de la mère."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les trois sections historiques et de vie quotidienne reposent surtout sur ma connaissance générale (confiance réduite). La lecture du mot « désir » est laissée ouverte entre attachement et lutte. J'ai évité de dire que la domination est voulue par Dieu. À vérifier : l'emploi de teshuqah dans le Cantique et le lien avec Genèse 4.7. Genèse 3.15 est cité comme source scripturaire sans être repris en référence croisée."
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "reference": "GEN.3.4",
+  "display_reference": "Genèse 3:4",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et le serpent dit à la femme : Vous ne mourrez point certainement ;",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le serpent passe de la question à l'affirmation. Au verset 1, il demandait : « Dieu a-t-il dit… ? ». Ici, il contredit Dieu en face. Dieu avait dit : « tu mourras certainement » (2.17). Le serpent répond : « vous ne mourrez point certainement ». Il reprend les mêmes mots et change seulement le sens. Il ne nie pas l'interdit. Il nie la conséquence. La femme vient de répéter la mise en garde de Dieu, et le serpent la rend légère. Il présente la désobéissance comme sans danger. Au verset suivant, il ajoute que Dieu cache quelque chose de bon. Le mensonge fonctionne en deux temps : retirer la peur du jugement, puis faire douter de la bonté de Dieu.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-gen-3-4", "bible-annotee-gen-3-1-7", "tyndale-gen-3-4-5", "scripture-gen-2-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Genèse 3 parle d'un temps avant toute histoire datée. Il n'y a donc pas de rois, de villes ou de peuples à situer ici. Un point aide pourtant à lire ce verset. Autour d'Israël, on adorait souvent des animaux, et le serpent était un symbole de vie, de fertilité ou de protection. Dans ce récit, le serpent est une créature faite par Dieu, et il ment. Les premiers lecteurs d'Israël, habitués à ces cultes, entendaient ainsi que le serpent n'est pas une puissance divine à craindre ou à servir.",
+      "confidence": 0.5,
+      "source_ids": ["model-ane-serpent", "bible-annotee-gen-3-1-7"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'nachash' veut dire « serpent ». Il sonne comme le mot de la ruse du verset 1. Il montre un animal habile à tromper. Le mot 'lo' veut dire « non ». Le serpent le place devant le verbe de Dieu. Un seul petit mot suffit pour renverser la parole de Dieu. Le verbe 'mout' veut dire « mourir ». C'est le même verbe qu'en 2.17. Le serpent ne change pas les mots de Dieu. Il en change le sens. Cela montre qu'un mensonge peut garder le vocabulaire de la vérité.",
+      "confidence": 0.7,
+      "source_ids": ["model-hebrew-lexicon", "acbc-gen-3-4"],
+      "terms": [
+        { "original": "נָחָשׁ", "transliteration": "nachash", "lemma": "נָחָשׁ", "strongs": "H5175", "grammar": "nom masculin singulier", "gloss": "serpent" },
+        { "original": "לֹא", "transliteration": "lo", "lemma": "לֹא", "strongs": "H3808", "grammar": "négation", "gloss": "non, ne… pas" },
+        { "original": "מוּת", "transliteration": "mout", "lemma": "מוּת", "strongs": "H4191", "grammar": "verbe", "gloss": "mourir" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans ce verset, le serpent est le premier à parler de la mort après Dieu. Sa phrase est presque la copie de 2.17, avec un seul mot de plus : le « non ». Le Nouveau Testament appelle le diable « le père du mensonge ». Le premier mensonge de la Bible est donc une parole de Dieu retournée, pas une parole inventée.",
+      "confidence": 0.7,
+      "source_ids": ["scripture-gen-2-17", "scripture-jhn-8-44"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre l'origine du péché : on cesse de croire la parole de Dieu. Dieu avait lié la désobéissance à la mort. Le serpent dit que ce lien n'existe pas. Pourtant la mort entre bien dans le monde, comme le dit Paul. Le texte ne dit pas qui parle derrière le serpent. Il peut être lu comme un simple animal rusé, ou comme un instrument d'un ennemi invisible. Le Nouveau Testament relie ce serpent au diable. Ce verset montre aussi que le tentateur ment sur Dieu : il le montre comme un rival jaloux. Le Christ est venu détruire les œuvres du diable.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-gen-3-1-7", "acbc-gen-3-4", "scripture-rom-5-12", "scripture-2co-11-3", "scripture-1jn-3-8"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.17",
+      "text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'avertissement de Dieu que le serpent contredit mot pour mot."
+    },
+    {
+      "reference": "JHN.8.44",
+      "text": "Vous, vous avez pour père le diable, et vous voulez faire les convoitises de votre père. Lui a été meurtrier dès le commencement, et il n’a pas persévéré dans la vérité, car il n’y a pas de vérité en lui. Quand il profère le mensonge, il parle de son propre fonds, car il est menteur, et le père du mensonge.",
+      "relationship": "Jésus décrit celui qui ment depuis le commencement. Cela éclaire la parole du serpent."
+    },
+    {
+      "reference": "ROM.5.12",
+      "text": "C’est pourquoi, comme par un seul homme le péché est entré dans le monde, et par le péché la mort, et qu’ainsi la mort a passé à tous les hommes, en ce que tous ont péché…",
+      "relationship": "La mort que le serpent niait est entrée dans le monde par le péché."
+    },
+    {
+      "reference": "2CO.11.3",
+      "text": "Mais je crains que, en quelque manière, comme le serpent séduisit Ève par sa ruse, ainsi vos pensées ne soient corrompues [et détournées] de la simplicité quant au Christ.",
+      "relationship": "Paul s'appuie sur cette scène pour avertir les croyants contre les idées qui détournent du Christ."
+    },
+    {
+      "reference": "1JN.3.8",
+      "text": "Celui qui pratique le péché est du diable, car dès le commencement le diable pèche. C’est pour ceci que le Fils de Dieu a été manifesté, afin qu’il détruise les œuvres du diable.",
+      "relationship": "Le mensonge du serpent est une œuvre que le Fils de Dieu est venu détruire."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Le mensonge le plus dangereux ressemble souvent à la parole de Dieu, avec un petit changement. Tu peux te demander : qu'est-ce que Dieu a dit vraiment sur cette situation ? Quand une voix te dit « ce n'est pas si grave », arrête-toi. Compare-la avec ce que Dieu a dit. Pense à une décision où tu minimises une conséquence. Reviens à la parole de Dieu, plutôt qu'à ton envie du moment. Dieu ne cache pas un bien. Il te met en garde parce qu'il t'aime.",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-gen-3-4-5", "scripture-gen-2-17"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-3-4",
+      "kind": "corpus",
+      "title": "Bible Annotée, Genèse 3:4",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:35-37",
+      "supports": "Le serpent passe de l'interrogation à la négation ouverte."
+    },
+    {
+      "id": "bible-annotee-gen-3-1-7",
+      "kind": "corpus",
+      "title": "Bible Annotée, Genèse 3:1-7",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:11-25",
+      "supports": "Le serpent est une créature faite par Dieu, agent et non auteur du mal ; il vise la confiance en la bonté de Dieu."
+    },
+    {
+      "id": "tyndale-gen-3-4-5",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:4-5",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:23-25",
+      "supports": "La déclaration contredit 2.17, nie la peine et détourne vers un supposé bienfait."
+    },
+    {
+      "id": "acbc-gen-3-4",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:4",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:54-56",
+      "supports": "Le tentateur contredit carrément Dieu par le nachash ; le mot nachash."
+    },
+    {
+      "id": "scripture-gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "L'avertissement de Dieu repris par le serpent."
+    },
+    {
+      "id": "scripture-jhn-8-44",
+      "kind": "scripture",
+      "title": "Jean 8:44",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.8.44",
+      "supports": "Le diable, père du mensonge."
+    },
+    {
+      "id": "scripture-rom-5-12",
+      "kind": "scripture",
+      "title": "Romains 5:12",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.5.12",
+      "supports": "La mort entre dans le monde par le péché."
+    },
+    {
+      "id": "scripture-2co-11-3",
+      "kind": "scripture",
+      "title": "2 Corinthiens 11:3",
+      "author": null,
+      "rights": null,
+      "locator": "2CO.11.3",
+      "supports": "Le serpent séduit Ève par sa ruse."
+    },
+    {
+      "id": "scripture-1jn-3-8",
+      "kind": "scripture",
+      "title": "1 Jean 3:8",
+      "author": null,
+      "rights": null,
+      "locator": "1JN.3.8",
+      "supports": "Le Fils de Dieu détruit les œuvres du diable."
+    },
+    {
+      "id": "model-ane-serpent",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale du Proche-Orient ancien (symbolique du serpent), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le serpent comme symbole de vie, de fertilité ou de protection dans les cultures voisines."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de nachash, lo et mout ; le même verbe qu'en 2.17 ; le lien sonore avec le mot de ruse du verset 1."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Vie dans les temps bibliques mise à null : le verset n'offre pas de détail concret fiable. Contexte historique à faible confiance (symbolique du serpent, connaissance du modèle). Le jeu de mots nachash/ruse (arum) vient de la connaissance du modèle. Plusieurs lectures du serpent (animal, instrument d'un ennemi invisible) présentées sans choisir."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "reference": "GEN.3.9",
+  "display_reference": "Genèse 3:9",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu appela l’homme, et lui dit : Où es-tu ?",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Après la faute, l'homme et sa femme se cachent. C'est Dieu qui fait le premier pas. Il appelle l'homme et lui demande : « Où es-tu ? ». Dieu sait où il est. La question n'est pas faite pour s'informer. Elle ouvre un dialogue et laisse à l'homme la possibilité de parler. La réponse du verset suivant montre ce qui compte vraiment : l'homme a peur et se cache. La vraie question est donc : pourquoi te caches-tu ? Ce verset ne dit pas encore la sentence. Avant de juger, Dieu cherche d'abord à rejoindre celui qui s'est éloigné de lui.",
+      "confidence": 0.85,
+      "source_ids": ["tyndale-3-9-10", "ba-3-8-19", "scripture-gen-3-10"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans les récits d'autres peuples du Proche-Orient ancien, les dieux sont souvent lointains ou impatients envers les hommes. Ici, Dieu se promène dans le jardin à la fraîcheur du jour, c'est-à-dire à la brise du soir. En Orient, c'est le moment où l'on sort de la chaleur. Cette visite était jusque-là une joie pour l'homme. Elle devient maintenant un sujet de crainte. Le verset se place entre ces deux moments : la rencontre familière d'avant, et la peur qui suit la faute.",
+      "confidence": 0.6,
+      "source_ids": ["ba-3-8-19", "mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'qara' veut dire « appeler ». Il s'emploie quand on interpelle quelqu'un par son nom ou à voix haute. Ici, Dieu s'adresse personnellement à l'homme et ne reste pas à distance. Le mot 'ayyeka' veut dire « où es-tu ? ». C'est un seul mot en hébreu, court et direct. Il vise la personne tout entière, pas seulement l'endroit où elle se tient. Le mot 'adam' veut dire « l'homme ». Il est au singulier, alors que deux personnes se cachent. Dieu s'adresse d'abord à l'homme, qui porte la responsabilité du commandement reçu.",
+      "confidence": 0.65,
+      "source_ids": ["mk-hebrew", "scripture-gen-3-10"],
+      "terms": [
+        { "original": "קָרָא", "transliteration": "qara", "lemma": "קָרָא", "strongs": "H7121", "grammar": "verbe, forme au passé", "gloss": "appeler, interpeller" },
+        { "original": "אַיֶּכָּה", "transliteration": "ayyeka", "lemma": "אַיֵּה", "strongs": "H346", "grammar": "mot interrogatif avec « tu »", "gloss": "où es-tu ?" },
+        { "original": "הָאָדָם", "transliteration": "ha'adam", "lemma": "אָדָם", "strongs": "H120", "grammar": "nom singulier avec « le »", "gloss": "l'homme" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Cette question de Dieu a un écho dans le chapitre suivant. Après le meurtre d'Abel, Dieu demande à Caïn : « Où est Abel, ton frère ? ». Dans les deux cas, Dieu pose une question dont il connaît la réponse. Il donne ainsi à la personne le temps de parler avant de la juger. Adam répond par la peur. Caïn répond par un mensonge.",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-3-9-10", "scripture-gen-4-9"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui cherche l'homme, alors que l'homme fuit. Le péché sépare, mais Dieu ne rompt pas le lien. Il vient, il appelle, il interroge. Cela ouvre un thème qui traverse toute la Bible : Dieu prend l'initiative de rejoindre ceux qui sont perdus. On peut y voir un premier signe de la grâce, avant même la sentence qui suit. Le texte dit aussi que la faute produit la honte et la peur devant Dieu. Le lien avec l'œuvre de Jésus-Christ est une lecture plus large de la Bible : le verset ne le dit pas lui-même.",
+      "confidence": 0.75,
+      "source_ids": ["ba-3-8-19", "tyndale-3-1-24", "scripture-luk-19-10"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.10",
+      "text": "Et il dit : J’ai entendu ta voix dans le jardin, et j’ai eu peur, car je suis nu, et je me suis caché.",
+      "relationship": "C'est la réponse directe à la question. Elle révèle la peur et la honte que la question voulait faire dire."
+    },
+    {
+      "reference": "GEN.4.9",
+      "text": "Et l’Éternel dit à Caïn : Où est Abel, ton frère ? Et il dit : Je ne sais. Suis-je, moi, le gardien de mon frère ?",
+      "relationship": "Dieu pose de nouveau une question qui ouvre la voie à la confession. Cette fois, la réponse est un refus."
+    },
+    {
+      "reference": "PSA.139.7-8",
+      "text": "Où irai-je loin de ton Esprit ? et où fuirai-je loin de ta face ? Si je monte aux cieux, tu y es ; si je me couche au shéol, t’y voilà.",
+      "relationship": "On ne peut pas se cacher de Dieu. Le jardin n'a pas caché l'homme, et nulle part ailleurs non plus."
+    },
+    {
+      "reference": "LUK.19.10",
+      "text": "car le fils de l’homme est venu chercher et sauver ce qui était perdu.",
+      "relationship": "Le même Dieu qui cherche l'homme caché dans le jardin vient plus tard chercher ce qui est perdu."
+    },
+    {
+      "reference": "REV.3.20",
+      "text": "Voici, je me tiens à la porte et je frappe : si quelqu’un entend ma voix et qu’il ouvre la porte, j’entrerai chez lui et je souperai avec lui, et lui avec moi.",
+      "relationship": "Dieu appelle encore et attend une réponse. L'homme peut s'ouvrir ou rester caché."
+    },
+    {
+      "reference": "1JN.1.9",
+      "text": "Si nous confessons nos péchés, il est fidèle et juste pour nous pardonner nos péchés et nous purifier de toute iniquité.",
+      "relationship": "Là où Adam se cache, ce verset montre le chemin inverse : venir à la lumière et dire la vérité à Dieu."
+    }
+  ],
+  "application": {
+    "status": "ok",
+      "content": "Dieu te pose peut-être aujourd'hui la même question : « Où es-tu ? ». Il le sait déjà. Il veut que tu le dises. Qu'est-ce que tu évites de lui montrer ? Qu'est-ce qui te donne envie de te cacher ? Tu peux lui répondre honnêtement, comme tu parlerais à quelqu'un qui t'aime. Il t'appelle d'abord pour te rejoindre, pas pour te condamner. Aujourd'hui, prends un moment pour lui dire où tu en es vraiment.",
+    "confidence": 0.8,
+    "source_ids": ["tyndale-3-9-10", "ba-3-8-19"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-3-9-10",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 3:9-10",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:39-41",
+      "supports": "La question est rhétorique ; la vraie question est pourquoi l'homme se cache ; la honte et la peur de la punition ; écho avec Gen 4:9."
+    },
+    {
+      "id": "tyndale-3-1-24",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 3:1-24",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:11-13",
+      "supports": "La rébellion a brisé l'harmonie avec Dieu."
+    },
+    {
+      "id": "ba-3-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Le jugement commence par une enquête ; brise du soir en Orient ; la visite de Dieu, autrefois joie, devient crainte ; le jugement est aussi un acte de miséricorde."
+    },
+    {
+      "id": "scripture-gen-3-10",
+      "kind": "scripture",
+      "title": "Genèse 3:10, réponse de l'homme",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.10",
+      "supports": "La réponse révèle la peur et la honte."
+    },
+    {
+      "id": "scripture-gen-4-9",
+      "kind": "scripture",
+      "title": "Genèse 4:9, question de Dieu à Caïn",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.4.9",
+      "supports": "Écho de la question de Dieu."
+    },
+    {
+      "id": "scripture-luk-19-10",
+      "kind": "scripture",
+      "title": "Luc 19:10",
+      "author": null,
+      "rights": null,
+      "locator": "LUK.19.10",
+      "supports": "Lecture plus large : Dieu vient chercher ce qui est perdu."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de qara, ayyeka (un seul mot hébreu) et ha'adam ; numéros de Strong."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern religion, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Contraste général avec des divinités distantes dans d'autres récits du Proche-Orient ancien."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Life in biblical times set to null: the verse gives no concrete everyday detail beyond the evening breeze, already used in historical context. Historical context is modest and its claim about other Near Eastern religions rests on model knowledge (confidence 0.6). Hebrew details (ayyeka as one word, Strong's numbers) come from model knowledge. The Christological link is flagged as a wider reading, not stated by the verse."
+  }
+}

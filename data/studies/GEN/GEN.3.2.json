@@ -1,0 +1,194 @@
+{
+  "reference": "GEN.3.2",
+  "display_reference": "Genèse 3:2",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et la femme dit au serpent : Nous mangeons du fruit des arbres du jardin ;",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le serpent vient de demander si Dieu a interdit tous les arbres. La femme répond. Elle corrige son exagération : ils mangent bien du fruit des arbres du jardin. Sa réponse commence juste. Mais elle parle de ce que « nous mangeons », non de ce que Dieu a donné librement. Le don généreux devient un simple fait. Elle accepte aussi de discuter de la parole de Dieu avec quelqu'un qui la met en question. Ce verset est le début de la réponse. Le verset suivant ajoute des mots que Dieu n'avait pas dits. Ici, la femme ne cède pas encore. Elle laisse pourtant la conversation se placer sur le terrain du serpent.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-3-2", "tyndale-3-2-3", "bible-annotee-3-1-7", "gen-2-16-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Genèse 3 ne dit pas quand cette scène a eu lieu. Elle appartient aux origines, avant toute histoire datée. Autour d'Israël, le serpent était souvent un signe de sagesse, de vie ou de pouvoir. Les rois d'Égypte portaient un cobra dressé sur le front. Ici, le serpent est seulement une des bêtes que Dieu a faites. Il parle, mais il n'est pas un dieu. Le récit retire au serpent tout pouvoir divin. La femme répond à un animal créé, non à une puissance à craindre.",
+      "confidence": 0.5,
+      "source_ids": ["bible-annotee-3-1-7", "mk-ane-serpent"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'akal' veut dire « manger ». Il est employé ici au présent : « nous mangeons ». Il décrit une habitude, ce que le couple fait chaque jour dans le jardin. Le mot 'peri' veut dire « fruit ». Il parle de ce que l'arbre donne. Le fruit est un don, pas une chose qu'on prend. La femme reprend ces deux mots pour dire que la nourriture est là, en abondance. Elle ne dit pas « librement », comme Dieu l'avait dit. Ce petit mot manque dans sa réponse.",
+      "confidence": 0.6,
+      "source_ids": ["mk-hebrew-lexicon", "gen-2-16-17"],
+      "terms": [
+        {
+          "original": "אָכַל",
+          "transliteration": "akal",
+          "lemma": "אָכַל",
+          "strongs": "H398",
+          "grammar": "verbe, présent ou habituel",
+          "gloss": "manger"
+        },
+        {
+          "original": "פְּרִי",
+          "transliteration": "peri",
+          "lemma": "פְּרִי",
+          "strongs": "H6529",
+          "grammar": "nom masculin",
+          "gloss": "fruit"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un paysan, un jardin planté d'arbres était un signe de richesse. Les arbres fruitiers donnaient de la nourriture sans semer chaque année. Le verset évoque cette abondance : manger du fruit des arbres est la vie normale du couple. Dans les pays de l'Orient ancien, un jardin clos avec de l'eau était rare et précieux. Le jardin d'Éden en est l'image parfaite. La femme parle de ce que le couple reçoit chaque jour, sans travail pénible. Le travail dur ne viendra qu'après la faute (3.17-19).",
+      "confidence": 0.45,
+      "source_ids": ["gen-1-29", "mk-garden-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans l'ordre de Dieu, en Genèse 2.16, le verbe « manger » est dit deux fois en hébreu. Cela donne : « tu mangeras, tu mangeras ». Cette insistance souligne la grande liberté donnée. Dans la réponse de la femme, cette insistance a disparu. Le détail est petit, mais il montre où la conversation a déjà changé.",
+      "confidence": 0.55,
+      "source_ids": ["gen-2-16-17", "mk-hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre comment la tentation commence : par une question sur la bonté de Dieu. Dieu avait d'abord donné, puis limité. Le serpent met la limite en avant et cache le don. La femme répond en parlant de ce que le couple mange, mais sans rappeler que tout vient de Dieu. Le verset peut se lire de deux façons. On peut y voir une réponse encore fidèle, puisque la femme dit vrai. On peut aussi y voir le premier pas d'un glissement, car elle laisse le serpent fixer le sujet de la conversation. Le Nouveau Testament montre que la parole de Dieu est la défense contre la tentation : c'est avec elle que Jésus répond au tentateur.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-3-2-3", "bible-annotee-3-2", "mat-4-1-4", "2co-11-3"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.16-17",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ; mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'ordre original. On voit ce que Dieu a dit : une grande liberté et une seule limite. La réponse de la femme se compare à ces mots."
+    },
+    {
+      "reference": "GEN.1.29",
+      "text": "Et Dieu dit : Voici, je vous ai donné toute plante portant semence, qui est sur la face de toute la terre, et tout arbre dans lequel il y a un fruit d’arbre, portant semence ; [cela] vous sera pour nourriture ;",
+      "relationship": "Les fruits des arbres sont un don de Dieu dès la création. La femme parle de cette nourriture."
+    },
+    {
+      "reference": "MAT.4.1-4",
+      "text": "Alors Jésus fut emmené dans le désert par l’Esprit pour être tenté par le diable. Et ayant jeûné 40 jours et 40 nuits, après cela il eut faim. Et le tentateur, s’approchant de lui, dit : Si tu es Fils de Dieu, dis que ces pierres deviennent des pains. Mais lui, répondant, dit : Il est écrit : « L’homme ne vivra pas de pain seulement, mais de toute parole qui sort de la bouche de Dieu ».",
+      "relationship": "Jésus répond au tentateur en citant avec exactitude la parole de Dieu. Il fait ce que la femme n'a pas fait."
+    },
+    {
+      "reference": "2CO.11.3",
+      "text": "Mais je crains que, en quelque manière, comme le serpent séduisit Ève par sa ruse, ainsi vos pensées ne soient corrompues [et détournées] de la simplicité quant au Christ.",
+      "relationship": "Le Nouveau Testament voit dans cette scène un avertissement. La ruse du serpent éloigne de la confiance simple en Dieu."
+    },
+    {
+      "reference": "PSA.119.11",
+      "text": "J’ai caché ta parole dans mon cœur, afin que je ne pèche pas contre toi.",
+      "relationship": "Garder la parole de Dieu avec exactitude protège du péché. C'est le contraire de ce qui se passe en Genèse 3."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand une question met en doute la bonté de Dieu, tu peux répondre avec précision. Prends le temps de te rappeler ce qu'il a vraiment dit. Qu'est-ce que Dieu t'a donné, et que tu as oublié de nommer ? Quand tu parles de ses ordres, parles-tu d'abord de ses dons ? Lis sa parole avant que la question arrive. Tu sauras mieux la reconnaître, et tu n'auras pas à discuter avec celui qui veut la changer.",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-3-2-3", "mat-4-1-4"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-2",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:2",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:27-29",
+      "supports": "La femme n'a pas pris garde à l'étrangeté d'un animal qui parle ni à l'esprit de défiance de la question."
+    },
+    {
+      "id": "bible-annotee-3-1-7",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:1-7",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:11-25",
+      "supports": "Le serpent est une créature de Dieu, un agent et non l'auteur du mal ; sa question exagère l'interdit pour ébranler la confiance en la bonté de Dieu."
+    },
+    {
+      "id": "tyndale-3-2-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:2-3",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:19-21",
+      "supports": "La réponse de la femme réduit la liberté donnée à un simple fait, et dans la suite elle change la portée de l'ordre."
+    },
+    {
+      "id": "gen-2-16-17",
+      "kind": "scripture",
+      "title": "Genèse 2:16-17, l'ordre de Dieu",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16-17",
+      "supports": "Ce que Dieu a réellement dit : liberté de manger de tout arbre, sauf un."
+    },
+    {
+      "id": "gen-1-29",
+      "kind": "scripture",
+      "title": "Genèse 1:29",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.29",
+      "supports": "Les fruits des arbres sont donnés par Dieu pour nourriture."
+    },
+    {
+      "id": "mat-4-1-4",
+      "kind": "scripture",
+      "title": "Matthieu 4:1-4",
+      "author": null,
+      "rights": null,
+      "locator": "MAT.4.1-4",
+      "supports": "Jésus répond à la tentation par la parole de Dieu."
+    },
+    {
+      "id": "2co-11-3",
+      "kind": "scripture",
+      "title": "2 Corinthiens 11:3",
+      "author": null,
+      "rights": null,
+      "locator": "2CO.11.3",
+      "supports": "La ruse du serpent comme avertissement pour les croyants."
+    },
+    {
+      "id": "mk-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens des mots 'akal' et 'peri' ; répétition du verbe « manger » en Genèse 2.16."
+    },
+    {
+      "id": "mk-ane-serpent",
+      "kind": "model_knowledge",
+      "title": "Connaissance de l'histoire de l'Orient ancien (serpent et cobra royal d'Égypte), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le serpent comme symbole de sagesse ou de pouvoir dans les cultures voisines."
+    },
+    {
+      "id": "mk-garden-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture et des jardins de l'Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Valeur d'un jardin planté d'arbres fruitiers dans l'Orient ancien."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le verset seul est une réponse en grande partie exacte ; les ajouts (ne pas toucher) sont au verset 3, donc je les ai seulement évoqués. La lecture « encore fidèle » ou « premier glissement » est présentée comme deux options. Les sections historique, vie quotidienne et langue reposent surtout sur des connaissances propres, donc avec une confiance plus faible. À vérifier : le sens du présent de 'akal' (habituel) et le point sur le verbe répété en 2.16."
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "reference": "GEN.3.13",
+  "display_reference": "Genèse 3:13",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu dit à la femme : Qu’est-ce que tu as fait ? Et la femme dit : Le serpent m’a séduite, et j’en ai mangé.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu s'adresse maintenant à la femme. Il l'avait fait pour l'homme au verset 11. Sa question n'est pas une demande d'information. Il sait ce qui s'est passé. C'est un cri devant la gravité de l'acte. La femme répond en partie vrai : le serpent l'a bien trompée. Mais elle finit par ces mots : « j'en ai mangé ». Elle avoue son geste, tout en en rejetant la cause sur un autre. L'homme avait blâmé la femme. La femme blâme le serpent. Personne ne dit : « J'ai péché ». Le péché a produit la honte, la peur de Dieu et l'esquive. Le jugement n'a pas encore commencé. Dieu écoute d'abord, puis il parlera.",
+      "confidence": 0.85,
+      "source_ids": ["tyndale-313", "ba-313", "ba-3-8-19"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce récit se déroule dans le jardin d'Éden, au moment où l'on sort prendre le frais, vers le soir. Dieu y passe, et le bruit de ses pas se fait entendre. Dans le monde du Proche-Orient ancien, on imaginait souvent des dieux capricieux. Ici, Dieu ne frappe pas sans avoir interrogé. Il suit une sorte de procès : il pose des questions, entend chacun, puis rend son jugement. Cet ordre est juste et patient. Le texte place ainsi l'origine du mal dans un choix humain, et non dans une lutte entre dieux.",
+      "confidence": 0.5,
+      "source_ids": ["ba-3-8-19", "model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'asah' veut dire « faire ». C'est le verbe le plus courant pour parler d'une action. Il revient ici dans la question de Dieu : « Qu'as-tu fait ? ». Dieu ne demande pas pourquoi, il demande quoi. Il met la femme devant son acte. Le verbe 'nasha' veut dire « tromper » ou « séduire ». Il décrit quelqu'un qu'on égare par de belles paroles. La femme l'emploie pour dire qu'elle a été trompée. Ce mot dit vrai. Mais il ne l'excuse pas, car le verset se termine par son propre geste : « j'en ai mangé ».",
+      "confidence": 0.7,
+      "source_ids": ["ba-313", "model-hebrew"],
+      "terms": [
+        { "original": "עָשָׂה", "transliteration": "asah", "lemma": "עָשָׂה", "strongs": "H6213", "grammar": "verbe", "gloss": "faire, agir" },
+        { "original": "נָשָׁא", "transliteration": "nasha", "lemma": "נָשָׁא", "strongs": "H5377", "grammar": "verbe", "gloss": "tromper, séduire" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "La question « Qu'as-tu fait ? » revient dans la Bible. Dieu la pose à Caïn après la mort d'Abel, avec la même force. Dans les deux cas, elle ouvre un temps où la personne peut enfin dire la vérité. Dieu pose la question à Ève et à Caïn avant de juger. Il laisse une place à l'aveu.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-313", "gen-4-10"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché divise. Il sépare l'homme de Dieu, puis l'homme de la femme, puis chacun de la vérité. Il montre aussi que Dieu cherche d'abord à faire parler, avant de juger. Le Nouveau Testament dit que la femme a été trompée. Le fait d'être trompée n'enlève pas la faute, mais il la rend plus compréhensible. Le serpent sera puni, et le verset suivant le dit. Cela n'efface pas la responsabilité de l'homme et de la femme. Le texte tient ensemble deux vérités : on peut être séduit, et on reste responsable. Ce n'est qu'après l'aveu que Dieu annonce ce qu'il fera.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-313", "ba-313", "scr-ti", "scr-co"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.12",
+      "text": "Et l’homme dit : La femme que tu [m’]as donnée [pour être] avec moi, – elle, m’a donné de l’arbre, et j’en ai mangé.",
+      "relationship": "L'homme avait déjà rejeté la faute sur la femme, et même sur Dieu. La femme répond de la même façon, en blâmant le serpent."
+    },
+    {
+      "reference": "GEN.4.10",
+      "text": "Et il dit : Qu’as-tu fait ? La voix du sang de ton frère crie de la terre à moi.",
+      "relationship": "Dieu pose la même question à Caïn. Elle exprime la même horreur devant un acte grave."
+    },
+    {
+      "reference": "2CO.11.3",
+      "text": "Mais je crains que, en quelque manière, comme le serpent séduisit Ève par sa ruse, ainsi vos pensées ne soient corrompues [et détournées] de la simplicité quant au Christ.",
+      "relationship": "Le Nouveau Testament reprend le mot de la femme : le serpent l'a trompée. Il en tire un avertissement pour les croyants."
+    },
+    {
+      "reference": "1TI.2.14",
+      "text": "et Adam n’a pas été trompé ; mais la femme, ayant été trompée, est tombée dans la transgression ;",
+      "relationship": "Ce verset confirme que la femme a été trompée. Il dit aussi qu'elle est tombée dans la transgression : être trompée n'enlève pas la faute."
+    },
+    {
+      "reference": "PRO.28.13",
+      "text": "Celui qui cache ses transgressions ne prospérera point, mais celui qui les confesse et les abandonne obtiendra miséricorde.",
+      "relationship": "Ce proverbe montre le contraire de ce qui se passe en Éden : cacher ou rejeter la faute ferme la porte, la confesser ouvre la miséricorde."
+    },
+    {
+      "reference": "1JN.1.9",
+      "text": "Si nous confessons nos péchés, il est fidèle et juste pour nous pardonner nos péchés et nous purifier de toute iniquité.",
+      "relationship": "Là où le premier couple s'est défendu, ce verset invite à avouer. Dieu y est présenté comme fidèle pour pardonner."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Il est facile de dire : « C'est la faute de l'autre ». Parfois, une part de cela est vraie. On a vraiment pu être trompé ou poussé. Mais Dieu te demande d'abord : « Qu'as-tu fait ? ». Il le demande pour t'aider à dire la vérité. Pense à une faute que tu as expliquée par les autres. Que peux-tu reconnaître comme étant ta part ? Dis-le simplement à Dieu. Il écoute avant de juger, et il est prêt à pardonner.",
+    "confidence": 0.8,
+    "source_ids": ["ba-313", "scr-pro", "scr-1jn"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-313",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 3:13",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:47-49",
+      "supports": "La question de Dieu est une exclamation d'horreur ; la faute passe de l'homme à la femme puis au serpent ; le serpent sera puni sans que la culpabilité humaine disparaisse."
+    },
+    {
+      "id": "ba-313",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 3:13",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:110-118",
+      "supports": "La femme avoue mais rejette la faute ; elle a bien été trompée, sans que cela l'excuse ; honte, peur et mensonge naissent du péché."
+    },
+    {
+      "id": "ba-3-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Cadre de l'enquête : la brise du soir, le bruit du passage de Dieu, le jugement précédé d'une enquête, signe de miséricorde autant que de justice."
+    },
+    {
+      "id": "gen-4-10",
+      "kind": "scripture",
+      "title": "Genèse 4:10",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.4.10",
+      "supports": "La même question « Qu'as-tu fait ? » posée à Caïn."
+    },
+    {
+      "id": "scr-ti",
+      "kind": "scripture",
+      "title": "1 Timothée 2:14",
+      "author": null,
+      "rights": null,
+      "locator": "1TI.2.14",
+      "supports": "La femme a été trompée et pourtant est tombée dans la transgression."
+    },
+    {
+      "id": "scr-co",
+      "kind": "scripture",
+      "title": "2 Corinthiens 11:3",
+      "author": null,
+      "rights": null,
+      "locator": "2CO.11.3",
+      "supports": "Le serpent a séduit Ève par sa ruse."
+    },
+    {
+      "id": "scr-pro",
+      "kind": "scripture",
+      "title": "Proverbes 28:13",
+      "author": null,
+      "rights": null,
+      "locator": "PRO.28.13",
+      "supports": "Confesser sa faute mène à la miséricorde."
+    },
+    {
+      "id": "scr-1jn",
+      "kind": "scripture",
+      "title": "1 Jean 1:9",
+      "author": null,
+      "rights": null,
+      "locator": "1JN.1.9",
+      "supports": "Dieu est fidèle pour pardonner à celui qui confesse."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de 'asah' (faire) et de 'nasha' (tromper, séduire) ; Strong's H6213 et H5377."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern religion, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Les dieux du Proche-Orient ancien étaient souvent présentés comme capricieux, en contraste avec le Dieu qui interroge avant de juger."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Life in biblical times set to insufficient_evidence: nothing in the verse or corpus supports concrete daily-life detail. Historical context rests partly on general knowledge, so confidence is lowered. Original-language details (Strong's numbers) come from model knowledge and should be checked by an editor."
+  }
+}

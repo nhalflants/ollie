@@ -1,0 +1,207 @@
+{
+  "reference": "GEN.3.11",
+  "display_reference": "Genèse 3:11",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu dit : Qui t’a montré que tu étais nu ? As-tu mangé de l’arbre dont je t’ai commandé de ne pas manger ?",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu pose deux questions à l’homme. Il connaît déjà la réponse. Il veut conduire Adam à la dire lui-même.\n\nAu verset 10, Adam parle de sa peur et de sa nudité, mais il ne dit pas ce qu’il a fait. Dieu remonte alors à la cause. Personne n’a appris à Adam qu’il était nu : il l’a découvert en désobéissant.\n\nLa seconde question nomme la faute sans détour. Elle rappelle l’interdit en termes précis. Adam ne peut plus se cacher derrière sa honte. Dieu s’adresse d’abord à lui comme à un être responsable. Ce n’est pas encore une sentence. C’est une invitation à avouer.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-3-11", "bible-annotee-3-8-19", "scripture-gen-2-16", "scripture-gen-3-7"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Cette scène ressemble à un interrogatoire. Dans le monde ancien, un juge posait des questions avant de rendre sa sentence. Ici, Dieu agit de cette façon. Il écoute avant de juger.\n\nLe récit situe la scène « au frais du jour », à l’heure de la brise du soir. En Orient, c’est le moment où l’on sort après la chaleur. Dieu vient dans le jardin à une heure habituelle. Ce n’est pas une visite surprise.\n\nCette promenade avait été une source de joie. Elle devient maintenant une source de peur.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-3-8-19", "model-ane-law"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'higgid' (de 'nagad') veut dire « faire connaître » ou « annoncer ». Dans ce verset, il est traduit par « montrer ». Dieu demande qui a fait connaître la nudité à Adam. Il laisse entendre que cette connaissance est venue de l’extérieur du bon plan de Dieu.\n\nLe verbe 'tsivvah' (de 'tsavah') veut dire « ordonner » ou « commander ». Il rappelle que l’interdit était un ordre clair de Dieu. Adam savait ce que Dieu avait dit.\n\nLe mot 'akal' veut dire « manger ». Il est repris du verset 2:17. Le verbe est le même que dans l’ordre de Dieu. La faute porte donc exactement sur ce qui avait été défendu.",
+      "confidence": 0.7,
+      "source_ids": ["model-hebrew-lexicon", "scripture-gen-2-16"],
+      "terms": [
+        {
+          "original": "הִגִּיד",
+          "transliteration": "higgid",
+          "lemma": "נגד",
+          "strongs": "H5046",
+          "grammar": "verbe, forme causative",
+          "gloss": "a fait connaître, a montré"
+        },
+        {
+          "original": "צִוִּיתִיךָ",
+          "transliteration": "tsivvitikha",
+          "lemma": "צוה",
+          "strongs": "H6680",
+          "grammar": "verbe, « je t’ai commandé »",
+          "gloss": "je t’ai commandé"
+        },
+        {
+          "original": "אָכַל",
+          "transliteration": "akal",
+          "lemma": "אכל",
+          "strongs": "H398",
+          "grammar": "verbe",
+          "gloss": "manger"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans ce chapitre, Dieu pose plusieurs questions avant de juger. Il demande « Où es-tu ? » à l’homme (verset 9). Puis vient la question de ce verset. Il demande enfin « Qu’est-ce que tu as fait ? » à la femme (verset 13). Dieu ne pose pas ces questions pour s’informer. Il les pose pour donner à chacun la possibilité de parler avant la sentence.",
+      "confidence": 0.8,
+      "source_ids": ["scripture-gen-3-9", "bible-annotee-3-8-19"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui cherche l’homme après sa faute. Il pose des questions avant de punir. Le jugement qui suit est « un premier acte de miséricorde autant que de justice ».\n\nLe texte montre aussi le lien entre la désobéissance et la honte. La nudité n’était pas un problème avant. Elle le devient quand la confiance est rompue.\n\nLa suite du chapitre montre l’homme qui rejette la faute sur sa femme. Le Nouveau Testament voit dans cette chute le début du péché et de la mort pour tous. Il montre aussi que Dieu pardonne à celui qui avoue.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-8-19", "tyndale-3", "scripture-rom-5-12", "scripture-1jn-1-9"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.16-17",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ; mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C’est l’ordre que Dieu rappelle dans la seconde question. Il avait donné une grande liberté et une seule limite."
+    },
+    {
+      "reference": "GEN.3.7",
+      "text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+      "relationship": "Ce verset explique d’où venait la connaissance de la nudité. Elle est née de la désobéissance."
+    },
+    {
+      "reference": "GEN.3.9",
+      "text": "Et l’Éternel Dieu appela l’homme, et lui dit : Où es-tu ?",
+      "relationship": "La première question de Dieu. Elle ouvre le dialogue avant celle du verset 11."
+    },
+    {
+      "reference": "GEN.3.12",
+      "text": "Et l’homme dit : La femme que tu [m’]as donnée [pour être] avec moi, – elle, m’a donné de l’arbre, et j’en ai mangé.",
+      "relationship": "C’est la réponse d’Adam. Il avoue, mais il rejette aussi la faute sur sa femme."
+    },
+    {
+      "reference": "PSA.32.5",
+      "text": "Je t’ai fait connaître mon péché, et je n’ai pas couvert mon iniquité ; j’ai dit : Je confesserai mes transgressions à l’Éternel ; et toi, tu as pardonné l’iniquité de mon péché. Sélah.",
+      "relationship": "Le psalmiste fait ce qu’Adam n’a pas fait d’emblée : il avoue sans se cacher, et Dieu pardonne."
+    },
+    {
+      "reference": "1JN.1.9",
+      "text": "Si nous confessons nos péchés, il est fidèle et juste pour nous pardonner nos péchés et nous purifier de toute iniquité.",
+      "relationship": "Dieu invite ici Adam à avouer. Ce verset montre la promesse faite à celui qui avoue."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu as mal agi, tu as peut-être envie de te cacher ou de t’expliquer. Dieu, lui, pose des questions simples. Il ne cherche pas à t’écraser. Il t’invite à dire la vérité.\n\nDemande-toi : de quoi ai-je honte en ce moment ? Qu’est-ce que je n’ose pas dire à Dieu ? Qui est-ce que je blâme à la place de regarder ma part ?\n\nDis-le-lui simplement, avec tes mots. Il connaît déjà la réponse, et il te laisse la possibilité de parler.",
+    "confidence": 0.8,
+    "source_ids": ["bible-annotee-3-11", "scripture-1jn-1-9"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-11",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:11",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:100-102",
+      "supports": "Adam refuse de répondre franchement ; Dieu le met sur la voie de la vérité et s’adresse à lui comme à un être responsable."
+    },
+    {
+      "id": "bible-annotee-3-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "L’enquête précède le jugement, qui est un acte de miséricorde autant que de justice ; la brise du soir ; la visite de Dieu devient un sujet d’effroi."
+    },
+    {
+      "id": "tyndale-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:1-24",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:11-13",
+      "supports": "La rébellion a brisé l’harmonie entre l’homme et Dieu."
+    },
+    {
+      "id": "scripture-gen-2-16",
+      "kind": "scripture",
+      "title": "Genèse 2:16-17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16-17",
+      "supports": "L’ordre rappelé par la seconde question."
+    },
+    {
+      "id": "scripture-gen-3-7",
+      "kind": "scripture",
+      "title": "Genèse 3:7",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.7",
+      "supports": "La connaissance de la nudité vient de la désobéissance."
+    },
+    {
+      "id": "scripture-gen-3-9",
+      "kind": "scripture",
+      "title": "Genèse 3:9",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.9",
+      "supports": "Les questions de Dieu dans le chapitre."
+    },
+    {
+      "id": "scripture-rom-5-12",
+      "kind": "scripture",
+      "title": "Romains 5:12",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.5.12",
+      "supports": "Le péché et la mort entrés dans le monde par un seul homme."
+    },
+    {
+      "id": "scripture-1jn-1-9",
+      "kind": "scripture",
+      "title": "1 Jean 1:9",
+      "author": null,
+      "rights": null,
+      "locator": "1JN.1.9",
+      "supports": "Dieu pardonne à celui qui confesse."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de nagad (forme causative), tsavah et akal ; numéros de Strong."
+    },
+    {
+      "id": "model-ane-law",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient legal practice (inquiry before sentence), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "L’idée qu’un juge interrogeait avant de rendre sa sentence dans le monde ancien."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « Vie à l’époque biblique » laissée à null : rien dans le verset ni dans le corpus ne permet un détail concret fiable. Le parallèle avec la pratique judiciaire ancienne repose sur ma connaissance générale (confiance réduite). Les formes hébraïques et numéros de Strong sont à vérifier par un éditeur. Le terme « akal » est repris de 2:17 : l’identité du verbe dans l’ordre original est à vérifier."
+  }
+}

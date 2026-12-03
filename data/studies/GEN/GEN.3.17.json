@@ -1,0 +1,186 @@
+{
+  "reference": "GEN.3.17",
+  "display_reference": "Genèse 3:17",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et à Adam il dit : Parce que tu as écouté la voix de ta femme et que tu as mangé de l’arbre au sujet duquel je t’ai commandé, disant : Tu n’en mangeras pas, – maudit est le sol à cause de toi ; tu en mangeras [en travaillant] péniblement tous les jours de ta vie.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu juge l'homme en dernier, après le serpent et la femme. Il donne d'abord la raison : l'homme a écouté sa femme plutôt que Dieu, et il a mangé de l'arbre interdit. Cela répond à l'excuse du verset 12, qui est refusée. Ensuite vient la sentence. Dieu ne maudit pas l'homme lui-même. Il maudit le sol, et l'homme en subit les effets. Le péché touchait la nourriture, et la peine touche la nourriture. Autrefois, le travail de la terre était une tâche confiée à l'homme. Désormais, il devient une peine de chaque jour, et le sol donne moins. Ce jugement dure toute la vie. Il montre aussi une certaine miséricorde : Dieu n'abandonne pas l'homme.",
+      "confidence": 0.85,
+      "source_ids": ["ba-sentence", "tyn-17-19", "acbc-17", "gen-3-12", "gen-2-15"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les premiers lecteurs étaient des paysans. Leur vie dépendait des pluies, du sol et des récoltes. Beaucoup travaillaient sur une terre rocailleuse et sèche, où une mauvaise année pouvait amener la faim. Pour eux, une terre difficile à cultiver était une expérience de chaque année. Ce verset donne une raison à cette dureté. Elle ne vient pas d'un défaut de la création, mais de la rupture entre l'homme et Dieu. Le texte parle de ce qui est vécu partout, sans lien avec un lieu précis.",
+      "confidence": 0.6,
+      "source_ids": ["tyn-17-19", "acbc-17", "mk-farming"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'adamah' veut dire « sol ». Il ressemble au mot 'adam', « homme ». L'homme est tiré du sol, et c'est donc le sol qui porte la peine avec lui. Le mot 'arar' veut dire « maudire », c'est-à-dire frapper d'une peine. Ici, Dieu applique ce mot au sol, pas à l'homme. Le mot 'itsavon' est traduit par « péniblement ». Il parle de peine et de douleur ; le même mot décrit les souffrances de la femme au verset 16. Le travail de l'homme et l'enfantement de la femme sont ainsi liés par le même mot : tous deux portent la trace de la chute.",
+      "confidence": 0.7,
+      "source_ids": ["mk-hebrew", "ba-sentence", "gen-3-12"],
+      "terms": [
+        { "original": "אֲדָמָה", "transliteration": "adamah", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom féminin", "gloss": "sol, terre cultivée" },
+        { "original": "אָרוּר", "transliteration": "arur", "lemma": "אָרַר", "strongs": "H779", "grammar": "participe passif du verbe arar", "gloss": "maudit" },
+        { "original": "עִצָּבוֹן", "transliteration": "itsavon", "lemma": "עִצָּבוֹן", "strongs": "H6093", "grammar": "nom masculin", "gloss": "peine, labeur douloureux" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans l'ancien Israël, presque toute la famille travaillait la terre. On labourait avec une charrue en bois tirée par des bœufs. On semait à l'automne, après les premières pluies, et on récoltait au printemps. Tout dépendait de la pluie, que personne ne pouvait commander. Le paysan devait aussi arracher les mauvaises herbes et protéger ses champs contre les insectes, les oiseaux et le mauvais temps. Le pain était l'aliment de base, et chaque repas rappelait ce travail. L'expression « tous les jours de ta vie » décrit bien cette peine sans fin.",
+      "confidence": 0.65,
+      "source_ids": ["acbc-17", "mk-farming"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le sol maudit revient plus loin dans la Genèse. Le père de Noé lui donne ce nom en pensant à ce sol. Il dit que son fils les consolera du travail de leurs mains, « à cause du sol que l'Éternel a maudit » (5.29). Quelques générations plus tard, on s'en souvient encore.",
+      "confidence": 0.8,
+      "source_ids": ["gen-5-29"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché a des suites pour toute la création, pas seulement pour l'homme. Le sol souffre à cause de lui. Un autre passage de la Bible reprend cette idée : la création attend d'être libérée. Dieu juge avec justice : la peine correspond à la faute. Il juge aussi avec bonté, car il maudit le sol et non l'homme, et il laisse à celui-ci le moyen de vivre. Ce verset peut se lire de deux façons. On peut y voir un jugement seulement. On peut aussi y voir le début d'un chemin où Dieu garde l'espérance d'un monde renouvelé. Le texte lui-même ne dit pas plus ; les autres passages de la Bible éclairent cet espoir.",
+      "confidence": 0.75,
+      "source_ids": ["tyn-17-19", "ba-sentence", "rom-8", "gen-2-17"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.17",
+      "text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'ordre de Dieu que l'homme n'a pas suivi. Le verset 17 de Genèse 3 le rappelle comme raison du jugement."
+    },
+    {
+      "reference": "GEN.3.12",
+      "text": "Et l’homme dit : La femme que tu [m’]as donnée [pour être] avec moi, – elle, m’a donné de l’arbre, et j’en ai mangé.",
+      "relationship": "L'homme rejette la faute sur sa femme. Dieu reprend ses mots et dit que cette excuse ne suffit pas."
+    },
+    {
+      "reference": "GEN.2.15",
+      "text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+      "relationship": "Le travail de la terre existait avant la chute. Ce qui change, c'est la peine qui l'accompagne."
+    },
+    {
+      "reference": "GEN.5.29",
+      "text": "et il appela son nom Noé, disant : Celui-ci nous consolera à l’égard de notre ouvrage et du travail de nos mains, à cause du sol que l’Éternel a maudit.",
+      "relationship": "On se souvient de la malédiction du sol quelques générations plus tard, et on attend une consolation."
+    },
+    {
+      "reference": "GEN.4.12",
+      "text": "Quand tu laboureras le sol, il ne te donnera plus sa force ; tu seras errant et vagabond sur la terre.",
+      "relationship": "Après le meurtre d'Abel, le sol donne encore moins. Les effets du péché sur la terre grandissent."
+    },
+    {
+      "reference": "ROM.8.20-22",
+      "text": "Car la création a été assujettie à la vanité (non de sa volonté, mais à cause de celui qui l’a assujettie), dans l’espérance que la création elle-même aussi sera affranchie de la servitude de la corruption, pour [jouir de] la liberté de la gloire des enfants de Dieu. Car nous savons que toute la création ensemble soupire et est en travail jusqu’à maintenant ;",
+      "relationship": "Ce texte du Nouveau Testament montre que la création souffre à cause de la chute, mais qu'elle garde une espérance de libération."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset t'invite à regarder ton travail avec honnêteté. La fatigue, les échecs et les soucis ne sont pas étonnants : la Bible les explique. Ils ne veulent pas dire que Dieu t'a oublié. Demande-toi aussi : à qui est-ce que j'écoute en premier ? Il est facile de rejeter la faute sur quelqu'un d'autre, comme l'homme l'a fait. Tu peux plutôt reconnaître ta part devant Dieu. Enfin, ton travail garde de la valeur. Tu peux le faire avec soin, en attendant un monde renouvelé.",
+    "confidence": 0.75,
+    "source_ids": ["gen-3-12", "rom-8", "ba-sentence"]
+  },
+  "sources": [
+    {
+      "id": "ba-sentence",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:17-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:186-198",
+      "supports": "Le jugement répond à l'excuse du verset 12 ; Dieu maudit le sol et non l'homme ; la peine correspond à la faute ; le travail pénible."
+    },
+    {
+      "id": "tyn-17-19",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:17-19",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:67-69",
+      "supports": "Le jugement touche la capacité d'obtenir la nourriture ; productivité réduite ; effets sur toute la création."
+    },
+    {
+      "id": "acbc-17",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:17",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:137-139",
+      "supports": "Fertilité diminuée ; anxiété du cultivateur face aux aléas des semailles et de la récolte."
+    },
+    {
+      "id": "gen-3-12",
+      "kind": "scripture",
+      "title": "Genèse 3:12",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.12",
+      "supports": "L'excuse de l'homme, que le verset 17 reprend."
+    },
+    {
+      "id": "gen-2-15",
+      "kind": "scripture",
+      "title": "Genèse 2:15",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.15",
+      "supports": "Le travail de la terre existait avant la chute."
+    },
+    {
+      "id": "gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "L'interdit auquel le verset renvoie."
+    },
+    {
+      "id": "gen-5-29",
+      "kind": "scripture",
+      "title": "Genèse 5:29",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.5.29",
+      "supports": "Le souvenir du sol maudit dans la génération de Noé."
+    },
+    {
+      "id": "rom-8",
+      "kind": "scripture",
+      "title": "Romains 8:20-22",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.8.20-22",
+      "supports": "La création soumise à la vanité, avec une espérance de libération."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens et numéros de adamah, arar, itsavon ; lien entre adamah et adam ; même mot pour la peine au verset 16."
+    },
+    {
+      "id": "mk-farming",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture de l'ancien Israël, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Agriculture dépendant de la pluie ; charrue tirée par des bœufs ; semailles à l'automne ; pain comme aliment de base."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les sections historique et vie quotidienne reposent surtout sur des connaissances générales (confiance réduite). À vérifier par un éditeur : le lien adamah/adam, le mot itsavon (même racine au verset 16) et les détails agricoles. Les deux lectures du verset (jugement seul ou jugement avec espérance) sont présentées sans trancher."
+  }
+}

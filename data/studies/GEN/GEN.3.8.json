@@ -1,0 +1,178 @@
+{
+  "reference": "GEN.3.8",
+  "display_reference": "Genèse 3:8",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et ils entendirent la voix de l’Éternel Dieu qui se promenait dans le jardin au frais du jour. Et l’homme et sa femme se cachèrent de devant l’Éternel Dieu, au milieu des arbres du jardin.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset montre ce que le péché change dans la relation avec Dieu. Dieu vient dans le jardin, comme il l'a sans doute déjà fait. Mais l'homme et la femme ne vont plus à sa rencontre. Ils se cachent. Avant, la présence de Dieu était leur joie. Maintenant, elle leur fait peur. Les arbres, donnés pour leur plaisir, deviennent une cachette. Cette cachette est aussi absurde que vaine : on ne se dérobe pas à celui qui a fait le jardin. Le verset reste pourtant sobre. Dieu ne poursuit pas, il se promène. Il laisse à l'homme le temps de réagir. La question « Où es-tu ? » viendra au verset suivant.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-juge", "tyndale-gen3-8", "acbc-gen3-8"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le texte parle d'un moment précis : « le frais du jour ». En Orient, c'est la fin de l'après-midi, quand le vent se lève et que la chaleur baisse. C'est l'heure où l'on sort. Ce verset peut aussi se lire autrement. Le mot traduit par « frais » peut aussi vouloir dire « vent ». Dieu viendrait alors dans un vent fort, comme lors d'autres venues de Dieu dans la Bible. Dans ce cas, l'homme et la femme fuient un bruit qui annonce le jugement. Les deux lectures sont possibles. Dans les deux cas, ils entendent Dieu avant de le voir.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen3-8", "bible-annotee-juge", "scripture-2sa-5-24"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'qol' veut dire « voix » ou « bruit ». Ici, il peut désigner le bruit des pas de Dieu dans le jardin, plus que sa parole. On entend Dieu venir avant de le voir. Le verbe 'halak' veut dire « marcher ». Sous la forme employée ici, il suggère un va-et-vient tranquille, une promenade. Dieu ne vient pas en hâte. Le mot 'ruach' veut dire « souffle », « vent » ou « esprit ». Ici, il décrit le moment du jour : la brise. Le verbe 'chaba' veut dire « se cacher ». Les deux sont cachés ensemble, mais chacun reste devant Dieu sans s'en rendre compte.",
+      "confidence": 0.65,
+      "source_ids": ["model-hebrew-lexicon", "bible-annotee-juge", "acbc-gen3-8"],
+      "terms": [
+        { "original": "קוֹל", "transliteration": "qol", "lemma": "קוֹל", "strongs": "H6963", "grammar": "nom masculin", "gloss": "voix, bruit (ici sans doute le bruit de la venue de Dieu)" },
+        { "original": "מִתְהַלֵּךְ", "transliteration": "mithalek", "lemma": "הָלַךְ", "strongs": "H1980", "grammar": "verbe, forme de va-et-vient", "gloss": "qui se promène" },
+        { "original": "רוּחַ", "transliteration": "ruach", "lemma": "רוּחַ", "strongs": "H7307", "grammar": "nom féminin", "gloss": "souffle, vent, brise" },
+        { "original": "וַיִּתְחַבֵּא", "transliteration": "vayyitchabe", "lemma": "חָבָא", "strongs": "H2244", "grammar": "verbe", "gloss": "ils se cachèrent" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans les pays chauds de l'Orient, la vie suit la chaleur. On travaille le matin. On se repose aux heures brûlantes. Quand le vent du soir se lève, on sort, on marche, on parle, on reçoit. Un jardin, avec ses arbres, offrait de l'ombre et de la fraîcheur. Dans ce verset, Dieu agit comme un maître de maison qui vient rendre visite à ses hôtes à l'heure du soir. C'est une image de proximité et de confiance. Le texte ne dit pas que cette visite avait lieu chaque jour. Il laisse seulement entendre que la venue de Dieu n'était pas une surprise.",
+      "confidence": 0.55,
+      "source_ids": ["bible-annotee-juge", "acbc-gen3-8", "model-ane-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans la Bible, Dieu « marche » aussi avec les siens. Il le promet à Israël : « je marcherai au milieu de vous ». Le verbe est le même que celui de la promenade dans le jardin. Ce que le péché a fait perdre en Éden, Dieu promet de le rendre : vivre avec lui, tout près de lui.",
+      "confidence": 0.7,
+      "source_ids": ["scripture-lev-26-12", "model-hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que Dieu cherche l'homme, et non l'inverse. Après la faute, l'homme fuit. Dieu vient. Cela annonce un thème qui traverse la Bible : Dieu prend l'initiative pour renouer le lien. La honte et la peur du verset 7 poussent à se cacher, mais elles ne guérissent rien. Seule la parole de Dieu au verset suivant ouvre un chemin. On peut aussi y lire que le plus grave, dans le jugement, serait que Dieu se retire. Or il vient. Il enquête avant de juger, et la suite montrera sa miséricorde. Le Nouveau Testament reprend cette image : le Christ se tient à la porte et frappe.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-juge", "tyndale-gen3-8", "scripture-rev-3-20", "scripture-psa-139"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.8",
+      "text": "Et l’Éternel Dieu planta un jardin en Éden, du côté de l’orient, et il y plaça l’homme qu’il avait formé.",
+      "relationship": "Dieu a fait le jardin pour l'homme. Au verset 8 de notre chapitre, ce même jardin devient le lieu où l'homme se cache."
+    },
+    {
+      "reference": "GEN.3.10",
+      "text": "Et il dit : J’ai entendu ta voix dans le jardin, et j’ai eu peur, car je suis nu, et je me suis caché.",
+      "relationship": "L'homme explique lui-même pourquoi il s'est caché. Il nomme sa peur et sa honte."
+    },
+    {
+      "reference": "LEV.26.12",
+      "text": "et je marcherai au milieu de vous ; et je serai votre Dieu, et vous serez mon peuple.",
+      "relationship": "Dieu promet de nouveau de marcher parmi les siens. La proximité perdue en Éden est offerte à nouveau."
+    },
+    {
+      "reference": "PSA.139.7-10",
+      "text": "Où irai-je loin de ton Esprit ? et où fuirai-je loin de ta face ? Si je monte aux cieux, tu y es ; si je me couche au shéol, t’y voilà. Si je prends les ailes de l’aube du jour, si je fais ma demeure au bout de la mer, Là aussi ta main me conduira et ta droite me saisira.",
+      "relationship": "Personne ne peut fuir la présence de Dieu. Cela montre combien la cachette des arbres est vaine."
+    },
+    {
+      "reference": "2SA.5.24",
+      "text": "et aussitôt que tu entendras sur le sommet des mûriers un bruit de gens qui marchent, alors tu t’élanceras, car alors l’Éternel sera sorti devant toi pour frapper l’armée des Philistins.",
+      "relationship": "Le bruit de pas annonce ici la venue de Dieu. Cela éclaire le mot « voix » ou « bruit » de notre verset."
+    },
+    {
+      "reference": "REV.3.20",
+      "text": "Voici, je me tiens à la porte et je frappe : si quelqu’un entend ma voix et qu’il ouvre la porte, j’entrerai chez lui et je souperai avec lui, et lui avec moi.",
+      "relationship": "Dieu vient encore vers l'homme. Il attend que l'homme réponde à sa voix, au lieu de se cacher."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu as mal agi, que fais-tu ? Il est facile de t'occuper, de te taire ou de t'éloigner de la prière. Ce sont nos arbres à nous. Ce verset te dit que Dieu vient quand même, sans hâte et sans colère aveugle. Qu'est-ce que tu évites de lui dire en ce moment ? Tu peux sortir de ta cachette aujourd'hui. Dis-lui simplement ce qui s'est passé. Il connaît déjà la réponse, et il t'appelle pour que tu parles.",
+    "confidence": 0.8,
+    "source_ids": ["acbc-gen3-8", "bible-annotee-juge"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-juge",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:8-19 (Le jugement)",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Le mot hébreu désigne le bruit du passage de Dieu ; le « vent du jour » est la brise du soir ; la visite, d'abord joyeuse, devient source d'effroi."
+    },
+    {
+      "id": "tyndale-gen3-8",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:8",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:35-37",
+      "supports": "Deux lectures possibles : le frais du soir ou une manifestation puissante de Dieu comme un orage ; les arbres devenus cachette."
+    },
+    {
+      "id": "acbc-gen3-8",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:8",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:113-115",
+      "supports": "Dieu venait probablement à ce moment du soir ; Adam et Ève sont cachés au lieu d'être à la rencontre de Dieu."
+    },
+    {
+      "id": "scripture-2sa-5-24",
+      "kind": "scripture",
+      "title": "2 Samuel 5:24",
+      "author": null,
+      "rights": null,
+      "locator": "2SA.5.24",
+      "supports": "Un bruit de pas annonce la venue de Dieu."
+    },
+    {
+      "id": "scripture-lev-26-12",
+      "kind": "scripture",
+      "title": "Lévitique 26:12",
+      "author": null,
+      "rights": null,
+      "locator": "LEV.26.12",
+      "supports": "Dieu promet de marcher au milieu de son peuple."
+    },
+    {
+      "id": "scripture-rev-3-20",
+      "kind": "scripture",
+      "title": "Apocalypse 3:20",
+      "author": null,
+      "rights": null,
+      "locator": "REV.3.20",
+      "supports": "Le Christ vient et frappe à la porte."
+    },
+    {
+      "id": "scripture-psa-139",
+      "kind": "scripture",
+      "title": "Psaumes 139:7-10",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.139.7-10",
+      "supports": "On ne peut pas fuir la présence de Dieu."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de qol, halak (forme de va-et-vient), ruach et chaba ; le même verbe halak en Lévitique 26:12."
+    },
+    {
+      "id": "model-ane-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of daily rhythms in the ancient Near East, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rythme de la journée en pays chaud : activité le matin, repos à midi, sortie au vent du soir."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Deux lectures de « au frais du jour » (brise du soir ou venue en tempête) présentées sans trancher. « Voix » rendu aussi par « bruit » selon le sens possible. La section sur la vie quotidienne repose surtout sur des connaissances générales (confiance plus basse). Le lien avec Lévitique 26:12 repose sur le même verbe hébreu, vérifié de mémoire : à faire contrôler par un éditeur."
+  }
+}

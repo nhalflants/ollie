@@ -1,0 +1,205 @@
+{
+  "reference": "GEN.3.5",
+  "display_reference": "Genèse 3:5",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "car Dieu sait qu’au jour où vous en mangerez vos yeux seront ouverts, et vous serez comme Dieu, connaissant le bien et le mal.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le serpent répond au « vous ne mourrez point » du verset 4. Il explique pourquoi Dieu a interdit ce fruit. Selon lui, Dieu ne protège pas l'homme. Dieu garde un privilège pour lui. Le serpent dit que Dieu le sait et qu'il le cache. Il fait de Dieu un rival jaloux. Il promet aussi un bien : des yeux ouverts, une vie à hauteur de Dieu. Cette parole mêle du vrai et du faux. L'homme est bien appelé à ressembler à Dieu. Mais le serpent montre un chemin qui mène à l'inverse : la désobéissance. Il ne parle ni de confiance ni de sainteté. Il parle seulement de savoir.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-gen-3-5", "aquifer-gen-3-4-5", "acbc-gen-3-5", "scripture-gen-2-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le texte ne date pas cette scène. Il la place au tout début de l'histoire humaine, dans le jardin. Les premiers lecteurs d'Israël vivaient au milieu de peuples qui avaient beaucoup de dieux. Dans ces religions, les dieux défendaient souvent leur place contre les humains. Le serpent reprend cette idée : Dieu serait un dieu jaloux. Le récit répond à cette crainte. Dans la Genèse, Dieu a donné à l'homme sa ressemblance dès la création (Genèse 1:26-27). Le désir de devenir comme Dieu n'était donc pas à prendre de force.",
+      "confidence": 0.5,
+      "source_ids": ["bible-annotee-gen-3-5", "model-ane-religion", "scripture-gen-1-26"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'yada' veut dire « savoir » ou « connaître ». Il parle d'une connaissance vécue, pas seulement d'une idée. Ici, il décrit ce que Dieu « sait », puis ce que l'homme voudrait « connaître ». Le mot 'tov' veut dire « bien » ou « bon ». Le mot 'ra' veut dire « mal » ou « mauvais ». Ensemble, ils peuvent désigner tout ce qui existe, du bon au mauvais. Mais ils peuvent aussi parler du droit de décider ce qui est bien. Le mot 'Elohim' est le nom de Dieu. Le texte dit « comme Elohim ». On peut comprendre « comme Dieu » ou « comme des êtres divins ». Le serpent promet une place égale à Dieu.",
+      "confidence": 0.6,
+      "source_ids": ["model-hebrew-lexicon", "acbc-gen-3-5", "aquifer-gen-3-4-5"],
+      "terms": [
+        { "original": "יָדַע", "transliteration": "yada", "lemma": "יָדַע", "strongs": "H3045", "grammar": "verbe", "gloss": "savoir, connaître" },
+        { "original": "טוֹב", "transliteration": "tov", "lemma": "טוֹב", "strongs": "H2896", "grammar": "adjectif", "gloss": "bien, bon" },
+        { "original": "רָע", "transliteration": "ra", "lemma": "רַע", "strongs": "H7451", "grammar": "adjectif", "gloss": "mal, mauvais" },
+        { "original": "אֱלֹהִים", "transliteration": "Elohim", "lemma": "אֱלֹהִים", "strongs": "H430", "grammar": "nom", "gloss": "Dieu (ou êtres divins)" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "not_applicable",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le serpent dit : « vos yeux seront ouverts ». Au verset 7, c'est ce qui arrive. Leurs yeux s'ouvrent, mais ils découvrent qu'ils sont nus. Il avait dit vrai, mais pas comme ils l'attendaient. Le récit reprend aussi les mots du serpent en 3:22 : « comme l'un de nous, pour connaître le bien et le mal ». La phrase de la tentation revient dans la bouche de Dieu.",
+      "confidence": 0.8,
+      "source_ids": ["scripture-gen-3-7", "scripture-gen-3-22"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre le cœur de la chute : douter de la bonté de Dieu. Le serpent ne dit pas d'abord « désobéis ». Il dit : « Dieu ne te veut pas du bien. » Quand on croit cela, le commandement semble une prison. Le verset montre aussi l'erreur de vouloir être comme Dieu sans Dieu. Ailleurs, la Bible décrit le même orgueil (Ésaïe 14:14). Le Nouveau Testament le met en face du Christ. Lui, étant égal à Dieu, n'a pas voulu le prendre de force (Philippiens 2:6-7). Il peut aussi être lu ainsi : le serpent offre une fausse version de ce que Dieu veut donner.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-gen-3-5", "scripture-isa-14-14", "scripture-php-2-6", "scripture-2co-11-3"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.17",
+      "text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'ordre de Dieu que le serpent contredit. Les deux versets parlent « du jour où » on mange, mais annoncent des résultats opposés."
+    },
+    {
+      "reference": "GEN.3.7",
+      "text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+      "relationship": "Les yeux s'ouvrent, comme promis. Mais ce qu'ils voient est leur honte, pas une vie divine."
+    },
+    {
+      "reference": "GEN.3.22",
+      "text": "Et l’Éternel Dieu dit : Voici, l’homme est devenu comme l’un de nous, pour connaître le bien et le mal ; et maintenant, – afin qu’il n’avance pas sa main et ne prenne aussi de l’arbre de vie et n’en mange et ne vive à toujours… !",
+      "relationship": "Dieu reprend les mots du serpent. Il constate que l'homme a pris cette connaissance, avec un résultat tragique."
+    },
+    {
+      "reference": "ISA.14.14",
+      "text": "Je monterai sur les hauteurs des nues, je serai semblable au Très-haut.",
+      "relationship": "Même désir d'être semblable à Dieu par ses propres forces. Ce passage montre où mène cet orgueil."
+    },
+    {
+      "reference": "PHP.2.6-7",
+      "text": "lequel, étant en forme de Dieu, n’a pas regardé comme un objet à ravir d’être égal à Dieu, mais s’est anéanti lui-même, prenant la forme d’esclave, étant fait à la ressemblance des hommes ; et, étant trouvé en figure comme un homme,",
+      "relationship": "Le Christ fait le contraire de la tentation. Il ne prend pas l'égalité de force. Il se donne en serviteur."
+    },
+    {
+      "reference": "2CO.11.3",
+      "text": "Mais je crains que, en quelque manière, comme le serpent séduisit Ève par sa ruse, ainsi vos pensées ne soient corrompues [et détournées] de la simplicité quant au Christ.",
+      "relationship": "Le Nouveau Testament rappelle la ruse du serpent. Elle consiste à détourner de la confiance simple en Dieu."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Le serpent n'attaque pas d'abord un commandement. Il attaque l'idée que Dieu est bon. Tu entends parfois la même voix : « Dieu te cache quelque chose. » Dans ces moments, rappelle-toi ce que Dieu a déjà donné. Demande-toi : « Qu'est-ce qui me fait douter de sa bonté ? » Puis dis-lui ce doute, sans te cacher. Pose aussi cette question : « Est-ce que je cherche à savoir, ou à aimer Dieu ? »",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-gen-3-5", "scripture-gen-3-7"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-3-5",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:5",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:39-47",
+      "supports": "Le serpent présente Dieu comme jaloux ; mélange de vrai et de faux ; la connaissance mise à la place de la sainteté."
+    },
+    {
+      "id": "aquifer-gen-3-4-5",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:4-5",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:23-25",
+      "supports": "Le serpent contredit l'avertissement de 2:17 et détourne l'attention vers un bienfait ; Elohim peut désigner une pluralité d'êtres divins."
+    },
+    {
+      "id": "acbc-gen-3-5",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:5",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:58-60",
+      "supports": "« Comme Dieu » plutôt que « comme des dieux » ; la tentation est de devenir sage et puissant indépendamment de Dieu."
+    },
+    {
+      "id": "scripture-gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "L'ordre de Dieu contredit par le serpent."
+    },
+    {
+      "id": "scripture-gen-1-26",
+      "kind": "scripture",
+      "title": "Genèse 1:26-27",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.26-27",
+      "supports": "L'homme est créé à l'image de Dieu dès le début."
+    },
+    {
+      "id": "scripture-gen-3-7",
+      "kind": "scripture",
+      "title": "Genèse 3:7",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.7",
+      "supports": "Les yeux s'ouvrent et ils se découvrent nus."
+    },
+    {
+      "id": "scripture-gen-3-22",
+      "kind": "scripture",
+      "title": "Genèse 3:22",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.22",
+      "supports": "Les mots « connaître le bien et le mal » repris par Dieu."
+    },
+    {
+      "id": "scripture-isa-14-14",
+      "kind": "scripture",
+      "title": "Ésaïe 14:14",
+      "author": null,
+      "rights": null,
+      "locator": "ISA.14.14",
+      "supports": "Le désir d'être semblable au Très-haut."
+    },
+    {
+      "id": "scripture-php-2-6",
+      "kind": "scripture",
+      "title": "Philippiens 2:6-7",
+      "author": null,
+      "rights": null,
+      "locator": "PHP.2.6-7",
+      "supports": "Le Christ ne prend pas l'égalité de force."
+    },
+    {
+      "id": "scripture-2co-11-3",
+      "kind": "scripture",
+      "title": "2 Corinthiens 11:3",
+      "author": null,
+      "rights": null,
+      "locator": "2CO.11.3",
+      "supports": "Le Nouveau Testament rappelle la ruse du serpent."
+    },
+    {
+      "id": "model-ane-religion",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern religion (gods guarding their status against humans), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans les religions voisines d'Israël, les dieux défendent souvent leur place face aux humains."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de yada, tov, ra, Elohim ; numéros Strong ; sens possibles de « bien et mal »."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « vie biblique » mise à null : rien de concret dans ce verset. Contexte historique à faible confiance, car il repose sur un savoir général non vérifié dans le corpus. Le sens de « bien et mal » (tout savoir, ou droit de décider) reste débattu ; les deux lectures sont données. Lecture « comme Dieu » ou « comme des êtres divins » aussi laissée ouverte."
+  }
+}

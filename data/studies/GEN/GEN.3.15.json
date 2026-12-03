@@ -1,0 +1,204 @@
+{
+  "reference": "GEN.3.15",
+  "display_reference": "Genèse 3:15",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "et je mettrai inimitié entre toi et la femme, et entre ta semence et sa semence. Elle te brisera la tête, et toi tu lui briseras le talon.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu parle ici au serpent, après la faute de l'homme et de la femme. Il annonce une guerre. Cette guerre vient de Dieu : « je mettrai inimitié ». Le serpent avait séduit la femme. Dieu rompt cette alliance et dresse les deux camps l'un contre l'autre. Il y aura la descendance du serpent et celle de la femme. Le verset peut se lire de plusieurs façons. On peut y voir une lutte entre les hommes et le mal, qui dure toute l'histoire. On peut aussi y voir une promesse centrée sur un seul descendant de la femme. Dans les deux cas, l'issue est claire. Le coup à la tête est mortel. La blessure au talon fait mal, mais on peut y survivre. Le serpent sera vaincu, même s'il fait souffrir.",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-3-15", "ba-gen-3-14-15", "tyndale-gen-3-15", "acbc-gen-3-15"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde ancien, le serpent était un être mystérieux. On le craignait, ou on l'adorait comme un être qui guérit et qui connaît l'avenir. En Égypte, il ornait même la couronne des pharaons. Le récit de la Genèse ne fait pas du serpent un dieu. Il l'appelle une créature de Dieu, maudite et rampante. Dieu le juge, et il ne l'adore pas. Ce récit s'adresse à un peuple entouré de religions qui honoraient les serpents. Il lui dit que l'ennemi est vaincu d'avance.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-3-15", "mk-near-east"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'eyvah' veut dire « inimitié », une haine qui dure. Ce n'est pas une colère passagère. Il montre que la lutte est installée pour longtemps. Le mot 'zera' veut dire « semence » ou « descendance ». Il reste au singulier. Il peut désigner un groupe entier ou une seule personne. Ainsi le verset s'ouvre à deux lectures. Le verbe 'shouf' est employé deux fois. Il veut dire « briser » ou « écraser ». Le même verbe sert pour la tête et pour le talon. Pourtant les deux coups ne se valent pas. Le premier touche la tête. Le second atteint seulement le talon.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-3-15", "tyndale-gen-3-15", "mk-hebrew"],
+      "terms": [
+        { "original": "אֵיבָה", "transliteration": "'eyvah", "lemma": "אֵיבָה", "strongs": "H342", "grammar": "nom féminin", "gloss": "inimitié, haine durable" },
+        { "original": "זֶרַע", "transliteration": "zera'", "lemma": "זֶרַע", "strongs": "H2233", "grammar": "nom masculin singulier, sens collectif ou individuel", "gloss": "semence, descendance" },
+        { "original": "שׁוּף", "transliteration": "shouf", "lemma": "שׁוּף", "strongs": "H7779", "grammar": "verbe", "gloss": "briser, écraser (sens exact discuté)" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans les pays de la Bible, les gens marchaient souvent à pied, en sandales ou pieds nus. Bergers et paysans croisaient des serpents dans les champs, sur les chemins et dans les murs de pierre. Un serpent mordait surtout le pied ou la cheville. Pour s'en défendre, on cherchait à lui écraser la tête avec le pied ou avec un bâton. Les premiers auditeurs de ce verset connaissaient bien cette scène. L'image du talon blessé et de la tête écrasée leur parlait tout de suite.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-3-15", "mk-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans le texte, Dieu ne dit pas : « sa descendance écrasera la tienne ». Il dit au serpent lui-même : « elle te brisera la tête ». Le vrai ennemi n'est donc pas un animal. Le Nouveau Testament le nomme « le serpent ancien, … diable et Satan » (Ap 12.9). Ce choix de mots montre que la promesse vise bien plus qu'un simple combat entre hommes et serpents.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-3-15", "scr-rev-12-9"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Cette parole vient juste après la chute. Dieu ne laisse pas l'homme sans espoir. Avant même de dire les peines, il annonce la défaite du mal. Beaucoup de chrétiens y voient la première promesse du salut. Le Nouveau Testament dit que le Fils de Dieu est « né de femme » (Ga 4.4). Il est venu pour rendre impuissant celui qui avait le pouvoir de la mort (He 2.14). La croix peut être vue comme la blessure au talon, et comme le coup qui brise la tête. On peut aussi lire le verset comme la lutte de tous les croyants. Leur victoire vient alors du Christ seul. Ce verset montre que Dieu juge le mal, mais qu'il prépare aussi un sauveur. Le texte lui-même reste voilé. C'est la suite de la Bible qui l'éclaire.",
+      "confidence": 0.75,
+      "source_ids": ["ba-gen-3-15", "tyndale-gen-3-15", "acbc-gen-3-15", "scr-gal-4-4", "scr-heb-2-14", "scr-1jn-3-8"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.14",
+      "text": "Et l’Éternel Dieu dit au serpent : Parce que tu as fait cela, tu es maudit par-dessus tout le bétail et par-dessus toutes les bêtes des champs ; tu marcheras sur ton ventre, et tu mangeras la poussière tous les jours de ta vie ;",
+      "relationship": "C'est le début de la sentence contre le serpent. Le verset 15 la poursuit en annonçant sa défaite."
+    },
+    {
+      "reference": "GAL.4.4",
+      "text": "mais, quand l’accomplissement du temps est venu, Dieu a envoyé son Fils, né de femme, né sous [la] loi,",
+      "relationship": "Le Fils est « né de femme ». Cela rappelle la descendance de la femme annoncée ici."
+    },
+    {
+      "reference": "HEB.2.14",
+      "text": "Puisque donc les enfants ont eu part au sang et à la chair, lui aussi semblablement y a participé, afin que, par la mort, il rende impuissant celui qui avait le pouvoir de la mort, c’est-à-dire le diable ;",
+      "relationship": "Le Christ prend part à notre humanité. Par sa mort, il retire sa force à l'ennemi, ce qui fait écho au coup à la tête."
+    },
+    {
+      "reference": "1JN.3.8",
+      "text": "Celui qui pratique le péché est du diable, car dès le commencement le diable pèche. C’est pour ceci que le Fils de Dieu a été manifesté, afin qu’il détruise les œuvres du diable.",
+      "relationship": "Le Fils de Dieu est venu détruire les œuvres du diable. C'est l'accomplissement de la victoire annoncée."
+    },
+    {
+      "reference": "ROM.16.20",
+      "text": "Or le Dieu de paix brisera bientôt Satan sous vos pieds. Que la grâce de notre seigneur Jésus Christ soit avec vous !",
+      "relationship": "Paul reprend l'image de Genèse 3.15 pour les croyants. Ils prennent part à la victoire sur Satan."
+    },
+    {
+      "reference": "REV.12.9",
+      "text": "Et le grand dragon fut précipité, le serpent ancien, celui qui est appelé diable et Satan, celui qui séduit la terre habitée tout entière, – il fut précipité sur la terre, et ses anges furent précipités avec lui.",
+      "relationship": "Le serpent du jardin est identifié à Satan. La Bible termine ainsi le combat commencé en Éden."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te dit que le mal n'aura pas le dernier mot. Dieu l'a annoncé dès le premier jour de la faute. Tu peux être blessé dans ce combat, par la tentation, le doute ou la fatigue. Ces blessures ne sont pas la fin. Où te sens-tu faible en ce moment ? Remets-le à Dieu en prière, sans te cacher. Qu'est-ce qui te tente le plus souvent ? Prends une décision précise pour cette semaine. Tu ne combats pas seul : la victoire a été gagnée par le Christ.",
+    "confidence": 0.7,
+    "source_ids": ["ba-gen-3-15", "scr-rom-16-20"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-3-15",
+      "kind": "corpus",
+      "title": "Genèse 3:15",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:142-174",
+      "supports": "Dieu met lui-même l'inimitié ; deux descendances ; coup mortel à la tête, blessure survivable au talon ; l'ennemi visé est plus qu'un animal ; sens du verbe briser."
+    },
+    {
+      "id": "ba-gen-3-14-15",
+      "kind": "corpus",
+      "title": "Genèse 3:14-15",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:120-140",
+      "supports": "La sentence s'adresse en réalité à l'ennemi derrière le serpent ; le serpent comme symbole de bassesse."
+    },
+    {
+      "id": "tyndale-gen-3-15",
+      "kind": "corpus",
+      "title": "Genèse 3:15",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:59-61",
+      "supports": "Le mot descendance peut être individuel ou collectif ; lecture christologique ; blessure au talon et victoire finale."
+    },
+    {
+      "id": "acbc-gen-3-15",
+      "kind": "corpus",
+      "title": "Genèse 3:15",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:129-131",
+      "supports": "Le verset vise Satan et pas seulement les serpents ; la descendance de la femme conduit au Christ. Les remarques sur les singes ne sont pas retenues."
+    },
+    {
+      "id": "scr-rev-12-9",
+      "kind": "scripture",
+      "title": "Apocalypse 12:9",
+      "author": null,
+      "rights": null,
+      "locator": "REV.12.9",
+      "supports": "Le serpent ancien est identifié au diable et à Satan."
+    },
+    {
+      "id": "scr-gal-4-4",
+      "kind": "scripture",
+      "title": "Galates 4:4",
+      "author": null,
+      "rights": null,
+      "locator": "GAL.4.4",
+      "supports": "Le Fils est né de femme."
+    },
+    {
+      "id": "scr-heb-2-14",
+      "kind": "scripture",
+      "title": "Hébreux 2:14",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.2.14",
+      "supports": "Par sa mort, le Christ rend impuissant celui qui avait le pouvoir de la mort."
+    },
+    {
+      "id": "scr-1jn-3-8",
+      "kind": "scripture",
+      "title": "1 Jean 3:8",
+      "author": null,
+      "rights": null,
+      "locator": "1JN.3.8",
+      "supports": "Le Fils de Dieu est venu détruire les œuvres du diable."
+    },
+    {
+      "id": "scr-rom-16-20",
+      "kind": "scripture",
+      "title": "Romains 16:20",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.16.20",
+      "supports": "Les croyants prennent part à la victoire sur Satan."
+    },
+    {
+      "id": "mk-near-east",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'histoire du Proche-Orient ancien (serpent vénéré ou craint, uraeus des pharaons), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le serpent était craint ou vénéré dans les religions voisines, et orne la couronne des pharaons."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT) : eyvah H342, zera' H2233, shouf H7779, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens des mots eyvah, zera' et shouf, écriture et numéros de Strong."
+    },
+    {
+      "id": "mk-daily-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de la vie rurale au Proche-Orient ancien (marche à pied, serpents, morsures au pied), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Les gens marchaient à pied ; les morsures de serpent touchent surtout le pied ; on écrase la tête du serpent."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les remarques de Clarke sur les singes et sur le pronom hébreu ne sont pas retenues. Les lectures (collective ou individuelle, christologique) sont exposées sans nommer de tradition. Les sections historique et vie quotidienne reposent surtout sur des connaissances générales : à faire relire (couronne des pharaons, morsures au pied). Le sens exact du verbe shouf reste discuté."
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "reference": "GEN.3.10",
+  "display_reference": "Genèse 3:10",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et il dit : J’ai entendu ta voix dans le jardin, et j’ai eu peur, car je suis nu, et je me suis caché.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu vient de demander : « Où es-tu ? ». L’homme répond, mais il ne dit pas où il est. Il dit ce qu’il ressent : la peur, la nudité, le désir de se cacher. Avant le fruit, il attendait la visite de Dieu avec joie. Maintenant, il la fuit. Le péché a changé sa relation avec Dieu. La raison qu’il donne, sa nudité, contient une part de vérité, car la honte est bien réelle. Mais ce n’est pas la vraie cause de sa peur. Il a désobéi, et il craint le jugement. La question de Dieu cherchait à l’amener à le dire.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-3-10", "tyndale-3-9-10", "bible-annotee-3-8-19", "scripture-gen-3"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le récit parle d’une visite de Dieu dans le jardin « au frais du jour », c’est-à-dire à la brise du soir. En Orient, c’est le moment où l’on sort après la chaleur. Dieu vient comme un hôte qui marche dans son jardin. Les premiers lecteurs d’Israël connaissaient d’autres récits anciens où les dieux sont lointains ou capricieux. Ici, Dieu vient à la rencontre de l’homme. Cela rend la fuite de l’homme plus frappante.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-3-8-19", "model-ane-context"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'qol' veut dire « voix » ou « bruit ». Il peut désigner le son de Dieu qui passe dans le jardin, pas seulement une parole. L’homme est donc effrayé par une présence qui s’approche. Le verbe 'yare' veut dire « avoir peur » ou « craindre ». C’est le même verbe que pour la crainte respectueuse de Dieu. Ici, la crainte est celle de la culpabilité. Le mot 'ereh' veut dire « nu ». Avant la chute, la nudité n’était pas un problème. Maintenant, elle sert d’excuse. Enfin 'chavah' veut dire « se cacher ». L’homme prend l’initiative de fuir Dieu.",
+      "confidence": 0.7,
+      "source_ids": ["bible-annotee-3-8-19", "model-hebrew-lexicon"],
+      "terms": [
+        { "original": "קוֹל", "transliteration": "qol", "lemma": "קוֹל", "strongs": "H6963", "grammar": "nom masculin", "gloss": "voix, bruit (de Dieu qui passe dans le jardin)" },
+        { "original": "יָרֵאתִי", "transliteration": "yare’ti", "lemma": "יָרֵא", "strongs": "H3372", "grammar": "verbe, « j’ai eu peur »", "gloss": "avoir peur, craindre" },
+        { "original": "עֵירֹם", "transliteration": "eyrom", "lemma": "עֵירֹם", "strongs": "H5903", "grammar": "adjectif", "gloss": "nu" },
+        { "original": "אֶחָבֵא", "transliteration": "echava", "lemma": "חָבָא", "strongs": "H2244", "grammar": "verbe, « je me cache »", "gloss": "se cacher" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Avant la faute, le texte dit que l’homme et sa femme étaient nus « et n’en avaient pas honte » (Genèse 2:25). Au verset 7, ils cousent des feuilles. Au verset 10, la nudité devient une excuse devant Dieu. Le même mot revient donc trois fois en peu de lignes, mais son sens change. Il passe de la paix à la honte, puis à la défense.",
+      "confidence": 0.8,
+      "source_ids": ["scripture-gen-2-25", "scripture-gen-3-7"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre les premiers effets du péché : la peur et la honte. L’homme ne craint plus Dieu avec confiance. Il se cache de lui. Le péché sépare l’homme de Dieu avant même toute punition. Pourtant Dieu cherche l’homme le premier : il l’appelle, il pose des questions. La Bible dira plus tard que l’amour parfait chasse la crainte. Dieu vêtira aussi l’homme et sa femme, ce qui montre qu’il ne les abandonne pas. Rien n’est caché à Dieu. L’homme ne peut pas se couvrir seul de sa honte ; Dieu doit le faire.",
+      "confidence": 0.8,
+      "source_ids": ["acbc-3-10", "tyndale-3-1-24", "scripture-1jn-4-18", "scripture-heb-4-13", "scripture-gen-3-21"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.25",
+      "text": "Et ils étaient tous deux nus, l’homme et sa femme, et ils n’en avaient pas honte.",
+      "relationship": "Avant la faute, la nudité ne faisait pas peur. Le verset 10 montre ce qui a changé."
+    },
+    {
+      "reference": "GEN.3.7",
+      "text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+      "relationship": "Ils ont déjà tenté de cacher leur honte. Malgré cela, l’homme se dit encore nu devant Dieu."
+    },
+    {
+      "reference": "GEN.3.21",
+      "text": "Et l’Éternel Dieu fit à Adam et à sa femme des vêtements de peau, et les revêtit.",
+      "relationship": "Dieu répond à la honte de l’homme en le vêtant lui-même."
+    },
+    {
+      "reference": "PSA.139.7-8",
+      "text": "Où irai-je loin de ton Esprit ? et où fuirai-je loin de ta face ? Si je monte aux cieux, tu y es ; si je me couche au shéol, t’y voilà.",
+      "relationship": "Se cacher de Dieu parmi les arbres ne sert à rien : on ne peut pas fuir sa présence."
+    },
+    {
+      "reference": "HEB.4.13",
+      "text": "Et il n’y a aucune créature qui soit cachée devant lui, mais toutes choses sont nues et découvertes aux yeux de celui à qui nous avons affaire.",
+      "relationship": "Cette « nudité » devant Dieu est un thème du Nouveau Testament : rien n’échappe à son regard."
+    },
+    {
+      "reference": "1JN.4.18",
+      "text": "Il n’y a pas de crainte dans l’amour, mais l’amour parfait chasse la crainte, car la crainte porte avec elle du tourment ; et celui qui craint n’est pas consommé dans l’amour.",
+      "relationship": "La peur de l’homme dans le jardin est le contraire de la confiance que l’amour de Dieu donne."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu as mal agi, que fais-tu ? Peut-être te caches-tu derrière une excuse qui semble vraie. Adam parle de sa nudité, pas de sa désobéissance. Demande-toi : de quoi ai-je vraiment peur devant Dieu ? Qu’est-ce que je n’ose pas lui dire ? Dieu ne t’interroge pas pour t’accuser. Il cherche à te retrouver, comme il a appelé l’homme. Aujourd’hui, tu peux lui dire simplement la vérité, sans te cacher.",
+    "confidence": 0.75,
+    "source_ids": ["bible-annotee-3-10", "tyndale-3-9-10"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-10",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, note sur Genèse 3:10",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:96-98",
+      "supports": "La pudeur est une demi-vérité ; la vraie cause de la crainte est autre."
+    },
+    {
+      "id": "bible-annotee-3-8-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, note sur Genèse 3:8-19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:82-94",
+      "supports": "Le mot hébreu désigne le bruit du passage de Dieu ; la brise du soir ; la visite devenue sujet d’effroi."
+    },
+    {
+      "id": "tyndale-3-9-10",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:9-10",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:39-41",
+      "supports": "La question de Dieu vise la raison de la cachette ; la honte et la crainte de la punition."
+    },
+    {
+      "id": "tyndale-3-1-24",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:1-24",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:11-13",
+      "supports": "La rébellion a brisé l’harmonie avec Dieu."
+    },
+    {
+      "id": "acbc-3-10",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:10",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:117-119",
+      "supports": "La honte et la crainte sont les premiers fruits du péché."
+    },
+    {
+      "id": "scripture-gen-3",
+      "kind": "scripture",
+      "title": "Genèse 3 (contexte)",
+      "locator": "GEN.3.8-13",
+      "supports": "Déroulement de l’enquête de Dieu."
+    },
+    {
+      "id": "scripture-gen-2-25",
+      "kind": "scripture",
+      "title": "Genèse 2:25",
+      "locator": "GEN.2.25",
+      "supports": "Nudité sans honte avant la faute."
+    },
+    {
+      "id": "scripture-gen-3-7",
+      "kind": "scripture",
+      "title": "Genèse 3:7",
+      "locator": "GEN.3.7",
+      "supports": "Les ceintures de feuilles."
+    },
+    {
+      "id": "scripture-gen-3-21",
+      "kind": "scripture",
+      "title": "Genèse 3:21",
+      "locator": "GEN.3.21",
+      "supports": "Dieu vêt l’homme et la femme."
+    },
+    {
+      "id": "scripture-1jn-4-18",
+      "kind": "scripture",
+      "title": "1 Jean 4:18",
+      "locator": "1JN.4.18",
+      "supports": "L’amour parfait chasse la crainte."
+    },
+    {
+      "id": "scripture-heb-4-13",
+      "kind": "scripture",
+      "title": "Hébreux 4:13",
+      "locator": "HEB.4.13",
+      "supports": "Rien n’est caché devant Dieu."
+    },
+    {
+      "id": "model-ane-context",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits anciens du Proche-Orient, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans plusieurs récits anciens, les dieux restent distants des humains."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de qol, yare, eyrom, chava ; numéros de Strong ; yare employé aussi pour la crainte de Dieu."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Vie dans les temps bibliques mise à null : rien de précis ne l’éclaire pour ce verset, hors la brise du soir déjà citée en contexte historique. Contexte historique et langue originale reposent en partie sur des connaissances propres (confiance réduite). Lien avec 1 Jean 4:18 et Genèse 3:21 est une lecture théologique plus large, pas une affirmation du verset."
+  }
+}

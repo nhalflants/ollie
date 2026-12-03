@@ -1,0 +1,219 @@
+{
+  "reference": "GEN.3.24",
+  "display_reference": "Genèse 3:24",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "il chassa l’homme, et plaça à l’orient du jardin d’Éden les chérubins et la lame de l’épée qui tournait çà et là, pour garder le chemin de l’arbre de vie.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset termine le récit de la chute. Dieu éloigne l’homme du jardin, puis place des gardiens devant lui. Le verset précédent disait que l’homme sortait pour travailler le sol. Ici, Dieu le chasse : la séparation est réelle. Les chérubins et l’épée gardent « le chemin de l’arbre de vie ». Le texte ne dit pas que l’arbre est détruit. Il dit que l’accès est fermé. Cette fermeture est un jugement : l’homme ne peut pas vivre à toujours dans son état de pécheur. On peut aussi y voir une protection, car il ne reste pas pour toujours dans le péché et la mort. Le verset ne laisse pas pour autant l’homme sans espoir. La vie reste l’objet d’une garde, pas d’une destruction.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-3-24", "tyndale-gen-3-24", "scripture-gen-3-22"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans l’Orient ancien, on plaçait des gardiens aux portes des palais et des temples. C’étaient souvent des êtres ailés, mi-hommes mi-animaux. Le lecteur d’alors connaissait donc l’idée d’un gardien sacré à une entrée. Le texte parle d’ailleurs des chérubins comme d’êtres déjà connus du lecteur. Dans le même temps, Genèse 3 ne décrit pas leur aspect. Il retient surtout leur rôle : garder. Le verset place aussi les gardiens « à l’orient ». Dans la Genèse, aller vers l’est veut souvent dire s’éloigner de Dieu : Caïn s’installe à l’est d’Éden, après avoir quitté la présence de l’Éternel.",
+      "confidence": 0.6,
+      "source_ids": ["tyndale-gen-3-24", "bible-annotee-gen-3-24", "scripture-gen-4-16", "mk-ane-guardians"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'garash' veut dire « chasser ». Il s’emploie pour renvoyer quelqu’un avec force. Il montre que Dieu agit : l’homme ne part pas de lui-même. Le verbe 'shakan' est ici traduit par « plaça ». Il veut aussi dire « faire habiter ». Les gardiens reçoivent donc un poste fixe devant le jardin. Le mot 'kerubim' (chérubins) désigne des êtres qui servent Dieu auprès de sa présence. Son origine exacte est incertaine. Il vaut mieux ne pas lui donner de sens caché. Le verbe 'shamar' veut dire « garder ». C’est le même verbe que pour la mission donnée à l’homme au début. Au lieu de garder le jardin, l’homme se voit maintenant gardé loin de lui.",
+      "confidence": 0.7,
+      "source_ids": ["mk-hebrew-lexicon", "scripture-gen-2-15", "bible-annotee-gen-3-24"],
+      "terms": [
+        { "original": "גָּרַשׁ", "transliteration": "garash", "lemma": "גָּרַשׁ", "strongs": "H1644", "grammar": "verbe", "gloss": "chasser, expulser" },
+        { "original": "שָׁכַן", "transliteration": "shakan", "lemma": "שָׁכַן", "strongs": "H7931", "grammar": "verbe", "gloss": "faire demeurer, placer" },
+        { "original": "כְּרוּבִים", "transliteration": "kerubim", "lemma": "כְּרוּב", "strongs": "H3742", "grammar": "nom pluriel", "gloss": "chérubins, êtres qui gardent la présence de Dieu" },
+        { "original": "שָׁמַר", "transliteration": "shamar", "lemma": "שָׁמַר", "strongs": "H8104", "grammar": "verbe", "gloss": "garder, veiller sur" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans le monde de la Bible, un lieu saint ou une ville ont une porte, et la porte est gardée. Entrer n’est pas libre. Plus tard, la tente de la rencontre et le Temple s’ouvrent aussi vers l’est. Le voile qui ferme le lieu très saint porte des chérubins brodés. Seul le grand prêtre passe ce voile, une fois par an. Un Israélite qui voit ces images pense à Éden : la présence de Dieu est proche, mais l’accès est réglé.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-gen-3-24", "scripture-exo-26-31", "mk-tabernacle"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Les chérubins de ce verset reviennent dans la tente de la rencontre. Deux chérubins d’or couvrent le propitiatoire, le couvercle de l’arche. D’autres sont brodés sur le voile. Les gardiens d’Éden se retrouvent donc là où Dieu rencontre son peuple. Là, l’accès passe par le sang des sacrifices.",
+      "confidence": 0.7,
+      "source_ids": ["scripture-exo-25-18", "scripture-exo-26-31", "mk-tabernacle"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que le péché sépare l’homme de Dieu et de la vie. Dieu est juste : il ferme l’accès. Mais il a déjà vêtu l’homme et la femme de peaux, et il a promis une victoire sur le serpent. La grâce n’est pas absente. La Bible reprend ensuite cette image : le chemin fermé s’ouvre par Jésus, « à travers le voile, c’est-à-dire sa chair ». Dans l’Apocalypse, l’arbre de vie réapparaît dans le paradis de Dieu, promis à ceux qui vainquent. Le verset ne dit pas comment cela se fera. Il laisse seulement la porte fermée et la question ouverte.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-gen-3-24", "bible-annotee-gen-3-24", "scripture-heb-10-19", "scripture-rev-2-7", "scripture-gen-3-15-21"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.22",
+      "text": "Et l’Éternel Dieu dit : Voici, l’homme est devenu comme l’un de nous, pour connaître le bien et le mal ; et maintenant, – afin qu’il n’avance pas sa main et ne prenne aussi de l’arbre de vie et n’en mange et ne vive à toujours… !",
+      "relationship": "Ce verset donne la raison de la garde : empêcher l’homme de manger de l’arbre de vie dans son état de péché."
+    },
+    {
+      "reference": "GEN.2.9",
+      "text": "Et l’Éternel Dieu fit croître du sol tout arbre agréable à voir et bon à manger, et l’arbre de vie au milieu du jardin, et l’arbre de la connaissance du bien et du mal.",
+      "relationship": "L’arbre de vie est donné dès la création. Genèse 3:24 en ferme maintenant le chemin."
+    },
+    {
+      "reference": "GEN.4.16",
+      "text": "Et Caïn sortit de devant l’Éternel ; et il habita dans le pays de Nod, à l’orient d’Éden.",
+      "relationship": "Aller « à l’orient d’Éden » dit encore l’éloignement de la présence de Dieu."
+    },
+    {
+      "reference": "EXO.25.18-20",
+      "text": "Et tu feras deux chérubins d’or ; tu les feras d’or battu, aux deux bouts du propitiatoire. Fais un chérubin au bout de deçà, et un chérubin au bout de delà : vous ferez les chérubins [tirés] du propitiatoire, à ses deux bouts. Et les chérubins étendront les ailes en haut, couvrant de leurs ailes le propitiatoire, et leurs faces seront l’une vis-à-vis de l’autre ; les faces des chérubins seront [tournées] vers le propitiatoire.",
+      "relationship": "Les chérubins se retrouvent là où Dieu rencontre son peuple, auprès du propitiatoire."
+    },
+    {
+      "reference": "HEB.10.19-20",
+      "text": "Ayant donc, frères, une pleine liberté pour entrer dans les lieux saints par le sang de Jésus, par le chemin nouveau et vivant qu’il nous a consacré à travers le voile, c’est-à-dire sa chair,",
+      "relationship": "Le chemin vers la présence de Dieu, fermé en Éden, est ouvert par Jésus."
+    },
+    {
+      "reference": "REV.2.7",
+      "text": "Que celui qui a des oreilles écoute ce que l’Esprit dit aux assemblées. À celui qui vaincra, je lui donnerai de manger de l’arbre de vie qui est dans le paradis de Dieu.",
+      "relationship": "L’arbre de vie, gardé en Genèse 3, est promis à celui qui vaincra."
+    },
+    {
+      "reference": "REV.22.14",
+      "text": "Bienheureux ceux qui lavent leurs robes, afin qu’ils aient droit à l’arbre de vie et qu’ils entrent par les portes dans la cité.",
+      "relationship": "L’accès à l’arbre de vie est de nouveau donné, à ceux qui sont purifiés."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te rappelle que le péché met de la distance entre toi et Dieu. Il ne faut pas la minimiser. Mais la porte fermée n’est pas le dernier mot. Jésus a ouvert le chemin. Tu peux t’approcher de Dieu sans te cacher. Qu’est-ce que tu évites de lui dire en priant ? Prends un moment aujourd’hui pour lui parler sans détour. Remercie-le aussi de ce qu’il a fait pour que tu puisses venir à lui.",
+    "confidence": 0.7,
+    "source_ids": ["scripture-heb-10-19"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-3-24",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 3:24",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:256-292",
+      "supports": "Dieu chasse l’homme, puis place les chérubins entre lui et le jardin ; les chérubins sont des êtres connus du lecteur ; l’accès à l’arbre de vie reste fermé."
+    },
+    {
+      "id": "tyndale-gen-3-24",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 3:24",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:91-93",
+      "supports": "Les chérubins gardent l’accès à la présence de Dieu ; aller vers l’est dans la Genèse veut souvent dire s’éloigner de Dieu."
+    },
+    {
+      "id": "scripture-gen-3-22",
+      "kind": "scripture",
+      "title": "Genèse 3:22",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.22",
+      "supports": "Raison de la garde de l’arbre de vie."
+    },
+    {
+      "id": "scripture-gen-4-16",
+      "kind": "scripture",
+      "title": "Genèse 4:16",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.4.16",
+      "supports": "Caïn s’installe à l’orient d’Éden."
+    },
+    {
+      "id": "scripture-gen-2-15",
+      "kind": "scripture",
+      "title": "Genèse 2:15",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.15",
+      "supports": "L’homme avait reçu la tâche de garder le jardin."
+    },
+    {
+      "id": "scripture-gen-3-15-21",
+      "kind": "scripture",
+      "title": "Genèse 3:15 et 3:21",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.15",
+      "supports": "La promesse faite au serpent ; les vêtements de peau donnés par Dieu (3:21)."
+    },
+    {
+      "id": "scripture-exo-26-31",
+      "kind": "scripture",
+      "title": "Exode 26:31",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.26.31",
+      "supports": "Le voile du sanctuaire porte des chérubins."
+    },
+    {
+      "id": "scripture-exo-25-18",
+      "kind": "scripture",
+      "title": "Exode 25:18-20",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.25.18-20",
+      "supports": "Chérubins d’or sur le propitiatoire."
+    },
+    {
+      "id": "scripture-heb-10-19",
+      "kind": "scripture",
+      "title": "Hébreux 10:19-20",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.10.19-20",
+      "supports": "Jésus ouvre le chemin vers Dieu à travers le voile."
+    },
+    {
+      "id": "scripture-rev-2-7",
+      "kind": "scripture",
+      "title": "Apocalypse 2:7",
+      "author": null,
+      "rights": null,
+      "locator": "REV.2.7",
+      "supports": "L’arbre de vie promis à celui qui vaincra."
+    },
+    {
+      "id": "mk-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de garash, shakan, kerubim, shamar ; origine incertaine du mot kerub ; mots et numéros Strong."
+    },
+    {
+      "id": "mk-ane-guardians",
+      "kind": "model_knowledge",
+      "title": "Ancient Near Eastern knowledge of winged guardian figures at temple and palace gates, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Des êtres ailés, mi-hommes mi-animaux, gardaient les portes des palais et des temples."
+    },
+    {
+      "id": "mk-tabernacle",
+      "kind": "model_knowledge",
+      "title": "Knowledge of tabernacle and temple layout and the Day of Atonement, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Entrée à l’est du sanctuaire ; seul le grand prêtre entre dans le lieu très saint une fois par an."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Pas de fixation sur la nature exacte de l’épée (orage, flamme, symbole) : le texte ne le dit pas. La question de l’arbre qui aurait disparu est laissée de côté. À vérifier par un éditeur : les points de model_knowledge (gardiens ailés, orientation du sanctuaire, rôle du grand prêtre). L’idée d’une protection (ne pas vivre à toujours dans le péché) découle de Genèse 3:22 mais reste une lecture."
+  }
+}

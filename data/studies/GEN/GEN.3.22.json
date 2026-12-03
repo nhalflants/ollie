@@ -1,0 +1,204 @@
+{
+  "reference": "GEN.3.22",
+  "display_reference": "Genèse 3:22",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu dit : Voici, l’homme est devenu comme l’un de nous, pour connaître le bien et le mal ; et maintenant, – afin qu’il n’avance pas sa main et ne prenne aussi de l’arbre de vie et n’en mange et ne vive à toujours… !",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu constate ce que la faute a changé. L'homme connaît maintenant le bien et le mal, mais par la désobéissance. Il a pris ce que Dieu voulait lui donner à sa manière, et il en paie le prix. Puis Dieu s'arrête au milieu de sa phrase. La fin n'est pas dite : il ne faut pas que l'homme mange de l'arbre de vie et vive toujours. Cette interruption montre que le danger est évident. Vivre à jamais dans cet état serait un malheur, pas un cadeau. Le verset 24 donne la suite : Dieu éloigne l'homme du jardin. Cet acte est un jugement, mais il protège aussi l'homme. On peut aussi y entendre de l'ironie. L'homme voulait être comme Dieu, et il n'a gagné que le mal. Mais le ton du récit invite plutôt à y voir de la gravité et de la pitié.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-322", "acbc-322", "aquifer-322", "gen-3-5", "gen-3-24"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce verset ouvre la dernière scène du récit de la chute. Dans les histoires du Proche-Orient ancien, l'immortalité est souvent un privilège des dieux. Dans l'épopée de Gilgamesh, le héros cherche une plante qui rend la jeunesse, et un serpent la lui vole. Ces récits montrent que l'idée d'une vie sans fin hors de portée de l'homme était connue. Ici, le récit biblique est différent. Ce n'est pas un animal qui prive l'homme de la vie. C'est le choix de l'homme, puis la décision de Dieu. Le texte ne dit pas que le récit biblique dépend de ces histoires. La ressemblance reste limitée.",
+      "confidence": 0.5,
+      "source_ids": ["model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'yada' veut dire « connaître ». Il ne désigne pas seulement un savoir de tête. Il parle d'une expérience vécue. Ici, l'homme a fait l'expérience du mal, et pas seulement du bien. L'expression « l'un de nous » vient du mot hébreu 'mimmennu', « d'entre nous ». Dieu parle de lui-même au pluriel, comme en Genèse 1:26. Ce pluriel peut désigner Dieu avec sa cour céleste. On peut aussi y voir la richesse de Dieu, mais le mot seul ne prouve pas une doctrine. Le mot 'olam' (« toujours ») désigne un temps très long, sans limite fixée. Ici, il parle d'une vie qui ne finirait pas.",
+      "confidence": 0.6,
+      "source_ids": ["model-hebrew", "acbc-322", "aquifer-322", "gen-1-26"],
+      "terms": [
+        { "original": "יָדַע", "transliteration": "yada", "lemma": "יָדַע", "strongs": "H3045", "grammar": "verbe", "gloss": "connaître, par expérience" },
+        { "original": "מִמֶּנּוּ", "transliteration": "mimmennu", "lemma": "מִן", "strongs": null, "grammar": "mot de comparaison avec « nous »", "gloss": "d'entre nous" },
+        { "original": "עוֹלָם", "transliteration": "olam", "lemma": "עוֹלָם", "strongs": "H5769", "grammar": "nom", "gloss": "toujours, pour longtemps sans fin" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "L'arbre de vie apparaît au début et à la fin de la Bible. Dans la Genèse, l'homme en est écarté. Dans l'Apocalypse, il est de nouveau offert à ceux qui vainquent. Le chemin qui était fermé en Genèse 3:24 est rouvert. Le récit de la chute n'est donc pas la dernière parole de la Bible sur la vie.",
+      "confidence": 0.85,
+      "source_ids": ["rev-2-7", "rev-22-14", "gen-3-24"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que la mort n'est pas seulement une peine. Elle limite aussi les effets du péché. Dieu ne veut pas que l'homme reste pour toujours dans un état blessé. L'immortalité sans réconciliation serait un tourment. Le texte ne dit pas comment l'arbre de vie agit. On peut le lire comme un vrai fruit, ou comme un signe de la vie que Dieu donne. Dans les deux cas, la vie vient de Dieu et pas de l'homme. Le Nouveau Testament dit que la vie éternelle est un don, offert en Jésus-Christ. L'homme ne peut pas la prendre de force. Il la reçoit. Ce lien est une lecture de toute la Bible, pas une affirmation de ce seul verset.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-322", "aquifer-322", "rom-6-23", "jhn-6-51", "rev-22-14"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.26",
+      "text": "Et Dieu dit : Faisons [l’]homme à notre image, selon notre ressemblance, et qu’ils dominent sur les poissons de la mer, et sur les oiseaux des cieux, et sur le bétail, et sur toute la terre, et sur tout [animal] rampant qui rampe sur la terre.",
+      "relationship": "Dieu parle déjà au pluriel à la création de l'homme. Le « nous » de notre verset reprend cette façon de parler."
+    },
+    {
+      "reference": "GEN.2.9",
+      "text": "Et l’Éternel Dieu fit croître du sol tout arbre agréable à voir et bon à manger, et l’arbre de vie au milieu du jardin, et l’arbre de la connaissance du bien et du mal.",
+      "relationship": "Les deux arbres sont plantés ensemble. Notre verset parle des deux : la connaissance est prise, la vie est retirée."
+    },
+    {
+      "reference": "GEN.3.5",
+      "text": "car Dieu sait qu’au jour où vous en mangerez vos yeux seront ouverts, et vous serez comme Dieu, connaissant le bien et le mal.",
+      "relationship": "La promesse du serpent revient dans la bouche de Dieu. L'homme connaît le bien et le mal, mais pas comme Dieu le voulait."
+    },
+    {
+      "reference": "GEN.3.24",
+      "text": "il chassa l’homme, et plaça à l’orient du jardin d’Éden les chérubins et la lame de l’épée qui tournait çà et là, pour garder le chemin de l’arbre de vie.",
+      "relationship": "C'est la suite directe. Dieu agit pour que l'homme ne mange pas de l'arbre de vie."
+    },
+    {
+      "reference": "REV.2.7",
+      "text": "Que celui qui a des oreilles écoute ce que l’Esprit dit aux assemblées. À celui qui vaincra, je lui donnerai de manger de l’arbre de vie qui est dans le paradis de Dieu.",
+      "relationship": "L'accès à l'arbre de vie, fermé ici, est promis de nouveau."
+    },
+    {
+      "reference": "REV.22.14",
+      "text": "Bienheureux ceux qui lavent leurs robes, afin qu’ils aient droit à l’arbre de vie et qu’ils entrent par les portes dans la cité.",
+      "relationship": "La fin de la Bible rouvre le chemin vers l'arbre de vie pour ceux qui sont purifiés."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Tu as peut-être déjà voulu tout savoir ou tout décider seul, sans Dieu. Ce verset te montre où cela mène : on obtient la connaissance, mais on perd la paix. Demande-toi : quelle limite de Dieu ai-je du mal à accepter ? Tu peux aussi voir que Dieu agit avec sérieux, mais aussi avec soin. Même quand une porte se ferme, il pense à ton bien. Tu peux lui confier ce que tu ne comprends pas. La vie ne se prend pas de force : elle se reçoit de lui, avec confiance.",
+    "confidence": 0.75,
+    "source_ids": ["bible-annotee-322", "rom-6-23"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-322",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, note sur Genèse 3:22",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:234-248",
+      "supports": "Le sens de « comme l'un de nous », l'immortalité dans l'état déchu comme malheur, la nature symbolique ou réelle de l'arbre de vie."
+    },
+    {
+      "id": "acbc-322",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, note sur Genèse 3:22",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:179-187",
+      "supports": "Lecture possible comme ironie, et la raison de la mise à l'écart de l'arbre de vie comme acte de pitié."
+    },
+    {
+      "id": "aquifer-322",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, note sur Genèse 3:22",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:83-85",
+      "supports": "Le pluriel renvoie à Dieu et aux êtres célestes ; Dieu empêche de vivre éternellement dans un état déchu ; la vie éternelle est ouverte en Jésus-Christ."
+    },
+    {
+      "id": "gen-1-26",
+      "kind": "scripture",
+      "title": "Genèse 1:26",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.26",
+      "supports": "Le pluriel divin à la création de l'homme."
+    },
+    {
+      "id": "gen-3-5",
+      "kind": "scripture",
+      "title": "Genèse 3:5",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.5",
+      "supports": "La promesse du serpent de connaître le bien et le mal."
+    },
+    {
+      "id": "gen-3-24",
+      "kind": "scripture",
+      "title": "Genèse 3:24",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.24",
+      "supports": "L'expulsion et la garde du chemin de l'arbre de vie."
+    },
+    {
+      "id": "rev-2-7",
+      "kind": "scripture",
+      "title": "Apocalypse 2:7",
+      "author": null,
+      "rights": null,
+      "locator": "REV.2.7",
+      "supports": "L'arbre de vie promis à celui qui vaincra."
+    },
+    {
+      "id": "rev-22-14",
+      "kind": "scripture",
+      "title": "Apocalypse 22:14",
+      "author": null,
+      "rights": null,
+      "locator": "REV.22.14",
+      "supports": "Le droit à l'arbre de vie rendu à ceux qui sont purifiés."
+    },
+    {
+      "id": "rom-6-23",
+      "kind": "scripture",
+      "title": "Romains 6:23",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.6.23",
+      "supports": "La vie éternelle comme don de Dieu en Jésus-Christ."
+    },
+    {
+      "id": "jhn-6-51",
+      "kind": "scripture",
+      "title": "Jean 6:51",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.6.51",
+      "supports": "Celui qui mange du pain vivant vivra éternellement."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de yada, de mimmennu et de olam ; le mot olam n'indique pas en soi un temps sans fin."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance du Proche-Orient ancien (épopée de Gilgamesh), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans l'épopée de Gilgamesh, un serpent vole la plante de jeunesse ; l'immortalité réservée aux dieux."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « vie au temps biblique » mise à null : le verset ne décrit aucune pratique concrète, et rien dans le corpus n'y répond. Plusieurs lectures sont présentées sans choisir (pitié ou ironie ; arbre réel ou symbole ; pluriel céleste ou plénitude de Dieu). Le parallèle avec Gilgamesh et les sens hébreux viennent de ma propre connaissance, à faire relire. La suggestion de Clarke sur la forme verbale « était » n'est pas retenue : la traduction suivie dit « est devenu »."
+  }
+}
