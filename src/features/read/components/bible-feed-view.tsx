@@ -1,3 +1,5 @@
+import { router } from "expo-router";
+
 import { useBookStore, type VersionId } from "@/domains/books";
 import { TAB_BAR_CLEARANCE } from "../constants";
 import { useBibleSession } from "../hooks/use-bible-session";
@@ -12,5 +14,5 @@ export function BibleFeedView() {
 
 function BibleFeed({ version }: { version: VersionId }) {
   const session = useBibleSession(version);
-  return <VerseFeed session={session} bottomClearance={TAB_BAR_CLEARANCE} />;
+  return <VerseFeed session={session} bottomClearance={TAB_BAR_CLEARANCE} onChooseBook={() => router.push("/books")} />;
 }

@@ -91,6 +91,18 @@ export default function RootLayout() {
                   },
                 }}
               />
+              {/* Book picker (F7): its own stack, so a book's chapter screen is pushed inside the sheet. */}
+              <Stack.Screen
+                name="books"
+                options={{
+                  presentation: "formSheet",
+                  sheetGrabberVisible: false,
+                  sheetAllowedDetents: [1],
+                  contentStyle: {
+                    backgroundColor: (scheme === "dark" ? dark : light).bg.sheet,
+                  },
+                }}
+              />
               {/* Plan reading (F16): full screen, no tab bar; « Terminé » goes back to the sheet or the tab it came from. */}
               <Stack.Screen
                 name="plan/[id]/read"

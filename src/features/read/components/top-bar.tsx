@@ -14,10 +14,12 @@ type TopBarProps = {
   onPreviousChapter?: () => void;
   /** Plan reading: a close button on the right. */
   onClose?: () => void;
+  /** Lire: the book pill opens the book picker (F7). Without it the pill is not pressable (plan reading). */
+  onChooseBook?: () => void;
 };
 
 /** Feed top bar (design-system §7.5): chapter pill on the left, position pill on the right. */
-export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose }: TopBarProps) {
+export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose, onChooseBook }: TopBarProps) {
   const colors = useColors();
   return (
     <View
@@ -31,14 +33,12 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose
     >
       <Pill
         accessibilityLabel={`${bookName} ${chapter}`}
-        accessibilityHint="Choisir un chapitre (bientôt disponible)"
+        accessibilityHint={onChooseBook ? "Choisir un livre" : undefined}
         accessibilityActions={onPreviousChapter ? [{ name: "previous", label: "Chapitre précédent" }] : undefined}
         onAccessibilityAction={(e) => {
           if (e.nativeEvent.actionName === "previous") onPreviousChapter?.();
         }}
-        onPress={() => {
-          // F7 chapter picker — not built yet.
-        }}
+        onPress={onChooseBook}
       >
         <ThemedText variant="uiCallout" maxFontSizeMultiplier={1.4}>{`${bookName} ${chapter}`}</ThemedText>
         <SymbolView name="chevron.down" size={10} weight="semibold" tintColor={colors.text.primary} />
