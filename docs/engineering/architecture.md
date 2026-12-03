@@ -16,6 +16,7 @@ Where code lives under `src/`, and the rules that keep it there.
 src/
 ├── app/                     routes only (Expo Router): thin files that render a feature's view
 ├── features/                areas of the app: a tab or a flow
+│   ├── books/               the book picker sheet /books and a book's chapter screen /books/[book] (F7)
 │   ├── discover/            Découvrir tab: plan shelves, shelf cards, the active plan card (F9, F16)
 │   ├── plan/                the plan page /plan/[id], plan reading /plan/[id]/read and the day-complete page (F16, F6)
 │   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card; hooks/ holds the dev-only daily-readings feed log

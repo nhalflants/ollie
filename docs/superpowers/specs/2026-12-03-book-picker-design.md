@@ -1,6 +1,6 @@
 ---
 title: Book picker sheet from the Lire top bar (design)
-status: draft 2026-12-03, awaiting approval
+status: approved 2026-12-03, built
 updated: 2026-12-03
 read-when: Before building or changing the book picker sheet, its chapter screen, or the Lire top bar pill.
 related:
@@ -47,17 +47,17 @@ The pill in the Lire top bar ("Genèse 3 ⌄") does nothing yet. Readers need a 
 ## Decided in the discussion
 
 - Layout A: a single list with two testament sections. No segmented control, no genre groups, no partial progress.
-- Approach 1, with the `modal` fallback.
+- Approach 1, with the `modal` fallback. *Built:* the `formSheet` holds the nested stack, the search bar and the push on iOS 26, so the fallback wasn't needed. Search uses expo-router's `<Stack.SearchBar>`: `headerSearchBarOptions` beside `Stack.Toolbar` did not deliver its text.
 
 ## My calls (correct anything)
 
 - **The list follows the version being read** (`bookStore.version`): 66 books in Darby, 74 in AELF. The deuterocanonical books appear where `bible.db` places them in the Old Testament. Names and chapter counts come from that version.
 - **Read rule:** a book is read when every chapter that version has is finished under the F3 rule. Chapters finished in a reading plan count. Nothing new is stored, because it is derived from `bookStore.read`.
 - **Read mark:** a trailing `checkmark.circle.fill` in `state.success`, after the chapter count. VoiceOver reads «&nbsp;Genèse, 50 chapitres, lu&nbsp;».
-- **Current book:** the sheet opens scrolled to the book being read. Its name uses `accent.primary`, and VoiceOver adds «&nbsp;en cours de lecture&nbsp;».
+- **Current book:** the sheet opens scrolled to the book being read. It gets an 8 pt `accent.primary` dot before a semibold name, and VoiceOver adds «&nbsp;en cours de lecture&nbsp;». *(Changed while building: a gold name was ≈1.6:1 on `bg.sheet`, too faint for text.)*
 - **Search:** case-, accent- and space-insensitive "contains" on the book name. «&nbsp;genese&nbsp;» finds Genèse, «&nbsp;1co&nbsp;» finds 1 Corinthiens. Sections with no match hide. With no result at all: «&nbsp;Aucun livre ne correspond à «&nbsp;{query}&nbsp;».&nbsp;» Abbreviations like «&nbsp;jn&nbsp;» wait for F9's reference table.
 - **Sheet chrome:** the title «&nbsp;Livres&nbsp;», the native close button (`Stack.Toolbar`, as in the plan sheet), the large detent only (`sheetAllowedDetents: [1]`, because search needs the height), `bg.sheet` background. The search placeholder is «&nbsp;Rechercher un livre&nbsp;».
-- **Rows:** book name in `ui.body` / `text.primary`. The count in `ui.callout` / `text.secondary`, tabular numerals. Section headers in `ui.title`. Native-style rows of at least 44 pt with hairline separators.
+- **Rows:** book name in `ui.body` / `text.primary`. The count in `ui.callout` / `text.secondary`, tabular numerals. Section headers in `ui.title`. Native-style rows of at least 44 pt with hairline separators. Section headers don't stick, so they don't pile up under the glass header.
 - **Chapter screen (placeholder):** the header title is the book name, with a back button to the list. The body reads «&nbsp;Le choix du chapitre arrive bientôt.&nbsp;» The route takes the book code (`/books/GEN`).
 - **Top bar pill:** opens `/books` in Lire only. The accessibility hint becomes «&nbsp;Choisir un livre&nbsp;». In plan reading the pill stays inert.
 

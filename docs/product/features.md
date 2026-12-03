@@ -176,7 +176,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Tap **Share** | Share card editor (F10) |
 | Tap **Study** | Study sheet (F5) |
 | Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
-| Tap chapter pill | Chapter picker (F7) |
+| Tap book pill | Book picker (F7). In plan reading the pill does nothing. |
 | Firm pull up on the last verse of a chapter | «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1, across bundled books (Genèse 50 → Jean 1). A light pull or a flick bounces; the last bundled chapter only bounces. In plan reading, the day's last verse leads to the day-complete page (F6) with a normal swipe. *(Changed 2026-12-01: Lire no longer has a chapter-end page.)* |
 | Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (in plan reading, only within the day) |
 
@@ -199,7 +199,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Implementation status (2026-11-30, Genesis only):**
 - Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, reading across every book of the version (66 in JND), the shared session-driven `VerseFeed` used by Lire and plan reading.
-- Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, chapter picker (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
+- Built 2026-12-03: the book pill opens the book picker sheet (F7).
+- Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, choosing a chapter (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
 - Bible text from a bundled read-only SQLite file, `assets/bible/bible.db` (see F11), queried one chapter at a time. Built by `scripts/build-bible-db.mjs` from `data/jnd.json` (French J. N. Darby, 31,167 verses) and `data/aelf.json`.
@@ -328,19 +329,27 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** go anywhere quickly and see progress across the whole Bible.
 
-**Entry points:** chapter pill in Read top bar; Discover → "All books".
+**Entry points:** book pill in the Read top bar (Lire only); later Discover → "All books".
 
-**Layout:** sheet at `.large`.
-- Segmented control: **Old Testament · New Testament**.
-- Book list grouped by genre (Torah, History, Wisdom & Poetry, Prophets, Gospels, Acts, Letters, Revelation), each row: book name, chapter count, progress bar (chapters finished / total), check mark when complete.
-- Tapping a book expands a chapter grid (6 columns, 44 pt cells): finished = `olive.500` fill + check; partially read = ring with partial fill; current = gold ring.
-- Search field at top filters books (accent-insensitive: "genese" finds "Genèse").
+**Spec:** `docs/superpowers/specs/2026-12-03-book-picker-design.md`. *(Changed 2026-12-03: a single list with two testament sections replaces the segmented control, genre groups and per-book progress bars, and a book opens its own chapter screen instead of a grid inside the list.)*
 
-**Behaviour:** tapping a chapter jumps the feed to verse 1 (or the first unread verse if partially read — with a small choice: "Start at verse 1" / "Continue at verse 12"). Long-press a chapter → "Mark as read" / "Mark as unread".
+**Layout:** a form sheet at full height titled «&nbsp;Livres&nbsp;», with a close button and a native search bar («&nbsp;Rechercher un livre&nbsp;»).
+- One scrolling list of the version's books in canonical order (66 in Darby, 74 in AELF), under two section headers: «&nbsp;Ancien Testament&nbsp;», «&nbsp;Nouveau Testament&nbsp;».
+- Each row shows the book name, the chapter count («&nbsp;50 chapitres&nbsp;») and a green check (`checkmark.circle.fill`, `state.success`) when the book is finished. There is no partial progress on a row.
+- The book being read has a small gold dot and a semibold name. The sheet opens scrolled to it.
+- Search filters by book name, ignoring case, accents and spaces («&nbsp;genese&nbsp;» finds Genèse, «&nbsp;1co&nbsp;» finds 1 Corinthiens). A section with no match hides. With no match at all: «&nbsp;Aucun livre ne correspond à «&nbsp;{query}&nbsp;».&nbsp;»
+
+**Behaviour:**
+- A book is **finished** when every chapter the version has is finished (F3 rule), including chapters finished in a reading plan. Nothing new is stored.
+- Tapping a book pushes its **chapter screen** inside the sheet (`/books/[book]`), titled with the book's name and with a back button.
+- *Built 2026-12-03:* the chapter screen is a placeholder («&nbsp;Le choix du chapitre arrive bientôt.&nbsp;»).
+- *Next:* a chapter grid on that screen (finished = filled + check, partially read = partial ring, current = gold ring). Tapping a chapter jumps the feed to verse 1, or to the first unread verse with a choice: "Start at verse 1" / "Continue at verse 12". Long-press a chapter → "Mark as read" / "Mark as unread".
 
 **Acceptance criteria:**
 - [ ] Any chapter reachable in ≤ 3 taps from Read.
 - [ ] Progress state matches F3 reading rules exactly.
+- [x] Books in canonical order, by testament, with chapter counts and a check on finished books.
+- [x] Search is accent-insensitive.
 
 ---
 

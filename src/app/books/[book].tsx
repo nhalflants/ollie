@@ -1,14 +1,9 @@
 import { useLocalSearchParams } from "expo-router";
-import { View } from "react-native";
 
-import { ThemedText } from "@/components/themed-text";
+import { BookChaptersView } from "@/features/books/components/book-chapters-view";
 
-/** Temporary body (Task 1 spike): replaced by BookChaptersView. */
+/** A book's chapter screen inside the book picker sheet (F7). */
 export default function BookRoute() {
   const { book } = useLocalSearchParams<{ book: string }>();
-  return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <ThemedText>{book}</ThemedText>
-    </View>
-  );
+  return <BookChaptersView code={book} />;
 }
