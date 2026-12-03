@@ -7,6 +7,7 @@ export default function TodayStack() {
   return (
     <Stack screenOptions={screenOptions}>
       <Stack.Screen name="index" options={{ title: "Aujourd’hui" }} />
+      <Stack.Screen name="readings" options={{ title: "", headerLargeTitle: false, headerBackTitle: "Aujourd’hui" }} />
     </Stack>
   );
 }

@@ -2,7 +2,7 @@
 // docs/superpowers/specs/2026-12-01-reading-plan-screens-design.md) and for the daily readings card and page
 // (spec: docs/superpowers/specs/2026-12-03-daily-readings-design.md).
 
-import type { DailyReadings, ReadingsDay } from "@/domains/daily-readings";
+import type { DailyReadings, Reading, ReadingsDay } from "@/domains/daily-readings";
 
 /** The link under the card to the other active plans, or null when there are none. */
 export function otherPlansLabel(count: number): string | null {
@@ -78,4 +78,16 @@ export function readingRows(data: DailyReadings): { part: ReadingPart; label: st
     rows.push({ part: "gospel", label: "Évangile", reference: data.gospel.reference, openable: data.gospel.complete });
   }
   return rows;
+}
+
+/** The readings page's sections: every reading the feed gives, then the Gospel. */
+export function readingParts(data: DailyReadings): { part: string; label: string; reading: Reading }[] {
+  const parts = data.readings.map((reading, index) => ({ part: `reading-${index + 1}`, label: readingLabel(index), reading }));
+  if (data.gospel) parts.push({ part: "gospel", label: "Évangile", reading: data.gospel });
+  return parts;
+}
+
+/** The section to open at: the one named `part`, or the first. */
+export function partIndex(parts: { part: string }[], part: string | undefined): number {
+  return Math.max(0, parts.findIndex((p) => p.part === part));
 }

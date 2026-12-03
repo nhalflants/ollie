@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 import type { DailyReadings, Reading } from "@/domains/daily-readings";
 
-import { formatHour, otherPlansLabel, readingRows, readingsCardCopy } from "./utils.ts";
+import { formatHour, longDate, otherPlansLabel, partIndex, readingParts, readingRows, readingsCardCopy } from "./utils.ts";
 
 test("no other active plan means no link", () => {
   assert.equal(otherPlansLabel(0), null);
@@ -77,4 +77,28 @@ test("rows: first reading, second reading, Gospel; incomplete ones can't open", 
 test("a third reading is left off the card", () => {
   const rows = readingRows(readings([reading("A"), reading("B"), reading("C")], null));
   assert.deepEqual(rows.map((r) => r.part), ["reading-1", "reading-2"]);
+});
+
+// The readings page.
+
+test("every reading then the Gospel, with French labels", () => {
+  const parts = readingParts(readings([reading("A"), reading("B"), reading("C")], reading("G")));
+  assert.deepEqual(parts.map((p) => p.part), ["reading-1", "reading-2", "reading-3", "gospel"]);
+  assert.deepEqual(parts.map((p) => p.label), ["1re lecture", "2e lecture", "3e lecture", "Évangile"]);
+  assert.equal(parts[3].reading.reference, "G");
+});
+
+test("no Gospel means no Gospel part", () => {
+  assert.deepEqual(readingParts(readings([reading("A")], null)).map((p) => p.part), ["reading-1"]);
+});
+
+test("an unknown or missing part opens at the top", () => {
+  const parts = [{ part: "reading-1" }, { part: "gospel" }];
+  assert.equal(partIndex(parts, "gospel"), 1);
+  assert.equal(partIndex(parts, "reading-2"), 0);
+  assert.equal(partIndex(parts, undefined), 0);
+});
+
+test("long date", () => {
+  assert.equal(longDate("2026-12-03"), "Jeudi 3 décembre");
 });
