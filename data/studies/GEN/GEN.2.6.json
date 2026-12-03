@@ -1,0 +1,166 @@
+{
+  "reference": "GEN.2.6",
+  "display_reference": "Genèse 2:6",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "mais une vapeur montait de la terre et arrosait toute la surface du sol.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset répond à un manque. Le verset 5 dit que la terre n'avait ni pluie ni homme pour la travailler. Le verset 6 dit que le sol n'était pourtant pas sec. De l'eau montait de la terre et l'humidité couvrait « toute la surface du sol ». Dieu prépare ainsi le terrain avant de former l'homme au verset 7. Le sol reçoit d'abord l'eau, puis la vie peut venir. Le verset peut être compris de deux façons. Soit une brume montait de la terre et retombait en rosée. Soit de l'eau jaillissait de sources du sol. Dans les deux cas, la terre était arrosée sans pluie, et c'est Dieu qui y pourvoyait.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-2-6", "acbc-2-6", "ba-2-6", "tyndale-2-4-25", "gen-2-5", "gen-2-7"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les premiers lecteurs d'Israël vivaient dans un pays où tout dépendait de la pluie. Le Deutéronome oppose ce pays à l'Égypte, où l'on arrosait les champs avec des canaux. Un récit où la terre est arrosée sans pluie et sans effort humain leur parlait d'un monde très différent du leur. En Mésopotamie aussi, on vivait de l'eau des fleuves menée par des canaux. Ce verset ne décrit pas une technique agricole. Il dit que, au début, Dieu donnait lui-même l'eau dont le sol avait besoin.",
+      "confidence": 0.55,
+      "source_ids": ["deu-11-10", "mk-ane-irrigation", "ba-2-6"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'ed' est traduit ici par « vapeur ». C'est un mot rare dans la Bible. Il se trouve aussi dans Job, où il parle de vapeurs qui donnent la pluie. Son sens exact est discuté : brume, nuage bas ou eau de source. Cette incertitude invite à rester simple : de l'eau montait de la terre. Le verbe 'hishqah' veut dire « donner à boire, arroser ». Il montre l'image d'un sol qui boit. Le mot 'adamah' (le sol cultivable) prépare déjà le nom 'adam', l'homme tiré de ce sol. Le lien entre l'homme et la terre commence dès ce verset.",
+      "confidence": 0.6,
+      "source_ids": ["tyndale-2-6", "ba-2-6", "job-36-27", "hebrew-lexicon"],
+      "terms": [
+        { "original": "אֵד", "transliteration": "ed", "lemma": "אֵד", "strongs": "H108", "grammar": "nom", "gloss": "vapeur, brume (ou eau montant du sol)" },
+        { "original": "הִשְׁקָה", "transliteration": "hishqah", "lemma": "שָׁקָה", "strongs": "H8248", "grammar": "verbe", "gloss": "arroser, donner à boire" },
+        { "original": "אֲדָמָה", "transliteration": "adamah", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom", "gloss": "sol, terre cultivable" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un paysan de Canaan, l'eau décidait de la récolte. Il attendait les pluies d'automne pour semer et celles du printemps pour faire mûrir le grain. L'été, seule la rosée de la nuit gardait un peu d'humidité. Les sources et les puits donnaient aussi l'eau pour les troupeaux et les jardins. Une terre arrosée par le sol lui-même, sans attente ni inquiétude, était pour lui l'image d'une terre généreuse.",
+      "confidence": 0.55,
+      "source_ids": ["deu-11-10", "model-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu traduit par « vapeur » est très rare. On ne le trouve ailleurs que dans Job 36:27, où il parle des vapeurs d'où vient la pluie. Son sens n'est donc pas sûr. Certains y voient une brume, d'autres de l'eau de source qui jaillit du sol. Ce petit mot nous rappelle qu'un détail du texte peut rester ouvert.",
+      "confidence": 0.6,
+      "source_ids": ["job-36-27", "tyndale-2-6", "hebrew-lexicon"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui prépare avant de donner. Il arrose le sol avant de former l'homme. L'homme reçoit un monde déjà prêt à le faire vivre. Il ne l'a ni gagné ni construit. Plus tard, la Bible dit que Dieu envoie la pluie et fait monter les vapeurs. Elle présente l'eau comme un don du Créateur, et non comme une force à part. Le verset ne dit pas si la pluie a existé avant le déluge. Il dit seulement que, à ce moment, le sol était arrosé. Cette eau annonce le fleuve qui arrose le jardin, plus loin dans le chapitre.",
+      "confidence": 0.65,
+      "source_ids": ["ba-2-6", "jer-10-13", "psa-104-13", "gen-2-10"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.5",
+      "text": "et tout arbuste des champs avant qu’il soit sur la terre, et toute herbe des champs avant qu’elle croisse ; car l’Éternel Dieu n’avait pas fait pleuvoir sur la terre, et il n’y avait pas d’homme pour travailler le sol ;",
+      "relationship": "Le verset 5 décrit le manque : pas de pluie, pas d'homme. Le verset 6 y répond par l'eau qui monte du sol."
+    },
+    {
+      "reference": "GEN.2.7",
+      "text": "Et l’Éternel Dieu forma l’homme, poussière du sol, et souffla dans ses narines une respiration de vie, et l’homme devint une âme vivante.",
+      "relationship": "Le sol arrosé est la matière dont Dieu forme l'homme. L'eau précède la création de l'homme."
+    },
+    {
+      "reference": "GEN.2.10",
+      "text": "Et un fleuve sortait d’Éden pour arroser le jardin, et de là il se divisait et devenait quatre rivières.",
+      "relationship": "Le même verbe « arroser » revient. Dieu donne l'eau d'abord au sol, puis au jardin."
+    },
+    {
+      "reference": "JOB.36.27-28",
+      "text": "Car il attire les gouttes d’eau : des vapeurs qu’il forme elles distillent la pluie, Que les nuages font couler ; ils tombent en gouttes sur les hommes, abondamment.",
+      "relationship": "Le même mot rare pour « vapeur » apparaît ici. Il montre que Dieu forme l'eau qui donne la pluie."
+    },
+    {
+      "reference": "JER.10.13",
+      "text": "Quand il fait retentir sa voix, il y a un tumulte d’eaux dans les cieux, et il fait monter les vapeurs du bout de la terre ; il fait les éclairs pour la pluie, et de ses trésors il tire le vent.",
+      "relationship": "Dieu est celui qui fait monter les vapeurs de la terre. Il tient l'eau de la création dans sa main."
+    },
+    {
+      "reference": "DEU.11.10-11",
+      "text": "Car le pays où tu entres pour le posséder n’est pas comme le pays d’Égypte d’où vous êtes sortis, où tu semais ta semence et où tu l’arrosais avec ton pied comme un jardin à légumes. Mais le pays dans lequel vous allez passer pour le posséder est un pays de montagnes et de vallées ; il boit l’eau de la pluie des cieux,",
+      "relationship": "Israël vit de la pluie reçue du ciel, et non d'un arrosage fait par l'homme. Cela éclaire ce que l'eau donnée par Dieu représente."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Avant que tu fasses quoi que ce soit, Dieu avait déjà préparé le sol. Cela vaut aussi pour ta vie. Tu reçois chaque jour de l'eau, du pain et du temps que tu n'as pas produits. Prends un moment aujourd'hui pour nommer trois choses que tu as reçues sans les gagner. Remercie Dieu pour elles. Puis demande-toi : qu'est-ce que je crois devoir tout produire moi-même ? Tu peux remettre cela à celui qui arrose la terre.",
+    "confidence": 0.7,
+    "source_ids": ["gen-2-5", "gen-2-7"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-2-6",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:6",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:33-35",
+      "supports": "Le mot rendu par « vapeur » peut désigner des sources souterraines qui jaillissent du sol."
+    },
+    {
+      "id": "tyndale-2-4-25",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:4-25",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:21-23",
+      "supports": "Le récit du chapitre 2 développe le chapitre 1 et se centre sur l'homme."
+    },
+    {
+      "id": "acbc-2-6",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:6",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:35-37",
+      "supports": "Lecture d'une brume qui s'élève puis retombe en rosée sur le sol (explication météorologique ancienne non reprise)."
+    },
+    {
+      "id": "ba-2-6",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 2:6",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés (paraphrasé)",
+      "locator": "commentary/bible-annotee/GEN/002.md:214-220",
+      "supports": "La vapeur est positive, et non une cause de stérilité. Elle arrosait le sol. Le texte n'exclut pas la pluie avant le déluge."
+    },
+    { "id": "gen-2-5", "kind": "scripture", "title": "Genèse 2:5", "author": null, "rights": null, "locator": "GEN.2.5", "supports": "Absence de pluie et d'homme avant le verset 6." },
+    { "id": "gen-2-7", "kind": "scripture", "title": "Genèse 2:7", "author": null, "rights": null, "locator": "GEN.2.7", "supports": "L'homme est formé du sol." },
+    { "id": "gen-2-10", "kind": "scripture", "title": "Genèse 2:10", "author": null, "rights": null, "locator": "GEN.2.10", "supports": "Le fleuve qui arrose le jardin." },
+    { "id": "job-36-27", "kind": "scripture", "title": "Job 36:27-28", "author": null, "rights": null, "locator": "JOB.36.27-28", "supports": "Autre emploi du mot rare pour « vapeur »." },
+    { "id": "jer-10-13", "kind": "scripture", "title": "Jérémie 10:13", "author": null, "rights": null, "locator": "JER.10.13", "supports": "Dieu fait monter les vapeurs de la terre." },
+    { "id": "psa-104-13", "kind": "scripture", "title": "Psaumes 104:13", "author": null, "rights": null, "locator": "PSA.104.13", "supports": "Dieu abreuve la terre." },
+    { "id": "deu-11-10", "kind": "scripture", "title": "Deutéronome 11:10-11", "author": null, "rights": null, "locator": "DEU.11.10-11", "supports": "Contraste entre l'Égypte irriguée et un pays qui boit la pluie du ciel." },
+    {
+      "id": "mk-ane-irrigation",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'irrigation en Mésopotamie ancienne, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "La vie agricole en Mésopotamie reposait sur l'eau des fleuves et des canaux."
+    },
+    {
+      "id": "hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture, numéros Strong, rareté et sens discuté du mot 'ed' ; sens de 'hishqah' et lien entre 'adamah' et 'adam'."
+    },
+    {
+      "id": "model-daily-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture en Canaan (pluies d'automne et de printemps, rosée d'été), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rythme des pluies et rôle de la rosée dans l'agriculture de Canaan."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Deux lectures du mot 'ed' (brume ou eau de source) sont présentées sans choisir. L'explication météorologique de la pluie donnée par l'un des commentaires est écartée car datée. La question de la pluie avant le déluge est laissée ouverte. Les sections historique, vie quotidienne et langue reposent en partie sur des connaissances propres : à faire relire."
+  }
+}

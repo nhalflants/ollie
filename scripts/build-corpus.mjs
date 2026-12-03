@@ -18,6 +18,8 @@
 //     Front matter (source, title, author, rights, book, chapter, url), then one section per commented
 //     range in page order: "## <key> — <site heading>". Keys: GEN.1.1 (one verse), GEN.1.1-31 (range),
 //     GEN.intro (the book introduction the site files as verse 0). No date, so reruns change nothing.
+//     A section the site files as v0-N (N > 0) is read as v1-N, and sections on the same range are
+//     merged into one; overlapping ranges stay separate.
 //   data/corpus/index/<BOOK>.json
 //     { book, intro: [{ source, file, lines, chars }], verses: { "GEN.1.1": [{ source, range, file,
 //     lines, chars }] } }. `file` is relative to data/corpus/; `lines` is 1-based and inclusive, from the
@@ -193,18 +195,27 @@ async function main() {
           console.warn(`skip ${id} ${book} ${chapter}: no sections on the page`);
           continue;
         }
-        const sections = parsed.sections.map(({ start, end, heading, html: body }) => {
+        // Sections in page order. Two notes on the same range (the site can file "2:1-3" as both v0-3
+        // and v1-3) become one section: the first heading, the bodies joined by a blank line.
+        const merged = new Map();
+        for (const { start: rawStart, end, heading, html: body } of parsed.sections) {
+          // v0-0 is the book introduction. A range that starts at verse 0 but ends later is a note on
+          // the chapter's first verses: the site's own heading says "2:1-3", so it starts at verse 1.
+          const start = rawStart === 0 && end > 0 ? 1 : rawStart;
           const intro = start === 0 && end === 0;
           if (!intro && !(start >= 1 && start <= end && end <= counts.get(chapter))) {
-            throw new Error(`${id} ${book} ${chapter}: section v${start}-${end} lies outside the chapter`);
+            throw new Error(`${id} ${book} ${chapter}: section v${rawStart}-${end} lies outside the chapter`);
           }
           const { text, hebrew, greek, unknownTags, unknownEntities } = htmlToText(body);
           totals.hebrew += hebrew;
           totals.greek += greek;
           unknownTags.forEach((tag) => totals.unknownTags.add(tag));
           unknownEntities.forEach((name) => totals.unknownEntities.add(name));
-          return { key: rangeKey(book, chapter, start, end), heading, text };
-        });
+          const key = rangeKey(book, chapter, start, end);
+          if (merged.has(key)) merged.get(key).text += `\n\n${text}`;
+          else merged.set(key, { key, heading, text });
+        }
+        const sections = [...merged.values()];
         const markdown = renderChapter({ ...source, source: id, book, chapter, url }, sections);
         writeIfChanged(join(CORPUS, "commentary", id, book, `${pad(chapter)}.md`), markdown);
         totals.chapters++;

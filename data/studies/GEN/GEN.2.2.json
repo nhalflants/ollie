@@ -1,0 +1,204 @@
+{
+  "reference": "GEN.2.2",
+  "display_reference": "Genèse 2:2",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et Dieu eut achevé au septième jour son œuvre qu’il fit ; et il se reposa au septième jour de toute son œuvre qu’il fit.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset dit que l'œuvre de Dieu est finie. Le sixième jour, tout est déjà fait. Mais l'œuvre n'est vraiment close qu'au septième jour, quand Dieu cesse de créer. Il n'y a plus de créature nouvelle après l'homme. Le repos de Dieu ne vient donc pas d'une fatigue. Il dit que le travail de création est terminé et que le monde est complet. Le verset peut aussi se lire autrement : certaines anciennes copies ont « sixième jour » à la place de « septième jour ». Dans ce cas, Dieu finit son œuvre le sixième jour, puis se repose le septième. Dans les deux lectures, le sens reste le même : la création est achevée et Dieu s'arrête.",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-2-2", "acbc-gen-2-2", "aq-gen-2-1-3"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce texte vient d'Israël, un peuple entouré de nations qui adoraient plusieurs dieux. Dans beaucoup de récits voisins, les dieux se fatiguent ou se querellent. Chez eux, les hommes sont parfois faits pour porter le travail des dieux. Ici, un seul Dieu crée sans rival. Il finit son œuvre, puis il s'arrête. La semaine de sept jours donne ensuite son rythme à la vie d'Israël. Le septième jour rappelle au peuple que le monde appartient au Créateur.",
+      "confidence": 0.6,
+      "source_ids": ["aq-gen-2-1-3", "mk-ane-creation"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'kalah' veut dire « achever ». Il parle d'une œuvre menée jusqu'au bout. Il montre que la création n'est pas laissée à moitié faite. Le mot 'shabat' veut dire « cesser, s'arrêter ». C'est de lui que vient le mot « sabbat ». Le verset ne dit pas que Dieu était fatigué. Il dit qu'il arrête son activité de création. Le mot 'melakha' veut dire « œuvre » ou « travail ». Il revient deux fois dans le verset. Il insiste sur le fait que toute l'œuvre est terminée, sans rien oublier.",
+      "confidence": 0.75,
+      "source_ids": ["ba-gen-2-2", "hebrew-lexicon"],
+      "terms": [
+        { "original": "כָּלָה", "transliteration": "kalah", "lemma": "כָּלָה", "strongs": "H3615", "grammar": "verbe", "gloss": "achever, mener à terme" },
+        { "original": "שָׁבַת", "transliteration": "shabat", "lemma": "שָׁבַת", "strongs": "H7673", "grammar": "verbe", "gloss": "cesser, s'arrêter, se reposer" },
+        { "original": "מְלָאכָה", "transliteration": "melakha", "lemma": "מְלָאכָה", "strongs": "H4399", "grammar": "nom", "gloss": "œuvre, travail" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un paysan d'Israël, la vie était rythmée par le travail des champs et des troupeaux. Il fallait labourer, semer, récolter et garder les bêtes. Le sabbat arrêtait ce travail chaque septième jour. La loi donnée plus tard au peuple demandait ce repos pour toute la maison : les fils, les filles, les serviteurs, les bêtes et l'étranger. Même ceux qui travaillaient pour les autres pouvaient souffler. Cet usage rappelait chaque semaine que Dieu avait fini son œuvre.",
+      "confidence": 0.7,
+      "source_ids": ["exo-20-8-11", "aq-gen-2-1-3"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans Genèse 1, chaque jour se termine par la phrase « il y eut soir, et il y eut matin ». Pour le septième jour, cette phrase manque. Le texte ne dit pas que ce jour finit. Ce détail a fait penser à un repos de Dieu qui reste ouvert, dans lequel les croyants sont invités à entrer.",
+      "confidence": 0.65,
+      "source_ids": ["gen-1-31", "heb-4-9-10", "model-lit-structure"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui mène son œuvre à son terme. Le monde n'est pas inachevé. Dieu ne se repose pas par besoin, car il ne se fatigue pas. Son repos dit qu'il est satisfait de ce qu'il a fait. L'épître aux Hébreux reprend ce repos et invite le peuple de Dieu à y entrer. Jésus dit aussi que son Père travaille encore : Dieu a fini de créer, mais il continue de soutenir le monde. Sur la croix, Jésus dit « C'est accompli ». Ce lien est une lecture chrétienne que le verset ne dit pas lui-même.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-2-2", "heb-4-9-10", "jhn-5-17", "jhn-19-30"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "EXO.20.8-11",
+      "text": "Souviens-toi du jour du sabbat, pour le sanctifier. Six jours tu travailleras, et tu feras toute ton œuvre ; mais le septième jour est le sabbat [consacré] à l’Éternel, ton Dieu : tu ne feras aucune œuvre, ni toi, ni ton fils, ni ta fille, [ni] ton serviteur, ni ta servante, ni ta bête, ni ton étranger qui est dans tes portes. Car en six jours l’Éternel a fait les cieux, et la terre, la mer, et tout ce qui est en eux, et il s’est reposé le septième jour ; c’est pourquoi l’Éternel a béni le jour du sabbat, et l’a sanctifié.",
+      "relationship": "Le commandement du sabbat s'appuie sur le repos de Dieu au septième jour. Le rythme de la semaine d'Israël suit celui de la création."
+    },
+    {
+      "reference": "EXO.31.17",
+      "text": "C’est un signe entre moi et les fils d’Israël, à toujours ; car en six jours l’Éternel a fait les cieux et la terre, et le septième jour il s’est reposé, et a été rafraîchi.",
+      "relationship": "Le sabbat devient un signe entre Dieu et son peuple. Il rappelle que le Créateur a fini son œuvre et s'est arrêté."
+    },
+    {
+      "reference": "HEB.4.4",
+      "text": "Car il a dit ainsi quelque part touchant le septième jour : « Et Dieu se reposa de toutes ses œuvres au septième jour » ;",
+      "relationship": "Ce passage cite notre verset pour parler du repos de Dieu."
+    },
+    {
+      "reference": "HEB.4.9-10",
+      "text": "Il reste donc un repos sabbatique pour le peuple de Dieu. Car celui qui est entré dans son repos, lui aussi s’est reposé de ses œuvres, comme Dieu s’est reposé des siennes propres.",
+      "relationship": "Le repos de Dieu est présenté comme un repos où le peuple de Dieu peut entrer, en cessant ses propres œuvres."
+    },
+    {
+      "reference": "MRK.2.27",
+      "text": "Et il leur dit : Le sabbat a été fait pour l’homme, non pas l’homme pour le sabbat ;",
+      "relationship": "Jésus rappelle que le sabbat est un don fait à l'homme, pas un poids."
+    },
+    {
+      "reference": "JHN.5.17",
+      "text": "Mais Jésus leur répondit : Mon Père travaille jusqu’à maintenant, et moi je travaille.",
+      "relationship": "Le repos de Dieu n'est pas une absence. Dieu a cessé de créer, mais il agit encore pour le monde."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a fini son œuvre et il s'arrête. Toi, sais-tu t'arrêter ? Cette semaine, choisis un moment sans travail ni écran. Prends ce temps pour remercier Dieu de ce qui est déjà fait. Demande-toi : de quoi ai-je peur de me reposer ? Est-ce que je crois que le monde dépend de moi ? Le repos peut être un acte de confiance. Il dit que Dieu tient le monde, même quand tu cesses d'agir.",
+    "confidence": 0.7,
+    "source_ids": ["ba-gen-2-2", "mrk-2-27"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-2-2",
+      "kind": "corpus",
+      "title": "Bible annotée, Genèse 2:2",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:19-27",
+      "supports": "Dieu cesse de créer, sens de shabat comme arrêt de l'activité créatrice, bénédiction qui clôt l'œuvre, lecture « sixième jour »."
+    },
+    {
+      "id": "acbc-gen-2-2",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:2",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:15-17",
+      "supports": "Variante « sixième jour » dans d'anciennes versions."
+    },
+    {
+      "id": "aq-gen-2-1-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:1-3",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:11-15",
+      "supports": "Un seul Dieu créateur, septième jour comme sommet, lien avec le sabbat d'Israël."
+    },
+    {
+      "id": "mk-ane-creation",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits de création du Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dieux qui se fatiguent ou se querellent et hommes faits pour servir les dieux dans certains récits voisins."
+    },
+    {
+      "id": "hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de kalah, shabat, melakha, écriture hébraïque et numéros de Strong."
+    },
+    {
+      "id": "model-lit-structure",
+      "kind": "model_knowledge",
+      "title": "Observation sur la structure littéraire de Genèse 1-2, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Absence de la formule « soir et matin » au septième jour."
+    },
+    {
+      "id": "exo-20-8-11",
+      "kind": "scripture",
+      "title": "Exode 20:8-11",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.20.8-11",
+      "supports": "Sabbat pour toute la maison, fondé sur le repos de Dieu."
+    },
+    {
+      "id": "gen-1-31",
+      "kind": "scripture",
+      "title": "Genèse 1:31",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.31",
+      "supports": "Formule « il y eut soir, et il y eut matin » au sixième jour."
+    },
+    {
+      "id": "heb-4-9-10",
+      "kind": "scripture",
+      "title": "Hébreux 4:9-10",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.4.9-10",
+      "supports": "Le repos de Dieu ouvert au peuple de Dieu."
+    },
+    {
+      "id": "jhn-5-17",
+      "kind": "scripture",
+      "title": "Jean 5:17",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.5.17",
+      "supports": "Dieu continue d'agir pour le monde."
+    },
+    {
+      "id": "jhn-19-30",
+      "kind": "scripture",
+      "title": "Jean 19:30",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.19.30",
+      "supports": "« C'est accompli » sur la croix."
+    },
+    {
+      "id": "mrk-2-27",
+      "kind": "scripture",
+      "title": "Marc 2:27",
+      "author": null,
+      "rights": null,
+      "locator": "MRK.2.27",
+      "supports": "Le sabbat est fait pour l'homme."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "La variante « sixième jour » est présentée comme une lecture possible, sans nommer de version. Le lien avec la croix est signalé comme une lecture chrétienne. Le « Le saviez-vous » et le contexte historique reposent en partie sur ma propre connaissance : à relire. La citation de Genèse 1:31 sert de source seulement (pas de référence croisée). L'absence de « soir et matin » au septième jour est un fait du texte ; le lien avec le repos ouvert est une lecture."
+  }
+}

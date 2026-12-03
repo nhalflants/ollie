@@ -1,0 +1,200 @@
+{
+  "reference": "GEN.2.10",
+  "display_reference": "Genèse 2:10",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et un fleuve sortait d’Éden pour arroser le jardin, et de là il se divisait et devenait quatre rivières.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset dit d'où vient l'eau du jardin. Un fleuve naît en Éden et traverse le jardin pour l'arroser. Après le jardin, il se partage en quatre rivières. Le jardin ne vit donc pas de lui-même. Il reçoit l'eau d'une source qui vient d'Éden. Puis il donne à son tour : ses eaux vont vers d'autres pays. Le verset suit la scène des versets 8 et 9, où Dieu plante le jardin et fait pousser les arbres. Il prépare aussi les versets 11 à 14, qui nomment les rivières. Sur la forme du fleuve, on peut lire le texte de deux façons. Le fleuve se divise peut-être en quatre bras après le jardin. Ou bien quatre cours d'eau se rejoignent avant lui. Le sens le plus naturel du texte est la division en quatre.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-2-10", "tyndale-gen-2-10", "tyndale-gen-2-10-14"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans les pays où Israël vivait, la terre dépend de l'eau des fleuves ou de la pluie. En Égypte, le Nil donne la vie aux champs. Le verset 5 dit que la pluie n'arrosait pas encore la terre. Le jardin a donc besoin d'un fleuve, comme l'Égypte a besoin du Nil. Les quatre rivières sont ensuite situées vers l'Assyrie, Cush et Havila. Deux d'entre elles, le Hiddékel et l'Euphrate, sont des noms connus en Mésopotamie. Ces fleuves ont leur source dans des régions de montagnes. Le texte garde ainsi un lien avec le monde réel des lecteurs. L'emplacement exact d'Éden reste incertain. Le texte ne permet pas de le fixer avec sûreté.",
+      "confidence": 0.65,
+      "source_ids": ["bible-annotee-gen-2-10", "acbc-gen-2-10", "tyndale-gen-2-10-14", "scripture-gen-2-6"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'nahar' veut dire « fleuve ». Il désigne un grand cours d'eau qui coule toute l'année. Ici, ce fleuve est unique, avant de se diviser. Le mot 'rosh' veut dire « tête ». Le texte dit littéralement « quatre têtes ». La tête d'un fleuve peut être sa source ou le point où il se sépare. Ici, ce mot indique plutôt les quatre branches qui partent du fleuve unique. Le verbe 'parad' veut dire « se séparer ». Il montre que le fleuve ne se perd pas : il se partage en plusieurs cours. Le nom 'Éden' veut dire « délices ». Il peut aussi être un ancien nom de lieu, proche d'un mot qui signifie « plaine ».",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen-2-10", "bible-annotee-gen-2-8-14", "mk-hebrew"],
+      "terms": [
+        { "original": "נָהָר", "transliteration": "nahar", "lemma": "נָהָר", "strongs": "H5104", "grammar": null, "gloss": "fleuve" },
+        { "original": "רֹאשׁ", "transliteration": "rosh", "lemma": "רֹאשׁ", "strongs": "H7218", "grammar": null, "gloss": "tête, début ; ici, branche du fleuve" },
+        { "original": "פָּרַד", "transliteration": "parad", "lemma": "פָּרַד", "strongs": "H6504", "grammar": null, "gloss": "se séparer, se diviser" },
+        { "original": "עֵדֶן", "transliteration": "Éden", "lemma": "עֵדֶן", "strongs": "H5731", "grammar": null, "gloss": "délices ; nom du pays du jardin" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un paysan du Proche-Orient ancien, l'eau décide de la récolte. Là où la pluie manque, on creuse des canaux depuis un fleuve. Un canal part d'un point où l'on dérive l'eau, puis se divise en rigoles qui arrosent les champs. Un jardin entouré d'un mur et arrosé ainsi était un lieu rare et précieux. Les rois en avaient près de leurs palais. L'image d'un fleuve qui se partage en quatre pour nourrir la terre parlait donc tout de suite aux premiers lecteurs. Elle disait : ici, il y a de l'eau, donc il y a la vie.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen-2-10", "bible-annotee-gen-2-8-14", "mk-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le fleuve d'Éden revient à la fin de la Bible. Dans l'Apocalypse, un fleuve d'eau vive sort du trône de Dieu, et l'arbre de vie est de nouveau là. Le prophète Ézéchiel voit aussi des eaux sortir du seuil du temple. L'eau qui part de la présence de Dieu est donc une image qui traverse toute l'Écriture.",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-gen-2-10", "scripture-rev-22", "scripture-ezk-47"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le fleuve montre que la vie vient de Dieu et va vers les autres. Il sort d'Éden, le lieu où Dieu est présent de façon particulière. Il arrose le jardin, puis il se partage pour nourrir d'autres pays. La bénédiction de Dieu n'est pas gardée pour un seul lieu. Plus tard, la Bible reprend cette image. Le fleuve réjouit la ville de Dieu. Il sort du temple chez Ézéchiel. Il coule du trône de Dieu et de l'Agneau dans l'Apocalypse. Ce lien est une lecture de l'ensemble de la Bible. Le verset de la Genèse ne le dit pas lui-même. Il montre toutefois que Dieu donne la vie et qu'il veut la répandre.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen-2-8-14", "tyndale-gen-2-10", "scripture-psa-46", "scripture-ezk-47", "scripture-rev-22"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.6",
+      "text": "mais une vapeur montait de la terre et arrosait toute la surface du sol.",
+      "relationship": "Avant le jardin, une vapeur arrosait le sol. Ici, un fleuve arrose le jardin : Dieu pourvoit à l'eau de deux façons."
+    },
+    {
+      "reference": "PSA.46.5",
+      "text": "Il y a un fleuve dont les ruisseaux réjouissent la ville de Dieu, le saint lieu des demeures du Très-haut.",
+      "relationship": "Un fleuve réjouit le lieu où Dieu habite. Comme en Éden, l'eau est liée à sa présence."
+    },
+    {
+      "reference": "EZK.47.1-2",
+      "text": "Et il me fit retourner à l’entrée de la maison, et voici des eaux qui sortaient de dessous le seuil de la maison, vers l’orient, car la façade de la maison était [tournée] vers l’orient. Et les eaux descendaient de dessous, du côté droit de la maison, au midi de l’autel. Et il me fit sortir par le chemin de la porte du nord, et il me fit faire le tour par-dehors vers la porte extérieure, vers [la porte] qui regarde vers l’orient ; et voici des eaux qui coulaient du côté droit.",
+      "relationship": "Des eaux sortent de la maison de Dieu et vont vers le pays. La vie part du lieu où Dieu est présent."
+    },
+    {
+      "reference": "ZEC.14.8",
+      "text": "Et il arrivera, en ce jour-là, que des eaux vives sortiront de Jérusalem, la moitié vers la mer orientale, et la moitié vers la mer d’occident ; cela aura lieu été et hiver.",
+      "relationship": "Des eaux vives sortent de Jérusalem vers deux mers, en toute saison. L'image du fleuve qui nourrit des régions revient."
+    },
+    {
+      "reference": "REV.22.1-2",
+      "text": "Et il me montra un fleuve d’eau vive, éclatant comme du cristal, sortant du trône de Dieu et de l’Agneau. Au milieu de sa rue, et du fleuve, de çà et de là, était l’arbre de vie, portant douze fruits, rendant son fruit chaque mois ; et les feuilles de l’arbre sont pour la guérison des nations.",
+      "relationship": "Le fleuve et l'arbre de vie reviennent ensemble. Ce que Genèse 2 montre au début, l'Apocalypse le montre à la fin."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Tu reçois ta vie d'une source qui n'est pas toi. Le jardin ne s'arrosait pas lui-même. Qu'est-ce qui nourrit ta foi en ce moment ? Prends un temps cette semaine pour revenir à cette source, par la prière ou la lecture de la Bible. Le fleuve ne s'arrête pas au jardin : il se partage. À qui peux-tu donner ce que Dieu t'a donné ? Un mot d'encouragement, du temps, une aide concrète. Reçois d'abord, puis partage.",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-gen-2-10", "bible-annotee-gen-2-10"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-2-10",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 2:10",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:292-300",
+      "supports": "Le fleuve irrigue le jardin, se divise en quatre branches ; sens de « tête » comme point de division d'un canal."
+    },
+    {
+      "id": "bible-annotee-gen-2-8-14",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 2:8-14",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:244-264",
+      "supports": "Sens d'Éden (délices ; mot proche signifiant plaine) ; jardin clos, parc de palais."
+    },
+    {
+      "id": "tyndale-gen-2-10",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:10",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:57-59",
+      "supports": "Le fleuve comme bienfait matériel et symbole de la présence de Dieu ; renvois à Psaumes, Ézéchiel, Zacharie, Apocalypse."
+    },
+    {
+      "id": "tyndale-gen-2-10-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:10-14",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:53-55",
+      "supports": "Région montagneuse, fleuves coulant vers le reste du monde."
+    },
+    {
+      "id": "tyndale-gen-2-8-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:8-14",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:41-43",
+      "supports": "Éden comme lieu sacré où le Seigneur manifeste sa présence."
+    },
+    {
+      "id": "acbc-gen-2-10",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:10",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:59-63",
+      "supports": "Les fleuves Hiddékel (Tigre) et Euphrate ont leur source en région montagneuse ; l'emplacement d'Éden est incertain."
+    },
+    {
+      "id": "scripture-gen-2-6",
+      "kind": "scripture",
+      "title": "Genèse 2:6",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.6",
+      "supports": "Pas de pluie avant ; une vapeur arrosait le sol."
+    },
+    {
+      "id": "scripture-psa-46",
+      "kind": "scripture",
+      "title": "Psaumes 46:5",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.46.5",
+      "supports": "Un fleuve réjouit la ville de Dieu."
+    },
+    {
+      "id": "scripture-ezk-47",
+      "kind": "scripture",
+      "title": "Ézéchiel 47:1-2",
+      "author": null,
+      "rights": null,
+      "locator": "EZK.47.1-2",
+      "supports": "Des eaux sortent de la maison de Dieu."
+    },
+    {
+      "id": "scripture-rev-22",
+      "kind": "scripture",
+      "title": "Apocalypse 22:1-2",
+      "author": null,
+      "rights": null,
+      "locator": "REV.22.1-2",
+      "supports": "Fleuve d'eau vive sortant du trône de Dieu, arbre de vie."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Scripts, lemmas and Strong's numbers for nahar, rosh, parad, Éden; sens de « se séparer » pour parad."
+    },
+    {
+      "id": "mk-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Near Eastern irrigation, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Canaux d'irrigation dérivés d'un fleuve ; jardins royaux irrigués."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Psaume 46: Darby numbers the river verse 5, not 4; checked. Location of Eden left open on purpose; Clarke's identification not adopted. The sentence that two of the rivers are known names relies on the verse 14 text (Hiddékel, Euphrate) and Clarke's note. The reading that four rivers join before the garden is stated briefly. The irrigation details in life_in_biblical_times and the senses of rosh and parad rest on model knowledge; an editor should check them."
+  }
+}

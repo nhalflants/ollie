@@ -1,0 +1,194 @@
+{
+  "reference": "GEN.2.25",
+  "display_reference": "Genèse 2:25",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et ils étaient tous deux nus, l’homme et sa femme, et ils n’en avaient pas honte.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset ferme le récit de la création de la femme. Il décrit le couple tel que Dieu l’a voulu : nu, et sans honte. Cette nudité parle d’abord d’innocence et de confiance. L’homme et la femme n’ont rien à cacher, ni à Dieu, ni l’un à l’autre. Le verset suit l’union décrite au verset 24 : « une seule chair ». Il montre que cette union est entière, sans peur ni méfiance. Il prépare aussi le chapitre 3. Là, la nudité devient source de peur, et les deux se cachent. Le verset dit donc ce que le péché va détruire : une transparence simple entre les personnes et devant Dieu.",
+      "confidence": 0.88,
+      "source_ids": ["tyndale-gen225", "ba-gen225", "scr-gen324", "scr-gen37"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde ancien, la nudité était liée à la honte et à la faiblesse. Un prisonnier de guerre ou un esclave vendu était souvent dépouillé de ses vêtements. Les prophètes parlent d’une nation humiliée comme d’une personne mise à nu. Les premiers lecteurs de la Genèse connaissaient donc ce sens. Ils lisaient ce verset comme le contraire de leur expérience : ici, la nudité ne blesse pas. Elle est un signe de paix entre les personnes et avec Dieu, avant que la honte n’existe.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen225", "mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'arummim' veut dire « nus ». Il parle d’un état simple, sans vêtement. Ici, il n’a rien de choquant : il décrit une vie ouverte. Le verbe 'bosh' veut dire « avoir honte ». Il évoque le trouble de celui qui se sent exposé ou humilié. Le verset dit que les deux n’en ressentaient aucun. Cela montre que la honte n’était pas encore entrée dans leur expérience. Elle viendra avec la faute, et non avec le corps.",
+      "confidence": 0.8,
+      "source_ids": ["mk-hebrew", "ba-gen225"],
+      "terms": [
+        {
+          "original": "עֲרוּמִּים",
+          "transliteration": "'arummim",
+          "lemma": "עָרוֹם",
+          "strongs": "H6174",
+          "grammar": "adjectif, masculin pluriel",
+          "gloss": "nus"
+        },
+        {
+          "original": "יִתְבֹּשָׁשׁוּ",
+          "transliteration": "yitboshashu",
+          "lemma": "בּוֹשׁ",
+          "strongs": "H954",
+          "grammar": "verbe, forme qui exprime un état durable",
+          "gloss": "avoir honte"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans la vie ordinaire du Proche-Orient ancien, les vêtements protégeaient du soleil, du froid et du regard. Ils disaient aussi la place de chacun dans la société. Un manteau servait de couverture la nuit et valait parfois un gage. Se montrer sans vêtement devant d’autres était donc grave. Le verset décrit l’inverse de cette vie : un monde sans besoin de protection. Les vêtements n’apparaissent qu’après la faute, quand Dieu fait des vêtements de peau pour le couple.",
+      "confidence": 0.6,
+      "source_ids": ["mk-ane", "scr-gen321"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu pour « nus » ressemble au mot pour « rusé ». Au verset suivant, le serpent est dit « rusé », avec presque le même mot. Le récit passe ainsi de la nudité sans honte à la ruse qui la détruit. Ce jeu de sons est un lien voulu entre la fin du chapitre 2 et le début du chapitre 3.",
+      "confidence": 0.8,
+      "source_ids": ["mk-hebrew"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le verset montre l’être humain tel que Dieu l’a créé : vrai devant lui et devant l’autre. La honte n’appartient pas à la création de Dieu. Elle naît de la rupture avec lui. Le corps lui-même est bon, et le mariage est un lieu de confiance. Plus tard, la Bible dit que rien n’échappe au regard de Dieu. Pour le pécheur, cela fait peur. Mais l’Évangile promet un vêtement de grâce qui couvre la honte. Le verset ne dit pas comment Dieu rétablit cette confiance. Il montre ce qu’elle était et ce qui a été perdu.",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-gen225", "acbc-gen225", "scr-heb413", "scr-gen310"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.24",
+      "text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+      "relationship": "Le verset 25 décrit la vie du couple uni de ce verset : une seule chair, sans honte."
+    },
+    {
+      "reference": "GEN.3.7",
+      "text": "Et les yeux de tous deux furent ouverts, et ils connurent qu’ils étaient nus ; et ils cousirent ensemble des feuilles de figuier et s’en firent des ceintures.",
+      "relationship": "Après la faute, ils savent qu’ils sont nus et se couvrent. C’est le contraire exact de 2.25."
+    },
+    {
+      "reference": "GEN.3.10",
+      "text": "Et il dit : J’ai entendu ta voix dans le jardin, et j’ai eu peur, car je suis nu, et je me suis caché.",
+      "relationship": "La nudité est maintenant liée à la peur devant Dieu. La confiance du début a disparu."
+    },
+    {
+      "reference": "GEN.3.21",
+      "text": "Et l’Éternel Dieu fit à Adam et à sa femme des vêtements de peau, et les revêtit.",
+      "relationship": "Dieu lui-même couvre le couple. Il prend soin d’eux malgré leur faute."
+    },
+    {
+      "reference": "HEB.4.13",
+      "text": "Et il n’y a aucune créature qui soit cachée devant lui, mais toutes choses sont nues et découvertes aux yeux de celui à qui nous avons affaire.",
+      "relationship": "Tout est ouvert devant Dieu. Ce qui était paix avant la chute devient un sujet de crainte pour le pécheur."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te invite à regarder ce que tu caches. Devant Dieu, tu n’as pas besoin de te cacher : il te connaît déjà. Dans tes relations, qu’est-ce que tu n’oses pas montrer par peur du jugement ? Qui peut connaître ce que tu es vraiment ? Une relation de confiance se construit pas à pas, avec des personnes sûres. Tu peux aussi remercier Dieu pour ton corps et pour les liens qu’il t’a donnés. Et tu peux lui apporter ta honte, sans te cacher.",
+    "confidence": 0.8,
+    "source_ids": ["tyndale-gen225", "scr-gen310"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-gen225",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:25",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:105-107",
+      "supports": "La nudité reflète l’innocence et la confiance avant la chute ; après, vulnérabilité et honte."
+    },
+    {
+      "id": "ba-gen225",
+      "kind": "corpus",
+      "title": "Bible Annotée, Genèse 2:25",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:484-600",
+      "supports": "Le sentiment de pudeur est venu plus tard comme effet du péché ; état d’innocence de l’enfance."
+    },
+    {
+      "id": "acbc-gen225",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:25",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:127-133",
+      "supports": "La honte naît de la conscience d’une conduite fautive ; le mariage et le jardin comme image de l’harmonie du royaume. Les remarques sur le climat et le sabbat ne sont pas retenues."
+    },
+    {
+      "id": "scr-gen324",
+      "kind": "scripture",
+      "title": "Genèse 2:24",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.24",
+      "supports": "Union en une seule chair, juste avant le verset étudié."
+    },
+    {
+      "id": "scr-gen37",
+      "kind": "scripture",
+      "title": "Genèse 3:7",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.7",
+      "supports": "Ils connaissent leur nudité après la faute."
+    },
+    {
+      "id": "scr-gen310",
+      "kind": "scripture",
+      "title": "Genèse 3:10",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.10",
+      "supports": "Peur et dissimulation devant Dieu."
+    },
+    {
+      "id": "scr-gen321",
+      "kind": "scripture",
+      "title": "Genèse 3:21",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.21",
+      "supports": "Dieu fait des vêtements de peau."
+    },
+    {
+      "id": "scr-heb413",
+      "kind": "scripture",
+      "title": "Hébreux 4:13",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "HEB.4.13",
+      "supports": "Tout est nu et découvert devant Dieu."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale du Proche-Orient ancien (nudité des captifs, manteau comme gage), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Nudité liée à la honte et à la captivité ; rôle des vêtements dans la vie courante."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de 'arummim' et de 'bosh' ; ressemblance entre 'arum' (nu, 2:25) et 'arum' (rusé, 3:1)."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Écarté les remarques de Clarke sur le climat et le sabbat (hors sujet ou datées) et les appendices de la Bible annotée sur l’origine de l’homme. Le contexte historique et la vie quotidienne reposent sur ma connaissance générale (confiance réduite). La mention de l’Évangile comme vêtement de grâce dans la section théologique est une inférence biblique plus large, présentée avec prudence. Le jeu de mots arum/arum est bien établi mais ne vient pas du corpus."
+  }
+}

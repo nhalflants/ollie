@@ -1,0 +1,216 @@
+{
+  "reference": "GEN.2.13",
+  "display_reference": "Genèse 2:13",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et le nom de la seconde rivière est Guihon : c’est elle qui entoure tout le pays de Cush.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset nomme la deuxième des quatre rivières qui sortent d'Éden. Elle s'appelle Guihon. Elle entoure le pays de Cush. Le récit donne des noms et des lieux précis. Il présente donc Éden comme un lieu réel, dans le monde connu du lecteur. Le fleuve d'Éden ne reste pas dans le jardin. Il se divise et coule vers les pays voisins. La vie qui vient de Dieu se répand ainsi au-delà du jardin. L'endroit exact de ce Guihon reste incertain. Il peut s'agir d'un fleuve de la région de la Mésopotamie, ou d'un fleuve qui n'existe plus. Le sens du verset ne dépend pas de cette réponse. Il montre un jardin riche, qui donne à toute la terre.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-2-10-14", "tyndale-2-13", "ba-2-13", "scr-gen-2-10"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le nom « Cush » désigne le plus souvent, dans la Bible, la région au sud de l'Égypte. Ce sens est le plus connu. Mais ici, le contexte du verset semble plutôt mener vers la Mésopotamie, à côté de l'Euphrate et d'Assur. Un autre texte de la Genèse met Cush en lien avec Nimrod, le fondateur d'un empire dans cette région. On peut donc comprendre « Cush » comme un pays proche de Babylone. Cette lecture n'est pas certaine. On a aussi pensé au Nil, qui coule en Éthiopie. Dans les deux cas, le lecteur ancien situe Éden loin à l'orient, dans une région où il reconnaît des noms de pays.",
+      "confidence": 0.55,
+      "source_ids": ["tyndale-2-13", "ba-2-13", "scr-gen-10-8", "scr-gen-10-6"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'Guihon' vient d'un verbe qui veut dire « jaillir ». Il évoque une eau qui sort avec force. Un lecteur hébreu entendait donc dans ce nom une source ou un torrent. Le même nom désigne plus tard une source près de Jérusalem. Le mot 'Cush' est le nom d'un pays et d'un peuple. Il ne veut pas dire « noir » dans ce verset. Il nomme seulement un pays, sans qu'on sache avec certitude lequel. Le verbe 'sabab' veut dire « entourer » ou « faire le tour de ». Il décrit un fleuve qui encercle une région. Cela donne l'image d'un pays baigné par l'eau de tous côtés.",
+      "confidence": 0.6,
+      "source_ids": ["ba-2-13", "hebrew-lexicon"],
+      "terms": [
+        {
+          "original": "גִּיחוֹן",
+          "transliteration": "Guihon",
+          "lemma": "גִּיחוֹן",
+          "strongs": "H1521",
+          "grammar": "nom propre (fleuve)",
+          "gloss": "Guihon, nom du deuxième fleuve ; lié au verbe « jaillir »"
+        },
+        {
+          "original": "כּוּשׁ",
+          "transliteration": "Kush",
+          "lemma": "כּוּשׁ",
+          "strongs": "H3568",
+          "grammar": "nom propre (pays)",
+          "gloss": "Cush, nom d'un pays et d'un peuple"
+        },
+        {
+          "original": "סֹבֵב",
+          "transliteration": "sovev",
+          "lemma": "סָבַב",
+          "strongs": "H5437",
+          "grammar": "verbe",
+          "gloss": "qui entoure, qui fait le tour"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans les pays secs du Proche-Orient, la vie dépend de l'eau. Un fleuve décide où l'on peut semer, élever des troupeaux et bâtir une ville. Les premiers grands royaumes sont nés au bord des fleuves. Un lecteur ancien comprenait donc tout de suite ce que veut dire un fleuve qui « entoure » un pays : ce pays est riche et vivant. Les noms de rivières servaient aussi de repères. On disait où l'on était en nommant le fleuve ou la source proche. À Jérusalem, la source de Guihon fournissait l'eau de la ville. Plus tard, le roi Ézéchias a conduit cette eau par un tunnel, pour mieux la protéger.",
+      "confidence": 0.6,
+      "source_ids": ["ba-2-13", "scr-2ch-32-30", "scr-1ki-1-33", "model-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le nom « Guihon » apparaît aussi à Jérusalem. Une source de ce nom y a fourni l'eau de la ville. Le roi David y a fait conduire son fils Salomon pour qu'il soit proclamé roi. Plus tard, Ézéchias a bouché la sortie de cette source et conduit l'eau sous la terre. Le nom du fleuve d'Éden se retrouve donc dans l'histoire d'Israël.",
+      "confidence": 0.75,
+      "source_ids": ["ba-2-13", "scr-1ki-1-33", "scr-2ch-32-30"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Dans ce passage, Éden est un lieu où Dieu habite avec l'homme. Le fleuve sort de ce lieu et nourrit la terre. Cela montre que Dieu est la source de la vie et qu'il donne largement. Les noms de pays et de fleuves rappellent que le jardin appartient à l'histoire réelle. Le récit ne parle pas d'un rêve. La bénédiction qui sort d'Éden va vers les nations, ici le pays de Cush. On peut y voir un premier signe que Dieu veut bénir toute la terre. Plus loin dans la Bible, l'eau de vie coule de nouveau depuis le lieu où Dieu demeure. Le verset ne le dit pas lui-même. Mais la suite de l'Écriture reprend cette image.",
+      "confidence": 0.55,
+      "source_ids": ["tyndale-2-8-14", "tyndale-2-10-14", "scr-gen-2-10"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.10",
+      "text": "Et un fleuve sortait d’Éden pour arroser le jardin, et de là il se divisait et devenait quatre rivières.",
+      "relationship": "Ce verset présente le fleuve unique dont le Guihon est l'un des quatre bras."
+    },
+    {
+      "reference": "GEN.2.11-12",
+      "text": "Le nom de la première est Pishon : c’est elle qui entoure tout le pays de Havila, où il y a de l’or. Et l’or de ce pays-là est bon ; là est le bdellium et la pierre d’onyx.",
+      "relationship": "Le Pishon est décrit avec les mêmes mots que le Guihon : il entoure un pays. Les deux fleuves donnent la même image."
+    },
+    {
+      "reference": "GEN.2.14",
+      "text": "Et le nom de la troisième rivière est Hiddékel : c’est elle qui coule en avant vers Assur. Et la quatrième rivière, c’est l’Euphrate.",
+      "relationship": "Assur et l'Euphrate sont des repères de Mésopotamie. Ils aident à situer le pays de Cush dans la même région."
+    },
+    {
+      "reference": "GEN.10.8",
+      "text": "Et Cush engendra Nimrod : lui, commença à être puissant sur la terre ;",
+      "relationship": "Cush est le père de Nimrod, fondateur d'un empire en Mésopotamie. Cela soutient l'idée d'un pays de Cush près de Babylone."
+    },
+    {
+      "reference": "1KI.1.33",
+      "text": "Et le roi leur dit : Prenez avec vous les serviteurs de votre seigneur, et faites monter Salomon, mon fils, sur ma mule, et faites-le descendre à Guihon ;",
+      "relationship": "Une source de Jérusalem porte le même nom. Elle sert de lieu pour proclamer Salomon roi."
+    },
+    {
+      "reference": "2CH.32.30",
+      "text": "Et ce fut lui, Ézéchias, qui boucha l’issue supérieure des eaux de Guihon, et les conduisit sous [le sol], à l’occident de la ville de David. Et Ézéchias prospéra dans tout ce qu’il fit.",
+      "relationship": "Ce verset montre l'importance de la source de Guihon pour Jérusalem, et ce que le roi a fait pour la protéger."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te rappelle que Dieu donne sans compter. Le fleuve d'Éden ne reste pas dans le jardin. Il va vers d'autres pays. Qu'est-ce que Dieu t'a donné, et que tu gardes pour toi seul ? Tu peux aussi te demander : à qui ce don peut-il faire du bien ? Ce verset invite aussi à la reconnaissance. Chaque source d'eau, chaque récolte vient d'un Dieu qui nourrit la terre. Prends un moment cette semaine pour le remercier pour une chose très simple, comme l'eau que tu bois.",
+    "confidence": 0.6,
+    "source_ids": ["tyndale-2-10-14", "scr-gen-2-10"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-2-13",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:13",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:69-71",
+      "supports": "Le Guihon est inconnu ; Kouch peut désigner la région de la Mésopotamie plutôt que l'Éthiopie."
+    },
+    {
+      "id": "tyndale-2-10-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:10-14",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:53-55",
+      "supports": "Les fleuves coulent d'Éden vers le reste du monde ; la beauté d'Éden nourrit toute la terre."
+    },
+    {
+      "id": "tyndale-2-8-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:8-14",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:41-43",
+      "supports": "Le jardin comme lieu de la présence particulière de Dieu."
+    },
+    {
+      "id": "ba-2-13",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 2:13",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:328-336",
+      "supports": "Sens de Guihon (jaillir), source de Jérusalem du même nom, localisation de Cush près du golfe Persique et lien avec Nimrod."
+    },
+    {
+      "id": "scr-gen-2-10",
+      "kind": "scripture",
+      "title": "Genèse 2:10",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.10",
+      "supports": "Le fleuve unique qui se divise en quatre rivières."
+    },
+    {
+      "id": "scr-gen-10-8",
+      "kind": "scripture",
+      "title": "Genèse 10:8",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.10.8",
+      "supports": "Nimrod est fils de Cush."
+    },
+    {
+      "id": "scr-gen-10-6",
+      "kind": "scripture",
+      "title": "Genèse 10:6",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.10.6",
+      "supports": "Cush est un fils de Cham."
+    },
+    {
+      "id": "scr-1ki-1-33",
+      "kind": "scripture",
+      "title": "1 Rois 1:33",
+      "author": null,
+      "rights": null,
+      "locator": "1KI.1.33",
+      "supports": "Salomon est conduit à Guihon."
+    },
+    {
+      "id": "scr-2ch-32-30",
+      "kind": "scripture",
+      "title": "2 Chroniques 32:30",
+      "author": null,
+      "rights": null,
+      "locator": "2CH.32.30",
+      "supports": "Ézéchias bouche l'issue des eaux de Guihon."
+    },
+    {
+      "id": "hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance des lexiques hébreux (tradition BDB/HALOT), non vérifiée dans le corpus : écriture, numéros Strong, sens de sabab",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture hébraïque, numéros Strong, sens du verbe « entourer »."
+    },
+    {
+      "id": "model-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'histoire du Proche-Orient ancien, non vérifiée dans le corpus : fleuves et premières villes, tunnel de Jérusalem",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rôle de l'eau dans la vie ancienne et lien entre fleuves et grands royaumes."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le lieu exact du Guihon et de Cush reste incertain ; les deux lectures (Mésopotamie, Nil) sont présentées. La mention de l'eau de vie dans la suite de l'Écriture est donnée comme un prolongement, pas comme un sens du verset. Jérémie 2:18 non retenu : le texte Darby ne nomme pas le Guihon. Points de connaissance du modèle à vérifier : numéros Strong, sens de sabab, rôle des fleuves dans les premiers royaumes."
+  }
+}

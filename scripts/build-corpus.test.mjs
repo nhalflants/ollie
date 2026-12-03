@@ -77,6 +77,41 @@ test("a chapter the book lacks fails before any page is read", () => {
   assert.equal(existsSync(join(root, "data/corpus/commentary")), false);
 });
 
+test("a section the site files from verse 0 to 3 is read as verses 1 to 3, and merged with the 1-3 one", () => {
+  writeSources(["one"]);
+  cachePage("one", 1, [[0, 3], [1, 3]]);
+  const run = build();
+  assert.equal(run.status, 0, run.stderr);
+  const chapter = readFileSync(join(root, "data/corpus/commentary/one/GEN/001.md"), "utf8");
+  assert.equal(chapter.match(/^## /gm).length, 1);
+  assert.match(chapter, /^## GEN\.1\.1-3 — /m);
+  // Both notes are kept, in page order, under the one heading.
+  assert.match(chapter, /Note 0-3\.\n\nNote 1-3\./);
+  const verses = index().verses;
+  assert.deepEqual(Object.keys(verses), ["GEN.1.1", "GEN.1.2", "GEN.1.3"]);
+  assert.deepEqual(verses["GEN.1.2"].map((e) => e.range), ["GEN.1.1-3"]);
+});
+
+test("verse 0 alone is still the book introduction", () => {
+  writeSources(["one"]);
+  cachePage("one", 1, [[0, 0], [1, 1]]);
+  const run = build();
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(index().intro.length, 1);
+  assert.deepEqual(Object.keys(index().verses), ["GEN.1.1"]);
+});
+
+test("overlapping ranges are all kept and each verse lists every section that covers it", () => {
+  writeSources(["one"]);
+  cachePage("one", 1, [[18, 23], [18, 18], [19, 20]]);
+  const run = build();
+  assert.equal(run.status, 0, run.stderr);
+  const range = (verse) => index().verses[`GEN.1.${verse}`].map((e) => e.range);
+  assert.deepEqual(range(18), ["GEN.1.18-23", "GEN.1.18"]);
+  assert.deepEqual(range(19), ["GEN.1.18-23", "GEN.1.19-20"]);
+  assert.deepEqual(range(21), ["GEN.1.18-23"]);
+});
+
 test("a failure partway still indexes the chapters already written", () => {
   writeSources(["one", "two"]);
   cachePage("one", 1, [[1, 1]]);

@@ -1,0 +1,216 @@
+{
+  "reference": "GEN.3.1",
+  "display_reference": "Genèse 3:1",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "*Or le serpent était plus rusé qu’aucun animal des champs que l’Éternel Dieu avait fait ; et il dit à la femme : Quoi, Dieu a dit : Vous ne mangerez pas de tout arbre du jardin ?",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset ouvre le récit de la chute. Un serpent, créé par Dieu comme les autres animaux, parle à la femme. Il ne nie pas l'ordre de Dieu. Il pose une question. Mais il change les mots de Dieu. Dieu avait permis tous les arbres sauf un. Le serpent dit : « tout arbre ». Dieu paraît alors dur et avare. Le but de la question est de faire douter de la bonté de Dieu. Le serpent est décrit comme une créature, pas comme un dieu rival. Le verset ne dit pas qui parle à travers lui. Le reste de la Bible l'explique plus tard.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-3-1-7", "tyndale-3-1", "scripture-gen-2-16-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les peuples voisins d'Israël donnaient souvent au serpent un rôle religieux. En Égypte, il protégeait le pharaon, et un grand serpent menaçait aussi le dieu-soleil. Dans d'autres récits, il était lié à la vie ou au chaos. Ici, le serpent n'a aucun pouvoir divin. Il fait partie des « animaux des champs » que Dieu a faits. Le texte retire ainsi au serpent sa place de dieu. Cela aide les premiers lecteurs d'Israël à voir que le mal ne vient pas d'une puissance égale à Dieu.",
+      "confidence": 0.5,
+      "source_ids": ["model-ane-serpent", "bible-annotee-3-1-7"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'nachash' veut dire « serpent ». Il est proche d'un verbe qui parle de deviner ou d'observer de près. Le mot évoque donc une créature rusée et attentive. Le mot 'arum' veut dire « rusé » ou « avisé ». Il peut être positif : dans les Proverbes, la personne 'arum' est sage et prudente. Il peut aussi être négatif. Ici, le sens penche vers la ruse. Dans le chapitre précédent, le mot 'arummim' veut dire « nus » : il a presque le même son. Le couple nu est sans défense. Le serpent, lui, est habile.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-3-1", "acbc-3-1", "model-hebrew-lexicon"],
+      "terms": [
+        {
+          "original": "נָחָשׁ",
+          "transliteration": "nachash",
+          "lemma": "נָחָשׁ",
+          "strongs": "H5175",
+          "grammar": "nom masculin",
+          "gloss": "serpent"
+        },
+        {
+          "original": "עָרוּם",
+          "transliteration": "'arum",
+          "lemma": "עָרוּם",
+          "strongs": "H6175",
+          "grammar": "adjectif",
+          "gloss": "rusé, avisé"
+        },
+        {
+          "original": "עֲרוּמִּים",
+          "transliteration": "'arummim",
+          "lemma": "עָרוֹם",
+          "strongs": "H6174",
+          "grammar": "adjectif au pluriel",
+          "gloss": "nus (jeu de sons avec 'arum, en Genèse 2:25)"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un paysan du pays d'Israël, le serpent est un animal connu. On le croise dans les champs, entre les pierres et dans les murs. Sa morsure fait peur. Le jardin d'Éden ressemble à un verger : on y vit des fruits des arbres, sans labourer. Les « animaux des champs » sont ceux qui vivent hors de la maison, par opposition aux bêtes élevées par l'homme. Le récit parle donc d'un lieu et d'animaux que ses premiers auditeurs connaissaient bien.",
+      "confidence": 0.5,
+      "source_ids": ["model-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le serpent est dit « rusé », en hébreu 'arum'. Quelques mots plus haut, en Genèse 2:25, le couple est dit « nu », en hébreu 'arummim'. Les deux mots se ressemblent beaucoup à l'oreille. Le récit lie ainsi la nudité sans défense de l'homme et de la femme à la ruse de celui qui les attaque.",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-3-1", "scripture-gen-2-25"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre comment la tentation commence : par un doute sur la bonté de Dieu. Le serpent ne demande pas de désobéir. Il suggère que Dieu retient quelque chose de bon. Le Nouveau Testament relie ce serpent à Satan, le menteur depuis le commencement. Le texte de la Genèse ne le dit pas lui-même. Cette lecture vient du reste de l'Écriture. On peut aussi lire ce récit comme une image de la ruse du mal en général. Dans les deux cas, le mal n'est pas créé mauvais : Dieu avait fait le serpent. Et Dieu ne tente personne.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-3-1-7", "tyndale-3-1", "scripture-rev-12-9", "scripture-jhn-8-44", "scripture-jas-1-13-14"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.16-17",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ; mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "C'est l'ordre réel de Dieu. Il montre que Dieu donne presque tout et ne retient qu'un arbre, ce que le serpent déforme."
+    },
+    {
+      "reference": "GEN.2.25",
+      "text": "Et ils étaient tous deux nus, l’homme et sa femme, et ils n’en avaient pas honte.",
+      "relationship": "Le couple est sans défense et sans honte. Les deux mots hébreux pour « nus » et « rusé » se ressemblent."
+    },
+    {
+      "reference": "REV.12.9",
+      "text": "Et le grand dragon fut précipité, le serpent ancien, celui qui est appelé diable et Satan, celui qui séduit la terre habitée tout entière, – il fut précipité sur la terre, et ses anges furent précipités avec lui.",
+      "relationship": "Le dernier livre de la Bible nomme celui qui se cache derrière le serpent : le serpent ancien, appelé diable et Satan."
+    },
+    {
+      "reference": "2CO.11.3",
+      "text": "Mais je crains que, en quelque manière, comme le serpent séduisit Ève par sa ruse, ainsi vos pensées ne soient corrompues [et détournées] de la simplicité quant au Christ.",
+      "relationship": "Paul reprend ce récit comme un avertissement : la ruse peut détourner un croyant de la simple fidélité au Christ."
+    },
+    {
+      "reference": "JHN.8.44",
+      "text": "Vous, vous avez pour père le diable, et vous voulez faire les convoitises de votre père. Lui a été meurtrier dès le commencement, et il n’a pas persévéré dans la vérité, car il n’y a pas de vérité en lui. Quand il profère le mensonge, il parle de son propre fonds, car il est menteur, et le père du mensonge.",
+      "relationship": "Jésus décrit le diable comme menteur dès le commencement. Cela éclaire la façon dont le serpent déforme la parole de Dieu."
+    },
+    {
+      "reference": "MAT.10.16",
+      "text": "Voici, moi je vous envoie comme des brebis au milieu des loups ; soyez donc prudents comme les serpents, et simples comme les colombes ;",
+      "relationship": "Jésus loue la prudence du serpent. Cela rappelle que le mot « rusé » peut aussi avoir un sens positif."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Le serpent ne commence pas par dire : « Désobéis ». Il commence par une question qui rend Dieu suspect. Cela peut t'arriver aussi. Une pensée te dit que Dieu t'enlève quelque chose de bon. Rappelle-toi alors ce que Dieu a vraiment dit et donné. Dans le jardin, presque tout était permis. Qu'est-ce que Dieu t'a déjà donné ? Quelle parole de Dieu es-tu tenté de rendre plus dure qu'elle n'est ? Parle-lui de ce doute. Ne le garde pas seul.",
+    "confidence": 0.8,
+    "source_ids": ["tyndale-3-1", "scripture-gen-2-16-17"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-3-1-7",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 3:1-7",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/003.md:11-25",
+      "supports": "Le serpent est une créature de Dieu et un agent, non l'auteur du mal ; sa question vise la bonté de Dieu ; il étend l'interdiction à tous les arbres."
+    },
+    {
+      "id": "tyndale-3-1",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 3:1",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/003.md:15-17",
+      "supports": "Le serpent déforme l'interdiction pour semer le doute ; lien avec Satan ; jeu de sons entre 'arum et 'arummim ; 'arum peut être positif ou négatif."
+    },
+    {
+      "id": "acbc-3-1",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 3:1",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/003.md:11-48",
+      "supports": "Le mot nachash est lié à l'idée d'observer de près ; seule cette observation sur la racine est retenue. Ses hypothèses sur l'identité de l'animal ne sont pas reprises."
+    },
+    {
+      "id": "scripture-gen-2-16-17",
+      "kind": "scripture",
+      "title": "Genèse 2:16-17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16-17",
+      "supports": "L'ordre réel de Dieu : tous les arbres sauf un."
+    },
+    {
+      "id": "scripture-gen-2-25",
+      "kind": "scripture",
+      "title": "Genèse 2:25",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.25",
+      "supports": "La nudité sans honte du couple."
+    },
+    {
+      "id": "scripture-rev-12-9",
+      "kind": "scripture",
+      "title": "Apocalypse 12:9",
+      "author": null,
+      "rights": null,
+      "locator": "REV.12.9",
+      "supports": "Le serpent ancien est identifié au diable et à Satan."
+    },
+    {
+      "id": "scripture-jhn-8-44",
+      "kind": "scripture",
+      "title": "Jean 8:44",
+      "author": null,
+      "rights": null,
+      "locator": "JHN.8.44",
+      "supports": "Le diable est menteur depuis le commencement."
+    },
+    {
+      "id": "scripture-jas-1-13-14",
+      "kind": "scripture",
+      "title": "Jacques 1:13-14",
+      "author": null,
+      "rights": null,
+      "locator": "JAS.1.13-14",
+      "supports": "Dieu ne tente personne."
+    },
+    {
+      "id": "model-ane-serpent",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern serpent symbolism (Egyptian uraeus and Apophis, Canaanite serpent imagery), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Le serpent avait des rôles religieux chez les voisins d'Israël."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture hébraïque, numéros de Strong et sens de nachash, 'arum et 'arummim ; emploi positif de 'arum dans les Proverbes."
+    },
+    {
+      "id": "model-daily-life",
+      "kind": "model_knowledge",
+      "title": "General knowledge of agriculture and rural life in ancient Israel, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Les serpents dans les champs et les murs ; vie dans un verger."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les hypothèses de l'ancien commentaire sur un singe ou un orang-outan n'ont pas été reprises (non fondées). Le lien du serpent avec Satan est présenté comme une lecture venant du reste de l'Écriture, avec une autre lecture possible. Les sections historique et vie quotidienne reposent surtout sur des connaissances générales : confiance réduite, à faire relire. Les termes hébreux et les numéros de Strong sont donnés de mémoire."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "reference": "GEN.2.14",
+  "display_reference": "Genèse 2:14",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et le nom de la troisième rivière est Hiddékel : c’est elle qui coule en avant vers Assur. Et la quatrième rivière, c’est l’Euphrate.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset nomme les deux derniers des quatre bras du fleuve qui sort d'Éden. Le troisième s'appelle Hiddékel. Le quatrième est l'Euphrate. Ces deux noms désignent des fleuves que les premiers lecteurs connaissaient bien. Le texte ancre le jardin dans le monde réel, avec une géographie qu'on peut nommer. Il montre aussi que l'eau d'Éden ne reste pas dans le jardin. Elle va vers d'autres pays et les arrose. Le récit ne donne aucun détail sur l'Euphrate : son nom suffisait. Le lieu exact du jardin reste discuté. Le verset dit surtout que ce que Dieu a planté était un lieu véritable, et que sa fécondité dépassait ses limites.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-2-14", "tyndale-2-10-14", "scr-gen-2-10"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Hiddékel est le nom que les Assyriens donnaient au Tigre. Ce fleuve traverse la Mésopotamie du nord au sud. Il passait près d'Assur, l'ancienne capitale des Assyriens, bâtie sur sa rive ouest. Le texte place donc ce fleuve « en avant » d'Assur, du côté de l'est. L'Euphrate était le grand fleuve de la région. Les Israélites le connaissaient comme la limite nord-est du pays promis à Abraham. Le Tigre et l'Euphrate naissent tous deux dans les montagnes de l'est de la Turquie actuelle. Ils se rapprochent ensuite en Mésopotamie. Les deux autres fleuves, le Pishon et le Guihon, ne sont pas identifiés avec certitude.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-2-14", "tyndale-2-14", "scr-gen-15-18", "scr-dan-10-4"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'Hiddékel' est le nom du Tigre. Il ressemble au nom que les Assyriens donnaient à ce fleuve. Ce nom étranger montre que le texte parle d'une vraie région. Le mot 'qidmat' est traduit ici par « en avant vers ». Il vient d'un mot qui veut dire « devant » et aussi « à l'est ». Le sens exact est discuté : le fleuve coule soit à l'est d'Assur, soit en face d'elle. Le mot 'Perat' est le nom de l'Euphrate. Il se rapproche d'un mot assyrien qui veut dire « le fleuve ». L'Euphrate est donc le fleuve par excellence.",
+      "terms": [
+        { "original": "חִדֶּקֶל", "transliteration": "Hiddéqel", "lemma": "חִדֶּקֶל", "strongs": "H2313", "grammar": null, "gloss": "Hiddékel, le Tigre" },
+        { "original": "קִדְמַת", "transliteration": "qidmat", "lemma": "קֶדֶם", "strongs": "H6924", "grammar": null, "gloss": "en avant de, à l'est de" },
+        { "original": "פְּרָת", "transliteration": "Perat", "lemma": "פְּרָת", "strongs": "H6578", "grammar": null, "gloss": "l'Euphrate" }
+      ],
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-2-14", "mk-hebrew"]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "En Mésopotamie, la vie dépendait des fleuves. Il y pleut peu. Les paysans creusaient des canaux pour amener l'eau du Tigre et de l'Euphrate jusqu'aux champs. Les crues de printemps, liées à la fonte des neiges des montagnes, enrichissaient la terre. Les grandes villes étaient bâties près de ces cours d'eau. Ils servaient aussi de routes pour les barques et les marchandises. Pour un lecteur de cette région, un jardin arrosé par quatre fleuves était l'image d'une abondance totale.",
+      "confidence": 0.55,
+      "source_ids": ["mk-daily"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot « paradis » vient d'un mot persan qui désigne un jardin clos, protégé par un mur. Les traducteurs grecs de l'Ancien Testament l'ont employé pour le jardin d'Éden. Le Tigre et l'Euphrate de ce verset sont aussi les fleuves des grands empires d'Assyrie et de Babylone, dont la Bible parle plus tard.",
+      "confidence": 0.65,
+      "source_ids": ["ba-gen-2-8-14", "mk-daily"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Un seul fleuve sort d'Éden et se divise en quatre bras. Cette image montre que la vie vient de la présence de Dieu et se répand sur la terre. Le jardin est décrit comme un lieu où Dieu est présent d'une façon particulière, un peu comme un sanctuaire. La Bible reprend plus tard cette image. Dans Ézéchiel, des eaux sortent de la maison de Dieu. Dans l'Apocalypse, un fleuve d'eau vive sort du trône de Dieu et de l'Agneau. Ces textes ne disent pas que ce fleuve est celui de la Genèse. Ils montrent que la source de la vie reste la même : Dieu lui-même.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-2-8-14", "tyndale-2-10-14", "scr-rev-22", "scr-ezk-47"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.10",
+      "text": "Et un fleuve sortait d’Éden pour arroser le jardin, et de là il se divisait et devenait quatre rivières.",
+      "relationship": "Ce verset présente le fleuve unique dont le Tigre et l'Euphrate sont deux des quatre bras."
+    },
+    {
+      "reference": "GEN.15.18",
+      "text": "En ce jour-là, l’Éternel fit une alliance avec Abram, disant : Je donne ce pays à ta semence, depuis le fleuve d’Égypte jusqu’au grand fleuve, le fleuve Euphrate :",
+      "relationship": "L'Euphrate est la limite du pays promis. Il est présenté comme un repère connu de tous."
+    },
+    {
+      "reference": "DAN.10.4",
+      "text": "Et le vingt-quatrième jour du premier mois, j’étais au bord du grand fleuve qui est le Hiddékel ;",
+      "relationship": "Daniel emploie le même nom, Hiddékel, pour le Tigre. Cela confirme l'identification de ce fleuve."
+    },
+    {
+      "reference": "EZK.47.1",
+      "text": "Et il me fit retourner à l’entrée de la maison, et voici des eaux qui sortaient de dessous le seuil de la maison, vers l’orient, car la façade de la maison était [tournée] vers l’orient. Et les eaux descendaient de dessous, du côté droit de la maison, au midi de l’autel.",
+      "relationship": "Des eaux sortent de la maison de Dieu, comme le fleuve sortait d'Éden. L'image de l'eau qui vient du lieu de la présence de Dieu revient."
+    },
+    {
+      "reference": "REV.22.1-2",
+      "text": "Et il me montra un fleuve d’eau vive, éclatant comme du cristal, sortant du trône de Dieu et de l’Agneau. Au milieu de sa rue, et du fleuve, de çà et de là, était l’arbre de vie, portant douze fruits, rendant son fruit chaque mois ; et les feuilles de l’arbre sont pour la guérison des nations.",
+      "relationship": "Le fleuve et l'arbre de vie réapparaissent à la fin de la Bible. La vie donnée par Dieu y est de nouveau offerte."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset peut sembler n'être qu'une liste de noms. Il te rappelle pourtant que la foi s'appuie sur des lieux et des faits réels. Il te rappelle aussi que ce que Dieu donne ne s'arrête pas à toi. L'eau d'Éden arrosait d'autres pays. Qu'as-tu reçu de Dieu que tu gardes pour toi seul ? Qui, autour de toi, pourrait en profiter ? Prends un moment pour remercier Dieu de ce qu'il t'a donné. Puis choisis une personne à qui tu peux le transmettre cette semaine.",
+    "confidence": 0.55,
+    "source_ids": ["tyndale-2-10-14", "scr-gen-2-10"]
+  },
+  "sources": [
+    { "id": "ba-gen-2-14", "kind": "corpus", "title": "Bible Annotée, Genèse 2:14", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:338-346", "supports": "Hiddékel = Tigre, nom assyrien; position par rapport à Assur; Euphrate, nom et notoriété." },
+    { "id": "ba-gen-2-8-14", "kind": "corpus", "title": "Bible Annotée, Genèse 2:8-14", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:244-264", "supports": "Origine du mot paradis (perse, via le grec)." },
+    { "id": "tyndale-2-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:73-75", "supports": "Les fleuves naissent dans les montagnes de l'est de la Turquie." },
+    { "id": "tyndale-2-10-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:10-14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:53-55", "supports": "Fleuves coulant vers le reste du monde; fertilité d'Éden." },
+    { "id": "tyndale-2-8-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:8-14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:41-43", "supports": "Le jardin comme lieu sacré, proche d'un sanctuaire." },
+    { "id": "scr-gen-2-10", "kind": "scripture", "title": "Genèse 2:10", "author": null, "rights": null, "locator": "GEN.2.10", "supports": "Le fleuve unique qui se divise en quatre." },
+    { "id": "scr-gen-15-18", "kind": "scripture", "title": "Genèse 15:18", "author": null, "rights": null, "locator": "GEN.15.18", "supports": "L'Euphrate comme limite du pays promis." },
+    { "id": "scr-dan-10-4", "kind": "scripture", "title": "Daniel 10:4", "author": null, "rights": null, "locator": "DAN.10.4", "supports": "Hiddékel désigne le Tigre." },
+    { "id": "scr-ezk-47", "kind": "scripture", "title": "Ézéchiel 47:1", "author": null, "rights": null, "locator": "EZK.47.1", "supports": "Eaux sortant de la maison de Dieu." },
+    { "id": "scr-rev-22", "kind": "scripture", "title": "Apocalypse 22:1-2", "author": null, "rights": null, "locator": "REV.22.1-2", "supports": "Fleuve d'eau vive sortant du trône de Dieu." },
+    { "id": "mk-hebrew", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Forme hébraïque, numéros de Strong, sens de qidmat (devant / est), lien de Perat avec un mot assyrien pour « fleuve »." },
+    { "id": "mk-daily", "kind": "model_knowledge", "title": "General knowledge of Mesopotamian irrigation agriculture and river use, not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Canaux d'irrigation, crues de printemps, fleuves comme voies de transport; Tigre et Euphrate liés aux empires assyrien et babylonien." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le lieu exact d'Éden n'est pas tranché; le texte le dit sans l'affirmer. Le sens de qidmat (est ou en face) est présenté comme discuté. Les points tirés de la connaissance du modèle (irrigation, lien Perat/assyrien, numéros de Strong) sont à vérifier. Les liens avec Ézéchiel et l'Apocalypse sont présentés comme un thème commun, non comme une identité."
+  }
+}

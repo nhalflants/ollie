@@ -1,0 +1,173 @@
+{
+  "reference": "GEN.2.8",
+  "display_reference": "Genèse 2:8",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu planta un jardin en Éden, du côté de l’orient, et il y plaça l’homme qu’il avait formé.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Après avoir formé l’homme, Dieu lui prépare un lieu où vivre. Il ne le laisse pas sans abri. Il plante lui-même un jardin et y met l’homme. Dieu agit comme un père attentif, qui pourvoit avant que le besoin se fasse sentir. Éden est le pays, et le jardin est un espace précis dans ce pays. Le verset dit où se trouve ce lieu : à l’est. Il ne donne aucune carte. Ce jardin offre à l’homme de quoi manger et de quoi vivre. Il lui offre aussi la présence de Dieu, qui est proche. Ce verset ouvre le récit du jardin, qui se poursuit jusqu’au chapitre 3.",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-2-8-14", "tyndale-gen-2-8", "tyndale-gen-2-8-14"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le jardin est placé « à l’orient », loin du pays que les Hébreux habiteront plus tard. Beaucoup de peuples voisins disaient que leurs ancêtres étaient nés sur leur propre terre. Ici, l’origine de l’humanité se trouve ailleurs, dans un pays lointain. L’emplacement exact d’Éden reste inconnu. Le texte ne cherche pas à le fixer. Le nom d’Éden ressemble aussi à un mot de la langue de Babylone, qui veut dire « plaine ». Cela montre que le nom pouvait venir d’un pays réel, connu des peuples de la région.",
+      "confidence": 0.55,
+      "source_ids": ["ba-gen-2-8-14", "tyndale-gen-2-8", "model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'nata' veut dire « planter ». Il montre Dieu comme un jardinier, qui travaille de ses mains. Le mot 'gan' veut dire « jardin ». Il désigne un espace entouré d’une clôture, donc un lieu mis à part et protégé. Le mot 'Eden' se rapproche d’un mot qui veut dire « délices ». Il est ici le nom d’un pays. Il évoque aussi la fertilité, comme le montrent les rivières qui suivent. Le mot 'qedem' veut dire « orient », mais aussi « ce qui est devant ». Ici, il donne seulement la direction du lieu.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-2-8-14", "tyndale-gen-2-8", "acbc-gen-2-8", "model-hebrew"],
+      "terms": [
+        { "original": "נָטַע", "transliteration": "nata", "lemma": "נָטַע", "strongs": "H5193", "grammar": "verbe", "gloss": "planter" },
+        { "original": "גַּן", "transliteration": "gan", "lemma": "גַּן", "strongs": "H1588", "grammar": "nom", "gloss": "jardin, espace clos" },
+        { "original": "עֵדֶן", "transliteration": "Eden", "lemma": "עֵדֶן", "strongs": "H5731", "grammar": "nom propre", "gloss": "Éden, pays ; sens proche : délices" },
+        { "original": "קֶדֶם", "transliteration": "qedem", "lemma": "קֶדֶם", "strongs": "H6924", "grammar": "nom", "gloss": "orient, l’est" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans l’Antiquité, un jardin était un lieu rare et précieux. Dans une région sèche, il demandait de l’eau et des soins. Les rois avaient des jardins clos, avec des arbres et des fruits, près de leur palais. Un tel jardin montrait la richesse et la faveur du maître. Dans cette image, Dieu est le roi qui plante son jardin et y installe l’homme. Un jardin entouré d’une clôture protégeait les arbres des bêtes et des voleurs. Il offrait aussi de l’ombre, ce qui comptait beaucoup sous le soleil du Proche-Orient.",
+      "confidence": 0.5,
+      "source_ids": ["ba-gen-2-8-14", "model-ane"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot français « paradis » vient d’un mot grec qui désignait un parc clos. Les traducteurs grecs de l’Ancien Testament l’ont choisi pour rendre « jardin » dans ce verset. De là, le mot est entré dans le Nouveau Testament. Il y désigne le lieu où Dieu accueille les siens.",
+      "confidence": 0.7,
+      "source_ids": ["ba-gen-2-8-14", "acbc-gen-2-8"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Dieu est ici celui qui donne. Il crée un lieu avant d’y placer l’homme. Le jardin peut aussi être vu comme un sanctuaire, où Dieu est présent d’une façon particulière. Plus loin, l’homme sera chassé vers l’est, loin de ce lieu. Il perdra l’accès à l’arbre de vie. Les prophètes parlent d’un désert qui redevient un Éden. Le dernier livre de la Bible promet l’arbre de vie à celui qui vaincra. L’histoire va donc du jardin perdu au jardin rendu. Le verset dit seulement que Dieu pourvoit et qu’il est proche. Le reste vient du fil de toute la Bible.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen-2-8-14", "tyndale-gen-2-8", "scr-gen-3-24", "scr-isa-51-3", "scr-rev-2-7"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.15",
+      "text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+      "relationship": "Ce verset reprend le placement de l’homme et lui donne une tâche : cultiver et garder le jardin."
+    },
+    {
+      "reference": "GEN.3.24",
+      "text": "il chassa l’homme, et plaça à l’orient du jardin d’Éden les chérubins et la lame de l’épée qui tournait çà et là, pour garder le chemin de l’arbre de vie.",
+      "relationship": "Après la chute, l’homme est chassé et l’entrée du jardin est gardée, à l’orient. Le chemin est fermé."
+    },
+    {
+      "reference": "ISA.51.3",
+      "text": "Car l’Éternel consolera Sion ; il consolera tous ses lieux arides, et fera de son désert un Éden, et de son lieu stérile, comme le jardin de l’Éternel. L’allégresse et la joie y seront trouvées, des actions de grâces et une voix de cantiques.",
+      "relationship": "Éden devient l’image de ce que Dieu veut redonner à son peuple : un lieu de joie et de vie."
+    },
+    {
+      "reference": "EZK.28.13",
+      "text": "tu as été en Éden, le jardin de Dieu ; toutes les pierres précieuses te couvraient, le sardius, la topaze et le diamant, la chrysolithe, l’onyx et le jaspe, le saphir, l’escarboucle et l’émeraude, et l’or ; le riche travail de tes tambourins et de tes flûtes était en toi ; au jour où tu fus créé ils étaient préparés.",
+      "relationship": "Éden y est appelé « le jardin de Dieu » et décrit comme un lieu précieux, ce qui rappelle un sanctuaire."
+    },
+    {
+      "reference": "REV.2.7",
+      "text": "Que celui qui a des oreilles écoute ce que l’Esprit dit aux assemblées. À celui qui vaincra, je lui donnerai de manger de l’arbre de vie qui est dans le paradis de Dieu.",
+      "relationship": "L’arbre de vie du jardin est promis à nouveau, dans le « paradis de Dieu »."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Avant que l’homme ait rien fait, Dieu a préparé un lieu pour lui. Tu peux t’en souvenir quand tu t’inquiètes pour demain. Dieu pourvoit souvent avant que tu le demandes. Prends un moment pour nommer ce que tu as reçu sans l’avoir gagné. Remercie Dieu pour cela. Demande-toi aussi : qu’est-ce que je cherche en dehors de la présence de Dieu ? Le jardin était bon surtout parce que Dieu y était proche.",
+    "confidence": 0.7,
+    "source_ids": ["ba-gen-2-8-14", "tyndale-gen-2-8"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-2-8-14",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:8-14",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:244-264",
+      "supports": "Soin de Dieu pour l’homme ; sens de gan (espace clos) ; Éden comme pays ; mot babylonien proche ; orient ; origine de l’humanité hors du pays des Hébreux ; origine du mot paradis."
+    },
+    {
+      "id": "tyndale-gen-2-8",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:8",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:45-47",
+      "supports": "Éden est le site, le jardin est dans Éden ; sens de plaine, délice, fertilité ; emplacement inconnu, à l’est de Canaan ; communion avec Dieu."
+    },
+    {
+      "id": "tyndale-gen-2-8-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:8-14",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:41-43",
+      "supports": "Le jardin comme lieu sacré, séparé, semblable à un sanctuaire."
+    },
+    {
+      "id": "acbc-gen-2-8",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:8",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:43-45",
+      "supports": "Éden comme nom de lieu au sens de plaisir ; le mot paradis passé par la traduction grecque dans le Nouveau Testament."
+    },
+    {
+      "id": "scr-gen-3-24",
+      "kind": "scripture",
+      "title": "Genèse 3:24",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.24",
+      "supports": "L’homme chassé vers l’orient du jardin ; arbre de vie gardé."
+    },
+    {
+      "id": "scr-isa-51-3",
+      "kind": "scripture",
+      "title": "Ésaïe 51:3",
+      "author": null,
+      "rights": null,
+      "locator": "ISA.51.3",
+      "supports": "Éden comme image de la restauration."
+    },
+    {
+      "id": "scr-rev-2-7",
+      "kind": "scripture",
+      "title": "Apocalypse 2:7",
+      "author": null,
+      "rights": null,
+      "locator": "REV.2.7",
+      "supports": "Arbre de vie promis dans le paradis de Dieu."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Script, lemmas and Strong's numbers of nata, gan, Eden, qedem; qedem meaning both east and what is before."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern royal gardens and irrigation, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rôle des jardins clos et irrigués dans le Proche-Orient ancien, liés aux palais des rois."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Kept the Eden location open. Tied the sanctuary reading to the corpus but marked it as a reading. Removed Clarke's dated pagan-garden etymologies. Life in biblical times and part of the original-language section rest on model knowledge (lower confidence); editors should check the qedem double meaning and the royal garden claims."
+  }
+}

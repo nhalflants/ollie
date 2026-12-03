@@ -1,0 +1,190 @@
+{
+  "reference": "GEN.2.3",
+  "display_reference": "Genèse 2:3",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et Dieu bénit le septième jour, et le sanctifia ; car en ce jour il se reposa de toute son œuvre que Dieu créa en la faisant.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset termine le récit des sept jours. Dieu ne bénit pas seulement des êtres vivants, il bénit un moment du temps. Il le met à part pour lui. La raison est donnée : Dieu s'est reposé de toute son œuvre. Ce repos ne veut pas dire que Dieu est fatigué. Il veut dire que l'œuvre est finie et qu'il n'y manque rien. Le septième jour ne porte pas la formule « il y eut un soir et il y eut un matin ». On peut y voir un jour qui reste ouvert, un repos qui continue. Ce verset fonde aussi le sabbat d'Israël, qui reprendra ce même rythme : six jours de travail, puis un jour de repos.",
+      "confidence": 0.85,
+      "source_ids": ["ba-gen-2-3", "tyndale-gen-2-1-3", "tyndale-gen-2-3", "scr-exo-20", "scr-gen-1-31"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce texte ouvre la Bible et dit à Israël que le monde vient d'un seul Dieu. Il ne vient pas des dieux des peuples voisins. Dans plusieurs récits de Mésopotamie, les dieux sont créés avant le monde, et les hommes sont faits pour servir les dieux. Ici, Dieu finit son œuvre et se repose, et il offre ce repos à l'homme. La semaine de sept jours se retrouve aussi chez d'autres peuples de la région. Mais là-bas, le septième jour pouvait être un jour dangereux, où il valait mieux ne rien entreprendre. En Israël, ce jour est béni.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-2-3", "tyndale-gen-2-1-3", "mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'barak' veut dire « bénir ». Quand Dieu bénit, il donne la force, la vie et le bonheur. Le septième jour est donc rempli de ce que Dieu donne. Le mot 'qadash' veut dire « mettre à part pour Dieu » ou « sanctifier ». Rien dans le jour lui-même ne change : c'est Dieu qui le sépare des autres. C'est la première fois que la Bible appelle quelque chose « saint ». Ce n'est pas un lieu ni un objet, c'est du temps. Le mot 'shabat' veut dire « cesser, s'arrêter ». Il donne son nom au sabbat. Il dit que Dieu a cessé son travail, pas qu'il s'est épuisé.",
+      "confidence": 0.8,
+      "source_ids": ["acbc-gen-2-3", "ba-gen-2-3", "mk-hebrew"],
+      "terms": [
+        { "original": "בָּרַךְ", "transliteration": "barak", "lemma": "בָּרַךְ", "strongs": "H1288", "grammar": "verbe", "gloss": "bénir, donner la force et le bonheur" },
+        { "original": "קָדַשׁ", "transliteration": "qadash", "lemma": "קָדַשׁ", "strongs": "H6942", "grammar": "verbe", "gloss": "mettre à part, sanctifier" },
+        { "original": "שָׁבַת", "transliteration": "shabat", "lemma": "שָׁבַת", "strongs": "H7673", "grammar": "verbe", "gloss": "cesser, se reposer" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans l'Israël ancien, la plupart des gens travaillaient la terre ou gardaient des troupeaux. Les journées étaient longues et le travail était dur. Le sabbat arrêtait tout cela une fois par semaine. La loi donnée plus tard en parle ainsi : il concerne le fils, la fille, le serviteur, la servante, la bête et l'étranger. Un esclave, qui n'a jamais de repos ailleurs, en recevait un ce jour-là. Dans le désert, on préparait la nourriture la veille, pour ne pas cuisiner le jour du repos. Le sabbat marquait donc le rythme de la semaine dans chaque maison.",
+      "confidence": 0.75,
+      "source_ids": ["scr-exo-20", "scr-exo-16"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Les six premiers jours se terminent par « il y eut un soir, et il y eut un matin ». Le septième jour n'a pas cette phrase. Le texte ne dit jamais que ce jour finit. Le livre des Hébreux en tire que le repos de Dieu est encore ouvert à son peuple.",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-2-3", "tyndale-gen-2-3", "scr-heb-4"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui crée sans effort et qui se réjouit de son œuvre. Il n'a besoin de rien. Le repos de Dieu est le but de la création, pas un arrêt. Le sabbat dit aussi que l'homme reçoit sa vie en cadeau : il ne la gagne pas par son travail. Plus tard, le Nouveau Testament parle d'un repos qui reste promis au peuple de Dieu. Le sabbat est fait pour l'homme, et le Fils de l'homme en est le maître. Les chrétiens ne s'accordent pas sur la façon de vivre ce repos aujourd'hui. Certains gardent le septième jour. D'autres vivent un jour de repos le dimanche. D'autres y voient surtout le repos trouvé dans le Christ. Tous reconnaissent que ce verset en est la source.",
+      "confidence": 0.75,
+      "source_ids": ["ba-gen-2-3", "tyndale-gen-2-1-3", "scr-heb-4", "scr-mrk-2"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.31",
+      "text": "Et Dieu vit tout ce qu’il avait fait, et voici, cela était très bon. Et il y eut soir, et il y eut matin : – le sixième jour.",
+      "relationship": "Dieu juge son œuvre « très bonne » avant de se reposer. Le repos du septième jour vient après une œuvre achevée."
+    },
+    {
+      "reference": "EXO.20.8-11",
+      "text": "Souviens-toi du jour du sabbat, pour le sanctifier. Six jours tu travailleras, et tu feras toute ton œuvre ; mais le septième jour est le sabbat [consacré] à l’Éternel, ton Dieu : tu ne feras aucune œuvre, ni toi, ni ton fils, ni ta fille, [ni] ton serviteur, ni ta servante, ni ta bête, ni ton étranger qui est dans tes portes. Car en six jours l’Éternel a fait les cieux, et la terre, la mer, et tout ce qui est en eux, et il s’est reposé le septième jour ; c’est pourquoi l’Éternel a béni le jour du sabbat, et l’a sanctifié.",
+      "relationship": "Le commandement reprend les mots de Genèse 2:3 (bénir, sanctifier, se reposer) pour fonder le sabbat d'Israël."
+    },
+    {
+      "reference": "EXO.31.17",
+      "text": "C’est un signe entre moi et les fils d’Israël, à toujours ; car en six jours l’Éternel a fait les cieux et la terre, et le septième jour il s’est reposé, et a été rafraîchi.",
+      "relationship": "Le sabbat devient un signe entre Dieu et son peuple. Il rappelle que Dieu est le Créateur."
+    },
+    {
+      "reference": "MRK.2.27-28",
+      "text": "Et il leur dit : Le sabbat a été fait pour l’homme, non pas l’homme pour le sabbat ; de sorte que le fils de l’homme est seigneur aussi du sabbat.",
+      "relationship": "Jésus rappelle que le jour béni est un don fait à l'homme, et il se dit maître de ce jour."
+    },
+    {
+      "reference": "HEB.4.9-10",
+      "text": "Il reste donc un repos sabbatique pour le peuple de Dieu. Car celui qui est entré dans son repos, lui aussi s’est reposé de ses œuvres, comme Dieu s’est reposé des siennes propres.",
+      "relationship": "Le repos de Dieu à la création annonce un repos qui reste promis à son peuple."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a béni un jour pour que tu t'arrêtes. Tu n'as pas à tout porter seul. Qu'est-ce qui t'empêche de t'arrêter chaque semaine ? Cherche un moment fixe pour cesser de travailler, de produire, de te presser. Pense aussi à ceux qui dépendent de toi : peuvent-ils se reposer ? Utilise ce temps pour regarder ce que Dieu a fait et le remercier. Le repos n'est pas une perte de temps. C'est une façon de dire que ta vie est entre ses mains.",
+    "confidence": 0.8,
+    "source_ids": ["scr-exo-20", "scr-mrk-2", "ba-gen-2-3"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-2-3",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:3",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:29-61",
+      "supports": "Sens de bénir et sanctifier ; absence de soir au septième jour ; lien avec Exode 20 et Hébreux 4 ; semaine mésopotamienne et jour néfaste."
+    },
+    {
+      "id": "tyndale-gen-2-1-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:1-3",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:11-15",
+      "supports": "Le texte affirme un seul Dieu créateur face aux dieux des nations ; le septième jour est le sommet de la semaine ; bénédiction du sabbat."
+    },
+    {
+      "id": "tyndale-gen-2-3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:3",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:17-19",
+      "supports": "Le septième jour sépare le saint de l'ordinaire ; absence de « matin et soir » ; repos à venir."
+    },
+    {
+      "id": "acbc-gen-2-3",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:3",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:19-25",
+      "supports": "Sens large de barak (bénir) ; shabat (se reposer) donne son nom au sabbat."
+    },
+    {
+      "id": "scr-exo-20",
+      "kind": "scripture",
+      "title": "Exode 20:8-11",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.20.8-11",
+      "supports": "Le sabbat fondé sur la création ; inclut serviteurs, bêtes et étranger."
+    },
+    {
+      "id": "scr-exo-16",
+      "kind": "scripture",
+      "title": "Exode 16:23",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.16.23",
+      "supports": "Préparer la nourriture la veille du sabbat dans le désert."
+    },
+    {
+      "id": "scr-gen-1-31",
+      "kind": "scripture",
+      "title": "Genèse 1:31",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.31",
+      "supports": "L'œuvre est très bonne avant le repos."
+    },
+    {
+      "id": "scr-heb-4",
+      "kind": "scripture",
+      "title": "Hébreux 4:9-10",
+      "author": null,
+      "rights": null,
+      "locator": "HEB.4.9-10",
+      "supports": "Le repos de Dieu reste ouvert à son peuple."
+    },
+    {
+      "id": "scr-mrk-2",
+      "kind": "scripture",
+      "title": "Marc 2:27-28",
+      "author": null,
+      "rights": null,
+      "locator": "MRK.2.27-28",
+      "supports": "Le sabbat est fait pour l'homme ; le Fils de l'homme en est le maître."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits de création de Mésopotamie (dieux créés avant le monde, hommes faits pour servir les dieux), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Contraste entre la création biblique et les récits voisins."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), écriture et numéros de Strong, non vérifiés dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture hébraïque, numéros de Strong ; qadash comme première mention de « saint » dans la Bible ; sens de shabat comme « cesser »."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section sur la phrase finale (« créa en la faisant ») laissée de côté : l'expression est difficile et ne se prête pas à une explication simple fiable. Les lectures sur le sabbat chrétien sont présentées sans attribution. Le contraste avec la Mésopotamie et la mention de qadash comme première occurrence de « saint » viennent de ma connaissance, à vérifier. Le septième jour « ouvert » est présenté comme une lecture possible, pas comme un fait."
+  }
+}

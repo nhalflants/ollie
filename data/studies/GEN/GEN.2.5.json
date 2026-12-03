@@ -1,0 +1,173 @@
+{
+  "reference": "GEN.2.5",
+  "display_reference": "Genèse 2:5",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "et tout arbuste des champs avant qu’il soit sur la terre, et toute herbe des champs avant qu’elle croisse ; car l’Éternel Dieu n’avait pas fait pleuvoir sur la terre, et il n’y avait pas d’homme pour travailler le sol ;",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset décrit la terre avant que la vie des champs ne commence. Il n'y a ni arbuste ni herbe, et il en donne deux raisons. Dieu n'avait pas encore fait pleuvoir. Et il n'y avait pas d'homme pour travailler le sol. Le texte relie ainsi l'eau du ciel et le travail de l'homme. La terre a besoin des deux pour porter du fruit. Ce verset ouvre le récit de la création de l'homme, qui suit aux versets 6 et 7. Il prépare la scène : l'homme n'arrive pas dans un monde sans but. Une terre l'attend, et elle attend quelqu'un qui la serve. Le verset dit aussi que le travail fait partie du projet de Dieu dès l'origine.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-2-5", "tyndale-gen-2-5", "scr-gen-2-15"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Le pays où le récit se passe est chaud et sec une grande partie de l'année. Là, les cultures dépendent de la pluie ou de l'irrigation. L'Égypte vivait de l'eau du Nil et de ses canaux, creusés par les hommes. Le verset peut se comprendre ainsi : sans pluie et sans hommes pour amener l'eau, le sol reste nu. Les Israélites connaissaient bien ce lien entre l'eau et le travail. Leur propre pays buvait la pluie du ciel, et ils savaient que cette pluie venait de Dieu.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen-2-5", "scr-deu-11-11"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'siach' veut dire « arbuste » ou « buisson ». Il ne désigne pas n'importe quelle plante. Il parle donc de petite végétation sauvage. Le mot 'eseb' veut dire « herbe » ou « plante des champs ». C'est la plante que l'homme cultive, comme les légumes et les céréales. Les deux mots disent qu'aucune végétation des champs n'avait encore poussé. Le verbe 'abad' veut dire « travailler » ou « servir ». Il montre que l'homme doit servir le sol, pas seulement l'utiliser. Le mot 'adamah' veut dire « sol ». Il ressemble au mot 'adam', « homme ». Cette ressemblance relie l'homme à la terre dont il sera formé.",
+      "confidence": 0.7,
+      "source_ids": ["bible-annotee-gen-2-5", "model-hebrew-lexicon"],
+      "terms": [
+        { "original": "שִׂיחַ", "transliteration": "siach", "lemma": "שִׂיחַ", "strongs": "H7880", "grammar": "nom masculin", "gloss": "arbuste, buisson" },
+        { "original": "עֵשֶׂב", "transliteration": "eseb", "lemma": "עֵשֶׂב", "strongs": "H6212", "grammar": "nom masculin", "gloss": "herbe, plante des champs" },
+        { "original": "עָבַד", "transliteration": "abad", "lemma": "עָבַד", "strongs": "H5647", "grammar": "verbe", "gloss": "travailler, servir" },
+        { "original": "אֲדָמָה", "transliteration": "adamah", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom féminin", "gloss": "sol, terre cultivable" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Presque tout le monde vivait de la terre. Cultiver voulait dire labourer, semer, puis attendre la pluie. Dans les régions sèches, on creusait aussi des canaux pour conduire l'eau jusqu'aux champs. En Égypte, on faisait monter l'eau du Nil vers les parcelles. Ce travail était dur, mais il nourrissait la famille. Quand la pluie manquait, les récoltes manquaient aussi. Les gens savaient donc qu'ils dépendaient du ciel et de leurs propres bras. Le verset parle de ce monde-là.",
+      "confidence": 0.55,
+      "source_ids": ["bible-annotee-gen-2-5", "model-ane-agriculture"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Ce verset dit que le travail existait avant la faute. L'homme devait servir le sol avant la chute. Après la faute, ce n'est pas le travail qui apparaît. C'est la peine qui s'y ajoute : épines, ronces et sueur (Genèse 3:17-19).",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-gen-2-5", "scr-gen-3-17"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui donne la pluie. La vie des champs ne vient pas d'elle-même. Elle dépend de lui. Il montre aussi que Dieu associe l'homme à son œuvre. Il aurait pu faire pousser toute la végétation seul. Il attend un homme pour servir le sol. Le travail a donc un sens : il fait partie de la mission donnée à l'humanité. On peut aussi voir ici un aperçu du soin de Dieu pour sa création, qui prépare un lieu avant d'y placer l'homme. Ce verset ne dit pas pourquoi Dieu a choisi cet ordre. Il dit seulement que l'ordre existe.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen-2-5", "scr-gen-1-28", "scr-gen-2-15", "scr-psa-104-14"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.6",
+      "text": "mais une vapeur montait de la terre et arrosait toute la surface du sol.",
+      "relationship": "Ce verset répond au manque d'eau du verset 5. Dieu arrose le sol avant de former l'homme."
+    },
+    {
+      "reference": "GEN.1.28",
+      "text": "Et Dieu les bénit ; et Dieu leur dit : Fructifiez, et multipliez, et remplissez la terre et l’assujettissez ; et dominez sur les poissons de la mer, et sur les oiseaux des cieux, et sur tout être vivant qui se meut sur la terre.",
+      "relationship": "Dieu confie déjà la terre à l'homme dans le premier récit. Le travail du sol en est une forme concrète."
+    },
+    {
+      "reference": "GEN.2.15",
+      "text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+      "relationship": "L'homme manquait pour travailler le sol au verset 5. Ici, Dieu le place dans le jardin pour cette tâche."
+    },
+    {
+      "reference": "GEN.3.17-19",
+      "text": "Et à Adam il dit : Parce que tu as écouté la voix de ta femme et que tu as mangé de l’arbre au sujet duquel je t’ai commandé, disant : Tu n’en mangeras pas, – maudit est le sol à cause de toi ; tu en mangeras [en travaillant] péniblement tous les jours de ta vie. Et il te fera germer des épines et des ronces, et tu mangeras l’herbe des champs. À la sueur de ton visage tu mangeras du pain, jusqu’à ce que tu retournes au sol, car c’est de lui que tu as été pris ; car tu es poussière et tu retourneras à la poussière.",
+      "relationship": "Après la faute, le travail devient pénible. Cela montre qu'il existait avant, sans cette peine."
+    },
+    {
+      "reference": "PSA.104.14",
+      "text": "Il fait germer l’herbe pour le bétail, et les plantes pour le service de l’homme, faisant sortir le pain de la terre,",
+      "relationship": "Dieu fait pousser les plantes, et elles servent à l'homme. On retrouve le lien entre l'action de Dieu et le travail humain."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset t'invite à regarder ton travail autrement. Il n'est pas une punition. Dieu t'a fait pour servir, et il fait croître ce que tu sèmes. Tu peux donc travailler sans orgueil, car la pluie vient de lui. Tu peux aussi travailler sans mépris pour ta tâche, car elle a un sens. Qu'est-ce que tu fais chaque jour que tu pourrais offrir à Dieu ? Sur quoi comptes-tu trop sur toi-même, et pas assez sur lui ?",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-gen-2-5", "scr-gen-2-15"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-2-5",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, commentaire sur Genèse 2:5",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:200-212",
+      "supports": "Sens de siach et eseb ; deux causes de la stérilité : manque de pluie et absence de travail humain ; lien avec l'irrigation."
+    },
+    {
+      "id": "tyndale-gen-2-5",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:5",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:29-31",
+      "supports": "Le travail fait partie de la création originelle et de la raison d'être de l'humanité."
+    },
+    {
+      "id": "scr-gen-1-28",
+      "kind": "scripture",
+      "title": "Genèse 1:28",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.1.28",
+      "supports": "L'homme reçoit la terre à soumettre."
+    },
+    {
+      "id": "scr-gen-2-15",
+      "kind": "scripture",
+      "title": "Genèse 2:15",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.15",
+      "supports": "L'homme est placé dans le jardin pour le cultiver."
+    },
+    {
+      "id": "scr-gen-3-17",
+      "kind": "scripture",
+      "title": "Genèse 3:17-19",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.17-19",
+      "supports": "La peine du travail vient après la faute."
+    },
+    {
+      "id": "scr-psa-104-14",
+      "kind": "scripture",
+      "title": "Psaumes 104:14",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "PSA.104.14",
+      "supports": "Dieu fait germer les plantes pour le service de l'homme."
+    },
+    {
+      "id": "scr-deu-11-11",
+      "kind": "scripture",
+      "title": "Deutéronome 11:11-12",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "DEU.11.11-12",
+      "supports": "Le pays d'Israël boit la pluie du ciel, sous le regard de Dieu."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture, numéros de Strong et sens de siach, eseb, abad, adamah ; ressemblance entre adam et adamah ; sens de 'abad' comme servir."
+    },
+    {
+      "id": "model-ane-agriculture",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture dans le Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Labour, semailles, dépendance à la pluie, canaux d'irrigation et élévation de l'eau en Égypte."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section historique et vie quotidienne reposent en partie sur des connaissances générales : confiance réduite. Je n'ai pas repris l'idée d'une création en pleine maturité (peu liée au verset). J'ai évité de trancher entre lecture du verset comme suite du verset 4 ou comme début d'une phrase nouvelle. Le jeu de mots adam/adamah est bien établi mais vient de ma connaissance de l'hébreu. À vérifier : sens de 'abad' comme « servir » et le lien proposé avec l'irrigation."
+  }
+}

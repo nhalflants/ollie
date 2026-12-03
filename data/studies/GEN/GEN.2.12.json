@@ -1,0 +1,200 @@
+{
+  "reference": "GEN.2.12",
+  "display_reference": "Genèse 2:12",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’or de ce pays-là est bon ; là est le bdellium et la pierre d’onyx.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset continue la description du premier fleuve, le Pishon. Il dit que l'or du pays de Havila est « bon ». Il ajoute deux autres richesses : le bdellium et la pierre d'onyx. Le texte ne parle pas de gens qui cherchent ces biens. Il montre que les fleuves sortis d'Éden traversent des terres riches. La beauté du jardin ne reste pas enfermée en lui : elle se répand au-delà. Ce verset est aussi un détail de géographie. Il aide le lecteur à situer un lieu réel, avec ses ressources, et non un décor sans lieu.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-212", "ba-212", "tyndale-10-14"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "L'or, la résine parfumée et les pierres précieuses valaient très cher dans l'Orient ancien. On les échangeait sur de longues distances. Le texte situe ces richesses dans le pays de Havila, que nous ne savons plus localiser avec certitude. Même les deux dernières matières sont discutées. Le bdellium est une résine parfumée, ou peut-être des perles. La pierre d'onyx est peut-être une agate à bandes de couleur, ou une pierre verte. Le verset sert d'abord à dire que ces richesses existent dès l'origine, et pas à dresser une carte précise.",
+      "confidence": 0.55,
+      "source_ids": ["ba-212", "acbc-212", "model-history"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'zahav' veut dire « or ». Le texte dit que cet or est 'tov', c'est-à-dire « bon ». C'est le mot que Dieu emploie pour sa création au chapitre 1. Ici, il désigne la qualité d'un métal pur. Le mot 'bedolach' (bdellium) est rare : on ne le trouve qu'ici et dans Nombres 11. Son sens exact reste incertain. Le mot 'shoham' désigne une pierre précieuse. On hésite entre l'onyx et une autre pierre. Ces doutes montrent qu'il faut rester prudent sur l'identité exacte des matières.",
+      "confidence": 0.6,
+      "source_ids": ["acbc-212", "ba-212", "model-hebrew", "num-11-7"],
+      "terms": [
+        { "original": "זָהָב", "transliteration": "zahav", "lemma": "זָהָב", "strongs": "H2091", "grammar": null, "gloss": "or" },
+        { "original": "טוֹב", "transliteration": "tov", "lemma": "טוֹב", "strongs": "H2896", "grammar": null, "gloss": "bon" },
+        { "original": "בְּדֹלַח", "transliteration": "bedolach", "lemma": "בְּדֹלַח", "strongs": "H916", "grammar": null, "gloss": "bdellium (résine parfumée, ou perle)" },
+        { "original": "שֹׁהַם", "transliteration": "shoham", "lemma": "שֹׁהַם", "strongs": "H7718", "grammar": null, "gloss": "pierre précieuse, souvent comprise comme l'onyx" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Les orfèvres travaillaient l'or pour les bijoux, les objets du culte et les décors des lieux saints. Les graveurs de pierres taillaient des pierres dures comme l'onyx. Ils y gravaient des noms ou des sceaux, comme on le voit dans l'Exode. La résine parfumée entrait dans la fabrication de l'encens. Ces matières étaient rares et venaient souvent de loin. Les posséder montrait une grande richesse. Les utiliser pour le culte, c'était offrir à Dieu ce qu'on avait de plus beau.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-212", "exo-28", "exo-30-34"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot 'shoham' revient dans l'Exode. Deux pierres de ce nom, posées sur les épaules du grand prêtre, portaient gravés les noms des douze tribus d'Israël. Une pierre qui se trouvait au pays d'Éden servira donc plus tard à rappeler le peuple devant Dieu.",
+      "confidence": 0.8,
+      "source_ids": ["exo-28", "ba-212"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le jardin d'Éden est présenté comme un lieu où Dieu est présent, comme un sanctuaire. L'or, l'onyx et la résine parfumée reviendront dans le Tabernacle et le Temple. On peut y voir un lien entre Éden et le culte d'Israël. Ce lien est une lecture du texte, il n'est pas écrit dans ce verset. Dans l'Apocalypse, la cité de Dieu est faite d'or pur et de pierres précieuses. Ainsi, la Bible commence et finit par un lieu où Dieu habite avec les siens. Ces richesses viennent de Dieu et sont bonnes. Elles servent à sa gloire.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-8-14", "tyndale-212", "rev-21", "ezk-28"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "EXO.28.9-12",
+      "text": "– Et tu prendras deux pierres d’onyx, et tu graveras sur elles les noms des fils d’Israël : six de leurs noms sur une pierre, et les six noms restants sur la seconde pierre, selon leur naissance. Tu graveras, en ouvrage de lapidaire, en gravure de cachet, les deux pierres, d’après les noms des fils d’Israël ; tu les feras enchâsser dans des chatons d’or. Et tu mettras les deux pierres sur les épaulières de l’éphod, comme pierres de mémorial pour les fils d’Israël ; et Aaron portera leurs noms devant l’Éternel, sur ses deux épaules, en mémorial.",
+      "relationship": "La pierre d'onyx de l'Éden se retrouve sur les épaules du grand prêtre. Elle sert là à porter le peuple devant Dieu."
+    },
+    {
+      "reference": "EXO.30.34",
+      "text": "Et l’Éternel dit à Moïse : Prends des drogues odoriférantes, du stacte, et de la coquille odorante, et du galbanum, – des drogues odoriférantes, et de l’encens pur : de tout, à poids égal ;",
+      "relationship": "Les résines parfumées entrent dans l'encens sacré. Cela rapproche le bdellium d'Éden du culte du Tabernacle, si l'on comprend le bdellium comme une résine."
+    },
+    {
+      "reference": "NUM.11.7",
+      "text": "– Et la manne était comme la graine de coriandre, et son apparence comme l’apparence du bdellium.",
+      "relationship": "Seul autre passage où le mot bdellium apparaît. Il aide à voir son aspect, mais ne règle pas le sens exact du mot."
+    },
+    {
+      "reference": "EZK.28.13",
+      "text": "tu as été en Éden, le jardin de Dieu ; toutes les pierres précieuses te couvraient, le sardius, la topaze et le diamant, la chrysolithe, l’onyx et le jaspe, le saphir, l’escarboucle et l’émeraude, et l’or ; le riche travail de tes tambourins et de tes flûtes était en toi ; au jour où tu fus créé ils étaient préparés.",
+      "relationship": "Éden est lié ici à l'or et aux pierres précieuses, dont l'onyx. Le jardin est montré comme un lieu de grande splendeur."
+    },
+    {
+      "reference": "REV.21.18-21",
+      "text": "Et sa muraille était bâtie de jaspe ; et la cité était d’or pur, semblable à du verre pur. Les fondements de la muraille de la cité étaient ornés de toute pierre précieuse : le premier fondement était de jaspe, le second de saphir, le troisième de calcédoine, le quatrième d’émeraude, le cinquième de sardonix, le sixième de sardius, le septième de chrysolithe, le huitième de béryl, le neuvième de topaze, le dixième de chrysoprase, le onzième d’hyacinthe, le douzième d’améthyste. Et les douze portes étaient douze perles ; chacune des portes était d’une seule perle ; et la rue de la cité était d’or pur, comme du verre transparent.",
+      "relationship": "La cité de Dieu à la fin de la Bible est faite d'or et de pierres précieuses. On retrouve les richesses du début de la Bible."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset dit que l'or est bon. Il vient de Dieu et n'est pas mauvais en lui-même. Mais il reste une création, pas un maître. Qu'est-ce que je cherche le plus : les dons de Dieu ou Dieu lui-même ? Prends un moment pour remercier Dieu pour une chose belle ou utile que tu as reçue. Demande-toi ensuite comment l'utiliser pour lui et pour les autres, comme l'or et les pierres servaient dans le Tabernacle.",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-212", "exo-28"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-212",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:12",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:65-67",
+      "supports": "Les fleuves étendent la richesse d'Éden ; or, onyx et résine servent plus tard au culte."
+    },
+    {
+      "id": "tyndale-8-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:8-14",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:41-43",
+      "supports": "Le jardin comme lieu sacré, jardin-sanctuaire."
+    },
+    {
+      "id": "tyndale-10-14",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:10-14",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:53-55",
+      "supports": "Les fleuves portent la fertilité d'Éden vers le reste de la terre."
+    },
+    {
+      "id": "acbc-212",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:12",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:65-67",
+      "supports": "Le sens précis de bdellium et de shoham est incertain."
+    },
+    {
+      "id": "ba-212",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 2:12",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:316-326",
+      "supports": "Bdellium : résine ou perle ; shoham : onyx ou béryl ; pierres shoham du grand prêtre."
+    },
+    {
+      "id": "exo-28",
+      "kind": "scripture",
+      "title": "Exode 28:9-12",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.28.9-12",
+      "supports": "Deux pierres d'onyx portent les noms des tribus sur les épaules du grand prêtre."
+    },
+    {
+      "id": "exo-30-34",
+      "kind": "scripture",
+      "title": "Exode 30:34",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.30.34",
+      "supports": "Drogues odoriférantes dans l'encens sacré."
+    },
+    {
+      "id": "num-11-7",
+      "kind": "scripture",
+      "title": "Nombres 11:7",
+      "author": null,
+      "rights": null,
+      "locator": "NUM.11.7",
+      "supports": "Seul autre emploi du mot bdellium."
+    },
+    {
+      "id": "ezk-28",
+      "kind": "scripture",
+      "title": "Ézéchiel 28:13",
+      "author": null,
+      "rights": null,
+      "locator": "EZK.28.13",
+      "supports": "Éden associé à l'or et aux pierres précieuses."
+    },
+    {
+      "id": "rev-21",
+      "kind": "scripture",
+      "title": "Apocalypse 21:18-21",
+      "author": null,
+      "rights": null,
+      "locator": "REV.21.18-21",
+      "supports": "La cité de Dieu faite d'or pur et de pierres précieuses."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Formes hébraïques zahav, tov, bedolach, shoham et numéros Strong ; bedolach n'apparaît que deux fois ; tov employé en Genèse 1."
+    },
+    {
+      "id": "model-history",
+      "kind": "model_knowledge",
+      "title": "General knowledge of ancient Near Eastern trade in gold, resins and stones, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "L'or, les résines et les pierres précieuses étaient des biens de valeur échangés sur de longues distances ; Havila n'est pas localisée avec certitude."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Verset de détail géographique : sections tenues courtes. Le lien Éden-sanctuaire est présenté comme une lecture, pas comme un fait. Identité de bdellium et de shoham laissée ouverte. Les affirmations model_knowledge (formes hébraïques, commerce ancien, localisation de Havila) sont à vérifier par un éditeur. Le lien explicite entre 'tov' ici et Genèse 1 est une observation de vocabulaire, sans en tirer de doctrine."
+  }
+}

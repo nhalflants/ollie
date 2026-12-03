@@ -1,0 +1,110 @@
+{
+  "reference": "GEN.2.11",
+  "display_reference": "Genèse 2:11",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Le nom de la première est Pishon : c’est elle qui entoure tout le pays de Havila, où il y a de l’or.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset nomme la première des quatre rivières qui sortent du fleuve d'Éden. Cette rivière s'appelle le Pishon. Elle entoure un pays précis, Havila, connu pour son or. Le récit donne des noms et des lieux réels. Il veut que le lecteur voie Éden comme un endroit situé dans le monde, et non comme un conte sans lieu. Le verset montre aussi la richesse du jardin : l'eau y donne la vie et la terre voisine contient de l'or. Cette richesse vient de Dieu, avant tout péché. Où se trouvait exactement le Pishon ? On ne le sait pas avec certitude. Le texte ne cherche pas à nous le faire retrouver sur une carte. Il veut surtout montrer que la bonté du jardin s'étend vers le reste de la terre.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-2-11", "aquifer-gen-2-10-14", "aquifer-gen-2-11", "scripture-gen-2-10"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Havila est un nom que l'on retrouve ailleurs dans la Genèse. C'est le nom d'un fils de Joktan, ancêtre de tribus arabes. C'est aussi un pays situé entre l'Arabie et l'Égypte, en direction de l'Assyrie. Cela place Havila dans le monde arabe, probablement près du golfe Persique. Mais d'autres lieux ont été proposés : l'Afrique, l'Inde ou les montagnes de l'est de la Turquie. Aucun n'est prouvé. Dans la Bible, l'or vient souvent de cette région, par exemple d'Ophir, d'où Salomon en rapportait. Un lecteur ancien comprenait donc très bien qu'on parle d'un pays célèbre pour son or.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen-2-11", "aquifer-gen-2-11", "scripture-gen-10-29", "scripture-gen-25-18", "scripture-1ki-9-28"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'Pishon' vient d'une racine qui veut dire « se répandre » ou « couler largement ». Ce nom ne se retrouve nulle part ailleurs dans la Bible. Il décrit donc la rivière par son allure : une eau qui s'étale. Le verbe 'sabab' veut dire « entourer, faire le tour de ». Pour une rivière, il peut vouloir dire qu'elle longe un pays et en touche un côté. Il n'est pas nécessaire de croire qu'elle l'encercle. Le mot 'zahav' veut dire « or ». Il est répété au verset suivant, qui dit que cet or est « bon ». Le texte insiste ainsi sur la valeur de ce pays.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen-2-11", "scripture-gen-2-12", "model-hebrew"],
+      "terms": [
+        { "original": "פִּישׁוֹן", "transliteration": "Pishon", "lemma": null, "strongs": "H6376", "grammar": "nom propre", "gloss": "nom de la première rivière, « celle qui coule largement »" },
+        { "original": "סֹבֵב", "transliteration": "sobev", "lemma": "סָבַב", "strongs": "H5437", "grammar": "participe du verbe sabab", "gloss": "entoure, fait le tour de" },
+        { "original": "זָהָב", "transliteration": "zahav", "lemma": "זָהָב", "strongs": "H2091", "grammar": "nom", "gloss": "or" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour les peuples du Proche-Orient ancien, un fleuve était la base de la vie. Sans eau, pas de champs, pas de troupeaux, pas de villes. L'or était un bien rare. On en faisait des bijoux, des objets de culte et des cadeaux pour les rois. Dans le sanctuaire d'Israël, beaucoup d'objets étaient en or. On le trouvait dans des pays lointains. Il fallait de longs voyages, par terre ou par mer, pour le rapporter. Un lecteur de cette époque entendait donc dans ce verset une région riche, bien arrosée, qui fait envie.",
+      "confidence": 0.5,
+      "source_ids": ["scripture-1ki-9-28", "model-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot « paradis » vient du grec 'paradeisos', qui rend ici le mot hébreu pour « jardin ». Ce mot grec vient d'un mot perse qui désigne un lieu clos et protégé, souvent un parc de roi. Le jardin d'Éden est ainsi décrit comme un parc royal, arrosé par un fleuve qui se partage ensuite en quatre rivières.",
+      "confidence": 0.7,
+      "source_ids": ["bible-annotee-gen-2-8-14"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu généreux. Il ne donne pas seulement un jardin à l'homme : de ce jardin sortent des rivières qui vont vers d'autres pays. Ce qui vient de Dieu est fait pour se répandre. Plus tard, la Bible reprend cette image. Dans Ézéchiel, une rivière sort du sanctuaire et donne la vie. Dans l'Apocalypse, un fleuve d'eau vive sort du trône de Dieu et de l'Agneau, avec l'arbre de vie. On peut y voir la promesse d'un paradis retrouvé. L'or du Pishon est bon, mais il reste un don de la création. Il n'est pas le centre : c'est la présence de Dieu qui donne la vie au jardin.",
+      "confidence": 0.65,
+      "source_ids": ["aquifer-gen-2-10-14", "aquifer-gen-2-8-14", "scripture-ezk-47-12", "scripture-rev-22-1-2"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.10",
+      "text": "Et un fleuve sortait d’Éden pour arroser le jardin, et de là il se divisait et devenait quatre rivières.",
+      "relationship": "Ce verset annonce les quatre rivières. Le Pishon est la première."
+    },
+    {
+      "reference": "GEN.2.12",
+      "text": "Et l’or de ce pays-là est bon ; là est le bdellium et la pierre d’onyx.",
+      "relationship": "Il continue la description de Havila. Il précise que son or est bon et ajoute deux autres richesses."
+    },
+    {
+      "reference": "GEN.10.29",
+      "text": "et Ophir, et Havila, et Jobab. Tous ceux-là étaient fils de Joktan.",
+      "relationship": "Havila y est un nom de famille arabe. Cela aide à situer le pays."
+    },
+    {
+      "reference": "GEN.25.18",
+      "text": "Et ils habitèrent depuis Havila jusqu’à Shur, qui est en face de l’Égypte, quand tu viens vers l’Assyrie. Il s’établit à la vue de tous ses frères.",
+      "relationship": "Ce verset situe Havila à l'est de l'Égypte, sur la route de l'Assyrie."
+    },
+    {
+      "reference": "1KI.9.28",
+      "text": "Et ils allèrent à Ophir, et y prirent de l’or, 420 talents, et les apportèrent au roi Salomon.",
+      "relationship": "Ophir est lié à Havila. Ce verset montre la renommée de l'or de cette région."
+    },
+    {
+      "reference": "REV.22.1-2",
+      "text": "Et il me montra un fleuve d’eau vive, éclatant comme du cristal, sortant du trône de Dieu et de l’Agneau. Au milieu de sa rue, et du fleuve, de çà et de là, était l’arbre de vie, portant douze fruits, rendant son fruit chaque mois ; et les feuilles de l’arbre sont pour la guérison des nations.",
+      "relationship": "Le fleuve du jardin trouve ici son accomplissement : un fleuve de vie sort du trône de Dieu."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset te rappelle que les bons dons viennent de Dieu. L'eau, la terre, l'or : tout cela est bon, mais ce n'est pas lui. Qu'est-ce que je reçois de Dieu en ce moment ? Est-ce que je le remercie, ou est-ce que je garde seulement le don ? Les rivières d'Éden ne restent pas dans le jardin. Elles vont vers d'autres pays. Que reçois-tu que tu pourrais partager aujourd'hui ? Un peu de temps, une aide, un mot d'encouragement ? Ce que Dieu te donne peut aussi bénir les autres.",
+    "confidence": 0.6,
+    "source_ids": ["aquifer-gen-2-10-14", "scripture-gen-2-10"]
+  },
+  "sources": [
+    { "id": "bible-annotee-gen-2-11", "kind": "corpus", "title": "Bible Annotée, Genèse 2:11", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:302-314", "supports": "Sens du nom Pishon, sens possible de « entoure », Havila arabe, lien avec Ophir." },
+    { "id": "bible-annotee-gen-2-8-14", "kind": "corpus", "title": "Bible Annotée, Genèse 2:8-14", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:244-264", "supports": "Origine du mot paradis : jardin clos, parc royal." },
+    { "id": "aquifer-gen-2-11", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:11", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:61-63", "supports": "Le Pishon ne peut pas être identifié avec certitude ; plusieurs localisations proposées." },
+    { "id": "aquifer-gen-2-10-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:10-14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:53-55", "supports": "La fertilité d'Éden nourrit toute la terre." },
+    { "id": "aquifer-gen-2-8-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:8-14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:41-43", "supports": "Éden comme lieu sacré, jardin-sanctuaire." },
+    { "id": "scripture-gen-2-10", "kind": "scripture", "title": "Genèse 2:10", "author": null, "rights": null, "locator": "GEN.2.10", "supports": "Le fleuve se divise en quatre rivières." },
+    { "id": "scripture-gen-2-12", "kind": "scripture", "title": "Genèse 2:12", "author": null, "rights": null, "locator": "GEN.2.12", "supports": "L'or de Havila est dit bon." },
+    { "id": "scripture-gen-10-29", "kind": "scripture", "title": "Genèse 10:29", "author": null, "rights": null, "locator": "GEN.10.29", "supports": "Havila, fils de Joktan." },
+    { "id": "scripture-gen-25-18", "kind": "scripture", "title": "Genèse 25:18", "author": null, "rights": null, "locator": "GEN.25.18", "supports": "Position de Havila." },
+    { "id": "scripture-1ki-9-28", "kind": "scripture", "title": "1 Rois 9:28", "author": null, "rights": null, "locator": "1KI.9.28", "supports": "L'or d'Ophir apporté à Salomon." },
+    { "id": "scripture-rev-22-1-2", "kind": "scripture", "title": "Apocalypse 22:1-2", "author": null, "rights": null, "locator": "REV.22.1-2", "supports": "Fleuve d'eau vive et arbre de vie." },
+    { "id": "scripture-ezk-47-12", "kind": "scripture", "title": "Ézéchiel 47:12", "author": null, "rights": null, "locator": "EZK.47.12", "supports": "Rivière qui sort du sanctuaire et donne la vie." },
+    { "id": "model-hebrew", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Script, racines et numéros de Strong de Pishon, sabab et zahav." },
+    { "id": "model-daily-life", "kind": "model_knowledge", "title": "General knowledge of Ancient Near Eastern daily life (rivers, gold), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Rôle des fleuves et de l'or dans la vie ancienne." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Localisation du Pishon laissée ouverte, car elle est incertaine. La section « Vie au temps biblique » repose surtout sur des connaissances générales : confiance basse. Les numéros de Strong et la racine de Pishon sont à vérifier par un éditeur. Le corpus cite 1S 15.7 ou 15.17 pour Havila ; non utilisé."
+  }
+}

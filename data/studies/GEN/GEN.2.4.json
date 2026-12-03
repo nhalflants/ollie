@@ -1,0 +1,193 @@
+{
+  "reference": "GEN.2.4",
+  "display_reference": "Genèse 2:4",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "*Ce sont ici les générations des cieux et de la terre lorsqu’ils furent créés, au jour où l’Éternel Dieu fit la terre et les cieux,",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset sert de charnière entre deux récits. Il regarde en arrière : le ciel et la terre viennent d'être créés, et tout cela est l'œuvre d'un seul Dieu. Il regarde aussi en avant : l'histoire qui suit va raconter ce que ce monde produit, en commençant par l'homme. Le verset peut se lire de deux façons. Il peut conclure le premier récit, comme un résumé de la création. Il peut aussi ouvrir le second, comme un titre. La seconde lecture est la plus courante. Dans les deux cas, le chapitre 2 ne raconte pas une deuxième création. Il reprend la même œuvre et regarde de près le jardin, l'homme et la femme.",
+      "confidence": 0.8,
+      "source_ids": ["tyndale-2-4", "tyndale-2-4-25", "ba-2-4", "scr-gen-1-1"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce verset est le premier d'une série de titres semblables dans la Genèse. On les retrouve devant l'histoire d'Adam, de Noé, d'Ismaël, d'Isaac, de Jacob et d'Ésaü. Chaque fois, le titre annonce ce qui sort d'un personnage ou d'une origine. Le livre est ainsi construit comme une suite d'étapes. Ici, c'est le monde lui-même qui joue le rôle du père dont on raconte la suite. Les récits des peuples voisins parlent souvent de dieux qui naissent avec le monde. La Genèse ne dit rien de tel. Elle présente Dieu comme celui qui fait le ciel et la terre, sans origine ni naissance.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-2-4", "ba-2-4", "mk-near-east", "scr-gen-5-1", "scr-gen-37-2"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'toledot' est traduit ici par « générations ». Il vient d'un verbe qui veut dire « engendrer ». Il annonce ce qui naît d'une origine. Ici, il présente le monde comme un point de départ, d'où va sortir l'histoire des hommes. Le mot 'yom' veut dire « jour ». Dans ce verset, « au jour où » ne désigne pas une journée de vingt-quatre heures. Cela veut dire « au moment où » : toute l'œuvre de création est résumée d'un coup. Les mots 'Yahweh Elohim' sont traduits par « l'Éternel Dieu ». 'Elohim' est le nom de Dieu au chapitre 1. 'Yahweh' est le nom personnel que Dieu donne à son peuple. Les deux noms réunis montrent que le Créateur de tout est aussi le Dieu qui s'approche de l'homme.",
+      "confidence": 0.7,
+      "source_ids": ["ba-2-4", "tyndale-2-4", "mk-hebrew", "scr-exo-3-15"],
+      "terms": [
+        {
+          "original": "תּוֹלְדוֹת",
+          "transliteration": "toledot",
+          "lemma": "תּוֹלֵדוֹת",
+          "strongs": "H8435",
+          "grammar": "nom féminin pluriel",
+          "gloss": "générations, histoire de ce qui est engendré"
+        },
+        {
+          "original": "יוֹם",
+          "transliteration": "yom",
+          "lemma": "יוֹם",
+          "strongs": "H3117",
+          "grammar": "nom masculin singulier",
+          "gloss": "jour, moment"
+        },
+        {
+          "original": "יְהוָה אֱלֹהִים",
+          "transliteration": "Yahweh Elohim",
+          "lemma": null,
+          "strongs": "H3068",
+          "grammar": "nom propre de Dieu suivi du nom général de Dieu",
+          "gloss": "l'Éternel Dieu"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans la Bible, c'est ici que le nom personnel de Dieu, l'Éternel, apparaît pour la première fois. Il est joint au nom « Dieu » du chapitre 1. Ce double nom est rare : il revient presque uniquement dans les chapitres 2 et 3 de la Genèse. Il relie le Dieu qui crée l'univers et le Dieu qui parle à l'homme dans le jardin.",
+      "confidence": 0.75,
+      "source_ids": ["ba-2-4", "tyndale-2-4"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset affirme que le Dieu qui a fait le ciel et la terre est le même qui va entrer en relation avec l'homme. Il n'y a pas un dieu de la nature et un autre dieu de l'histoire. Celui qui est puissant sur toute la création prend aussi soin de ses créatures. Le chapitre 1 montre sa grandeur. Le chapitre 2 montre sa proximité : il donne à manger, il place l'homme dans un jardin, il lui donne une aide. Le Nouveau Testament dit la même chose de Jésus : il est lié à la création et il est aussi le chef de son peuple. Ce lien est une lecture chrétienne. Le verset lui-même affirme surtout l'unité de Dieu.",
+      "confidence": 0.7,
+      "source_ids": ["ba-2-4", "tyndale-2-4", "scr-exo-3-15", "scr-gen-1-1"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.1",
+      "text": "Au commencement Dieu créa les cieux et la terre.",
+      "relationship": "Le verset 4 reprend l'ouverture de la Bible. Il renverse seulement l'ordre : « la terre et les cieux », pour refermer le premier récit."
+    },
+    {
+      "reference": "GEN.2.1",
+      "text": "Et les cieux et la terre furent achevés, et toute leur armée.",
+      "relationship": "Ce verset conclut déjà l'œuvre de création. Le verset 4 la résume, puis il ouvre la suite du récit."
+    },
+    {
+      "reference": "GEN.5.1",
+      "text": "*C’est ici le livre des générations d’Adam. Au jour où Dieu créa Adam, il le fit à la ressemblance de Dieu.",
+      "relationship": "Même type de titre, même expression « au jour où ». Il ouvre l'histoire de la famille d'Adam."
+    },
+    {
+      "reference": "GEN.37.2",
+      "text": "Ce sont ici les générations de Jacob : Joseph, âgé de 17 ans, paissait le menu bétail avec ses frères, et, [encore] jeune garçon, il était avec les fils de Bilha et les fils de Zilpa, femmes de son père ; et Joseph rapporta à leur père leur mauvaise renommée.",
+      "relationship": "Autre titre du même genre : il annonce ce qui sort d'une famille. Il montre comment la Genèse est organisée."
+    },
+    {
+      "reference": "EXO.3.15",
+      "text": "Et Dieu dit encore à Moïse : Tu diras ainsi aux fils d’Israël : L’Éternel, le Dieu de vos pères, le Dieu d’Abraham, le Dieu d’Isaac, et le Dieu de Jacob, m’a envoyé vers vous : c’est là mon nom éternellement, et c’est là mon mémorial de génération en génération.",
+      "relationship": "Dieu y donne son nom, l'Éternel, à son peuple. C'est le nom que le verset 4 joint à « Dieu »."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Tu peux découvrir ici que le Dieu de l'univers n'est pas loin de toi. Celui qui a fait le ciel et la terre porte aussi un nom personnel et s'occupe de ses créatures. Quand tu te sens petit devant tout ce qui t'entoure, rappelle-toi cela. Pose-toi une question simple : est-ce que je prie un Dieu lointain ou un Dieu proche ? Tu peux lui parler aujourd'hui, comme à celui qui a tout fait et qui veille aussi sur ta vie.",
+    "confidence": 0.7,
+    "source_ids": ["ba-2-4", "tyndale-2-4"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-2-4",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:4",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:25-27",
+      "supports": "Le début du verset est un titre répété dans la Genèse ; il introduit le récit qui suit ; deux noms de Dieu, Elohim et Yahweh Elohim."
+    },
+    {
+      "id": "tyndale-2-4-25",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:4-25",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:21-23",
+      "supports": "Le chapitre 2 n'est pas une deuxième création mais un développement du premier récit, centré sur l'homme et la femme."
+    },
+    {
+      "id": "ba-2-4",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 2:4",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:63-198",
+      "supports": "Verset lu comme résumé ou comme titre ; sens de 'tholedot' ; union des noms Elohim et Jéhova pour affirmer un seul Dieu créateur et maître de l'histoire ; contraste avec les récits polythéistes."
+    },
+    {
+      "id": "scr-gen-1-1",
+      "kind": "scripture",
+      "title": "Genèse 1:1",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.1",
+      "supports": "Le verset 4 reprend l'ouverture de la Bible."
+    },
+    {
+      "id": "scr-gen-5-1",
+      "kind": "scripture",
+      "title": "Genèse 5:1",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.5.1",
+      "supports": "Titre du même genre, avec « au jour où »."
+    },
+    {
+      "id": "scr-gen-37-2",
+      "kind": "scripture",
+      "title": "Genèse 37:2",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.37.2",
+      "supports": "Titre du même genre dans la Genèse."
+    },
+    {
+      "id": "scr-exo-3-15",
+      "kind": "scripture",
+      "title": "Exode 3:15",
+      "author": null,
+      "rights": null,
+      "locator": "EXO.3.15",
+      "supports": "Le nom de l'Éternel donné au peuple."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Script, lemma and Strong's numbers for toledot, yom and Yahweh; yom used in the sense of 'at the time when'; toledot from the verb 'to bear, to beget'."
+    },
+    {
+      "id": "mk-near-east",
+      "kind": "model_knowledge",
+      "title": "General knowledge of Ancient Near Eastern creation accounts and the toledot structure of Genesis, not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Neighbouring accounts often tell of gods born with the world; the list of toledot headings in Genesis (Adam, Noah, Ishmael, Isaac, Jacob, Esau)."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Life in biblical times set to insufficient_evidence: the verse is a heading with no daily-life detail. Did-you-know claim that Yahweh first appears here is from the corpus (Clarke, not cited) and Bible Annotée; the 'rare double name' claim comes from Bible Annotée. Original language relies on model knowledge for script and Strong's; 'yom' as 'at the time when' is a standard lexical reading. Theological Christological remark is flagged as a Christian reading, not the verse's own claim. Corpus Adam Clarke etymology of 'Lord' not used (dated)."
+  }
+}

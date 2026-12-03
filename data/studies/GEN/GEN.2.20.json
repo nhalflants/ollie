@@ -1,0 +1,103 @@
+{
+  "reference": "GEN.2.20",
+  "display_reference": "Genèse 2:20",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’homme donna des noms à tout le bétail, et aux oiseaux des cieux, et à toutes les bêtes des champs. Mais pour Adam, il ne trouva pas d’aide qui lui corresponde.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset a deux moments. D'abord, l'homme donne un nom à chaque animal que Dieu lui présente. Ensuite vient le constat : parmi tous ces êtres vivants, aucun ne lui correspond. Nommer les animaux montre que l'homme a une place à part. Il les connaît, il les distingue, il les place sous sa responsabilité. Mais ce travail fait aussi apparaître un manque. L'homme a de la compagnie, il n'a pas de vis-à-vis. Le verset ne dit pas que les animaux sont sans valeur. Il dit que l'homme est d'une autre nature qu'eux. Dieu avait dit qu'il n'est pas bon que l'homme soit seul. Ici, l'homme le découvre lui-même. Cela prépare la création de la femme.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-gen-2-20", "tyndale-gen-2-19-20", "acbc-gen-2-20", "scripture-gen-2-18-19"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans le monde ancien, donner un nom à quelqu'un ou à quelque chose était un acte d'autorité. Celui qui nomme dit ce qu'est l'être nommé et quelle est sa place. Dans Genèse 1, Dieu nomme la lumière, le ciel et la terre. Ici, l'homme fait de même avec les animaux. Il exerce ainsi la domination reçue de Dieu. Autre point : dans les textes du Proche-Orient ancien, on ne trouve pas d'équivalent à ce souci de Dieu pour la compagnie humaine. Ici, Dieu ne cherche pas un serviteur pour l'homme. Il cherche quelqu'un qui lui corresponde.",
+      "confidence": 0.65,
+      "source_ids": ["tyndale-gen-2-19-20", "tyndale-gen-2-18-23", "scripture-gen-1-5", "scripture-gen-1-26", "mk-naming"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'shem' veut dire « nom ». Dans la Bible, un nom dit souvent ce qu'est l'être. Nommer un animal suppose donc de le connaître. Le mot 'ezer' veut dire « aide ». Il n'indique pas un rang inférieur : ailleurs dans la Bible, Dieu lui-même est appelé 'ezer' de son peuple. Il parle d'un secours qui manquait. Le mot 'kenegdo' veut dire « comme son vis-à-vis ». Il parle de quelqu'un qui se tient en face, à égalité, et qui complète. Ensemble, ces deux mots montrent ce que l'homme ne trouve pas chez les animaux : une aide qui lui est semblable.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-gen-2-18-25", "bible-annotee-gen-2-20", "mk-hebrew"],
+      "terms": [
+        { "original": "שֵׁם", "transliteration": "shem", "lemma": "שֵׁם", "strongs": "H8034", "grammar": "nom masculin", "gloss": "nom" },
+        { "original": "עֵזֶר", "transliteration": "'ezer", "lemma": "עֵזֶר", "strongs": "H5828", "grammar": "nom masculin", "gloss": "aide, secours" },
+        { "original": "כְּנֶגְדּוֹ", "transliteration": "kenegdo", "lemma": "נֶגֶד", "strongs": "H5048", "grammar": "« comme » + « vis-à-vis » + « lui »", "gloss": "qui lui corresponde, son vis-à-vis" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Le verset nomme d'abord le bétail, puis les oiseaux, puis les bêtes des champs. Ce sont les animaux que l'homme de l'Antiquité côtoyait chaque jour. Le bétail vivait près de la maison et fournissait le lait, la laine et le travail des champs. Les oiseaux étaient connus de tous. Les bêtes sauvages restaient plus lointaines. Une famille d'éleveurs ou de paysans connaissait ses bêtes une à une. Elle les reconnaissait à leur allure et à leur caractère. Cette connaissance de près est le fond de la scène. L'homme regarde ces êtres qu'il connaît bien, et aucun n'est son égal.",
+      "confidence": 0.55,
+      "source_ids": ["bible-annotee-gen-2-20", "mk-daily-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu 'ezer', traduit ici par « aide », est employé plusieurs fois pour parler de Dieu lui-même, qui secourt son peuple. Il n'a donc rien de dévalorisant. Celle que Dieu s'apprête à donner à l'homme est décrite par un mot que l'Écriture emploie aussi pour Dieu quand il vient au secours.",
+      "confidence": 0.7,
+      "source_ids": ["mk-hebrew"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que l'homme est créé pour la relation. Dans Genèse 1, il est fait à l'image de Dieu et reçoit la domination sur les animaux. Ici, cette domination s'exerce, mais elle ne suffit pas. Ni le pouvoir ni la connaissance ne comblent son besoin. Il lui faut quelqu'un avec qui partager sa vie. On peut aussi lire ce passage comme une étape voulue par Dieu : il laisse l'homme sentir son manque avant de le combler. Le verset ne dit pas que l'état initial était mauvais. Il dit que la création se poursuit. Le psaume 8 reprend cette place de l'homme au-dessus des animaux. Genèse 2:23 montre ensuite la réponse de Dieu.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-gen-2-18-25", "tyndale-gen-2-18-23", "scripture-gen-1-26", "scripture-psa-8"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.26",
+      "text": "Et Dieu dit : Faisons [l’]homme à notre image, selon notre ressemblance, et qu’ils dominent sur les poissons de la mer, et sur les oiseaux des cieux, et sur le bétail, et sur toute la terre, et sur tout [animal] rampant qui rampe sur la terre.",
+      "relationship": "Dieu donne à l'homme la domination sur les animaux. Nommer les animaux est une manière de l'exercer."
+    },
+    {
+      "reference": "GEN.2.18",
+      "text": "Et l’Éternel Dieu dit : Il n’est pas bon que l’homme soit seul ; je lui ferai une aide qui lui corresponde.",
+      "relationship": "Dieu annonce le manque. Le verset 20 montre que l'homme le constate lui-même."
+    },
+    {
+      "reference": "GEN.2.19",
+      "text": "Et l’Éternel Dieu forma de la terre tous les animaux des champs et tous les oiseaux des cieux, et les fit venir vers l’homme pour voir comment il les nommerait ; et tout nom que l’homme donnait à un être vivant fut son nom.",
+      "relationship": "Ce verset raconte le début de la scène. Le verset 20 en donne la conclusion."
+    },
+    {
+      "reference": "GEN.2.23",
+      "text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+      "relationship": "L'homme nomme aussi la femme. Mais cette fois il reconnaît quelqu'un qui lui ressemble."
+    },
+    {
+      "reference": "PSA.8.6-9",
+      "text": "Tu l’as fait de peu inférieur aux anges, et tu l’as couronné de gloire et d’honneur ; Tu l’as fait dominer sur les œuvres de tes mains ; tu as mis toutes choses sous ses pieds : Les brebis et les bœufs, tous ensemble, et aussi les bêtes des champs, L’oiseau des cieux, et les poissons de la mer, ce qui passe par les sentiers des mers.",
+      "relationship": "Le psaume reprend la place de l'homme au-dessus des animaux, que le verset 20 met en scène."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a donné à l'homme des tâches, des talents et des responsabilités. Pourtant, cela ne suffisait pas. Tu as peut-être beaucoup à faire et peu de personnes à qui parler vraiment. Ce verset t'invite à reconnaître ce besoin sans honte. Dieu nous a faits pour vivre en relation. Qui, autour de toi, a besoin que tu sois son vis-à-vis ? À qui peux-tu parler sincèrement cette semaine ? Un travail réussi ne remplace pas une vraie présence.",
+    "confidence": 0.8,
+    "source_ids": ["bible-annotee-gen-2-18-25", "scripture-gen-2-18-19"]
+  },
+  "sources": [
+    { "id": "bible-annotee-gen-2-20", "kind": "corpus", "title": "Bible Annotée — Genèse 2:20", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:426-434", "supports": "Ordre bétail, oiseaux, bêtes sauvages ; l'homme ne trouve aucun être propre à compléter son existence." },
+    { "id": "bible-annotee-gen-2-18-25", "kind": "corpus", "title": "Bible Annotée — Genèse 2:18-25", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:386-404", "supports": "Sens de « aide » et de « vis-à-vis » ; Dieu complète son œuvre au moment du besoin." },
+    { "id": "tyndale-gen-2-19-20", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:19-20", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:93-95", "supports": "Nommer exprime la domination de l'homme sur la création." },
+    { "id": "tyndale-gen-2-18-23", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:18-23", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:85-87", "supports": "Le souci de Dieu pour la compagnie humaine n'a pas d'équivalent dans la littérature du Proche-Orient ancien." },
+    { "id": "acbc-gen-2-20", "kind": "corpus", "title": "Adam Clarke Bible Commentary — Genèse 2:20", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/002.md:87-93", "supports": "La scène fait aussi constater à l'homme qu'aucune créature ne peut être sa compagne." },
+    { "id": "scripture-gen-2-18-19", "kind": "scripture", "title": "Genèse 2:18-19", "author": null, "rights": "Domaine public", "locator": "GEN.2.18-19", "supports": "Contexte immédiat : Dieu annonce le manque et présente les animaux." },
+    { "id": "scripture-gen-1-5", "kind": "scripture", "title": "Genèse 1:5", "author": null, "rights": "Domaine public", "locator": "GEN.1.5", "supports": "Dieu nomme la lumière et les ténèbres." },
+    { "id": "scripture-gen-1-26", "kind": "scripture", "title": "Genèse 1:26", "author": null, "rights": "Domaine public", "locator": "GEN.1.26", "supports": "Domination de l'homme sur les animaux." },
+    { "id": "scripture-psa-8", "kind": "scripture", "title": "Psaumes 8:6-9", "author": null, "rights": "Domaine public", "locator": "PSA.8.6-9", "supports": "Place de l'homme au-dessus des animaux." },
+    { "id": "mk-naming", "kind": "model_knowledge", "title": "Connaissance générale du Proche-Orient ancien : le nom comme acte d'autorité, non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Nommer exprime l'autorité sur l'être nommé." },
+    { "id": "mk-hebrew", "kind": "model_knowledge", "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Sens de shem, 'ezer et kenegdo ; emploi de 'ezer pour Dieu ; numéros de Strong." },
+    { "id": "mk-daily-life", "kind": "model_knowledge", "title": "Connaissance générale de la vie pastorale et agricole antique, non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Rôle du bétail près de la maison ; familiarité des éleveurs avec leurs bêtes." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Évité la thèse de la science parfaite d'Adam (en partie datée). Les sections historique et vie quotidienne reposent en partie sur des connaissances générales : à vérifier. L'emploi de 'ezer pour Dieu vient de ma connaissance du lexique et n'est pas cité en texte. Verset de psaume numéroté selon Darby (titre = verset 1)."
+  }
+}

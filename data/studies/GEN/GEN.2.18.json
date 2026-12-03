@@ -1,0 +1,109 @@
+{
+  "reference": "GEN.2.18",
+  "display_reference": "Genèse 2:18",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu dit : Il n’est pas bon que l’homme soit seul ; je lui ferai une aide qui lui corresponde.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dans Genèse 1, Dieu voit que tout est « très bon ». Ici, pour la première fois, il dit que quelque chose n'est pas bon : l'homme est seul. Dieu ne s'est pas trompé. Il montre que sa création n'est pas encore terminée. L'homme a été formé pour une mission : cultiver le jardin et le garder. Seul, il ne peut pas la vivre pleinement. Dieu décide donc de lui donner une aide. Cette aide n'est pas un simple serviteur. Elle est quelqu'un qui lui correspond, qui se tient en face de lui, comme lui-même. Le verset annonce la création de la femme et prépare le mariage du verset 24. Il parle d'abord du besoin de relation que Dieu a mis dans l'être humain.",
+      "confidence": 0.85,
+      "source_ids": ["tyndale-2-18", "tyndale-2-18-23", "ba-2-18-25", "acbc-2-18", "gen-1-31", "gen-2-15"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les textes du Proche-Orient ancien parlent de mariages, de familles et d'alliances. Mais ils ne montrent pas un dieu qui s'inquiète de la solitude de l'homme. Ici, Dieu prend l'initiative. Il donne la compagnie humaine comme un cadeau, avant toute loi sur le mariage. Dans le monde ancien, un père cherchait souvent une épouse pour son fils. Le texte rappelle cette scène connue : Dieu agit comme ce père, et il conduit lui-même la femme vers l'homme au verset 22.",
+      "confidence": 0.6,
+      "source_ids": ["tyndale-2-18-23", "tyndale-2-18", "gen-24"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'tov' veut dire « bon ». Il revient sans cesse dans Genèse 1. Ici il est nié, et le contraste est net. Le mot 'lebaddo' veut dire « lui seul, à part ». Il décrit l'homme isolé, sans personne en face de lui. Le mot 'ézer' veut dire « aide » ou « secours ». Il ne dit pas que la personne est inférieure. La Bible l'emploie aussi pour Dieu, qui est le secours d'Israël. Le mot 'kenegdo' veut dire « comme son vis-à-vis ». Il décrit quelqu'un qui lui fait face, qui lui ressemble et qui le complète. Ensemble, ces deux mots montrent une aide qui est un partenaire, égal à l'homme.",
+      "confidence": 0.8,
+      "source_ids": ["acbc-2-18", "ba-2-18-25", "hebrew-lexicon", "psa-121"],
+      "terms": [
+        { "original": "טוֹב", "transliteration": "tov", "lemma": "טוֹב", "strongs": "H2896", "grammar": "adjectif", "gloss": "bon" },
+        { "original": "לְבַדּוֹ", "transliteration": "lebaddo", "lemma": "בַּד", "strongs": "H905", "grammar": "préposition + nom + suffixe", "gloss": "lui seul, à part" },
+        { "original": "עֵזֶר", "transliteration": "ézer", "lemma": "עֵזֶר", "strongs": "H5828", "grammar": "nom masculin", "gloss": "aide, secours" },
+        { "original": "כְּנֶגְדּוֹ", "transliteration": "kenegdo", "lemma": "נֶגֶד", "strongs": "H5048", "grammar": "préposition + nom + suffixe", "gloss": "comme son vis-à-vis, qui lui correspond" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Au temps où ce récit a été transmis, la vie dépendait de la famille. On cultivait la terre et on gardait les troupeaux en groupe. Une personne seule avait peu de chances de survivre. Il fallait des bras pour semer, récolter et protéger la maison. Un foyer comprenait souvent plusieurs générations sous le même toit. Le mariage unissait deux personnes, mais aussi deux familles. Dans ce monde, être seul voulait dire être sans appui et sans avenir. Le verset parle donc d'un besoin que tous ses premiers lecteurs connaissaient bien dans leur vie de chaque jour.",
+      "confidence": 0.55,
+      "source_ids": ["model-ane-life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot 'ézer' (aide) est souvent utilisé pour Dieu lui-même. Dans le Psaume 121, le secours vient de l'Éternel. Dans ce verset, le mot ne rabaisse donc pas la femme. Il décrit un soutien fort, que Dieu seul donne d'habitude. Ce même mot sert à décrire la femme dans notre verset.",
+      "confidence": 0.8,
+      "source_ids": ["hebrew-lexicon", "psa-121"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui connaît le besoin profond de l'homme et qui y répond. L'homme est fait à l'image de Dieu, et cette image se vit en relation. Le mariage vient de Dieu lui-même. Jésus s'appuie sur ce récit pour parler de l'union de l'homme et de la femme. Le verset ne dit pas que chacun doit se marier. Le Nouveau Testament parle aussi de la valeur de la vie seule, donnée pour servir Dieu. On peut comprendre que Dieu a répondu au besoin de relation de l'homme, et que ce besoin n'est pas un défaut. Il fait partie de ce que Dieu a voulu pour les humains.",
+      "confidence": 0.75,
+      "source_ids": ["tyndale-2-18", "ba-2-18-25", "gen-1-27", "mat-19"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.31",
+      "text": "Et Dieu vit tout ce qu’il avait fait, et voici, cela était très bon. Et il y eut soir, et il y eut matin : – le sixième jour.",
+      "relationship": "Dieu juge tout « très bon ». Dans Genèse 2:18, la solitude de l'homme est la première chose qu'il déclare « pas bonne » : le travail de création se poursuit."
+    },
+    {
+      "reference": "GEN.1.27",
+      "text": "Et Dieu créa l’homme à son image ; il le créa à l’image de Dieu ; il les créa mâle et femelle.",
+      "relationship": "Le chapitre 1 dit en un mot ce que le chapitre 2 raconte : l'être humain existe comme homme et femme, tous deux à l'image de Dieu."
+    },
+    {
+      "reference": "GEN.2.20",
+      "text": "Et l’homme donna des noms à tout le bétail, et aux oiseaux des cieux, et à toutes les bêtes des champs. Mais pour Adam, il ne trouva pas d’aide qui lui corresponde.",
+      "relationship": "Aucun animal ne répond au besoin que Dieu a nommé. L'aide promise doit être d'une autre nature."
+    },
+    {
+      "reference": "GEN.2.24",
+      "text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+      "relationship": "Le mariage est la suite de la décision de Dieu : l'aide donnée à l'homme devient son épouse, et les deux deviennent une seule chair."
+    },
+    {
+      "reference": "PSA.121.1-2",
+      "text": "Cantique des degrés. J’élève mes yeux vers les montagnes d’où vient mon secours ; Mon secours [vient] d’auprès de l’Éternel, qui a fait les cieux et la terre.",
+      "relationship": "Le mot « secours » est le même que « aide » dans Genèse 2:18. Il est dit de Dieu, ce qui montre que ce mot n'a rien de rabaissant."
+    },
+    {
+      "reference": "MAT.19.4-6",
+      "text": "Et lui, répondant, leur dit : N’avez-vous pas lu que celui qui les a faits, dès le commencement les a faits mâle et femelle, et qu’il dit : « C’est pourquoi, l’homme laissera son père et sa mère et sera uni à sa femme ; et les deux seront une seule chair » ? Ainsi, ils ne sont plus deux, mais une seule chair. Ce donc que Dieu a uni, que l’homme ne le sépare pas.",
+      "relationship": "Jésus renvoie à ce récit des origines pour dire que Dieu lui-même a voulu l'union de l'homme et de la femme."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu dit que la solitude n'est pas un état idéal. Tu as le droit d'avoir besoin des autres. Ce besoin n'est pas une faiblesse. Il vient de Dieu. Qui est ton vis-à-vis, celui qui t'aide à vivre ce que Dieu t'a confié ? Qui as-tu laissé de côté ? Une personne seule peut aussi trouver sa place dans une famille, une Église, des amis. Si tu es marié, vois ton conjoint comme une aide que Dieu t'a donnée. Si tu te sens seul, dis-le à Dieu : il a vu ce manque dès le commencement.",
+    "confidence": 0.7,
+    "source_ids": ["tyndale-2-18", "ba-2-18-25"]
+  },
+  "sources": [
+    { "id": "tyndale-2-18", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:18", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:89-91", "supports": "Premier jugement négatif de Dieu ; aide qui convient, même image de Dieu et même mission ; l'homme seul ne peut accomplir sa vocation ; Dieu comme père qui cherche une épouse." },
+    { "id": "tyndale-2-18-23", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:18-23", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:85-87", "supports": "L'intimité humaine est le sommet du chapitre 2 ; la préoccupation de Dieu pour la compagnie humaine n'a pas d'équivalent dans la littérature du Proche-Orient ancien." },
+    { "id": "ba-2-18-25", "kind": "corpus", "title": "Bible Annotée — Genèse 2:18-25, la création de la femme", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:386-404", "supports": "Dieu complète son œuvre et ne la corrige pas ; la solitude fait naître un besoin ; « vis-à-vis » littéral ; l'aide pour la tâche de l'homme." },
+    { "id": "acbc-2-18", "kind": "corpus", "title": "Adam Clarke Bible Commentary — Genèse 2:18", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/002.md:79-81", "supports": "Sens de 'lebaddo' et de 'kenegdo' : un vis-à-vis semblable et égal. Les remarques sur le célibat et les remarques scientifiques n'ont pas été reprises." },
+    { "id": "gen-1-31", "kind": "scripture", "title": "Genèse 1:31", "author": null, "rights": null, "locator": "GEN.1.31", "supports": "Tout était « très bon »." },
+    { "id": "gen-1-27", "kind": "scripture", "title": "Genèse 1:27", "author": null, "rights": null, "locator": "GEN.1.27", "supports": "L'homme et la femme créés à l'image de Dieu." },
+    { "id": "gen-2-15", "kind": "scripture", "title": "Genèse 2:15", "author": null, "rights": null, "locator": "GEN.2.15", "supports": "La mission de cultiver et garder le jardin." },
+    { "id": "gen-24", "kind": "scripture", "title": "Genèse 24", "author": null, "rights": null, "locator": "GEN.24.1-4", "supports": "Un père qui cherche une épouse pour son fils." },
+    { "id": "psa-121", "kind": "scripture", "title": "Psaumes 121:1-2", "author": null, "rights": null, "locator": "PSA.121.1-2", "supports": "Le « secours » vient de Dieu, avec le même mot que « aide »." },
+    { "id": "mat-19", "kind": "scripture", "title": "Matthieu 19:4-6", "author": null, "rights": null, "locator": "MAT.19.4-6", "supports": "Jésus s'appuie sur la création de l'homme et de la femme." },
+    { "id": "hebrew-lexicon", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus: 'ézer' is also used of God in the Old Testament; forms and Strong's numbers", "author": null, "rights": null, "locator": null, "supports": "Sens de tov, bad, ézer, neged ; emploi de 'ézer' pour Dieu ; numéros de Strong." },
+    { "id": "model-ane-life", "kind": "model_knowledge", "title": "General knowledge of family and farm life in the ancient Near East, not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Importance de la famille et du travail en groupe dans le monde agricole ancien." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Cut the corpus remarks on celibacy and on 1 Corinthians 7 from the main claims; kept the nuance in one neutral sentence. Dropped dated science. Life in biblical times and part of the historical context rest on general knowledge: editors should check. The father-and-son-bride link comes from the Tyndale note and is stated cautiously. The claim that 'ézer' is also said of God is model knowledge, supported by Psalm 121 in the text."
+  }
+}

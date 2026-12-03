@@ -9,6 +9,60 @@
         49
       ],
       "chars": 4242
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/004.md",
+      "lines": [
+        11,
+        20
+      ],
+      "chars": 843
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/005.md",
+      "lines": [
+        11,
+        23
+      ],
+      "chars": 1576
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/006.md",
+      "lines": [
+        11,
+        15
+      ],
+      "chars": 106
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/007.md",
+      "lines": [
+        11,
+        15
+      ],
+      "chars": 227
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/009.md",
+      "lines": [
+        11,
+        15
+      ],
+      "chars": 112
+    },
+    {
+      "source": "bible-annotee",
+      "file": "commentary/bible-annotee/GEN/010.md",
+      "lines": [
+        11,
+        21
+      ],
+      "chars": 2978
     }
   ],
   "verses": {
@@ -1572,6 +1626,8354 @@
           431
         ],
         "chars": 2045
+      }
+    ],
+    "GEN.2.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.1-3",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1182
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.1",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1105
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.1",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          11,
+          17
+        ],
+        "chars": 482
+      }
+    ],
+    "GEN.2.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.1-3",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1182
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.2",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 1228
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.2",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          19,
+          27
+        ],
+        "chars": 1445
+      }
+    ],
+    "GEN.2.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.1-3",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1182
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.3",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          17,
+          19
+        ],
+        "chars": 493
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.3",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          19,
+          25
+        ],
+        "chars": 3567
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.3",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          29,
+          61
+        ],
+        "chars": 5069
+      }
+    ],
+    "GEN.2.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          25,
+          27
+        ],
+        "chars": 1004
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.4",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 2542
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.4",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          63,
+          198
+        ],
+        "chars": 27017
+      }
+    ],
+    "GEN.2.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.5",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          29,
+          31
+        ],
+        "chars": 207
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.5",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 416
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.5",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          200,
+          212
+        ],
+        "chars": 1332
+      }
+    ],
+    "GEN.2.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.6",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          33,
+          35
+        ],
+        "chars": 108
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.6",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 1107
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.6",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          214,
+          220
+        ],
+        "chars": 956
+      }
+    ],
+    "GEN.2.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.7",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          37,
+          39
+        ],
+        "chars": 654
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.7",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 865
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.7",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          222,
+          242
+        ],
+        "chars": 2254
+      }
+    ],
+    "GEN.2.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          45,
+          47
+        ],
+        "chars": 512
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.8",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 1573
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      }
+    ],
+    "GEN.2.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.9",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          49,
+          51
+        ],
+        "chars": 1184
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.9",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          47,
+          57
+        ],
+        "chars": 3897
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.9",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          266,
+          290
+        ],
+        "chars": 3273
+      }
+    ],
+    "GEN.2.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 218
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          57,
+          59
+        ],
+        "chars": 367
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.10",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          59,
+          63
+        ],
+        "chars": 2545
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.10",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          292,
+          300
+        ],
+        "chars": 1186
+      }
+    ],
+    "GEN.2.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 218
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.11",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          61,
+          63
+        ],
+        "chars": 717
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.11",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          302,
+          314
+        ],
+        "chars": 1674
+      }
+    ],
+    "GEN.2.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 218
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.12",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          65,
+          67
+        ],
+        "chars": 482
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.12",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          65,
+          67
+        ],
+        "chars": 522
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.12",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          316,
+          326
+        ],
+        "chars": 1227
+      }
+    ],
+    "GEN.2.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 218
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.13",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          69,
+          71
+        ],
+        "chars": 533
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.13",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          328,
+          336
+        ],
+        "chars": 1284
+      }
+    ],
+    "GEN.2.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.8-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 277
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.10-14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 218
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.14",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          73,
+          75
+        ],
+        "chars": 100
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.8-14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          244,
+          264
+        ],
+        "chars": 2418
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.14",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          338,
+          346
+        ],
+        "chars": 1399
+      }
+    ],
+    "GEN.2.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.15",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          77,
+          79
+        ],
+        "chars": 280
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.15",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          69,
+          71
+        ],
+        "chars": 861
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.15-17",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          348,
+          360
+        ],
+        "chars": 1131
+      }
+    ],
+    "GEN.2.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.15-17",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          348,
+          360
+        ],
+        "chars": 1131
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.16",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          362,
+          370
+        ],
+        "chars": 803
+      }
+    ],
+    "GEN.2.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.17",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          81,
+          83
+        ],
+        "chars": 457
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.17",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          73,
+          77
+        ],
+        "chars": 2182
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.15-17",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          348,
+          360
+        ],
+        "chars": 1131
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.17",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          372,
+          384
+        ],
+        "chars": 1600
+      }
+    ],
+    "GEN.2.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          89,
+          91
+        ],
+        "chars": 539
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.18",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 1078
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      }
+    ],
+    "GEN.2.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.19-20",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          93,
+          95
+        ],
+        "chars": 207
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.19",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 154
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.19",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          406,
+          424
+        ],
+        "chars": 2548
+      }
+    ],
+    "GEN.2.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.19-20",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          93,
+          95
+        ],
+        "chars": 207
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.20",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          87,
+          93
+        ],
+        "chars": 1685
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.20",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          426,
+          434
+        ],
+        "chars": 885
+      }
+    ],
+    "GEN.2.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.21",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          95,
+          99
+        ],
+        "chars": 1223
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.21",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          436,
+          446
+        ],
+        "chars": 1429
+      }
+    ],
+    "GEN.2.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.22",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          448,
+          452
+        ],
+        "chars": 301
+      }
+    ],
+    "GEN.2.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.18-23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 306
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.23",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          97,
+          99
+        ],
+        "chars": 480
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.23",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          101,
+          105
+        ],
+        "chars": 2932
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.23",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          454,
+          470
+        ],
+        "chars": 1271
+      }
+    ],
+    "GEN.2.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.24",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          101,
+          103
+        ],
+        "chars": 660
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.24",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          107,
+          125
+        ],
+        "chars": 4547
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.24",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          472,
+          482
+        ],
+        "chars": 1076
+      }
+    ],
+    "GEN.2.25": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.4-25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 561
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.2.25",
+        "file": "commentary/aquifer-fr/GEN/002.md",
+        "lines": [
+          105,
+          107
+        ],
+        "chars": 325
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.2.25",
+        "file": "commentary/acbc/GEN/002.md",
+        "lines": [
+          127,
+          133
+        ],
+        "chars": 3569
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.18-25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          386,
+          404
+        ],
+        "chars": 1715
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.2.25",
+        "file": "commentary/bible-annotee/GEN/002.md",
+        "lines": [
+          484,
+          600
+        ],
+        "chars": 21339
+      }
+    ],
+    "GEN.3.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 1309
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.1",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          11,
+          48
+        ],
+        "chars": 16256
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      }
+    ],
+    "GEN.3.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.2-3",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 531
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.2",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 370
+      }
+    ],
+    "GEN.3.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.2-3",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 531
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.3",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          50,
+          52
+        ],
+        "chars": 444
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.3",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 302
+      }
+    ],
+    "GEN.3.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.4-5",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 529
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.4",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          54,
+          56
+        ],
+        "chars": 481
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.4",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 128
+      }
+    ],
+    "GEN.3.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.4-5",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 529
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.5",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          58,
+          60
+        ],
+        "chars": 895
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.5",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          39,
+          47
+        ],
+        "chars": 1240
+      }
+    ],
+    "GEN.3.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.6",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 697
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.6",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          62,
+          89
+        ],
+        "chars": 3845
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.6",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          49,
+          70
+        ],
+        "chars": 1697
+      }
+    ],
+    "GEN.3.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.7",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 370
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.7",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          91,
+          111
+        ],
+        "chars": 5695
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.1-7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          11,
+          25
+        ],
+        "chars": 2023
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.7",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          72,
+          80
+        ],
+        "chars": 1120
+      }
+    ],
+    "GEN.3.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.8",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 691
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.8",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          113,
+          115
+        ],
+        "chars": 810
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      }
+    ],
+    "GEN.3.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.9-10",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 425
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      }
+    ],
+    "GEN.3.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.9-10",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 425
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.10",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          117,
+          119
+        ],
+        "chars": 697
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.10",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          96,
+          98
+        ],
+        "chars": 301
+      }
+    ],
+    "GEN.3.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.11",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          100,
+          102
+        ],
+        "chars": 262
+      }
+    ],
+    "GEN.3.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.12",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 161
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.12",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          121,
+          123
+        ],
+        "chars": 2196
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.12",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          104,
+          108
+        ],
+        "chars": 309
+      }
+    ],
+    "GEN.3.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.13",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 302
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.13",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          110,
+          118
+        ],
+        "chars": 556
+      }
+    ],
+    "GEN.3.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 266
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.14",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          125,
+          127
+        ],
+        "chars": 1658
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.14-15",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          120,
+          140
+        ],
+        "chars": 3818
+      }
+    ],
+    "GEN.3.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.15",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 997
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.15",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          129,
+          131
+        ],
+        "chars": 2981
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.14-15",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          120,
+          140
+        ],
+        "chars": 3818
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.15",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          142,
+          174
+        ],
+        "chars": 6696
+      }
+    ],
+    "GEN.3.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.16",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 350
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.16",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          133,
+          135
+        ],
+        "chars": 1398
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.16",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          176,
+          184
+        ],
+        "chars": 1245
+      }
+    ],
+    "GEN.3.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.17-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 635
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.17",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          137,
+          139
+        ],
+        "chars": 828
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.17-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          186,
+          198
+        ],
+        "chars": 1631
+      }
+    ],
+    "GEN.3.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.17-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 635
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.18",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          141,
+          151
+        ],
+        "chars": 3648
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.17-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          186,
+          198
+        ],
+        "chars": 1631
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.18",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          200,
+          214
+        ],
+        "chars": 2529
+      }
+    ],
+    "GEN.3.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.14-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 348
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.17-19",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 635
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.19",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          153,
+          163
+        ],
+        "chars": 1982
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.8-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          82,
+          94
+        ],
+        "chars": 792
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.17-19",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          186,
+          198
+        ],
+        "chars": 1631
+      }
+    ],
+    "GEN.3.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 115
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 438
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.20",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          165,
+          173
+        ],
+        "chars": 1780
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.20-24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          216,
+          228
+        ],
+        "chars": 1289
+      }
+    ],
+    "GEN.3.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 115
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.21",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 191
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.21",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          175,
+          177
+        ],
+        "chars": 1260
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.20-24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          216,
+          228
+        ],
+        "chars": 1289
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.21",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          230,
+          232
+        ],
+        "chars": 493
+      }
+    ],
+    "GEN.3.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 115
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.22",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 365
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.22",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          179,
+          187
+        ],
+        "chars": 4567
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.20-24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          216,
+          228
+        ],
+        "chars": 1289
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.22",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          234,
+          248
+        ],
+        "chars": 2202
+      }
+    ],
+    "GEN.3.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 115
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.23",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          87,
+          89
+        ],
+        "chars": 413
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.20-24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          216,
+          228
+        ],
+        "chars": 1289
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.23",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          250,
+          254
+        ],
+        "chars": 430
+      }
+    ],
+    "GEN.3.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.1-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 171
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.20-24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 115
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.3.24",
+        "file": "commentary/aquifer-fr/GEN/003.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 399
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.3.24",
+        "file": "commentary/acbc/GEN/003.md",
+        "lines": [
+          189,
+          209
+        ],
+        "chars": 9680
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.20-24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          216,
+          228
+        ],
+        "chars": 1289
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.3.24",
+        "file": "commentary/bible-annotee/GEN/003.md",
+        "lines": [
+          256,
+          292
+        ],
+        "chars": 8050
+      }
+    ],
+    "GEN.4.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.1",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 495
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.1",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1285
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.1-2",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          22,
+          41
+        ],
+        "chars": 2701
+      }
+    ],
+    "GEN.4.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.2",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 169
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.2",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          15,
+          19
+        ],
+        "chars": 1015
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.1-2",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          22,
+          41
+        ],
+        "chars": 2701
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.2",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          43,
+          55
+        ],
+        "chars": 2222
+      }
+    ],
+    "GEN.4.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.3",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 362
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.3",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          21,
+          30
+        ],
+        "chars": 1451
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.3-5",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          57,
+          65
+        ],
+        "chars": 1155
+      }
+    ],
+    "GEN.4.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.4-5",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 255
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.4",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          32,
+          34
+        ],
+        "chars": 2816
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.3-5",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          57,
+          65
+        ],
+        "chars": 1155
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.4",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          67,
+          79
+        ],
+        "chars": 2040
+      }
+    ],
+    "GEN.4.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.4-5",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 255
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.5",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          36,
+          40
+        ],
+        "chars": 837
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.3-5",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          57,
+          65
+        ],
+        "chars": 1155
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.5",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          81,
+          85
+        ],
+        "chars": 626
+      }
+    ],
+    "GEN.4.6": [
+      {
+        "source": "acbc",
+        "range": "GEN.4.6",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          42,
+          44
+        ],
+        "chars": 132
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.6-7",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          87,
+          93
+        ],
+        "chars": 526
+      }
+    ],
+    "GEN.4.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.7",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 252
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.7",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          46,
+          52
+        ],
+        "chars": 2200
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.6-7",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          87,
+          93
+        ],
+        "chars": 526
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.7",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          95,
+          119
+        ],
+        "chars": 2984
+      }
+    ],
+    "GEN.4.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.8",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 248
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.8",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          54,
+          58
+        ],
+        "chars": 4324
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.8",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          121,
+          135
+        ],
+        "chars": 1469
+      }
+    ],
+    "GEN.4.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.9",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 359
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      }
+    ],
+    "GEN.4.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.10",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 298
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.10",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          60,
+          62
+        ],
+        "chars": 992
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.10",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          145,
+          153
+        ],
+        "chars": 680
+      }
+    ],
+    "GEN.4.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.11-12",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 448
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.11",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          155,
+          159
+        ],
+        "chars": 544
+      }
+    ],
+    "GEN.4.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.11-12",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 448
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.12",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          64,
+          66
+        ],
+        "chars": 497
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.12",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          161,
+          167
+        ],
+        "chars": 323
+      }
+    ],
+    "GEN.4.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.13-14",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 374
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.13",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          68,
+          70
+        ],
+        "chars": 663
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.13",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          169,
+          173
+        ],
+        "chars": 607
+      }
+    ],
+    "GEN.4.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.13-14",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 374
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.14",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          72,
+          83
+        ],
+        "chars": 1542
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.14",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          175,
+          183
+        ],
+        "chars": 1407
+      }
+    ],
+    "GEN.4.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.15",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 431
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.15",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          85,
+          91
+        ],
+        "chars": 4141
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.15",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          185,
+          193
+        ],
+        "chars": 1892
+      }
+    ],
+    "GEN.4.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.16",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 471
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.16",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          93,
+          95
+        ],
+        "chars": 328
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.9-16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          137,
+          143
+        ],
+        "chars": 635
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.16",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          195,
+          219
+        ],
+        "chars": 3452
+      }
+    ],
+    "GEN.4.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 527
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.17",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          97,
+          99
+        ],
+        "chars": 382
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.17",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          221,
+          237
+        ],
+        "chars": 2400
+      }
+    ],
+    "GEN.4.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.18",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 108
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.18",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          239,
+          249
+        ],
+        "chars": 1089
+      }
+    ],
+    "GEN.4.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.19",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 216
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.19",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          101,
+          103
+        ],
+        "chars": 204
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.19",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          251,
+          257
+        ],
+        "chars": 566
+      }
+    ],
+    "GEN.4.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.20-22",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 161
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.20",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          105,
+          107
+        ],
+        "chars": 381
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.20-22",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          259,
+          269
+        ],
+        "chars": 1761
+      }
+    ],
+    "GEN.4.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.20-22",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 161
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.21",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          109,
+          111
+        ],
+        "chars": 362
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.20-22",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          259,
+          269
+        ],
+        "chars": 1761
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.21",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          271,
+          273
+        ],
+        "chars": 356
+      }
+    ],
+    "GEN.4.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.20-22",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 161
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.22",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          113,
+          128
+        ],
+        "chars": 3073
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.20-22",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          259,
+          269
+        ],
+        "chars": 1761
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.22",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          275,
+          279
+        ],
+        "chars": 479
+      }
+    ],
+    "GEN.4.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.23-24",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 527
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.23",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          130,
+          156
+        ],
+        "chars": 3509
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.23-24",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          281,
+          293
+        ],
+        "chars": 1368
+      }
+    ],
+    "GEN.4.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.23-24",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 527
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.23-24",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          281,
+          293
+        ],
+        "chars": 1368
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.24",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          295,
+          305
+        ],
+        "chars": 2080
+      }
+    ],
+    "GEN.4.25": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.25-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 133
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.25",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          87,
+          89
+        ],
+        "chars": 185
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.25",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          158,
+          175
+        ],
+        "chars": 1682
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.25",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          307,
+          321
+        ],
+        "chars": 1416
+      }
+    ],
+    "GEN.4.26": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.17-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 1254
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.25-26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 133
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.4.26",
+        "file": "commentary/aquifer-fr/GEN/004.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 547
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.4.26",
+        "file": "commentary/acbc/GEN/004.md",
+        "lines": [
+          177,
+          191
+        ],
+        "chars": 5912
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.4.26",
+        "file": "commentary/bible-annotee/GEN/004.md",
+        "lines": [
+          323,
+          339
+        ],
+        "chars": 2402
+      }
+    ],
+    "GEN.5.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-2",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          17,
+          19
+        ],
+        "chars": 226
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 253
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.1",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 925
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.1",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          25,
+          31
+        ],
+        "chars": 527
+      }
+    ],
+    "GEN.5.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-2",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          17,
+          19
+        ],
+        "chars": 226
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.2",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          25,
+          27
+        ],
+        "chars": 86
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.2",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          33,
+          35
+        ],
+        "chars": 143
+      }
+    ],
+    "GEN.5.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.3",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          29,
+          31
+        ],
+        "chars": 195
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.3",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          17,
+          21
+        ],
+        "chars": 2361
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.3",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          37,
+          49
+        ],
+        "chars": 1812
+      }
+    ],
+    "GEN.5.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.5",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          33,
+          35
+        ],
+        "chars": 248
+      }
+    ],
+    "GEN.5.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.6",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          37,
+          39
+        ],
+        "chars": 106
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.6",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 46
+      }
+    ],
+    "GEN.5.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.9",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 270
+      }
+    ],
+    "GEN.5.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.12",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 283
+      }
+    ],
+    "GEN.5.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.15",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 283
+      }
+    ],
+    "GEN.5.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.18",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 141
+      }
+    ],
+    "GEN.5.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.22",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 342
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.22",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          23,
+          39
+        ],
+        "chars": 4864
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.22",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          71,
+          77
+        ],
+        "chars": 706
+      }
+    ],
+    "GEN.5.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.23",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          79,
+          85
+        ],
+        "chars": 646
+      }
+    ],
+    "GEN.5.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.24",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          45,
+          47
+        ],
+        "chars": 182
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.24",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          87,
+          105
+        ],
+        "chars": 2715
+      }
+    ],
+    "GEN.5.25": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.25",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 278
+      }
+    ],
+    "GEN.5.26": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.27": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.27",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          49,
+          51
+        ],
+        "chars": 146
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.27",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          41,
+          43
+        ],
+        "chars": 931
+      }
+    ],
+    "GEN.5.28": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.28-29",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 553
+      }
+    ],
+    "GEN.5.29": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.28-29",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 553
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.29",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          45,
+          47
+        ],
+        "chars": 924
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.29",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          113,
+          123
+        ],
+        "chars": 1505
+      }
+    ],
+    "GEN.5.30": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.31": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      }
+    ],
+    "GEN.5.32": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.5.1-32",
+        "file": "commentary/aquifer-fr/GEN/005.md",
+        "lines": [
+          11,
+          15
+        ],
+        "chars": 1991
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.5.32",
+        "file": "commentary/acbc/GEN/005.md",
+        "lines": [
+          49,
+          55
+        ],
+        "chars": 2294
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.5.32",
+        "file": "commentary/bible-annotee/GEN/005.md",
+        "lines": [
+          125,
+          191
+        ],
+        "chars": 14611
+      }
+    ],
+    "GEN.6.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-2",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1310
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.1",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1591
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.1",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          17,
+          23
+        ],
+        "chars": 637
+      }
+    ],
+    "GEN.6.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-2",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1310
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.2",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          25,
+          55
+        ],
+        "chars": 4543
+      }
+    ],
+    "GEN.6.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.3",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 879
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.3",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 703
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.3",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          57,
+          75
+        ],
+        "chars": 2793
+      }
+    ],
+    "GEN.6.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.4",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 454
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.4",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          19,
+          25
+        ],
+        "chars": 1976
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.4",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          77,
+          91
+        ],
+        "chars": 2204
+      }
+    ],
+    "GEN.6.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.5",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 386
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.5",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 2820
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.5",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          93,
+          99
+        ],
+        "chars": 487
+      }
+    ],
+    "GEN.6.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.6",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 287
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.6",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          101,
+          109
+        ],
+        "chars": 1515
+      }
+    ],
+    "GEN.6.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.7",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 494
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.7",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          111,
+          113
+        ],
+        "chars": 317
+      }
+    ],
+    "GEN.6.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.1-8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 239
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.8",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 113
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.8",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 604
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.8",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          115,
+          121
+        ],
+        "chars": 660
+      }
+    ],
+    "GEN.6.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.9",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 239
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.9",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          123,
+          135
+        ],
+        "chars": 1149
+      }
+    ],
+    "GEN.6.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.11-13",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 121
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.11",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 92
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.11",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          137,
+          139
+        ],
+        "chars": 226
+      }
+    ],
+    "GEN.6.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.11-13",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 121
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.12",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          141,
+          143
+        ],
+        "chars": 414
+      }
+    ],
+    "GEN.6.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.11-13",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 121
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.13",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 731
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.13",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          145,
+          147
+        ],
+        "chars": 86
+      }
+    ],
+    "GEN.6.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.14",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 408
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.14",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          43,
+          47
+        ],
+        "chars": 1480
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.14",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          149,
+          153
+        ],
+        "chars": 627
+      }
+    ],
+    "GEN.6.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.15",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 89
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.15",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          49,
+          76
+        ],
+        "chars": 6644
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.15",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          155,
+          159
+        ],
+        "chars": 606
+      }
+    ],
+    "GEN.6.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.16",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 329
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.16",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          78,
+          82
+        ],
+        "chars": 921
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.16",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          161,
+          163
+        ],
+        "chars": 263
+      }
+    ],
+    "GEN.6.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.17",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 494
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.17",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          84,
+          86
+        ],
+        "chars": 529
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.17",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          165,
+          169
+        ],
+        "chars": 422
+      }
+    ],
+    "GEN.6.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.18",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 201
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.18",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          88,
+          94
+        ],
+        "chars": 3420
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.18",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          171,
+          173
+        ],
+        "chars": 231
+      }
+    ],
+    "GEN.6.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.19-20",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 180
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.6.19",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          96,
+          98
+        ],
+        "chars": 743
+      }
+    ],
+    "GEN.6.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.6.19-20",
+        "file": "commentary/aquifer-fr/GEN/006.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 180
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.20",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          175,
+          177
+        ],
+        "chars": 325
+      }
+    ],
+    "GEN.6.21": [
+      {
+        "source": "acbc",
+        "range": "GEN.6.21",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          100,
+          102
+        ],
+        "chars": 130
+      }
+    ],
+    "GEN.6.22": [
+      {
+        "source": "acbc",
+        "range": "GEN.6.22",
+        "file": "commentary/acbc/GEN/006.md",
+        "lines": [
+          104,
+          106
+        ],
+        "chars": 827
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.6.22",
+        "file": "commentary/bible-annotee/GEN/006.md",
+        "lines": [
+          179,
+          181
+        ],
+        "chars": 156
+      }
+    ],
+    "GEN.7.1": [
+      {
+        "source": "acbc",
+        "range": "GEN.7.1",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 79
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.1",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          17,
+          23
+        ],
+        "chars": 668
+      }
+    ],
+    "GEN.7.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.2",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 507
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.2",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 336
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.2",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          25,
+          35
+        ],
+        "chars": 1525
+      }
+    ],
+    "GEN.7.3": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.3",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          37,
+          39
+        ],
+        "chars": 321
+      }
+    ],
+    "GEN.7.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.4",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 189
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.4",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          19,
+          23
+        ],
+        "chars": 909
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.4",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          41,
+          51
+        ],
+        "chars": 1294
+      }
+    ],
+    "GEN.7.5": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.5",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          53,
+          55
+        ],
+        "chars": 195
+      }
+    ],
+    "GEN.7.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.6",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 52
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.6",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          57,
+          59
+        ],
+        "chars": 218
+      }
+    ],
+    "GEN.7.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.8",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 51
+      }
+    ],
+    "GEN.7.9": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.9",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          61,
+          63
+        ],
+        "chars": 183
+      }
+    ],
+    "GEN.7.10": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.10",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          65,
+          67
+        ],
+        "chars": 138
+      }
+    ],
+    "GEN.7.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.11-12",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 507
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.11",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          25,
+          33
+        ],
+        "chars": 6353
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.11",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          69,
+          81
+        ],
+        "chars": 1271
+      }
+    ],
+    "GEN.7.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.11-12",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 507
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.12",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 171
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.12",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 144
+      }
+    ],
+    "GEN.7.13": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.13",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          87,
+          89
+        ],
+        "chars": 268
+      }
+    ],
+    "GEN.7.15": [
+      {
+        "source": "acbc",
+        "range": "GEN.7.15",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 978
+      }
+    ],
+    "GEN.7.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.16",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 254
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.16",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 395
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.16",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 156
+      }
+    ],
+    "GEN.7.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.17",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 439
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.17",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          95,
+          106
+        ],
+        "chars": 998
+      }
+    ],
+    "GEN.7.20": [
+      {
+        "source": "acbc",
+        "range": "GEN.7.20",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 379
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.20",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          108,
+          110
+        ],
+        "chars": 339
+      }
+    ],
+    "GEN.7.21": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.21",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          112,
+          116
+        ],
+        "chars": 269
+      }
+    ],
+    "GEN.7.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.7.22",
+        "file": "commentary/aquifer-fr/GEN/007.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 54
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.7.22",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 183
+      }
+    ],
+    "GEN.7.24": [
+      {
+        "source": "acbc",
+        "range": "GEN.7.24",
+        "file": "commentary/acbc/GEN/007.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 756
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.7.24",
+        "file": "commentary/bible-annotee/GEN/007.md",
+        "lines": [
+          118,
+          120
+        ],
+        "chars": 371
+      }
+    ],
+    "GEN.8.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.1",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 563
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.1",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 1954
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.1",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          11,
+          19
+        ],
+        "chars": 654
+      }
+    ],
+    "GEN.8.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.2",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 78
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.2",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 192
+      }
+    ],
+    "GEN.8.3": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.3",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          25,
+          27
+        ],
+        "chars": 207
+      }
+    ],
+    "GEN.8.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.4",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 349
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.4",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          15,
+          19
+        ],
+        "chars": 1694
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.4",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          29,
+          37
+        ],
+        "chars": 1463
+      }
+    ],
+    "GEN.8.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.5",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 217
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.5",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          39,
+          43
+        ],
+        "chars": 375
+      }
+    ],
+    "GEN.8.6": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.6",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          45,
+          53
+        ],
+        "chars": 933
+      }
+    ],
+    "GEN.8.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.7",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 226
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.7",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          21,
+          23
+        ],
+        "chars": 836
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.7",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          55,
+          63
+        ],
+        "chars": 868
+      }
+    ],
+    "GEN.8.8": [
+      {
+        "source": "acbc",
+        "range": "GEN.8.8",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          25,
+          27
+        ],
+        "chars": 969
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.8",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          65,
+          69
+        ],
+        "chars": 341
+      }
+    ],
+    "GEN.8.9": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.9",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 161
+      }
+    ],
+    "GEN.8.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.11",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 188
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.11",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          75,
+          81
+        ],
+        "chars": 762
+      }
+    ],
+    "GEN.8.12": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.12",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 113
+      }
+    ],
+    "GEN.8.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.13",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 108
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.13",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          87,
+          93
+        ],
+        "chars": 287
+      }
+    ],
+    "GEN.8.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.14",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 256
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.14",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          29,
+          31
+        ],
+        "chars": 1406
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.14",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          95,
+          105
+        ],
+        "chars": 1181
+      }
+    ],
+    "GEN.8.15": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.15-19",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 112
+      }
+    ],
+    "GEN.8.16": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.15-19",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 112
+      }
+    ],
+    "GEN.8.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.17",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 65
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.15-19",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 112
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.17",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          113,
+          115
+        ],
+        "chars": 145
+      }
+    ],
+    "GEN.8.18": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.15-19",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 112
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.18",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          117,
+          121
+        ],
+        "chars": 305
+      }
+    ],
+    "GEN.8.19": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.15-19",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          107,
+          111
+        ],
+        "chars": 112
+      }
+    ],
+    "GEN.8.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.20",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 432
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.20",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          33,
+          41
+        ],
+        "chars": 1897
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.20",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          123,
+          133
+        ],
+        "chars": 936
+      }
+    ],
+    "GEN.8.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.21",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 1113
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.21",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          43,
+          47
+        ],
+        "chars": 1162
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.21",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          135,
+          147
+        ],
+        "chars": 1677
+      }
+    ],
+    "GEN.8.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.8.22",
+        "file": "commentary/aquifer-fr/GEN/008.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 159
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.8.22",
+        "file": "commentary/acbc/GEN/008.md",
+        "lines": [
+          49,
+          67
+        ],
+        "chars": 6608
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.8.22",
+        "file": "commentary/bible-annotee/GEN/008.md",
+        "lines": [
+          149,
+          157
+        ],
+        "chars": 1119
+      }
+    ],
+    "GEN.9.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 217
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.1",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 329
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.1",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          17,
+          21
+        ],
+        "chars": 182
+      }
+    ],
+    "GEN.9.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.2-3",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 566
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.2",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 1765
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.2",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 174
+      }
+    ],
+    "GEN.9.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.2-3",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 566
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.3",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1645
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.3",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 416
+      }
+    ],
+    "GEN.9.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.4",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 425
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.4",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 2505
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.4",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 252
+      }
+    ],
+    "GEN.9.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.5-6",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 655
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.5",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 650
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.5",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          35,
+          43
+        ],
+        "chars": 685
+      }
+    ],
+    "GEN.9.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.5-6",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 655
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.6",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 629
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.6",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          31,
+          35
+        ],
+        "chars": 2201
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.6",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          45,
+          49
+        ],
+        "chars": 956
+      }
+    ],
+    "GEN.9.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.1-7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 291
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.7",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 233
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.7",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 142
+      }
+    ],
+    "GEN.9.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.8-11",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          55,
+          59
+        ],
+        "chars": 321
+      }
+    ],
+    "GEN.9.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.9-10",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 184
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.8-11",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          55,
+          59
+        ],
+        "chars": 321
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.9",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          61,
+          65
+        ],
+        "chars": 482
+      }
+    ],
+    "GEN.9.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.9-10",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 184
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.8-11",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          55,
+          59
+        ],
+        "chars": 321
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.10",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 530
+      }
+    ],
+    "GEN.9.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.11",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 185
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.8-11",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          55,
+          59
+        ],
+        "chars": 321
+      }
+    ],
+    "GEN.9.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.12",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 133
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.12",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          71,
+          79
+        ],
+        "chars": 681
+      }
+    ],
+    "GEN.9.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.13-16",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 572
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.13",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          37,
+          54
+        ],
+        "chars": 3369
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.13",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          81,
+          83
+        ],
+        "chars": 238
+      }
+    ],
+    "GEN.9.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.13-16",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 572
+      }
+    ],
+    "GEN.9.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.13-16",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 572
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.15",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          85,
+          87
+        ],
+        "chars": 238
+      }
+    ],
+    "GEN.9.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.13-16",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 572
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.16",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          89,
+          91
+        ],
+        "chars": 194
+      }
+    ],
+    "GEN.9.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.8-17",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 131
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.17",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          56,
+          80
+        ],
+        "chars": 2277
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.17",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          93,
+          270
+        ],
+        "chars": 31474
+      }
+    ],
+    "GEN.9.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.18",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 632
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.18",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          272,
+          282
+        ],
+        "chars": 661
+      }
+    ],
+    "GEN.9.19": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.19",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          284,
+          286
+        ],
+        "chars": 274
+      }
+    ],
+    "GEN.9.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.20",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          82,
+          88
+        ],
+        "chars": 1640
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.20",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          288,
+          290
+        ],
+        "chars": 424
+      }
+    ],
+    "GEN.9.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.21",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 250
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.21",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          90,
+          94
+        ],
+        "chars": 2123
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.21",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          292,
+          294
+        ],
+        "chars": 390
+      }
+    ],
+    "GEN.9.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.22",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 574
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.22",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          96,
+          98
+        ],
+        "chars": 2219
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.22",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          296,
+          300
+        ],
+        "chars": 442
+      }
+    ],
+    "GEN.9.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.23",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          302,
+          306
+        ],
+        "chars": 271
+      }
+    ],
+    "GEN.9.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.24",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          308,
+          316
+        ],
+        "chars": 1742
+      }
+    ],
+    "GEN.9.25": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.25",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 170
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.9.25",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          100,
+          102
+        ],
+        "chars": 277
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.25",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          318,
+          332
+        ],
+        "chars": 2264
+      }
+    ],
+    "GEN.9.26": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.26",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 170
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.26",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          334,
+          338
+        ],
+        "chars": 795
+      }
+    ],
+    "GEN.9.27": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.20-27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 535
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.9.27",
+        "file": "commentary/aquifer-fr/GEN/009.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 151
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.27",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          340,
+          364
+        ],
+        "chars": 5159
+      }
+    ],
+    "GEN.9.28": [
+      {
+        "source": "bible-annotee",
+        "range": "GEN.9.28",
+        "file": "commentary/bible-annotee/GEN/009.md",
+        "lines": [
+          366,
+          368
+        ],
+        "chars": 177
+      }
+    ],
+    "GEN.9.29": [
+      {
+        "source": "acbc",
+        "range": "GEN.9.29",
+        "file": "commentary/acbc/GEN/009.md",
+        "lines": [
+          104,
+          120
+        ],
+        "chars": 5706
+      }
+    ],
+    "GEN.10.1": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          15,
+          17
+        ],
+        "chars": 151
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.1",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          11,
+          19
+        ],
+        "chars": 2609
+      }
+    ],
+    "GEN.10.2": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          23,
+          25
+        ],
+        "chars": 819
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.2",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          21,
+          37
+        ],
+        "chars": 1850
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.2",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          23,
+          55
+        ],
+        "chars": 5522
+      }
+    ],
+    "GEN.10.3": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.3",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          27,
+          29
+        ],
+        "chars": 446
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.3",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          39,
+          45
+        ],
+        "chars": 552
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.3",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          57,
+          75
+        ],
+        "chars": 3321
+      }
+    ],
+    "GEN.10.4": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.4",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          31,
+          33
+        ],
+        "chars": 313
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.4",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          47,
+          55
+        ],
+        "chars": 953
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.4",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          77,
+          105
+        ],
+        "chars": 3623
+      }
+    ],
+    "GEN.10.5": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.5",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          35,
+          37
+        ],
+        "chars": 255
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.5",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          57,
+          61
+        ],
+        "chars": 394
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.5",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          107,
+          121
+        ],
+        "chars": 1837
+      }
+    ],
+    "GEN.10.6": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.6",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          39,
+          41
+        ],
+        "chars": 637
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.6",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          63,
+          71
+        ],
+        "chars": 485
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.6",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          123,
+          153
+        ],
+        "chars": 5222
+      }
+    ],
+    "GEN.10.7": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.7",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          43,
+          45
+        ],
+        "chars": 581
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.7",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          73,
+          87
+        ],
+        "chars": 1172
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.7",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          155,
+          187
+        ],
+        "chars": 4957
+      }
+    ],
+    "GEN.10.8": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.8-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 215
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.8",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          89,
+          93
+        ],
+        "chars": 2397
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.8",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          189,
+          201
+        ],
+        "chars": 1924
+      }
+    ],
+    "GEN.10.9": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.8-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 215
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.9",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          51,
+          53
+        ],
+        "chars": 335
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.9",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          203,
+          207
+        ],
+        "chars": 432
+      }
+    ],
+    "GEN.10.10": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.8-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 215
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.10-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 1151
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.10",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          95,
+          99
+        ],
+        "chars": 598
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.10",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          209,
+          228
+        ],
+        "chars": 2372
+      }
+    ],
+    "GEN.10.11": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.8-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 215
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.10-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 1151
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.11",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          101,
+          105
+        ],
+        "chars": 929
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.11",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          230,
+          242
+        ],
+        "chars": 2611
+      }
+    ],
+    "GEN.10.12": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.8-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          47,
+          49
+        ],
+        "chars": 215
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.10-12",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          55,
+          57
+        ],
+        "chars": 1151
+      }
+    ],
+    "GEN.10.13": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.13-14",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 895
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.13",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          107,
+          115
+        ],
+        "chars": 560
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.13",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          244,
+          256
+        ],
+        "chars": 1716
+      }
+    ],
+    "GEN.10.14": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.13-14",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          59,
+          61
+        ],
+        "chars": 895
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.14",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          117,
+          125
+        ],
+        "chars": 580
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.14",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          258,
+          272
+        ],
+        "chars": 4069
+      }
+    ],
+    "GEN.10.15": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.15-18",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 1409
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.15",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          127,
+          131
+        ],
+        "chars": 209
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.15",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          274,
+          288
+        ],
+        "chars": 2474
+      }
+    ],
+    "GEN.10.16": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.15-18",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 1409
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.16",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          133,
+          135
+        ],
+        "chars": 159
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.16",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          290,
+          298
+        ],
+        "chars": 1881
+      }
+    ],
+    "GEN.10.17": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.15-18",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 1409
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.17",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          300,
+          308
+        ],
+        "chars": 1338
+      }
+    ],
+    "GEN.10.18": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.15-18",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          63,
+          65
+        ],
+        "chars": 1409
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.18",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          310,
+          320
+        ],
+        "chars": 1802
+      }
+    ],
+    "GEN.10.19": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.19",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          67,
+          69
+        ],
+        "chars": 760
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.19",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          322,
+          330
+        ],
+        "chars": 586
+      }
+    ],
+    "GEN.10.20": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.20",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          137,
+          139
+        ],
+        "chars": 557
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.20",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          332,
+          334
+        ],
+        "chars": 256
+      }
+    ],
+    "GEN.10.21": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.21",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          71,
+          73
+        ],
+        "chars": 439
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.21",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          141,
+          143
+        ],
+        "chars": 416
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.21",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          336,
+          346
+        ],
+        "chars": 1634
+      }
+    ],
+    "GEN.10.22": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.22",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          75,
+          77
+        ],
+        "chars": 637
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.22",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          145,
+          155
+        ],
+        "chars": 582
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.22",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          348,
+          372
+        ],
+        "chars": 3574
+      }
+    ],
+    "GEN.10.23": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.23",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          79,
+          81
+        ],
+        "chars": 527
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.23",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          157,
+          165
+        ],
+        "chars": 453
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.23",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          374,
+          384
+        ],
+        "chars": 819
+      }
+    ],
+    "GEN.10.24": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.24",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          83,
+          85
+        ],
+        "chars": 268
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.24",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          167,
+          171
+        ],
+        "chars": 175
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.24",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          386,
+          394
+        ],
+        "chars": 1253
+      }
+    ],
+    "GEN.10.25": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.25",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          87,
+          89
+        ],
+        "chars": 335
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.25",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          173,
+          175
+        ],
+        "chars": 568
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.25",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          396,
+          402
+        ],
+        "chars": 1224
+      }
+    ],
+    "GEN.10.26": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-29",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 826
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      },
+      {
+        "source": "acbc",
+        "range": "GEN.10.26",
+        "file": "commentary/acbc/GEN/010.md",
+        "lines": [
+          177,
+          197
+        ],
+        "chars": 2490
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.26",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          404,
+          414
+        ],
+        "chars": 1518
+      }
+    ],
+    "GEN.10.27": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-29",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 826
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.27",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          416,
+          422
+        ],
+        "chars": 496
+      }
+    ],
+    "GEN.10.28": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-29",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 826
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.28",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          424,
+          428
+        ],
+        "chars": 121
+      }
+    ],
+    "GEN.10.29": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-29",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          91,
+          93
+        ],
+        "chars": 826
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.29",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          430,
+          448
+        ],
+        "chars": 3353
+      }
+    ],
+    "GEN.10.30": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.30",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          99,
+          101
+        ],
+        "chars": 227
+      },
+      {
+        "source": "bible-annotee",
+        "range": "GEN.10.30",
+        "file": "commentary/bible-annotee/GEN/010.md",
+        "lines": [
+          450,
+          510
+        ],
+        "chars": 12657
+      }
+    ],
+    "GEN.10.31": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
+      }
+    ],
+    "GEN.10.32": [
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.1-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          11,
+          13
+        ],
+        "chars": 790
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.2-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          19,
+          21
+        ],
+        "chars": 1057
+      },
+      {
+        "source": "aquifer-fr",
+        "range": "GEN.10.26-32",
+        "file": "commentary/aquifer-fr/GEN/010.md",
+        "lines": [
+          95,
+          97
+        ],
+        "chars": 259
       }
     ]
   }

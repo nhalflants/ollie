@@ -1,0 +1,198 @@
+{
+  "reference": "GEN.2.15",
+  "display_reference": "Genèse 2:15",
+  "translation": { "id": "jnd", "name": "J. N. Darby (français)" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu prit l’homme et le plaça dans le jardin d’Éden pour le cultiver et pour le garder.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu donne ici une tâche à l'homme. Il le place dans le jardin pour le cultiver et pour le garder. Le travail ne vient donc pas de la chute : il fait partie de la vie voulue par Dieu. Ce travail est celui d'un jardinier au milieu de ses plantes, pas celui d'un esclave. Le verbe « garder » peut se comprendre de deux façons. Il peut dire prendre soin du jardin et le protéger. Il peut aussi annoncer un danger qui menace le jardin, ce que le chapitre 3 confirme. L'homme ne reçoit pas le jardin pour en jouir seulement. Il le reçoit de Dieu, et il en répond devant lui.",
+      "confidence": 0.8,
+      "source_ids": ["bible-annotee-gen-2-15", "acbc-gen-2-15", "tyndale-gen-2-15", "scr-gen-2-8"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans plusieurs récits du monde antique, les hommes sont créés pour porter la charge du travail des dieux. Ils doivent nourrir les dieux et les servir. Genèse 2 dit autre chose. Dieu plante lui-même le jardin, puis il y place l'homme. L'homme n'est pas un ouvrier fatigué qui décharge les dieux. Il reçoit un lieu déjà prêt, et un travail qui a du sens. Dans les temples de cette époque, des gardiens veillaient aussi sur le lieu saint. Cela permet de comprendre pourquoi le jardin d'Éden est parfois vu comme un lieu où Dieu habite avec l'homme.",
+      "confidence": 0.5,
+      "source_ids": ["mk-ane", "tyndale-gen-2-15"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'avad' veut dire « travailler » ou « servir ». Il sert pour le travail de la terre, mais aussi pour le service rendu à Dieu. Il montre que cultiver le jardin est déjà une forme de service. Le mot 'shamar' veut dire « garder » ou « veiller sur ». Il décrit l'attention de celui qui protège ce qui lui est confié. Il montre que l'homme est un gardien, pas un propriétaire. Ensemble, ces deux mots font de l'homme un serviteur et un gardien du jardin de Dieu.",
+      "confidence": 0.75,
+      "source_ids": ["mk-hebrew", "bible-annotee-gen-2-15", "tyndale-gen-2-15"],
+      "terms": [
+        { "original": "עָבַד", "transliteration": "avad", "lemma": "עָבַד", "strongs": "H5647", "grammar": "verbe", "gloss": "travailler, cultiver, servir" },
+        { "original": "שָׁמַר", "transliteration": "shamar", "lemma": "שָׁמַר", "strongs": "H8104", "grammar": "verbe", "gloss": "garder, veiller sur, protéger" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un lecteur de l'Antiquité, vivre de la terre voulait dire peiner. Il fallait labourer, arroser et lutter contre les mauvaises herbes. La terre donnait peu sans effort, et le sol des pays de la Bible dépendait de la pluie. Le verset 5 le rappelle : il manquait un homme pour travailler le sol. Le jardin d'Éden est un tout autre tableau. L'eau y vient d'un fleuve, les arbres sont beaux et bons à manger. Le travail y est un plaisir et une responsabilité, pas un combat contre la terre.",
+      "confidence": 0.55,
+      "source_ids": ["scr-gen-2-5", "mk-daily-life", "acbc-gen-2-15"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Les deux verbes hébreux « cultiver » et « garder » reviennent ensemble ailleurs dans la Bible. On les trouve pour les Lévites, chargés du service et de la garde de la tente d'assignation, le sanctuaire d'Israël. Le travail d'Adam dans le jardin ressemble donc à un service dans un lieu saint.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-gen-2-15", "scr-num-3-7-8"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que Dieu veut que l'homme travaille avec lui. Le travail est un don, pas une punition. La punition touche seulement la peine qui l'accompagne après la chute. L'homme reçoit un lieu et une mission, et il reste responsable devant Dieu. Dieu reste le maître du jardin. Le verset prépare aussi le commandement du verset 17. Garder le jardin, c'est aussi obéir à la parole de Dieu. On peut y voir la première tâche d'une mission plus large : faire de la terre entière un lieu où Dieu règne. Cette lecture s'appuie sur d'autres textes et ne ressort pas du seul verset.",
+      "confidence": 0.7,
+      "source_ids": ["bible-annotee-gen-2-15", "tyndale-gen-2-15", "scr-gen-1-28", "scr-gen-3-23-24"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.8",
+      "text": "Et l’Éternel Dieu planta un jardin en Éden, du côté de l’orient, et il y plaça l’homme qu’il avait formé.",
+      "relationship": "Le verset 15 reprend la fin du verset 8 et lui donne un but : l'homme est placé dans le jardin pour y travailler."
+    },
+    {
+      "reference": "GEN.1.28",
+      "text": "Et Dieu les bénit ; et Dieu leur dit : Fructifiez, et multipliez, et remplissez la terre et l’assujettissez ; et dominez sur les poissons de la mer, et sur les oiseaux des cieux, et sur tout être vivant qui se meut sur la terre.",
+      "relationship": "La mission donnée à toute l'humanité en Genèse 1 est ici vécue à petite échelle, dans un jardin."
+    },
+    {
+      "reference": "GEN.3.23-24",
+      "text": "Et l’Éternel Dieu le mit hors du jardin d’Éden, pour labourer le sol, d’où il avait été pris : il chassa l’homme, et plaça à l’orient du jardin d’Éden les chérubins et la lame de l’épée qui tournait çà et là, pour garder le chemin de l’arbre de vie.",
+      "relationship": "Après la chute, l'homme travaille encore la terre, mais hors du jardin. Ce sont les chérubins qui gardent maintenant le chemin."
+    },
+    {
+      "reference": "NUM.3.7-8",
+      "text": "et qu’ils accomplissent ce qui appartient à son service, et au service de toute l’assemblée, devant la tente d’assignation, pour faire le service du tabernacle ; et ils auront la charge de tous les ustensiles de la tente d’assignation, et de ce qui se rapporte au service des fils d’Israël, pour faire le service du tabernacle.",
+      "relationship": "Servir et garder décrivent aussi la charge des Lévites auprès du sanctuaire. Le jardin ressemble ainsi à un lieu saint."
+    },
+    {
+      "reference": "2TH.3.10",
+      "text": "Car aussi, quand nous étions auprès de vous, nous vous avons enjoint ceci : que si quelqu’un ne veut pas travailler, qu’il ne mange pas non plus.",
+      "relationship": "Le Nouveau Testament garde le travail comme une part normale de la vie du croyant."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ton travail n'est pas une simple punition. Que tu sois à l'usine, à la maison ou aux études, Dieu peut t'y avoir placé. Qu'est-ce que Dieu t'a confié à cultiver ? Qui dépend de ton soin ? Tu peux aussi te demander ce que tu dois garder : ta foi, ta famille, ta parole. Tu n'es pas le propriétaire de ces choses. Tu peux travailler avec calme, car tu réponds devant Dieu et pas seulement devant les hommes. Le repos fait aussi partie de sa volonté.",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-gen-2-15", "scr-2th-3-10"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-gen-2-15",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:15-17",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:348-360",
+      "supports": "Le travail est une condition du progrès ; tâche du jardinier sans servilité ; « garder » comme protection contre un ennemi à venir ; tâche élargie à la terre entière."
+    },
+    {
+      "id": "acbc-gen-2-15",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:15",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:69-71",
+      "supports": "Le travail précède la chute et contribue au bonheur de l'homme (seulement cette idée est retenue)."
+    },
+    {
+      "id": "tyndale-gen-2-15",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:15",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:77-79",
+      "supports": "Entretien et intendance du jardin ; dignité du travail ; jardin-sanctuaire ; mêmes rôles pour le tabernacle (Lv 8.35 ; Nb 3.5-10 ; 4.46-49)."
+    },
+    {
+      "id": "scr-gen-2-8",
+      "kind": "scripture",
+      "title": "Genèse 2:8",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.8",
+      "supports": "L'homme est placé dans le jardin que Dieu a planté."
+    },
+    {
+      "id": "scr-gen-2-5",
+      "kind": "scripture",
+      "title": "Genèse 2:5",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.5",
+      "supports": "Avant l'homme, il n'y avait personne pour travailler le sol."
+    },
+    {
+      "id": "scr-gen-1-28",
+      "kind": "scripture",
+      "title": "Genèse 1:28",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.1.28",
+      "supports": "Mission de l'humanité sur la terre."
+    },
+    {
+      "id": "scr-gen-3-23-24",
+      "kind": "scripture",
+      "title": "Genèse 3:23-24",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.3.23-24",
+      "supports": "Après la chute, travail hors du jardin et garde par les chérubins."
+    },
+    {
+      "id": "scr-num-3-7-8",
+      "kind": "scripture",
+      "title": "Nombres 3:7-8",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "NUM.3.7-8",
+      "supports": "Service et garde du sanctuaire."
+    },
+    {
+      "id": "scr-2th-3-10",
+      "kind": "scripture",
+      "title": "2 Thessaloniciens 3:10",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "2TH.3.10",
+      "supports": "Le travail reste une part normale de la vie du croyant."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits de création du Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans plusieurs récits mésopotamiens, les hommes sont créés pour porter le travail des dieux ; des gardiens veillaient sur les temples."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens d'avad (travailler, servir) et de shamar (garder) ; écriture et numéros de Strong."
+    },
+    {
+      "id": "mk-daily-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture dans le Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dépendance à la pluie et peine du travail agricole."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les sections historique et vie quotidienne reposent surtout sur des connaissances générales : confiance réduite. Le lien avec le sanctuaire vient d'une note du corpus et d'un parallèle de vocabulaire ; il est présenté comme une lecture possible. Les idées dépassées de Clarke ne sont pas reprises. Le dernier trait de l'application (repos) est une inférence légère tirée de Gn 2.2-3, à vérifier par un éditeur."
+  }
+}

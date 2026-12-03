@@ -1,0 +1,107 @@
+{
+  "reference": "GEN.2.9",
+  "display_reference": "Genèse 2:9",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu fit croître du sol tout arbre agréable à voir et bon à manger, et l’arbre de vie au milieu du jardin, et l’arbre de la connaissance du bien et du mal.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu prépare au premier homme un lieu où vivre. Il fait pousser des arbres beaux à regarder et bons à manger. Dieu donne donc le nécessaire, et aussi le plaisir. Deux arbres sont ensuite nommés à part. L'arbre de vie est au milieu du jardin. Il est lié à la vie qui ne finit pas, comme le montre Genèse 3:22. L'arbre de la connaissance du bien et du mal est le second. Le verset ne dit pas encore ce qu'il est. On peut le comprendre de plusieurs façons. C'est peut-être l'arbre qui apprend à l'homme à distinguer le bien du mal en lui demandant d'obéir. On peut aussi y voir le désir de décider seul de ce qui est bien. Dans les deux cas, la vie et le choix moral sont placés devant l'homme dès le début.",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-2-9", "tyn-gen-2-9", "acbc-gen-2-9", "scr-gen-3-22", "scr-gen-3-6"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans tout l'Orient ancien, on parle d'un arbre sacré qui donne la vie. On le voit souvent sur des images de Mésopotamie. Des êtres protecteurs ou des personnages se tiennent de chaque côté, et l'arbre apparaît parfois sur des tombes. Ce thème était donc connu. La Genèse ne dit pas que l'arbre soit une divinité. C'est une créature de Dieu, plantée par lui. Le jardin ressemble aussi à un lieu saint, où Dieu est présent d'une façon particulière. Plus tard, Israël aura dans sa tente de culte un chandelier en forme d'arbre. Cela peut rappeler ce jardin, mais ce lien reste une hypothèse.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-2-9", "tyn-gen-2-8-14", "tyn-gen-2-9", "model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'tsamach' veut dire « faire pousser ». Il montre que les arbres sortent du sol par l'action de Dieu. Le mot 'etz' (arbre) revient trois fois dans le verset. Il met ainsi sur le même plan les arbres ordinaires et les deux arbres particuliers. Le mot 'chayyim' (vie) est au pluriel. Il dit une vie pleine, sans limite. Les mots 'tov' (bon) et 'ra' (mal) sont des opposés. Ils peuvent désigner tout ce qui va du bien au mal. Le mot 'da'at' (connaissance) vient d'un verbe qui parle d'une connaissance vécue, pas seulement apprise. Il s'agit donc de faire l'expérience du bien et du mal.",
+      "confidence": 0.65,
+      "source_ids": ["acbc-gen-2-9", "model-hebrew"],
+      "terms": [
+        { "original": "צָמַח", "transliteration": "tsamach", "lemma": "צָמַח", "strongs": "H6779", "grammar": "verbe, forme causative", "gloss": "faire pousser" },
+        { "original": "עֵץ", "transliteration": "etz", "lemma": "עֵץ", "strongs": "H6086", "grammar": "nom", "gloss": "arbre" },
+        { "original": "חַיִּים", "transliteration": "chayyim", "lemma": "חַי", "strongs": "H2416", "grammar": "nom pluriel", "gloss": "vie" },
+        { "original": "טוֹב", "transliteration": "tov", "lemma": "טוֹב", "strongs": "H2896", "grammar": "adjectif", "gloss": "bon" },
+        { "original": "רַע", "transliteration": "ra", "lemma": "רַע", "strongs": "H7451", "grammar": "adjectif", "gloss": "mal" },
+        { "original": "דַּעַת", "transliteration": "da'at", "lemma": "דַּעַת", "strongs": "H1847", "grammar": "nom", "gloss": "connaissance" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Pour un Hébreu, un arbre fruitier était une vraie richesse. Il donnait de l'ombre, de la nourriture et parfois de l'huile ou du vin. Dans un pays sec, un jardin avec de l'eau était un luxe. Le mot hébreu pour jardin parle d'un lieu clos, protégé par une clôture. Les rois avaient de tels jardins près de leur palais. Un jardin plein d'arbres agréables à voir et bons à manger voulait dire abondance et repos. Le texte décrit donc ce que les gens de l'époque considéraient comme la vie la plus belle.",
+      "confidence": 0.6,
+      "source_ids": ["ba-gen-2-8-14", "model-daily"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "L'arbre de vie ne reste pas dans le premier livre. Il réapparaît dans la Bible à la fin, dans l'Apocalypse. Là, il pousse près du fleuve de la ville de Dieu, et ses feuilles servent à guérir les nations. L'histoire qui commence avec un arbre de vie finit avec un arbre de vie.",
+      "confidence": 0.85,
+      "source_ids": ["scr-rev-22-2", "tyn-gen-2-9"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu généreux. Il donne la vie et la beauté avant de demander quoi que ce soit. Il montre aussi que la vie vient de lui. L'arbre de vie représente cette vie qui est un don. L'autre arbre pose la question de la confiance. L'homme va-t-il recevoir de Dieu ce qui est bien, ou le décider lui-même ? La suite du récit montre le résultat. Plus tard, la Bible parle de la sagesse comme d'un arbre de vie. Elle promet aussi l'arbre de vie à celui qui vaincra. Pour les chrétiens, cette vie est donnée en Jésus-Christ. Le verset ne le dit pas lui-même. C'est une lecture qui vient de l'ensemble de la Bible.",
+      "confidence": 0.75,
+      "source_ids": ["tyn-gen-2-9", "ba-gen-2-9", "scr-pro-3-18", "scr-rev-2-7", "scr-gen-3-22"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.22",
+      "text": "Et l’Éternel Dieu dit : Voici, l’homme est devenu comme l’un de nous, pour connaître le bien et le mal ; et maintenant, – afin qu’il n’avance pas sa main et ne prenne aussi de l’arbre de vie et n’en mange et ne vive à toujours… !",
+      "relationship": "Ce verset explique le rôle des deux arbres. L'arbre de vie donne une vie qui dure, et l'homme est maintenant écarté de lui."
+    },
+    {
+      "reference": "GEN.3.6",
+      "text": "Et la femme vit que l’arbre était bon à manger, et qu’il était un plaisir pour les yeux, et que l’arbre était désirable pour rendre intelligent ; et elle prit de son fruit et en mangea ; et elle en donna aussi à son mari [pour qu’il en mange] avec elle, et il en mangea.",
+      "relationship": "Les mots « bon à manger » et « plaisir pour les yeux » reprennent ceux de Genèse 2:9. Ce qui était un don devient ici un désir pris sans Dieu."
+    },
+    {
+      "reference": "PRO.3.18",
+      "text": "Elle est un arbre de vie pour ceux qui la saisissent ; et qui la tient ferme est rendu bienheureux.",
+      "relationship": "La sagesse de Dieu est appelée arbre de vie. L'image de Genèse passe de l'arbre au chemin de vie qu'on suit."
+    },
+    {
+      "reference": "REV.2.7",
+      "text": "Que celui qui a des oreilles écoute ce que l’Esprit dit aux assemblées. À celui qui vaincra, je lui donnerai de manger de l’arbre de vie qui est dans le paradis de Dieu.",
+      "relationship": "L'arbre de vie est promis de nouveau à ceux qui restent fidèles. L'accès perdu en Éden est rendu."
+    },
+    {
+      "reference": "REV.22.2",
+      "text": "Au milieu de sa rue, et du fleuve, de çà et de là, était l’arbre de vie, portant douze fruits, rendant son fruit chaque mois ; et les feuilles de l’arbre sont pour la guérison des nations.",
+      "relationship": "L'arbre de vie se retrouve à la fin de la Bible, près d'un fleuve, comme dans le jardin d'Éden."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a commencé par donner. Avant tout ordre, il y a des arbres beaux et bons. Prends un moment pour nommer ce que tu as reçu cette semaine. Dis-lui merci pour une chose précise. Ensuite, regarde l'autre arbre. Dans quel domaine veux-tu décider seul de ce qui est bien ? Qu'est-ce qui te fait douter que Dieu veut ton bien ? Tu peux lui confier cette question aujourd'hui. Il offre la vie. Tu n'as pas besoin de la prendre.",
+    "confidence": 0.7,
+    "source_ids": ["tyn-gen-2-9", "ba-gen-2-9"]
+  },
+  "sources": [
+    { "id": "ba-gen-2-9", "kind": "corpus", "title": "Bible Annotée, Genèse 2:9", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:266-290", "supports": "Rôle de l'arbre de vie, position centrale, thème de l'arbre dans les images de l'Orient ancien, sens possible de l'arbre de la connaissance." },
+    { "id": "ba-gen-2-8-14", "kind": "corpus", "title": "Bible Annotée, Genèse 2:8-14", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:244-264", "supports": "Le mot hébreu pour jardin désigne un lieu clos, comparable aux jardins de palais." },
+    { "id": "tyn-gen-2-9", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:9", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:49-51", "supports": "Beauté et générosité, arbre de vie lié à la présence de Dieu, arbre de la connaissance et recherche d'autonomie, liens avec les Proverbes et l'Apocalypse." },
+    { "id": "tyn-gen-2-8-14", "kind": "corpus", "title": "Tyndale Open Study Notes, Genèse 2:8-14", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:41-43", "supports": "Le jardin comme lieu saint où Dieu est présent." },
+    { "id": "acbc-gen-2-9", "kind": "corpus", "title": "Adam Clarke Bible Commentary, Genèse 2:9", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/002.md:47-57", "supports": "Lecture de l'arbre de la connaissance comme un enseignement moral par l'interdit ; pluriel du mot « vie ». Ses lectures médicales ou botaniques n'ont pas été retenues." },
+    { "id": "scr-gen-3-22", "kind": "scripture", "title": "Genèse 3:22", "author": null, "rights": "Domaine public", "locator": "GEN.3.22", "supports": "Fonction de l'arbre de vie." },
+    { "id": "scr-gen-3-6", "kind": "scripture", "title": "Genèse 3:6", "author": null, "rights": "Domaine public", "locator": "GEN.3.6", "supports": "Reprise des mots de 2:9 dans la chute." },
+    { "id": "scr-pro-3-18", "kind": "scripture", "title": "Proverbes 3:18", "author": null, "rights": "Domaine public", "locator": "PRO.3.18", "supports": "La sagesse comme arbre de vie." },
+    { "id": "scr-rev-2-7", "kind": "scripture", "title": "Apocalypse 2:7", "author": null, "rights": "Domaine public", "locator": "REV.2.7", "supports": "Promesse de l'arbre de vie." },
+    { "id": "scr-rev-22-2", "kind": "scripture", "title": "Apocalypse 22:2", "author": null, "rights": "Domaine public", "locator": "REV.22.2", "supports": "Retour de l'arbre de vie à la fin de la Bible." },
+    { "id": "model-hebrew", "kind": "model_knowledge", "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Sens de tsamach, etz, chayyim, tov, ra, da'at ; écriture hébraïque et numéros de Strong." },
+    { "id": "model-ane", "kind": "model_knowledge", "title": "Connaissance générale de l'iconographie du Proche-Orient ancien, non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Le chandelier comme arbre stylisé reste une hypothèse ; l'arbre sacré est un thème courant de l'art mésopotamien." },
+    { "id": "model-daily", "kind": "model_knowledge", "title": "Connaissance générale de la vie agricole en Israël ancien, non vérifiée dans le corpus", "author": null, "rights": null, "locator": null, "supports": "Valeur des arbres fruitiers et des jardins irrigués en pays sec." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les lectures médicales et botaniques de l'ancien commentaire ont été écartées. L'identité de l'arbre de la connaissance est présentée comme plusieurs lectures possibles. Le lien avec le Christ est signalé comme lecture venant de toute la Bible. Les sections historique et vie quotidienne reposent en partie sur des connaissances générales à faire relire."
+  }
+}

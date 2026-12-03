@@ -1,0 +1,208 @@
+{
+  "reference": "GEN.2.1",
+  "display_reference": "Genèse 2:1",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et les cieux et la terre furent achevés, et toute leur armée.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset ferme le récit des six jours. Il dit que la création est finie. Rien ne manque : les cieux, la terre et tout ce qui les remplit sont en place. Le mot « armée » désigne les astres dans le ciel et les êtres vivants sur la terre. Cette armée n'est pas en désordre. Elle est comme une troupe bien rangée. Le verset prépare le repos du septième jour. Dieu ne se repose pas parce qu'il est fatigué, mais parce que son œuvre est complète. Ce verset répond à Genèse 1:1, qui ouvre le récit. Au début Dieu crée, à la fin tout est achevé.",
+      "confidence": 0.85,
+      "source_ids": ["ba_gen2_1", "tyn_gen2_1_3", "gen1_1"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les peuples voisins d'Israël adoraient le soleil, la lune et les étoiles. Pour eux, ces astres étaient des dieux qui dirigeaient la vie des hommes. Ici, ils ne sont qu'une partie de « l'armée » de Dieu. Ils sont créés, rangés et achevés par lui. Ils ne gouvernent rien par eux-mêmes. Ce verset rappelait à Israël que le monde n'a pas été fait par les dieux des nations. Un seul Dieu l'a fait et l'a mis en ordre.",
+      "confidence": 0.7,
+      "source_ids": ["tyn_gen2_1_3", "deu4_19", "mk_context"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'kalah' veut dire « finir » ou « achever ». Ici, il ne dit pas seulement que l'œuvre s'arrête. Il dit qu'elle est complète. Le verset présente donc la création comme un travail terminé, auquel rien ne manque. Le mot 'tsaba' veut dire « armée ». Il décrit une troupe organisée, avec un chef et une place pour chacun. Appliqué aux astres et aux êtres vivants, il montre un monde rangé et non un monde au hasard. Les anciens traducteurs grecs ont rendu ce mot par « kosmos », qui évoque l'ordre et la beauté. Le mot 'tsaba' est aussi employé ailleurs pour les astres que certains peuples adoraient. Ici, il les place sous l'autorité de Dieu.",
+      "confidence": 0.75,
+      "source_ids": ["ba_gen2_1", "acbc_gen2_1", "mk_hebrew"],
+      "terms": [
+        {
+          "original": "כָּלָה",
+          "transliteration": "kalah",
+          "lemma": "כָּלָה",
+          "strongs": "H3615",
+          "grammar": null,
+          "gloss": "achever, finir : l'œuvre est complète"
+        },
+        {
+          "original": "צָבָא",
+          "transliteration": "tsaba",
+          "lemma": "צָבָא",
+          "strongs": "H6635",
+          "grammar": null,
+          "gloss": "armée, troupe rangée : les astres et les êtres vivants"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans le monde ancien, on regardait le ciel de nuit sans lumière électrique. Les bergers et les voyageurs se repéraient grâce aux étoiles. Les saisons et les fêtes se réglaient sur la lune et le soleil. Une armée de l'époque marchait en rangs, chaque groupe à sa place sous son chef. Quand le texte parle de « l'armée » du ciel, le lecteur d'alors pouvait imaginer cette image familière. Les étoiles se levaient et se couchaient chaque nuit avec ordre, comme une troupe bien conduite.",
+      "confidence": 0.55,
+      "source_ids": ["ba_gen2_1", "mk_life"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot « armée » est aussi un titre de Dieu. Dans la Bible, il est souvent appelé « l'Éternel des armées ». Le même mot « armée » sert donc pour les astres et pour Dieu. Genèse 2:1 pose la base : les astres et les êtres vivants sont les troupes d'un seul chef.",
+      "confidence": 0.6,
+      "source_ids": ["mk_hebrew", "ba_gen2_1"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que Dieu achève ce qu'il commence. La création n'est pas un projet laissé à moitié. Elle est complète, bonne et ordonnée, comme Genèse 1:31 l'a déjà dit. Elle dépend de lui seul : tout l'univers, même les astres, lui appartient. Le verset ouvre aussi la porte du repos de Dieu. Ce repos devient plus tard le sabbat pour Israël. Le Nouveau Testament y voit l'image d'un repos que le croyant reçoit. Cette lecture vient de l'ensemble de l'Écriture, pas de ce seul verset. Le verset dit surtout que l'œuvre de Dieu est parfaite et qu'elle lui suffit.",
+      "confidence": 0.8,
+      "source_ids": ["tyn_gen2_1_3", "gen1_31", "exo20_11", "heb4_3"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.1",
+      "text": "Au commencement Dieu créa les cieux et la terre.",
+      "relationship": "Le premier verset ouvre la création. Genèse 2:1 la ferme, avec les mêmes mots : les cieux et la terre."
+    },
+    {
+      "reference": "GEN.1.31",
+      "text": "Et Dieu vit tout ce qu’il avait fait, et voici, cela était très bon. Et il y eut soir, et il y eut matin : – le sixième jour.",
+      "relationship": "Dieu juge son œuvre très bonne. Genèse 2:1 dit que cette œuvre bonne est maintenant achevée."
+    },
+    {
+      "reference": "PSA.33.6",
+      "text": "Les cieux ont été faits par la parole de l’Éternel, et toute leur armée par l’esprit de sa bouche.",
+      "relationship": "Ce psaume reprend les mots « cieux » et « armée ». Il dit que l'armée du ciel vient de la parole de Dieu."
+    },
+    {
+      "reference": "DEU.4.19",
+      "text": "et de peur que tu ne lèves tes yeux vers les cieux et que tu ne voies le soleil, et la lune et les étoiles, toute l’armée des cieux, et que tu ne te laisses séduire et ne te prosternes devant eux, et ne les serves : lesquels l’Éternel, ton Dieu, a donnés en partage à tous les peuples, sous tous les cieux.",
+      "relationship": "L'armée du ciel ne doit pas être adorée. Elle est créée par Dieu et ne peut pas prendre sa place."
+    },
+    {
+      "reference": "EXO.20.11",
+      "text": "Car en six jours l’Éternel a fait les cieux, et la terre, la mer, et tout ce qui est en eux, et il s’est reposé le septième jour ; c’est pourquoi l’Éternel a béni le jour du sabbat, et l’a sanctifié.",
+      "relationship": "Ce commandement fonde le sabbat sur l'œuvre achevée de Genèse 2:1 et sur le repos qui suit."
+    },
+    {
+      "reference": "HEB.4.3",
+      "text": "Car nous qui avons cru, nous entrons dans le repos, comme il a dit : « Ainsi je jurai dans ma colère : S’ils entrent dans mon repos », bien que les œuvres aient été faites dès la fondation du monde.",
+      "relationship": "Le Nouveau Testament relie le repos de Dieu, après son œuvre achevée, au repos donné à ceux qui croient."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a achevé son œuvre. Il n'a pas besoin que tu l'aides à tenir le monde ensemble. Qu'est-ce que tu essaies de contrôler à sa place ? Tu peux lui confier cette charge. Ce verset t'invite aussi à lever les yeux vers le ciel avec reconnaissance. Les étoiles ne sont pas des puissances à craindre. Elles sont l'œuvre de ton Créateur. Cette semaine, prends un moment pour t'arrêter et le remercier. Tu peux aussi garder un temps de repos, sans te sentir coupable de ne rien produire.",
+    "confidence": 0.8,
+    "source_ids": ["tyn_gen2_1_3", "deu4_19", "exo20_11"]
+  },
+  "sources": [
+    {
+      "id": "ba_gen2_1",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel — Genèse 2:1",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:11-17",
+      "supports": "Le verset est le pendant de 1.3 ; « leur armée » comprend les astres et les êtres de la terre ; l'idée de troupe rangée et d'ordre parfait."
+    },
+    {
+      "id": "acbc_gen2_1",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:1",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:11-13",
+      "supports": "« Hôte » signifie une armée ; les anciens traducteurs grecs ont rendu le mot par un terme d'ordre et d'ornement."
+    },
+    {
+      "id": "tyn_gen2_1_3",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:1-3",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:11-15",
+      "supports": "Le monde est créé par le seul vrai Dieu et non par les dieux des nations ; l'œuvre est complète ; le repos mène au sabbat."
+    },
+    {
+      "id": "gen1_1",
+      "kind": "scripture",
+      "title": "Genèse 1:1",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.1.1",
+      "supports": "Le récit s'ouvre avec les cieux et la terre."
+    },
+    {
+      "id": "gen1_31",
+      "kind": "scripture",
+      "title": "Genèse 1:31",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.1.31",
+      "supports": "L'œuvre est jugée très bonne avant d'être achevée."
+    },
+    {
+      "id": "deu4_19",
+      "kind": "scripture",
+      "title": "Deutéronome 4:19",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "DEU.4.19",
+      "supports": "L'armée des cieux ne doit pas être adorée."
+    },
+    {
+      "id": "exo20_11",
+      "kind": "scripture",
+      "title": "Exode 20:11",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "EXO.20.11",
+      "supports": "Le sabbat repose sur la création en six jours et le repos du septième."
+    },
+    {
+      "id": "heb4_3",
+      "kind": "scripture",
+      "title": "Hébreux 4:3",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "HEB.4.3",
+      "supports": "Le repos de Dieu après son œuvre est lié au repos du croyant."
+    },
+    {
+      "id": "mk_hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus : kalah (H3615), tsaba (H6635), l'« Éternel des armées »",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de « achever » et d'« armée » ; emploi de tsaba pour les astres ; titre « Éternel des armées »."
+    },
+    {
+      "id": "mk_context",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale du Proche-Orient ancien : culte des astres chez les peuples voisins, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Les peuples voisins d'Israël adoraient le soleil, la lune et les étoiles."
+    },
+    {
+      "id": "mk_life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de la vie quotidienne antique (repères par les astres, calendrier lunaire, armées en rangs), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Usage des astres pour se repérer et fixer les fêtes ; image de l'armée rangée."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Les sections « Vie » et « Le savais-tu ? » reposent surtout sur ma propre connaissance, d'où une confiance plus basse. J'ai écarté la science et la chronologie datées d'Adam Clarke. Le lien avec Hébreux 4 est présenté comme une lecture de l'ensemble de l'Écriture, pas comme le sens direct du verset. Le sens exact de « kalah » (finir ou rendre complet) reste un point à faire vérifier."
+  }
+}

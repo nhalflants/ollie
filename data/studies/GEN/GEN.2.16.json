@@ -1,0 +1,221 @@
+{
+  "reference": "GEN.2.16",
+  "display_reference": "Genèse 2:16",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ;",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Le premier ordre de Dieu à l'homme est une permission. Avant toute interdiction, Dieu donne. L'homme peut manger de tout arbre du jardin, et il peut le faire librement. Le verset ne se lit pas seul : il prépare le verset 17, qui pose une seule limite. Cette limite n'a de sens que sur le fond d'une grande générosité. Cet ordre sert aussi de défense. Quand une voix cherchera à troubler l'homme, il aura la parole de Dieu à lui opposer. Ce verset ne contredit pas Genèse 1:29, où Dieu avait déjà donné les plantes et les fruits. Il rappelle ce don pour introduire la restriction qui suit.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-2-16", "bible-annotee-2-15-17", "scripture-gen-1-29", "scripture-gen-2-17"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce verset est dans le récit qui s'ouvre au verset 4, centré sur l'homme et son jardin. Il suit la création décrite au chapitre 1 et en développe un aspect. Le monde de l'époque connaît des dieux qui ne donnent que des charges aux humains. Ici, le Dieu d'Israël commence par offrir un jardin entier. L'homme n'est pas un serviteur chargé de nourrir des dieux. Il reçoit sa nourriture de Dieu. Ce détail est une lecture proposée à partir d'un contexte plus large du Proche-Orient ancien.",
+      "confidence": 0.5,
+      "source_ids": ["tyndale-2-4-25", "model-ane-context"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'tsavah' veut dire « commander » ou « donner un ordre ». C'est un mot de parole sérieuse, qui engage celui qui l'écoute. Il montre que Dieu parle à l'homme comme à quelqu'un qui peut répondre. Dans ce verset, l'ordre est une invitation à manger. L'expression 'akol tokhal' répète le verbe « manger » deux fois. Ce redoublement renforce l'idée : « tu mangeras vraiment, sans retenue ». Il souligne la largeur du don. Le mot « librement » rend cette insistance dans la traduction.",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-2-16", "model-hebrew-lexicon"],
+      "terms": [
+        {
+          "original": "צִוָּה",
+          "transliteration": "tsavah",
+          "lemma": "צָוָה",
+          "strongs": "H6680",
+          "grammar": "verbe, forme intensive",
+          "gloss": "commander, donner un ordre"
+        },
+        {
+          "original": "אָכֹל תֹּאכֵל",
+          "transliteration": "akol tokhal",
+          "lemma": "אָכַל",
+          "strongs": "H398",
+          "grammar": "verbe répété deux fois",
+          "gloss": "tu mangeras librement, sans retenue"
+        }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans le monde biblique, les arbres fruitiers comptent beaucoup : figuiers, grenadiers, oliviers, vignes, palmiers. Ils demandent des années de soin avant de donner du fruit. Un jardin planté d'arbres est donc un signe de richesse et de paix. Offrir à quelqu'un de manger de ses fruits, c'est lui montrer une grande confiance. Dans ce verset, le maître du jardin remet à l'homme l'accès à tout ce qu'il a planté.",
+      "confidence": 0.5,
+      "source_ids": ["model-daily-life", "scripture-gen-2-9"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans ce verset, il n'y a qu'un seul ordre, et c'est un ordre de manger. Les mots « tu ne … pas » n'apparaissent qu'au verset suivant. Le premier mot de Dieu à l'homme sur la nourriture est donc « mange librement », avant « n'en mange pas ». Plus tard, dans la scène de la chute, le tentateur présentera les choses autrement : il ne parlera que de l'interdiction.",
+      "confidence": 0.7,
+      "source_ids": ["scripture-gen-2-17", "scripture-gen-3-2-3"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui donne avant de demander. La relation commence par la générosité, non par la crainte. L'obéissance qui suit est une réponse à un don. Le verset montre aussi que l'homme est libre. Dieu lui parle comme à une personne responsable. La loi de Dieu n'étouffe pas la vie : elle la protège. La Bible le redit plus tard, quand Dieu met devant son peuple la vie et la mort et l'invite à choisir la vie. Le Nouveau Testament dit de même que Dieu donne toutes choses richement pour en jouir. On peut y voir aussi le désir de Dieu que l'homme vive dans sa joie.",
+      "confidence": 0.75,
+      "source_ids": ["scripture-deu-30-15-16", "scripture-1ti-6-17", "scripture-psa-16-11", "bible-annotee-2-16"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.1.29",
+      "text": "Et Dieu dit : Voici, je vous ai donné toute plante portant semence, qui est sur la face de toute la terre, et tout arbre dans lequel il y a un fruit d’arbre, portant semence ; [cela] vous sera pour nourriture ;",
+      "relationship": "Dieu avait déjà donné les plantes et les fruits à l'homme. Genèse 2:16 reprend ce don pour préparer la limite du verset suivant."
+    },
+    {
+      "reference": "GEN.2.17",
+      "text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+      "relationship": "Cette phrase suit directement. Elle montre que l'interdiction est une seule exception dans une grande permission."
+    },
+    {
+      "reference": "GEN.3.2-3",
+      "text": "Et la femme dit au serpent : Nous mangeons du fruit des arbres du jardin ; mais du fruit de l’arbre qui est au milieu du jardin, Dieu a dit : Vous n’en mangerez point, et vous n’y toucherez point, de peur que vous ne mouriez.",
+      "relationship": "La femme répète l'ordre de Dieu, d'abord par la permission, puis par l'interdiction. La parole de Dieu sert de défense face à la séduction."
+    },
+    {
+      "reference": "DEU.30.15-16",
+      "text": "Regarde, j’ai mis aujourd’hui devant toi la vie et le bonheur, et la mort et le malheur, en ce que je te commande aujourd’hui d’aimer l’Éternel, ton Dieu, de marcher dans ses voies, de garder ses commandements et ses statuts et ses ordonnances, afin que tu vives et que tu multiplies, et que l’Éternel, ton Dieu, te bénisse dans le pays où tu entres pour le posséder.",
+      "relationship": "Dieu donne ses commandements pour que l'homme vive. Comme en Genèse 2, l'ordre sert la vie."
+    },
+    {
+      "reference": "1TI.6.17",
+      "text": "Ordonne à ceux qui sont riches dans le présent siècle, qu’ils ne soient pas hautains et qu’ils ne mettent pas leur confiance dans l’incertitude des richesses, mais dans le Dieu qui nous donne toutes choses richement pour en jouir ;",
+      "relationship": "Le Nouveau Testament reprend l'idée d'un Dieu généreux qui donne pour que l'on jouisse de ses dons."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Quand tu penses à Dieu, que vois-tu en premier : ses interdits ou ses dons ? Ce verset t'invite à regarder d'abord la table qu'il a dressée. Prends un moment pour nommer trois bonnes choses reçues de lui cette semaine. Puis demande-toi : y a-t-il une limite de Dieu que je vois comme une privation ? Cette limite protège peut-être quelque chose de précieux. Reçois ses dons avec joie. Accueille aussi ses limites avec confiance.",
+    "confidence": 0.8,
+    "source_ids": ["bible-annotee-2-16", "scripture-gen-2-17"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-2-16",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:16",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:362-370",
+      "supports": "L'ordre sert de défense face à la séduction ; le redoublement du verbe 'manger' ; le verset prépare la restriction et ne contredit pas Genèse 1:29."
+    },
+    {
+      "id": "bible-annotee-2-15-17",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:15-17",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:348-360",
+      "supports": "Le contexte : l'homme placé au jardin pour le cultiver et le garder."
+    },
+    {
+      "id": "tyndale-2-4-25",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:4-25",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:21-23",
+      "supports": "Le récit du chapitre 2 développe le chapitre 1 et se centre sur l'homme."
+    },
+    {
+      "id": "scripture-gen-1-29",
+      "kind": "scripture",
+      "title": "Genèse 1:29",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.29",
+      "supports": "Don déjà fait des plantes et des fruits."
+    },
+    {
+      "id": "scripture-gen-2-9",
+      "kind": "scripture",
+      "title": "Genèse 2:9",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.9",
+      "supports": "Les arbres du jardin, agréables à voir et bons à manger."
+    },
+    {
+      "id": "scripture-gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "L'unique interdiction qui suit la permission."
+    },
+    {
+      "id": "scripture-gen-3-2-3",
+      "kind": "scripture",
+      "title": "Genèse 3:2-3",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.2-3",
+      "supports": "La femme répète l'ordre et l'interdiction."
+    },
+    {
+      "id": "scripture-deu-30-15-16",
+      "kind": "scripture",
+      "title": "Deutéronome 30:15-16",
+      "author": null,
+      "rights": null,
+      "locator": "DEU.30.15-16",
+      "supports": "Les commandements de Dieu servent la vie."
+    },
+    {
+      "id": "scripture-1ti-6-17",
+      "kind": "scripture",
+      "title": "1 Timothée 6:17",
+      "author": null,
+      "rights": null,
+      "locator": "1TI.6.17",
+      "supports": "Dieu donne toutes choses richement pour en jouir."
+    },
+    {
+      "id": "scripture-psa-16-11",
+      "kind": "scripture",
+      "title": "Psaumes 16:11",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.16.11",
+      "supports": "La joie et la vie dans la présence de Dieu."
+    },
+    {
+      "id": "model-hebrew-lexicon",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de 'tsavah' ; écriture, numéros de Strong ; redoublement du verbe 'akal'."
+    },
+    {
+      "id": "model-ane-context",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale du Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dans plusieurs textes anciens, les humains sont créés pour servir les dieux et leur fournir la nourriture."
+    },
+    {
+      "id": "model-daily-life",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de l'agriculture du Proche-Orient ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Les arbres fruitiers demandent des années de soin et sont un signe de richesse."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Le verset est court : les sections historique et vie quotidienne reposent surtout sur des connaissances générales et ont une confiance basse. Le psaume 16:11 est lié à la théologie comme écho de joie, sans être cité en référence croisée. À vérifier par un éditeur : le contraste avec les dieux du Proche-Orient ancien, et l'idée que le tentateur ne parle que de l'interdiction (déduite de Genèse 3)."
+  }
+}

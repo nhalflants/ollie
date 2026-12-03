@@ -1,0 +1,172 @@
+{
+  "reference": "GEN.2.19",
+  "display_reference": "Genèse 2:19",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu forma de la terre tous les animaux des champs et tous les oiseaux des cieux, et les fit venir vers l’homme pour voir comment il les nommerait ; et tout nom que l’homme donnait à un être vivant fut son nom.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu vient de dire : « Il n’est pas bon que l’homme soit seul. » Il ne crée pas tout de suite la femme. Il fait d’abord défiler les animaux devant l’homme. L’homme observe chaque créature et lui donne un nom. Ce nom dit ce qu’elle est, et il reste. L’homme exerce ainsi la responsabilité que Dieu lui a confiée sur la création. Le défilé montre aussi autre chose. Aucun animal n’est semblable à l’homme. Il prend conscience de sa solitude, et son désir d’un vis-à-vis s’éveille. Le verset ne veut pas dire que les animaux sont créés après l’homme. Il rappelle leur formation pour préparer la scène. On peut le lire ainsi : « les animaux que Dieu avait formés, il les fit venir ».",
+      "confidence": 0.8,
+      "source_ids": ["ba-gen-2-19", "tyn-gen-2-19-20", "tyn-gen-2-18-23", "scr-gen-2-18-20"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans l’Antiquité, donner un nom à quelqu’un ou à quelque chose est un acte d’autorité. Celui qui nomme connaît la chose et a un pouvoir sur elle. Dans Genèse 1, Dieu nomme la lumière, le ciel, la terre et les mers. Ici, l’homme fait de même pour les êtres vivants. Dieu partage donc son autorité avec lui. Le récit présente aussi un Dieu qui s’occupe du besoin de compagnie de l’homme. Cette attention pour la relation humaine n’a pas d’équivalent dans les textes du Proche-Orient ancien.",
+      "confidence": 0.7,
+      "source_ids": ["tyn-gen-2-19-20", "tyn-gen-2-18-23", "scr-gen-1-5"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'yatsar' est traduit ici par « forma ». C’est le verbe du potier qui modèle l’argile. Il est déjà employé pour l’homme au verset 7. Les animaux et l’homme viennent donc de la même terre. Le mot 'shem' veut dire « nom ». Dans la Bible, un nom dit ce qu’est la personne ou la chose. Quand l’homme nomme un animal, il dit ce qu’il est. L’expression 'nephesh chayyah' est traduite par « être vivant ». Elle est aussi employée pour l’homme au verset 7. Elle montre que l’homme et les animaux partagent la vie, même si Dieu ne souffle que dans l’homme.",
+      "confidence": 0.7,
+      "source_ids": ["mk-hebrew", "scr-gen-2-19"],
+      "terms": [
+        { "original": "יָצַר", "transliteration": "yatsar", "lemma": "יָצַר", "strongs": "H3335", "grammar": null, "gloss": "former, modeler (comme un potier)" },
+        { "original": "שֵׁם", "transliteration": "shem", "lemma": "שֵׁם", "strongs": "H8034", "grammar": null, "gloss": "nom" },
+        { "original": "נֶפֶשׁ חַיָּה", "transliteration": "nephesh chayyah", "lemma": "נֶפֶשׁ", "strongs": "H5315", "grammar": null, "gloss": "être vivant" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Ce défilé des animaux est placé juste avant la création de la femme. L’homme nomme tout le bétail, les oiseaux et les bêtes des champs. Puis le texte ajoute : « pour Adam, il ne trouva pas d’aide qui lui corresponde. » Le verset 19 est donc une étape voulue. Dieu fait comprendre à l’homme, par l’expérience, ce qui lui manque, avant de le combler.",
+      "confidence": 0.65,
+      "source_ids": ["ba-gen-2-19", "scr-gen-2-18-20"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui associe l’homme à son œuvre. L’homme reçoit la domination promise en Genèse 1, et il l’exerce en nommant. Un psaume reprend cette idée : tout est mis sous ses pieds. Le verset montre aussi que Dieu connaît le besoin de l’homme avant lui. Il le conduit patiemment jusqu’à le reconnaître. Il enseigne enfin que l’homme est différent des animaux. Il est lié à eux par la terre et par la vie, mais aucun d’eux ne peut être son vis-à-vis. Cette différence prépare le don de la femme, et plus largement le besoin de relation que Dieu a placé en nous.",
+      "confidence": 0.75,
+      "source_ids": ["scr-gen-1-26", "scr-psa-8", "ba-gen-2-19", "tyn-gen-2-19-20"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.18",
+      "text": "Et l’Éternel Dieu dit : Il n’est pas bon que l’homme soit seul ; je lui ferai une aide qui lui corresponde.",
+      "relationship": "Dieu annonce le manque de l’homme. Le défilé des animaux est la première étape de sa réponse."
+    },
+    {
+      "reference": "GEN.2.20",
+      "text": "Et l’homme donna des noms à tout le bétail, et aux oiseaux des cieux, et à toutes les bêtes des champs. Mais pour Adam, il ne trouva pas d’aide qui lui corresponde.",
+      "relationship": "Le verset suivant montre le résultat : l’homme nomme tous les animaux mais ne trouve pas de vis-à-vis."
+    },
+    {
+      "reference": "GEN.1.26",
+      "text": "Et Dieu dit : Faisons [l’]homme à notre image, selon notre ressemblance, et qu’ils dominent sur les poissons de la mer, et sur les oiseaux des cieux, et sur le bétail, et sur toute la terre, et sur tout [animal] rampant qui rampe sur la terre.",
+      "relationship": "La domination donnée à l’homme sur les animaux. Nommer en est une première manière concrète."
+    },
+    {
+      "reference": "GEN.1.5",
+      "text": "Et Dieu appela la lumière Jour ; et les ténèbres, il les appela Nuit. Et il y eut soir, et il y eut matin : – premier jour.",
+      "relationship": "Dieu nomme ce qu’il crée. L’homme imite Dieu quand il nomme à son tour."
+    },
+    {
+      "reference": "PSA.8.6-9",
+      "text": "Tu l’as fait de peu inférieur aux anges, et tu l’as couronné de gloire et d’honneur ; Tu l’as fait dominer sur les œuvres de tes mains ; tu as mis toutes choses sous ses pieds : Les brebis et les bœufs, tous ensemble, et aussi les bêtes des champs, L’oiseau des cieux, et les poissons de la mer, ce qui passe par les sentiers des mers.",
+      "relationship": "Le psaume célèbre l’autorité de l’homme sur les animaux, que ce verset montre à l’œuvre."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu connaît ton manque avant que tu le comprennes. Il n’est pas pressé de le combler. Parfois il te laisse chercher, pour que tu voies ce qui compte vraiment. Où cherches-tu à être comblé en dehors de lui et des personnes qu’il te donne ? L’homme a aussi reçu une tâche : nommer, prendre soin, connaître. Comment prends-tu soin de ce que Dieu t’a confié, de la nature et des êtres vivants autour de toi ? Prends un moment pour remercier Dieu de ces relations.",
+    "confidence": 0.7,
+    "source_ids": ["ba-gen-2-19", "scr-gen-1-26"]
+  },
+  "sources": [
+    {
+      "id": "ba-gen-2-19",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:19",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:406-424",
+      "supports": "Le défilé prépare la création de la femme ; ordre non chronologique ; éveil du sentiment de solitude ; acte de souveraineté, le nom reste."
+    },
+    {
+      "id": "tyn-gen-2-19-20",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:19-20",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:93-95",
+      "supports": "L’homme nomme à l’exemple de Dieu et exerce ainsi sa domination."
+    },
+    {
+      "id": "tyn-gen-2-18-23",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:18-23",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:85-87",
+      "supports": "Le souci divin de la compagnie humaine n’a pas d’équivalent dans la littérature du Proche-Orient ancien."
+    },
+    {
+      "id": "scr-gen-2-18-20",
+      "kind": "scripture",
+      "title": "Genèse 2:18-20",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.18-20",
+      "supports": "Le manque, le défilé des animaux et l’absence de vis-à-vis."
+    },
+    {
+      "id": "scr-gen-2-19",
+      "kind": "scripture",
+      "title": "Genèse 2:7 et 2:19",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.7",
+      "supports": "Même verbe pour former l’homme et les animaux ; même expression pour l’homme et les animaux."
+    },
+    {
+      "id": "scr-gen-1-5",
+      "kind": "scripture",
+      "title": "Genèse 1:5",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.5",
+      "supports": "Dieu nomme ce qu’il crée."
+    },
+    {
+      "id": "scr-gen-1-26",
+      "kind": "scripture",
+      "title": "Genèse 1:26",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.1.26",
+      "supports": "Domination de l’homme sur les animaux."
+    },
+    {
+      "id": "scr-psa-8",
+      "kind": "scripture",
+      "title": "Psaumes 8:6-9",
+      "author": null,
+      "rights": null,
+      "locator": "PSA.8.6-9",
+      "supports": "Toutes choses sous les pieds de l’homme."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus: yatsar, shem, nephesh chayyah and their Strong's numbers; the idea that naming expresses authority in the ancient world",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de yatsar (potier), shem, nephesh chayyah ; nommer comme acte d’autorité."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Section « Vie à l’époque biblique » mise à null : rien dans le corpus ni dans le verset n’éclaire un détail concret de la vie quotidienne sans spéculer. La section historique repose en partie sur des connaissances générales (nommer = autorité) : confiance moyenne. Les deux lectures de l’ordre de création (avant ou après l’homme) sont résumées en une phrase dans le sens biblique. À vérifier : les numéros de Strong et l’usage de nephesh chayyah pour les animaux."
+  }
+}

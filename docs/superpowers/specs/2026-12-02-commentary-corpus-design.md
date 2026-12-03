@@ -66,6 +66,9 @@ and studying them is fine. `sources.json` records each source's rights so the ag
   `<br>`, `<a>`, `<em>`/`<i>`, `<strong>`/`<b>`. The footer line holds the rights.
 - Ranges overlap: Tyndale has 1:1–31 and 1:1; Neuchâtel has 1:1–2 and 1:2.
 - Neuchâtel opens with a book introduction as `v0-0` ("Introduction").
+- A section can start at verse 0 without being an introduction: Tyndale's Genesis 2 has `v0-3` and
+  `v1-3`, both headed "Genèse 2:1-3". The build reads `v0-N` (N > 0) as `v1-N`, then merges sections
+  that end up on the same range (below).
 - Sections on Genesis 1: Tyndale 19, Clarke 19, Neuchâtel 29.
 - Adam Clarke quotes Hebrew and Greek in Unicode. The Hebrew is stored with its word order reversed
   (Gen 1:1 reads `הארץ ואת השמים את אלהים ברא בראשית`) and has no vowel points. The Greek has
@@ -148,6 +151,10 @@ De nombreuses tentatives ont été faites pour définir le terme Dieu…
 - One `##` heading per section, in page order: the range key, an em dash, then the site's heading.
 - Range keys: `GEN.1.1` for one verse, `GEN.1.1-31` for a range within the chapter. The book
   introduction (`v0-0`) is `## GEN.intro — Introduction`.
+- Two notes on the same range (after `v0-N` is read as `v1-N`) are one section: the first heading,
+  the bodies joined by a blank line, in page order. A key therefore appears once per chapter file.
+- Ranges that are different but overlap (`2.18-23`, `2.18`, `2.19-20`) are never merged, split or
+  trimmed: each stays its own section, so the index can give exact line locators.
 - No date in the front matter, so a rerun on unchanged pages leaves the files unchanged.
 
 ### Text rules (`html-to-text.mjs`)
@@ -201,7 +208,8 @@ it wrong text to cite. The agent gets original-language facts from a lexicon, no
   to the section's last line, so the agent reads it with an offset and a limit. `chars` lets it
   judge size before opening.
 - A range section is listed under every verse it covers; `range` tells the agent whether it is a
-  note on the verse or on a passage.
+  note on the verse or on a passage. Overlapping ranges nest from broad to narrow: in Genesis 2,
+  verse 10 gets `4-25`, `8-14`, `10-14` and `10`, about 1.4k characters in all.
 - Verses are in canonical order; within a verse, sources in `sources.json` order, then sections in
   page order.
 - The index is rebuilt from every chapter file on disk for that book, not only those scraped in

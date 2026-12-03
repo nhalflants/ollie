@@ -1,0 +1,99 @@
+{
+  "reference": "GEN.2.24",
+  "display_reference": "Genèse 2:24",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset tire une règle de ce qui vient d'arriver. La femme vient de l'homme, elle est « chair de sa chair ». C'est pourquoi un homme laisse ses parents pour s'unir à sa femme. Le mariage crée un lien nouveau, plus fort que celui qui unit les enfants à leurs parents. Ce n'est pas seulement un contrat entre deux personnes. Il est enraciné dans la création elle-même. L'expression « une seule chair » peut se comprendre de deux façons. Elle dit que les époux forment une seule vie, avec les mêmes intérêts et les mêmes soucis. Elle peut aussi évoquer l'enfant qui naît de leur union. Le verset parle d'un homme et d'une femme, unis l'un à l'autre.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-gen224", "aquifer-gen224", "acbc-gen224", "scripture-gen223"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Les mots « son père et sa mère » supposent des parents. Adam n'en avait pas. Ce verset est donc une remarque ajoutée au récit, pour ceux qui le lisent. Il s'adresse à une société où la famille élargie était très importante. Le fils restait souvent près de la maison de son père, avec ses frères et ses parents. Dire qu'un homme « quitte » ses parents n'ordonne pas de les abandonner. Cela veut dire que la nouvelle famille passe en premier. Le lien avec l'épouse devient le plus important aux yeux de Dieu.",
+      "confidence": 0.6,
+      "source_ids": ["bible-annotee-gen224", "model-ane-family"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'azab' veut dire « quitter » ou « laisser ». Il marque une vraie séparation : l'homme change de premier attachement. Le verbe 'dabaq' veut dire « s'attacher » ou « coller ». On l'emploie pour des choses qui tiennent ensemble. Il montre un lien fidèle et durable, pas une simple rencontre. Le mot 'basar' veut dire « chair ». Il désigne le corps, mais souvent aussi la personne entière. Le mot 'echad' veut dire « un ». Ici, deux personnes deviennent une seule réalité, sans cesser d'être deux personnes. Ensemble, ces mots décrivent une union complète.",
+      "confidence": 0.75,
+      "source_ids": ["model-hebrew-lexicon", "acbc-gen224"],
+      "terms": [
+        { "original": "עָזַב", "transliteration": "'azab", "lemma": "עָזַב", "strongs": "H5800", "grammar": "verbe", "gloss": "quitter, laisser" },
+        { "original": "דָּבַק", "transliteration": "dabaq", "lemma": "דָּבַק", "strongs": "H1692", "grammar": "verbe", "gloss": "s'attacher, coller à" },
+        { "original": "בָּשָׂר", "transliteration": "basar", "lemma": "בָּשָׂר", "strongs": "H1320", "grammar": "nom", "gloss": "chair, corps, personne" },
+        { "original": "אֶחָד", "transliteration": "echad", "lemma": "אֶחָד", "strongs": "H259", "grammar": "nombre", "gloss": "un" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans l'Orient ancien, un mariage était d'abord une affaire de familles. Les parents choisissaient souvent l'épouse et réglaient les cadeaux de mariage. La maison familiale regroupait plusieurs générations sous le même toit ou dans le même camp. Les parents âgés comptaient sur leurs enfants pour vivre. Dans ce monde, qu'un homme place son épouse avant ses parents était un choix qui avait un coût. Il touchait à la sécurité, au travail et à l'héritage. Le verset affirme pourtant que cette nouvelle alliance devient la base du foyer.",
+      "confidence": 0.55,
+      "source_ids": ["model-ane-family"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Ce verset est cité quatre fois dans le Nouveau Testament, par Jésus et par Paul. Jésus s'en sert pour répondre à une question sur le divorce. Paul l'utilise pour parler de l'union avec une prostituée, puis de l'union entre Christ et l'Église. Peu de versets de la Genèse sont repris aussi souvent.",
+      "confidence": 0.9,
+      "source_ids": ["scripture-mat-eph-1co"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le mariage vient de Dieu avant le péché, avant la loi et avant Israël. Il fait partie du bon projet de Dieu pour l'homme. Dieu avait dit qu'il n'est pas bon que l'homme soit seul. Le mariage répond à ce manque. Son lien est exclusif : un homme, une femme. Plus tard, la Bible compare le mariage à l'alliance de Dieu avec son peuple. Paul y voit aussi une image de Christ et de l'Église. Il appelle cela un « mystère ». Cette lecture éclaire le mariage, mais elle n'est pas dite dans la Genèse elle-même.",
+      "confidence": 0.8,
+      "source_ids": ["aquifer-gen224", "bible-annotee-gen224", "scripture-mat-eph-1co"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.23",
+      "text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+      "relationship": "Ce cri de joie est la raison du verset 24. Parce que la femme vient de l'homme, ils sont faits pour être unis."
+    },
+    {
+      "reference": "MAT.19.4-6",
+      "text": "Et lui, répondant, leur dit : N’avez-vous pas lu que celui qui les a faits, dès le commencement les a faits mâle et femelle, et qu’il dit : « C’est pourquoi, l’homme laissera son père et sa mère et sera uni à sa femme ; et les deux seront une seule chair » ? Ainsi, ils ne sont plus deux, mais une seule chair. Ce donc que Dieu a uni, que l’homme ne le sépare pas.",
+      "relationship": "Jésus cite ce verset comme parole de Dieu. Il en conclut que le mariage ne doit pas être rompu."
+    },
+    {
+      "reference": "1CO.6.16",
+      "text": "Ne savez-vous pas que celui qui est uni à une prostituée est un seul corps [avec elle] ? « Car les deux, dit-il, seront une seule chair » ;",
+      "relationship": "Paul montre que l'union des corps engage toute la personne. Elle n'est pas un acte sans conséquence."
+    },
+    {
+      "reference": "EPH.5.31-32",
+      "text": "« C’est pour cela que l’homme laissera son père et sa mère et sera joint à sa femme ; et les deux seront une seule chair ». Ce mystère est grand ; mais moi je parle relativement à Christ et à l’assemblée.",
+      "relationship": "Paul voit dans l'union du mari et de la femme une image de l'union entre Christ et l'assemblée."
+    },
+    {
+      "reference": "MAL.2.14-15",
+      "text": "Et vous dites : Pourquoi ? Parce que l’Éternel est témoin entre toi et la femme de ta jeunesse, envers laquelle tu as agi perfidement ; cependant elle est ta compagne et la femme de ton alliance. Et un seul ne [les] a-t-il pas faits ? Toutefois il avait le reste de l’Esprit. Et pourquoi ce seul [a-t-il fait ainsi] ? Il cherchait une semence de Dieu. Or prenez garde à votre esprit ; et n’agis pas perfidement envers la femme de ta jeunesse",
+      "relationship": "Le prophète appelle l'épouse « la femme de ton alliance ». Il reprend l'idée d'un engagement fidèle devant Dieu."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ce verset parle à ceux qui sont mariés, et aussi à ceux qui préparent leur mariage. Si tu es marié(e), qu'est-ce qui passe avant ton conjoint ? Ce peut être tes parents, ton travail ou tes habitudes. Prends un temps cette semaine pour lui montrer qu'il compte en premier. Si tu es célibataire, ce verset ne te rend pas moins entier(ère). Il te rappelle que Dieu prend les liens humains au sérieux. Quels liens as-tu à soigner aujourd'hui ?",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-gen224", "aquifer-gen224"]
+  },
+  "sources": [
+    { "id": "bible-annotee-gen224", "kind": "corpus", "title": "Bible Annotée — Genèse 2:24", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:472-482", "supports": "Remarque ajoutée au récit; quitter la famille d'origine; monogamie implicite; renvoi à 1 Co 6.16." },
+    { "id": "aquifer-gen224", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:24", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:101-103", "supports": "Mariage enraciné dans la création; transfert de loyauté; alliance; image de Dieu et Israël et de Christ et l'Église." },
+    { "id": "acbc-gen224", "kind": "corpus", "title": "Adam Clarke Bible Commentary — Genèse 2:24", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/002.md:107-125", "supports": "Deux sens de « une seule chair »; lien plus intime que celui avec les parents; citations dans le Nouveau Testament." },
+    { "id": "scripture-gen223", "kind": "scripture", "title": "Genèse 2:23", "author": null, "rights": "Domaine public", "locator": "GEN.2.23", "supports": "La femme prise de l'homme, base du « c'est pourquoi »." },
+    { "id": "scripture-mat-eph-1co", "kind": "scripture", "title": "Matthieu 19:4-6; Marc 10:7-9; 1 Corinthiens 6:16; Éphésiens 5:31-32", "author": null, "rights": "Domaine public", "locator": "MAT.19.4-6", "supports": "Citations du verset dans le Nouveau Testament et leurs usages." },
+    { "id": "model-hebrew-lexicon", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Sens de 'azab, dabaq, basar, echad et numéros Strong." },
+    { "id": "model-ane-family", "kind": "model_knowledge", "title": "General knowledge of Ancient Near Eastern family life, not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Famille élargie, mariages arrangés par les familles, dépendance des parents âgés." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Clarke's textual argument about the word 'deux' omitted: it does not apply to Darby's text here. Historical and daily-life sections rest on model knowledge and carry lower confidence. The Christ and Church reading is flagged as drawn from elsewhere in Scripture."
+  }
+}

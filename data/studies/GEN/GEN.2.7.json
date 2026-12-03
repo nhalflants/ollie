@@ -1,0 +1,113 @@
+{
+  "reference": "GEN.2.7",
+  "display_reference": "Genèse 2:7",
+  "translation": { "id": "jnd", "name": "Bible J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu forma l’homme, poussière du sol, et souffla dans ses narines une respiration de vie, et l’homme devint une âme vivante.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset dit de quoi l’être humain est fait. Il a deux traits : un corps tiré du sol et un souffle qui vient de Dieu. Le corps est fragile, car il est fait de poussière. Mais l’homme n’est pas seulement de la terre. Dieu lui donne lui-même la vie. Le geste est proche, presque tendre : Dieu forme l’homme de ses mains, puis souffle sur lui. Dans le chapitre 1, Dieu crée par sa parole. Ici, il agit de près. Les animaux aussi ont un souffle de vie, mais celui de l’homme vient directement de Dieu. Cela prépare ce que le texte dit ailleurs : l’homme est fait à l’image de Dieu et peut lui répondre. Ces images disent une réalité que nous ne pouvons pas décrire. On peut aussi comprendre que le corps et le souffle ont été donnés ensemble.",
+      "confidence": 0.85,
+      "source_ids": ["ba-gen2-7", "tyn-gen2-7", "tyn-gen2-4-25", "scr-gen1-20", "scr-gen1-27"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Autour d’Israël, plusieurs peuples racontaient la naissance des humains. En Mésopotamie, les hommes étaient faits d’argile mêlée au sang d’un dieu. Ils devaient servir les dieux et porter leur travail. En Égypte, un dieu potier modelait les êtres humains sur son tour. Ici, l’homme n’est pas un serviteur fabriqué pour soulager les dieux. Il est formé avec soin par un Dieu seul, qui lui donne son propre souffle. Cette comparaison éclaire le verset, même si le texte ne cite aucun de ces récits.",
+      "confidence": 0.55,
+      "source_ids": ["mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le verbe hébreu 'yatsar' veut dire « former, modeler ». On l’emploie pour le potier qui travaille l’argile. Il montre un Dieu qui façonne avec ses mains. Le mot 'adam' (homme) ressemble au mot 'adamah' (sol). Le texte les rapproche pour dire que l’homme vient de la terre. Le mot 'aphar' veut dire « poussière ». Il rappelle que l’homme est fragile et qu’il retournera au sol. Le mot 'neshamah' veut dire « souffle ». Il désigne le souffle qui vient de Dieu. Enfin, 'nephesh' signifie « être vivant », et on le traduit souvent par « âme ». Ici, il ne parle pas d’une partie séparée du corps. Il dit que l’homme tout entier est vivant. Le même mot est dit des animaux.",
+      "confidence": 0.8,
+      "source_ids": ["tyn-gen2-7", "ba-gen2-7", "ac-gen2-7", "mk-hebrew"],
+      "terms": [
+        { "original": "יָצַר", "transliteration": "yatsar", "lemma": "יָצַר", "strongs": "H3335", "grammar": "verbe", "gloss": "former, modeler (comme un potier)" },
+        { "original": "אָדָם", "transliteration": "adam", "lemma": "אָדָם", "strongs": "H120", "grammar": "nom", "gloss": "l’homme, l’être humain" },
+        { "original": "אֲדָמָה", "transliteration": "adamah", "lemma": "אֲדָמָה", "strongs": "H127", "grammar": "nom", "gloss": "sol, terre cultivée" },
+        { "original": "עָפָר", "transliteration": "aphar", "lemma": "עָפָר", "strongs": "H6083", "grammar": "nom", "gloss": "poussière" },
+        { "original": "נְשָׁמָה", "transliteration": "neshamah", "lemma": "נְשָׁמָה", "strongs": "H5397", "grammar": "nom", "gloss": "souffle" },
+        { "original": "נֶפֶשׁ", "transliteration": "nephesh", "lemma": "נֶפֶשׁ", "strongs": "H5315", "grammar": "nom", "gloss": "être vivant, âme" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Le potier était un artisan connu de tous. Il prenait de l’argile humide, la pétrissait et la façonnait avec ses doigts. Puis il la faisait cuire. Les premiers lecteurs voyaient ce travail chaque semaine. Ils comprenaient donc l’image d’un Dieu qui modèle l’homme. Le sol était aussi leur travail : la plupart vivaient de la terre. Ils savaient que la poussière nourrit, puis reprend tout. Quant au souffle, on reconnaissait un vivant à sa respiration. Quand elle s’arrêtait, la personne était morte.",
+      "confidence": 0.6,
+      "source_ids": ["mk-daily", "scr-isa64-7"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot 'adam' ne désigne pas d’abord un nom propre. Il veut dire « l’homme » et vient du mot 'adamah', « sol ». On pourrait presque traduire : « Dieu forma le terrien à partir de la terre ». Le nom de l’homme dit déjà d’où il vient.",
+      "confidence": 0.85,
+      "source_ids": ["tyn-gen2-7"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Le verset dit que l’homme dépend de Dieu pour vivre. Sa vie est un don, et non un droit. Il est poussière, mais Dieu le tient en estime. Il appartient à la terre et reçoit en même temps le souffle de Dieu. Le texte dit aussi que le Créateur est proche de sa création. Plus tard, la Bible rappelle que Dieu sait de quoi nous sommes faits. Le Nouveau Testament reprend ce verset : le premier homme est devenu une âme vivante, mais le dernier Adam, le Christ, donne la vie. Le verset ne dit pas ce que devient le souffle après la mort. D’autres textes en parlent, et ils ne disent pas tous la même chose.",
+      "confidence": 0.75,
+      "source_ids": ["ba-gen2-7", "scr-gen3-19", "scr-psa103-14", "scr-1co15-45", "scr-ecc12-7"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.3.19",
+      "text": "À la sueur de ton visage tu mangeras du pain, jusqu’à ce que tu retournes au sol, car c’est de lui que tu as été pris ; car tu es poussière et tu retourneras à la poussière.",
+      "relationship": "Après la faute, la poussière du verset 7 devient le signe de la mort. L’homme retourne au sol d’où il a été pris."
+    },
+    {
+      "reference": "PSA.103.14",
+      "text": "Car il sait de quoi nous sommes formés, il se souvient que nous sommes poussière.",
+      "relationship": "Dieu connaît notre fragilité. Il se souvient de notre origine et il a de la compassion."
+    },
+    {
+      "reference": "JOB.33.4",
+      "text": "L’Esprit de ✶Dieu m’a fait, et le souffle du Tout-puissant m’a donné la vie.",
+      "relationship": "Job reconnaît que sa vie vient du souffle de Dieu, comme en Genèse 2:7."
+    },
+    {
+      "reference": "ECC.12.7",
+      "text": "et que la poussière retourne à la terre, comme elle y avait été, et que l’esprit retourne à Dieu qui l’a donné.",
+      "relationship": "Le verset reprend les deux éléments de Genèse 2:7 : la poussière qui retourne à la terre et le souffle qui revient à Dieu."
+    },
+    {
+      "reference": "1CO.15.45",
+      "text": "c’est ainsi aussi qu’il est écrit : « Le premier homme Adam devint une âme vivante », le dernier Adam, un esprit vivifiant.",
+      "relationship": "Paul cite Genèse 2:7 et l’oppose au Christ, qui ne reçoit pas seulement la vie mais la donne."
+    },
+    {
+      "reference": "ISA.64.7",
+      "text": "Or maintenant, Éternel, tu es notre père : nous sommes l’argile, tu es celui qui nous as formés, et nous sommes tous l’ouvrage de tes mains.",
+      "relationship": "L’image du potier revient ici. Elle sert à prier : Dieu nous a faits, nous sommes l’ouvrage de ses mains."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Ta vie est un don de Dieu, à chaque respiration. Cela peut te rendre humble : tu n’es pas ton propre créateur. Cela peut aussi te rassurer. Dieu t’a formé de près, il connaît ta fragilité et ne te la reproche pas. Qu’est-ce que tu portes en ce moment qui te pèse trop ? Tu peux le remettre à celui qui t’a fait. Prends un instant pour respirer lentement et remercie-le pour cette vie reçue. Demande-toi aussi comment tu regardes les autres : chacun a reçu le même souffle.",
+    "confidence": 0.8,
+    "source_ids": ["tyn-gen2-7", "scr-psa103-14"]
+  },
+  "sources": [
+    { "id": "ba-gen2-7", "kind": "corpus", "title": "Bible Annotée — Genèse 2:7", "author": "Collectif Bonnet, Bovet, Godet et collaborateurs", "rights": "tous droits réservés", "locator": "commentary/bible-annotee/GEN/002.md:222-242", "supports": "Corps et souffle ; Dieu forme directement ; le souffle de l’homme vient de Dieu ; sens de l’être animé ; langage figuré ; citation en 1 Corinthiens 15:45." },
+    { "id": "tyn-gen2-7", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:7", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:37-39", "supports": "Acte créateur plus proche ; jeu de mots adam/adamah ; retour à la poussière ; souffle propre à l’homme." },
+    { "id": "tyn-gen2-4-25", "kind": "corpus", "title": "Tyndale Open Study Notes — Genèse 2:4-25", "author": "Tyndale House Publishers", "rights": "CC BY-SA 4.0", "locator": "commentary/aquifer-fr/GEN/002.md:21-23", "supports": "Le chapitre 2 développe le chapitre 1 et met l’accent sur l’homme." },
+    { "id": "ac-gen2-7", "kind": "corpus", "title": "Adam Clarke Bible Commentary — Genèse 2:7", "author": "Adam Clarke", "rights": "Domaine public", "locator": "commentary/acbc/GEN/002.md:39-41", "supports": "Sens de poussière (aphar) et de souffle de vie (nishmath chaiyim) ; la lecture en deux parties distinctes n’est pas retenue telle quelle, car le mot nephesh désigne l’être vivant." },
+    { "id": "scr-gen1-20", "kind": "scripture", "title": "Genèse 1:20", "author": null, "rights": "Domaine public", "locator": "GEN.1.20", "supports": "Les animaux sont aussi des êtres vivants." },
+    { "id": "scr-gen1-27", "kind": "scripture", "title": "Genèse 1:27", "author": null, "rights": "Domaine public", "locator": "GEN.1.27", "supports": "L’homme est fait à l’image de Dieu." },
+    { "id": "scr-gen3-19", "kind": "scripture", "title": "Genèse 3:19", "author": null, "rights": "Domaine public", "locator": "GEN.3.19", "supports": "Retour à la poussière." },
+    { "id": "scr-psa103-14", "kind": "scripture", "title": "Psaumes 103:14", "author": null, "rights": "Domaine public", "locator": "PSA.103.14", "supports": "Dieu connaît notre fragilité." },
+    { "id": "scr-1co15-45", "kind": "scripture", "title": "1 Corinthiens 15:45", "author": null, "rights": "Domaine public", "locator": "1CO.15.45", "supports": "Premier et dernier Adam." },
+    { "id": "scr-ecc12-7", "kind": "scripture", "title": "Ecclésiaste 12:7", "author": null, "rights": "Domaine public", "locator": "ECC.12.7", "supports": "Poussière et esprit." },
+    { "id": "scr-isa64-7", "kind": "scripture", "title": "Ésaïe 64:7", "author": null, "rights": "Domaine public", "locator": "ISA.64.7", "supports": "Image du potier." },
+    { "id": "mk-ane", "kind": "model_knowledge", "title": "Ancient Near Eastern creation traditions (Mesopotamian clay-and-blood accounts, Egyptian potter-god Khnum), general scholarly knowledge, not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Comparaison avec les récits mésopotamiens et égyptiens de la création des humains." },
+    { "id": "mk-hebrew", "kind": "model_knowledge", "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Écriture hébraïque, numéros de Strong, sens de yatsar (verbe du potier), neshamah et nephesh." },
+    { "id": "mk-daily", "kind": "model_knowledge", "title": "General knowledge of ancient Israelite pottery, farming and signs of death, not checked against the corpus", "author": null, "rights": null, "locator": null, "supports": "Travail du potier, vie agricole, respiration comme signe de vie." }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Cross-checked Darby numbering of Isaiah 64:7 (not 64:8). Dropped the view that body and soul are two separately created parts: the verse is read as the whole person made alive, with the figurative reading noted. Historical context rests on model knowledge and is lower in confidence; the parallels are illustrative, not claims of direct borrowing. Section on life in biblical times is mostly model knowledge. Whether the verse describes the breath after death is left open."
+  }
+}

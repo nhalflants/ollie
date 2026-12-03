@@ -1,0 +1,205 @@
+{
+  "reference": "GEN.2.23",
+  "display_reference": "Genèse 2:23",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset contient les premières paroles de l'homme dans la Bible. C'est un cri de joie. Après avoir nommé tous les animaux, l'homme n'avait trouvé personne qui lui corresponde. Maintenant, il reconnaît dans la femme un être qui lui ressemble vraiment. « Os de mes os et chair de ma chair » veut dire : elle est de la même nature que moi. Il ne parle pas de différence, mais d'unité. Il lui donne aussi un nom, comme il l'a fait pour les animaux. Ce nom dit qu'elle vient de lui et qu'elle est proche de lui. Le verset prépare ainsi le verset 24, qui parle du mariage.",
+      "confidence": 0.85,
+      "source_ids": ["tyndale-223", "ba-223", "ba-1825", "scr-gen-2-18-20"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans les textes du Proche-Orient ancien, les dieux créent souvent les humains pour les servir. Ici, Dieu veut d'abord que l'homme ne soit pas seul. Il se soucie de la compagnie humaine, et cela n'a pas d'équivalent dans la littérature de cette région. Autre point : en hébreu, « mon os et ma chair » désignait aussi un proche parent. Laban dit cela à son neveu Jacob. Quand l'homme prononce ces mots, il dit donc que la femme est de sa famille la plus proche.",
+      "confidence": 0.7,
+      "source_ids": ["tyndale-1823", "scr-gen-29-14", "mk-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'ish' veut dire « homme ». Le mot 'isha' veut dire « femme ». Les deux mots se ressemblent beaucoup, et le second est la forme féminine du premier. Cela fait un jeu de sons que le français rend mal. Il faudrait dire « hommesse ». Ce jeu de sons montre que la femme est liée à l'homme par son nom même. Le mot 'zot' veut dire « celle-ci ». L'homme le répète trois fois dans le verset. Cette répétition montre sa surprise et sa joie. Les mots 'happa'am' (cette fois) marquent le contraste avec les animaux, qui ne lui convenaient pas.",
+      "confidence": 0.8,
+      "source_ids": ["ba-223", "acbc-223", "mk-hebrew"],
+      "terms": [
+        { "original": "אִישׁ", "transliteration": "ish", "lemma": "אִישׁ", "strongs": "H376", "grammar": "nom masculin", "gloss": "homme" },
+        { "original": "אִשָּׁה", "transliteration": "isha", "lemma": "אִשָּׁה", "strongs": "H802", "grammar": "nom féminin", "gloss": "femme" },
+        { "original": "זֹאת", "transliteration": "zot", "lemma": "זֶה", "strongs": "H2063", "grammar": "pronom féminin", "gloss": "celle-ci" },
+        { "original": "הַפַּעַם", "transliteration": "happa'am", "lemma": "פַּעַם", "strongs": "H6471", "grammar": null, "gloss": "cette fois" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Dans le monde ancien, la famille était la base de la vie. On vivait avec ses parents proches et on dépendait d'eux pour le travail, la protection et la nourriture. Dire de quelqu'un « il est mon os et ma chair », c'était le reconnaître comme un membre de sa famille. On lui devait loyauté et aide. Cet engagement ne dépendait pas des sentiments du moment. Cette parole de l'homme donne donc à la femme une place entière dans sa famille, dès le premier jour.",
+      "confidence": 0.6,
+      "source_ids": ["scr-gen-29-14", "mk-family"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Ce cri de l'homme est un poème. Ses lignes se répondent : « os de mes os », « chair de ma chair ». Dans la Bible, les premières paroles de l'homme sont donc de la poésie. Les mots 'ish' et 'isha' se ressemblent en hébreu, mais ce n'est pas la preuve que l'hébreu serait la toute première langue. Le jeu de sons pourrait traduire une ressemblance qui existait déjà dans la langue de l'époque.",
+      "confidence": 0.7,
+      "source_ids": ["ba-223"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre que l'homme et la femme ont la même dignité. Ils sont faits de la même chair, et Dieu les unit. La femme est un don de Dieu, et non une chose que l'homme a gagnée. Elle est « prise de l'homme », mais plus tard, l'homme naît de la femme, et tout vient de Dieu. Le Nouveau Testament voit dans cette union une image du lien entre le Christ et l'assemblée. Cette lecture est une image que Paul tire du texte. Le verset lui-même parle d'abord du mariage entre un homme et une femme.",
+      "confidence": 0.75,
+      "source_ids": ["scr-eph-5", "scr-1co-11", "tyndale-223"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.18",
+      "text": "Et l’Éternel Dieu dit : Il n’est pas bon que l’homme soit seul ; je lui ferai une aide qui lui corresponde.",
+      "relationship": "Dieu annonce le besoin que le verset 23 vient combler. L'homme reçoit enfin l'aide qui lui correspond."
+    },
+    {
+      "reference": "GEN.2.20",
+      "text": "Et l’homme donna des noms à tout le bétail, et aux oiseaux des cieux, et à toutes les bêtes des champs. Mais pour Adam, il ne trouva pas d’aide qui lui corresponde.",
+      "relationship": "Après les animaux, aucun être ne lui convenait. Les mots « cette fois » du verset 23 répondent à ce vide."
+    },
+    {
+      "reference": "GEN.2.24",
+      "text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+      "relationship": "Le verset suivant tire la conséquence : l'unité reconnue par l'homme devient la base du mariage."
+    },
+    {
+      "reference": "GEN.29.14",
+      "text": "Et Laban lui dit : Certes, tu es mon os et ma chair. Et il demeura avec lui un mois de temps.",
+      "relationship": "Cette expression sert ailleurs à dire qu'on est de la même famille, avec ce que cela suppose de loyauté."
+    },
+    {
+      "reference": "EPH.5.28-31",
+      "text": "De même aussi, les maris doivent aimer leurs propres femmes comme leurs propres corps ; celui qui aime sa propre femme s’aime lui-même. Car personne n’a jamais haï sa propre chair, mais il la nourrit et la chérit, comme aussi le Christ l’assemblée : car nous sommes membres de son corps, – de sa chair et de ses os. « C’est pour cela que l’homme laissera son père et sa mère et sera joint à sa femme ; et les deux seront une seule chair ».",
+      "relationship": "Paul s'appuie sur l'unité de Genèse 2 pour appeler les maris à aimer leur femme comme leur propre corps."
+    },
+    {
+      "reference": "1CO.11.11-12",
+      "text": "Toutefois, ni la femme n’est sans l’homme, ni l’homme sans la femme, dans le Seigneur ; car comme la femme procède de l’homme, ainsi aussi l’homme est par la femme ; mais toutes choses procèdent de Dieu.",
+      "relationship": "Paul rappelle que la femme vient de l'homme, mais que l'homme naît aussi de la femme. Les deux dépendent l'un de l'autre et de Dieu."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "L'homme accueille la femme avec joie et la reconnaît comme son égale. Quelle place donnes-tu aux personnes proches de toi ? Les vois-tu comme un don de Dieu, ou comme une charge ? Tu peux remercier Dieu aujourd'hui pour une personne qui te correspond : un conjoint, un ami, un frère ou une sœur dans la foi. Tu peux aussi lui dire un mot de reconnaissance. Enfin, si tu es marié, demande-toi : qu'est-ce qui crée de l'unité entre nous, et qu'est-ce qui la blesse ?",
+    "confidence": 0.8,
+    "source_ids": ["tyndale-223", "ba-1825"]
+  },
+  "sources": [
+    {
+      "id": "tyndale-223",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:23",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:97-99",
+      "supports": "L'homme exalte son unité avec la femme plutôt que leurs différences ; il comprend la nature de leur relation ; rapport avec Éphésiens 5."
+    },
+    {
+      "id": "tyndale-1823",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:18-23",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers · CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:85-87",
+      "supports": "La préoccupation de Dieu pour la compagnie humaine n'a pas d'équivalent dans la littérature du Proche-Orient ancien."
+    },
+    {
+      "id": "ba-223",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 2:23",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:454-470",
+      "supports": "Contraste avec les animaux, parallélisme poétique, triple répétition de « celle-ci », assonance ish/isha, remarque sur la langue primitive."
+    },
+    {
+      "id": "ba-1825",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 2:18-25",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:386-404",
+      "supports": "La femme comme compagne qui répond au besoin de l'homme ; « son vis-à-vis »."
+    },
+    {
+      "id": "acbc-223",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:23",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:101-105",
+      "supports": "Ishshah est la forme féminine de ish ; « cette fois » en contraste avec les créatures qui ont déjà défilé devant l'homme. Seule cette partie est retenue ; ses étymologies anglo-saxonnes ne le sont pas."
+    },
+    {
+      "id": "scr-gen-2-18-20",
+      "kind": "scripture",
+      "title": "Genèse 2:18-20",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.18-20",
+      "supports": "Le besoin d'une aide, les animaux nommés, l'absence d'aide correspondante."
+    },
+    {
+      "id": "scr-gen-29-14",
+      "kind": "scripture",
+      "title": "Genèse 29:14",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.29.14",
+      "supports": "« Mon os et ma chair » dit une parenté proche."
+    },
+    {
+      "id": "scr-eph-5",
+      "kind": "scripture",
+      "title": "Éphésiens 5:28-31",
+      "author": null,
+      "rights": null,
+      "locator": "EPH.5.28-31",
+      "supports": "Genèse 2 repris pour le mariage et pour le Christ et l'assemblée."
+    },
+    {
+      "id": "scr-1co-11",
+      "kind": "scripture",
+      "title": "1 Corinthiens 11:11-12",
+      "author": null,
+      "rights": null,
+      "locator": "1CO.11.11-12",
+      "supports": "Dépendance mutuelle de l'homme et de la femme, et origine en Dieu."
+    },
+    {
+      "id": "mk-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale des récits de création du Proche-Orient ancien (humains créés pour servir les dieux), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Contraste avec les textes mésopotamiens où les humains servent les dieux."
+    },
+    {
+      "id": "mk-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Écriture hébraïque, numéros Strong et sens de zot et happa'am."
+    },
+    {
+      "id": "mk-family",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale de la vie familiale dans l'Israël ancien, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Rôle de la parenté proche : loyauté, aide, protection."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Étymologies anglo-saxonnes de l'ancien commentaire écartées (datées). Lien avec le Christ et l'assemblée présenté comme lecture du Nouveau Testament, pas comme sens premier du verset. Sections vie quotidienne et contexte reposent en partie sur des connaissances générales : confiance réduite. Le sens de « cette fois » (contraste avec les animaux) est une lecture probable, non certaine."
+  }
+}

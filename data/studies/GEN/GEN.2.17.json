@@ -1,0 +1,196 @@
+{
+  "reference": "GEN.2.17",
+  "display_reference": "Genèse 2:17",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "mais de l’arbre de la connaissance du bien et du mal, tu n’en mangeras pas ; car, au jour où tu en mangeras, tu mourras certainement.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Ce verset donne le seul interdit du jardin. Il suit une grande permission : l'homme peut manger de tous les autres arbres. Dieu pose donc une limite unique, au milieu de beaucoup de liberté. Cet interdit rappelle à l'homme qu'il est le gardien du jardin, et non son maître. Dieu reste le souverain, et l'homme lui doit obéissance. L'ordre est simple, presque enfantin. Il apprend à l'homme à se maîtriser et à choisir librement. Le verset annonce aussi une conséquence : la mort. Elle n'est pas une menace sans raison. Elle dit ce qui arrive quand l'homme se coupe de Dieu, source de la vie. On peut comprendre cette mort de deux façons. Elle est d'abord une rupture avec Dieu, puis la mort du corps.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-2-17", "acbc-2-17", "aquifer-2-17", "scripture-gen-2-16"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Dans les religions voisines d'Israël, les dieux donnent rarement des ordres moraux aux premiers hommes. Ici, Dieu parle directement à l'homme et lui donne une règle. Cette règle a la forme d'un commandement, comme la loi donnée plus tard à Israël au Sinaï. Le lecteur d'Israël y reconnaissait un Dieu qui s'engage envers les hommes par une alliance. Il comprenait aussi que la vie dépend de l'obéissance à sa parole.",
+      "confidence": 0.5,
+      "source_ids": ["aquifer-2-17", "model-ane"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'da'at' veut dire « connaissance ». Il ne désigne pas seulement savoir une chose, mais en faire l'expérience. Ici, connaître le bien et le mal, c'est vouloir décider soi-même ce qui est bien. Les mots 'tov' et 'ra' veulent dire « bien » et « mal ». Ensemble, ils peuvent désigner tout ce qui existe, du bien au mal. Le verbe 'mout' veut dire « mourir ». Il est répété dans le texte : 'mot tamout'. Cette répétition donne de la force : la mort est sûre. Elle se lit littéralement « en mourant, tu mourras ». Cela laisse entendre un processus qui commence aussitôt.",
+      "confidence": 0.75,
+      "source_ids": ["acbc-2-17", "bible-annotee-2-17", "model-hebrew"],
+      "terms": [
+        { "original": "דַּעַת", "transliteration": "da'at", "lemma": "דַּעַת", "strongs": "H1847", "grammar": "nom féminin", "gloss": "connaissance" },
+        { "original": "טוֹב", "transliteration": "tov", "lemma": "טוֹב", "strongs": "H2896", "grammar": "adjectif", "gloss": "bien" },
+        { "original": "רָע", "transliteration": "ra", "lemma": "רַע", "strongs": "H7451", "grammar": "adjectif", "gloss": "mal" },
+        { "original": "מוֹת תָּמוּת", "transliteration": "mot tamout", "lemma": "מוּת", "strongs": "H4191", "grammar": "verbe répété pour renforcer", "gloss": "tu mourras certainement" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "ok",
+      "content": "Le jardin est un verger. Dans ce pays, un arbre fruitier donnait de la nourriture, de l'ombre et de la richesse. Planter un arbre demandait des années de soin. Les gens de ce temps savaient que le fruit défendu n'était pas la seule nourriture. Le texte insiste sur l'abondance des autres arbres. Cette scène aide à voir que l'interdit n'est pas une privation cruelle.",
+      "confidence": 0.4,
+      "source_ids": ["scripture-gen-2-9", "model-ane"]
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Dans Genèse 3.3, la femme dit que Dieu a interdit même de toucher au fruit. Dans Genèse 2.17, Dieu n'a parlé que de manger. Le récit montre ainsi comment un ordre peut se déformer dès qu'on le répète. La parole de Dieu reste plus simple que ce qu'on en dit.",
+      "confidence": 0.8,
+      "source_ids": ["scripture-gen-3-3", "scripture-gen-2-17"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu généreux et juste. Il donne tout, puis il pose une seule limite. Cette limite n'ôte rien d'essentiel : elle protège la relation avec lui. Le texte lie la mort à la désobéissance. Plus tard, l'Écriture dit que le péché est entré dans le monde, et la mort avec lui. La mort annoncée ici est donc plus que la fin du corps : c'est la séparation d'avec Dieu. Le verset prépare le récit de la chute. Il prépare aussi la bonne nouvelle : en Jésus-Christ, Dieu donne la vie éternelle. Sur le moment exact de la mort, le texte peut se lire de plusieurs façons. Elle peut être immédiate, au sens d'une rupture avec Dieu. Elle peut aussi commencer ce jour-là et s'achever plus tard avec la mort du corps.",
+      "confidence": 0.8,
+      "source_ids": ["aquifer-2-17", "bible-annotee-2-17", "scripture-rom-5-12", "scripture-rom-6-23"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.16",
+      "text": "Et l’Éternel Dieu commanda à l’homme, disant : Tu mangeras librement de tout arbre du jardin ;",
+      "relationship": "Ce verset donne la permission large qui précède l'interdit. Il montre que la limite est étroite et la liberté grande."
+    },
+    {
+      "reference": "GEN.2.9",
+      "text": "Et l’Éternel Dieu fit croître du sol tout arbre agréable à voir et bon à manger, et l’arbre de vie au milieu du jardin, et l’arbre de la connaissance du bien et du mal.",
+      "relationship": "Il présente les deux arbres au milieu du jardin. L'arbre interdit se trouve à côté de l'arbre de la vie."
+    },
+    {
+      "reference": "GEN.3.3",
+      "text": "mais du fruit de l’arbre qui est au milieu du jardin, Dieu a dit : Vous n’en mangerez point, et vous n’y toucherez point, de peur que vous ne mouriez.",
+      "relationship": "La femme répète l'ordre en le changeant un peu. Elle ajoute l'interdit de toucher le fruit."
+    },
+    {
+      "reference": "GEN.3.19",
+      "text": "À la sueur de ton visage tu mangeras du pain, jusqu’à ce que tu retournes au sol, car c’est de lui que tu as été pris ; car tu es poussière et tu retourneras à la poussière.",
+      "relationship": "Ce verset décrit la mort du corps comme suite de la chute."
+    },
+    {
+      "reference": "ROM.5.12",
+      "text": "C’est pourquoi, comme par un seul homme le péché est entré dans le monde, et par le péché la mort, et qu’ainsi la mort a passé à tous les hommes, en ce que tous ont péché…",
+      "relationship": "Le Nouveau Testament relie la mort au péché du premier homme, comme l'annonçait l'avertissement."
+    },
+    {
+      "reference": "ROM.6.23",
+      "text": "Car les gages du péché, c’est la mort ; mais le don de grâce de Dieu, c’est la vie éternelle dans le christ Jésus, notre Seigneur.",
+      "relationship": "Il reprend le lien entre péché et mort. Il ajoute la réponse de Dieu : un don de vie."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu te donne beaucoup, et il pose aussi des limites. Tu peux les voir comme une privation, ou comme une protection. Qu'est-ce que Dieu t'a clairement demandé, et que tu repousses ? Pense à ce qui t'attire alors que tu sais que c'est mauvais. Reçois d'abord ce qu'il te donne avec joie. Puis choisis d'obéir à sa parole simple, sans l'alourdir ni l'affaiblir. Cette obéissance est une manière de lui faire confiance.",
+    "confidence": 0.75,
+    "source_ids": ["bible-annotee-2-17", "acbc-2-17"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-2-17",
+      "kind": "corpus",
+      "title": "Bible Annotée — Genèse 2:17",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:372-384",
+      "supports": "L'interdit comme éducation morale et liberté ; la mort comme séparation d'avec Dieu qui commence le jour même ; le verbe répété."
+    },
+    {
+      "id": "acbc-2-17",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary — Genèse 2:17",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:73-77",
+      "supports": "Épreuve de dépendance et de responsabilité ; sens littéral « mourant tu mourras » ; mort spirituelle puis mort du corps."
+    },
+    {
+      "id": "aquifer-2-17",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes — Genèse 2:17",
+      "author": "Tyndale House Publishers",
+      "rights": "CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:81-83",
+      "supports": "Format de commandement lié à l'alliance ; mort spirituelle immédiate puis mort physique."
+    },
+    {
+      "id": "scripture-gen-2-16",
+      "kind": "scripture",
+      "title": "Genèse 2:16",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.16",
+      "supports": "La permission large qui précède l'interdit."
+    },
+    {
+      "id": "scripture-gen-2-9",
+      "kind": "scripture",
+      "title": "Genèse 2:9",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.9",
+      "supports": "Le jardin plein d'arbres fruitiers, dont les deux arbres du milieu."
+    },
+    {
+      "id": "scripture-gen-3-3",
+      "kind": "scripture",
+      "title": "Genèse 3:3",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.3.3",
+      "supports": "La femme ajoute « n'y toucherez point »."
+    },
+    {
+      "id": "scripture-gen-2-17",
+      "kind": "scripture",
+      "title": "Genèse 2:17",
+      "author": null,
+      "rights": null,
+      "locator": "GEN.2.17",
+      "supports": "L'ordre de Dieu ne parle que de manger."
+    },
+    {
+      "id": "scripture-rom-5-12",
+      "kind": "scripture",
+      "title": "Romains 5:12",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.5.12",
+      "supports": "Le péché amène la mort."
+    },
+    {
+      "id": "scripture-rom-6-23",
+      "kind": "scripture",
+      "title": "Romains 6:23",
+      "author": null,
+      "rights": null,
+      "locator": "ROM.6.23",
+      "supports": "La mort comme salaire du péché ; la vie éternelle comme don."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Connaissance du lexique hébreu (tradition BDB/HALOT), non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Sens de da'at, tov, ra, mout ; les nombres de Strong ; le sens possible de « bien et mal » comme totalité."
+    },
+    {
+      "id": "model-ane",
+      "kind": "model_knowledge",
+      "title": "Connaissance générale du Proche-Orient ancien et de l'arboriculture, non vérifiée dans le corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Dieux voisins peu liés aux ordres moraux ; temps de croissance des arbres fruitiers ; valeur des vergers."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "Prose sans noms d'interprètes. Deux lectures de la mort (immédiate ou progressive) présentées sans choisir. Le sens de « bien et mal » comme totalité est une lecture parmi d'autres (confiance moyenne). Les sections histoire et vie quotidienne reposent surtout sur des connaissances générales : à vérifier par un éditeur. Le « did you know » vient de la comparaison de Gn 2.17 et 3.3."
+  }
+}

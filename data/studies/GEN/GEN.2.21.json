@@ -1,0 +1,177 @@
+{
+  "reference": "GEN.2.21",
+  "display_reference": "Genèse 2:21",
+  "translation": { "id": "jnd", "name": "J. N. Darby" },
+  "language": "fr",
+  "verse_text": "Et l’Éternel Dieu fit tomber un profond sommeil sur l’homme, et il dormit ; et il prit une de ses côtes, et il en ferma la place avec de la chair.",
+  "sections": {
+    "biblical_meaning": {
+      "status": "ok",
+      "content": "Dieu vient de montrer à l'homme qu'aucun animal ne peut être son vis-à-vis. Maintenant, Dieu agit seul. L'homme dort et ne fait rien. La femme n'est donc pas son œuvre, mais un don de Dieu. Elle n'est pas faite de terre, comme l'homme et les animaux. Elle est tirée de l'homme lui-même. Cela dit qu'ils ont la même nature et qu'ils sont faits l'un pour l'autre. Dieu referme ensuite la place avec de la chair. L'homme ne reste pas blessé : il est soigné. Ce verset prépare le cri de joie du verset 23.",
+      "confidence": 0.85,
+      "source_ids": ["bible-annotee-2-21", "acbc-2-21", "scr-gen-2-22-24", "model-hebrew"]
+    },
+    "historical_context": {
+      "status": "ok",
+      "content": "Ce récit raconte la création de la femme de façon très simple. Il ne parle ni de dieux rivaux ni de magie. Dieu agit avec soin, comme un artisan. Dans le monde ancien, on pensait souvent que la vie de couple venait du hasard ou de la force. Ici, le texte met en avant le soutien mutuel et la compagnie : cette idée n'a pas d'équivalent dans les écrits de cette époque. Le texte ne donne pas de date précise pour cet événement, et il vaut mieux ne pas en inventer une.",
+      "confidence": 0.6,
+      "source_ids": ["tyndale-2-18-23", "tyndale-2-4-25"]
+    },
+    "original_language": {
+      "status": "ok",
+      "content": "Le mot hébreu 'tardémah' veut dire « profond sommeil ». Il est rare et décrit un sommeil hors du commun. L'homme ne sent rien. Le mot hébreu 'tsela' est traduit ici par « côte ». Il veut aussi dire « côté » : c'est le sens qu'il a ailleurs dans la Bible. Le texte garde donc une part de mystère sur ce que Dieu a pris. Le mot 'basar' veut dire « chair ». Dieu s'en sert pour fermer la place. Ce même mot revient au verset 23, quand l'homme dit « chair de ma chair ».",
+      "confidence": 0.75,
+      "source_ids": ["bible-annotee-2-21", "acbc-2-21", "model-hebrew"],
+      "terms": [
+        { "original": "תַּרְדֵּמָה", "transliteration": "tardémah", "lemma": "תַּרְדֵּמָה", "strongs": "H8639", "grammar": "nom féminin", "gloss": "profond sommeil" },
+        { "original": "צֵלָע", "transliteration": "tsela", "lemma": "צֵלָע", "strongs": "H6763", "grammar": "nom", "gloss": "côte, côté" },
+        { "original": "בָּשָׂר", "transliteration": "basar", "lemma": "בָּשָׂר", "strongs": "H1320", "grammar": "nom masculin", "gloss": "chair" }
+      ]
+    },
+    "life_in_biblical_times": {
+      "status": "insufficient_evidence",
+      "content": null,
+      "confidence": null,
+      "source_ids": []
+    },
+    "did_you_know": {
+      "status": "ok",
+      "content": "Le mot hébreu 'tsela', traduit ici par « côte », est utilisé ailleurs pour le côté d'un bâtiment ou d'un meuble sacré. C'est le cas pour la tente de la rencontre. Presque partout, il veut dire « côté ». Ce verset est l'un des rares où l'on traduit « côte ». Le texte dit peut-être que Dieu a pris « un côté » de l'homme, et c'est pourquoi la femme est son vis-à-vis.",
+      "confidence": 0.65,
+      "source_ids": ["model-hebrew", "bible-annotee-2-21", "acbc-2-21"]
+    },
+    "theological_significance": {
+      "status": "ok",
+      "content": "Ce verset montre un Dieu qui donne. L'homme ne réclame rien et ne contribue pas : il reçoit, endormi. La femme est un cadeau de Dieu. Elle a la même nature que l'homme, donc la même valeur. Le texte lie aussi l'origine de la femme à celle de l'homme, et le Nouveau Testament y voit un ordre dans la création. Ce verset peut aussi se lire comme une image : un sommeil, une place ouverte, puis une vie nouvelle qui en sort. Le Nouveau Testament relie l'union de l'homme et de la femme au lien entre Christ et l'assemblée. Cette image va plus loin que le texte lui-même.",
+      "confidence": 0.7,
+      "source_ids": ["bible-annotee-2-21", "scr-1co-11-8", "scr-eph-5-31", "acbc-2-21"]
+    }
+  },
+  "cross_references": [
+    {
+      "reference": "GEN.2.22",
+      "text": "Et l’Éternel Dieu forma une femme de la côte qu’il avait prise de l’homme, et l’amena vers l’homme.",
+      "relationship": "C'est la suite directe. Dieu forme la femme à partir de ce qu'il a pris, puis la présente à l'homme."
+    },
+    {
+      "reference": "GEN.2.23",
+      "text": "Et l’homme dit : Cette fois, celle-ci est os de mes os et chair de ma chair ; celle-ci sera appelée femme (Isha), parce qu’elle a été prise de l’homme (Ish).",
+      "relationship": "L'homme reconnaît dans la femme une partie de lui-même. Il répond ainsi à ce que Dieu a fait pendant son sommeil."
+    },
+    {
+      "reference": "GEN.2.24",
+      "text": "C’est pourquoi l’homme quittera son père et sa mère, et s’attachera à sa femme, et ils seront une seule chair.",
+      "relationship": "Le mariage est fondé sur cette origine commune. Les deux ne font qu'un, parce que la femme vient de l'homme."
+    },
+    {
+      "reference": "GEN.15.12",
+      "text": "Et comme le soleil se couchait, un profond sommeil tomba sur Abram ; et voici, une frayeur, une grande obscurité, tomba sur lui.",
+      "relationship": "Le même mot pour « profond sommeil » apparaît quand Dieu agit pour Abram. Là aussi, l'homme dort pendant que Dieu agit."
+    },
+    {
+      "reference": "1CO.11.8",
+      "text": "Car l’homme ne procède pas de la femme, mais la femme de l’homme ;",
+      "relationship": "Le Nouveau Testament rappelle que la femme a été tirée de l'homme, comme ce verset le raconte."
+    },
+    {
+      "reference": "EPH.5.31-32",
+      "text": "« C’est pour cela que l’homme laissera son père et sa mère et sera joint à sa femme ; et les deux seront une seule chair ». Ce mystère est grand ; mais moi je parle relativement à Christ et à l’assemblée.",
+      "relationship": "Ce passage reprend l'union de l'homme et de la femme, et la relie à Christ et à l'assemblée."
+    }
+  ],
+  "application": {
+    "status": "ok",
+    "content": "Dieu a donné à l'homme ce qu'il ne pouvait pas se donner lui-même. Qu'est-ce que tu reçois de lui sans l'avoir mérité ? Tu peux t'arrêter pour le remercier. Si tu vis en couple, regarde ton conjoint comme un don, pas comme un dû. Si tu es seul, souviens-toi que Dieu connaît ton besoin de compagnie. Il agit à son heure, souvent sans que tu t'en rendes compte. Peux-tu te reposer en lui, comme l'homme endormi ?",
+    "confidence": 0.7,
+    "source_ids": ["bible-annotee-2-18-25", "scr-gen-2-22-24"]
+  },
+  "sources": [
+    {
+      "id": "bible-annotee-2-21",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:21",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:436-446",
+      "supports": "Sommeil hors du commun ; côte ou côté ; femme tirée de l'homme et non du sol ; lien entre l'homme et la femme."
+    },
+    {
+      "id": "bible-annotee-2-18-25",
+      "kind": "corpus",
+      "title": "Bible Annotée de Neuchâtel, Genèse 2:18-25",
+      "author": "Collectif Bonnet, Bovet, Godet et collaborateurs",
+      "rights": "tous droits réservés",
+      "locator": "commentary/bible-annotee/GEN/002.md:386-404",
+      "supports": "Contexte : Dieu complète son œuvre en donnant une aide à l'homme."
+    },
+    {
+      "id": "acbc-2-21",
+      "kind": "corpus",
+      "title": "Adam Clarke Bible Commentary, Genèse 2:21",
+      "author": "Adam Clarke",
+      "rights": "Domaine public",
+      "locator": "commentary/acbc/GEN/002.md:95-99",
+      "supports": "Sommeil profond, pas une extase ; sens large de tsela ; même nature donc mêmes droits."
+    },
+    {
+      "id": "tyndale-2-18-23",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:18-23",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers, CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:85-87",
+      "supports": "Le soutien mutuel et la compagnie humaine n'ont pas d'équivalent dans les écrits du Proche-Orient ancien."
+    },
+    {
+      "id": "tyndale-2-4-25",
+      "kind": "corpus",
+      "title": "Tyndale Open Study Notes, Genèse 2:4-25",
+      "author": "Tyndale House Publishers",
+      "rights": "© Mission Mutual / Tyndale House Publishers, CC BY-SA 4.0",
+      "locator": "commentary/aquifer-fr/GEN/002.md:21-23",
+      "supports": "Genèse 2 développe le récit de Genèse 1 en se centrant sur l'homme et la femme."
+    },
+    {
+      "id": "scr-gen-2-22-24",
+      "kind": "scripture",
+      "title": "Genèse 2:22-24",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "GEN.2.22-24",
+      "supports": "Suite du récit : la femme formée, le cri de l'homme, le mariage."
+    },
+    {
+      "id": "scr-1co-11-8",
+      "kind": "scripture",
+      "title": "1 Corinthiens 11:8",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "1CO.11.8",
+      "supports": "La femme tirée de l'homme."
+    },
+    {
+      "id": "scr-eph-5-31",
+      "kind": "scripture",
+      "title": "Éphésiens 5:31-32",
+      "author": null,
+      "rights": "Domaine public",
+      "locator": "EPH.5.31-32",
+      "supports": "Le lien entre le mariage et Christ et l'assemblée."
+    },
+    {
+      "id": "model-hebrew",
+      "kind": "model_knowledge",
+      "title": "Hebrew lexicon knowledge (BDB/HALOT tradition), not checked against the corpus",
+      "author": null,
+      "rights": null,
+      "locator": null,
+      "supports": "Formes hébraïques et numéros de Strong ; rareté de tardémah ; sens usuel de tsela comme « côté » dans d'autres textes bibliques ; même mot tardémah en Genèse 15:12."
+    }
+  ],
+  "generated": {
+    "by": "biblical-researcher",
+    "date": "2026-12-03",
+    "role_prompt": "prompts/biblical_researcher.md",
+    "review_notes": "La section « vie à l'époque biblique » est nulle : le verset ne parle d'aucune pratique quotidienne et le corpus n'en donne pas. Le contexte historique est court et repose surtout sur une note du corpus ; je n'ai pas cité de parallèle mésopotamien discuté. À vérifier par un éditeur : le sens usuel de tsela comme « côté » (connaissance du modèle) et le lien avec Genèse 15:12. La lecture symbolique (sommeil, vie nouvelle) est présentée comme une lecture possible, pas comme l'enseignement explicite du texte. J'ai écarté Jean 19:34, lien trop fragile."
+  }
+}
