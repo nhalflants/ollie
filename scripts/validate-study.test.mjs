@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { validateStudy } from "./validate-study.mjs";
+import { sentences, validateStudy } from "./validate-study.mjs";
 
 const empty = () => ({ status: "insufficient_evidence", content: null, confidence: null, source_ids: [] });
 
@@ -53,6 +53,33 @@ test("content is null exactly when the status is not ok, and ok sections cite a 
   const { errors } = validateStudy(s);
   assert.ok(errors.includes("did_you_know: content must be null when status is insufficient_evidence"));
   assert.ok(errors.includes("biblical_meaning: an ok section cites at least one source"));
+});
+
+test("the prose states readings, not who holds them", () => {
+  const s = study();
+  s.sections.biblical_meaning.content = "Les commentateurs lisent ce verset de deux façons (Tyndale, Bible annotée) ; dès Rashi au XIe siècle, בְּרֵאשִׁית…";
+  const { errors, warnings } = validateStudy(s);
+  assert.ok(errors.some((e) => e.includes("names a corpus source")));
+  assert.ok(errors.some((e) => e.includes("Hebrew or Greek script")));
+  assert.ok(warnings.some((w) => w.includes('"commentateurs"')));
+  assert.ok(warnings.some((w) => w.includes('"Rashi"')));
+  assert.ok(warnings.some((w) => w.includes('"XIe siècle"')));
+  s.sections.biblical_meaning.content = "Ce verset peut être lu de plusieurs façons. 'Elohim' (Dieu) est un pluriel.";
+  assert.deepEqual(validateStudy(s).errors, []);
+});
+
+test("grammar jargon and long sentences are flagged", () => {
+  const s = study();
+  s.sections.biblical_meaning.content =
+    "Bereshit n’a pas d’article. Sur ce fond, Genèse 1:1 frappe par sa sobriété : Dieu n’a ni naissance, ni généalogie, ni rival, et aucun combat n’a lieu entre les dieux de ces peuples voisins.";
+  const { warnings } = validateStudy(s);
+  assert.ok(warnings.some((w) => w.includes('"article"')));
+  assert.ok(warnings.some((w) => w.includes("sentence of 30 words")));
+});
+
+test("sentences splits after end punctuation and closing quotes", () => {
+  assert.deepEqual(sentences("Il dit « Oui. » Puis il part ! Et après… Fin."), ["Il dit « Oui. »", "Puis il part !", "Et après…", "Fin."]);
+  assert.deepEqual(sentences("Voir Genèse 1:1. Ensuite 2.4 reste."), ["Voir Genèse 1:1.", "Ensuite 2.4 reste."]);
 });
 
 test("unknown source ids and bad Strong's numbers are errors", () => {

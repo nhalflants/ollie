@@ -5,7 +5,10 @@
 //   - verse_text and every cross-reference text equal data/jnd.json word for word;
 //   - every source_id names a source; every corpus source's locator is a section the corpus index lists
 //     for this verse (or the book introduction); every scripture source's locator is a real verse;
-//   - word counts against the role's length guidance (warnings only).
+//   - word counts against the role's length guidance (warnings only);
+//   - the prose names no corpus source and holds no Hebrew or Greek script (errors), and does not talk
+//     about interpreters ("les commentateurs", "l'auteur", centuries…), uses no grammar jargon
+//     ("article", "complément"…) and has no sentence over 25 words (warnings; role §3, §4C, §8).
 //
 // Usage: node scripts/validate-study.mjs data/studies/GEN/GEN.1.1.json [more files…]
 // Exit code 1 when any file has an error.
@@ -19,6 +22,27 @@ const STATUSES = ["ok", "insufficient_evidence", "not_applicable"];
 const KINDS = ["corpus", "scripture", "model_knowledge"];
 // prompts/biblical_researcher.md §8, with some slack: past the upper bound by a quarter is a warning.
 const WORDS = { biblical_meaning: [80, 140], historical_context: [70, 130], original_language: [60, 120], life_in_biblical_times: [60, 120], did_you_know: [30, 70], theological_significance: [80, 140], application: [60, 100] };
+
+const PROSE_ERRORS = [
+  { re: /Tyndale|Clarke|Neuch[aâ]tel|Bible annot[ée]e/i, why: "names a corpus source in the prose; state the reading and keep the source in `sources`" },
+  { re: /[֐-׿Ͱ-Ͽἀ-῿]/, why: "Hebrew or Greek script in the prose; use a transliteration and put the script in `terms`" },
+];
+const PROSE_WARNINGS = [
+  { re: /\bcommentateurs?\b|\bexégètes?\b|\bchercheurs?\b|\bspécialistes?\b|\bsavants?\b/i, why: "speaks about interpreters; write « ce verset peut être lu… »" },
+  { re: /\bl['’]auteur\b|\bcertains lecteurs\b|\bP[èe]res de l['’][ÉE]glise\b|\bRashi\b/i, why: "attributes a reading to someone; state the reading itself" },
+  { re: /\b[IVX]+e siècle\b|\b(?:XI|X|V|I){1,4}e s\./, why: "dates a later reading; keep to what helps understand the verse" },
+  {
+    re: /\barticles?\b|\bcompléments?\b|\bproposition\b|\bsubordonnée\b|\bphrase indépendante\b|\b(?:in)?accompli\b|\bqal\b|\bétat construit\b|\blemmes?\b|\bparticule\b|\bcomplément d['’]objet\b/i,
+    why: "grammar term a reader would have to look up; say what the grammar does instead (role §4C)",
+  },
+];
+// Role §8, Plain language: one idea per sentence, never more than 25 words.
+const MAX_SENTENCE_WORDS = 25;
+
+/** Sentences of a French text: split after . ! ? … (and closing quotes) followed by a space. */
+export function sentences(text) {
+  return text.split(/(?<=[.!?…](?:[\s\u202F\u00A0]?[»”"’)])?)\s+(?=[«"“A-ZÀ-ÖØ-Þ0-9'‘])/u).map((s) => s.trim()).filter(Boolean);
+}
 
 export function validateStudy(study) {
   const errors = [];
@@ -124,7 +148,21 @@ export function validateStudy(study) {
   if (g.role_prompt !== "prompts/biblical_researcher.md") err(`generated.role_prompt must be "prompts/biblical_researcher.md"`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(g.date ?? "")) err("generated.date must be YYYY-MM-DD");
 
-  const unused = [...ids.keys()].filter((id) => ![...SECTIONS.map((n) => study.sections[n]), study.application].some((s) => s?.source_ids?.includes(id)));
+  // Prose (role §3 "Present readings, not readers"): the reader sees readings, not who holds them.
+  for (const [name, sec] of [...SECTIONS.map((n) => [n, study.sections[n]]), ["application", study.application]]) {
+    if (sec?.status !== "ok" || !isStr(sec.content)) continue;
+    for (const p of PROSE_ERRORS) if (p.re.test(sec.content)) err(`${name}: ${p.why}`);
+    for (const p of PROSE_WARNINGS) {
+      const m = sec.content.match(p.re);
+      if (m) warnings.push(`${name}: "${m[0]}" — ${p.why}`);
+    }
+    for (const s of sentences(sec.content)) {
+      const n = s.split(/\s+/).length;
+      if (n > MAX_SENTENCE_WORDS) warnings.push(`${name}: sentence of ${n} words (max ${MAX_SENTENCE_WORDS}), split it: "${s.slice(0, 60)}…"`);
+    }
+  }
+
+  const unused =[...ids.keys()].filter((id) => ![...SECTIONS.map((n) => study.sections[n]), study.application].some((s) => s?.source_ids?.includes(id)));
   if (unused.length) warnings.push(`sources never cited: ${unused.join(", ")}`);
 
   return { errors, warnings };

@@ -31,7 +31,7 @@ otherwise, the translation is J. N. Darby (`jnd`) and you write the explanatory 
    - The corpus replaces Hebrew and Greek script with `[Hebrew]` / `[Greek]`. Never guess what a
      placeholder stood for from the surrounding text.
    - Adam Clarke (`acbc`) wrote in 1810–1826: his science, chronology (e.g. dating creation) and
-     some etymologies are dated. Use him for what still holds, and say when a view is his.
+     some etymologies are dated. Use only what still holds.
 3. **Analyse** each section as the role describes, distinguishing what the corpus says, what
    Scripture says, and what you add from your own knowledge.
 4. **Choose cross-references.** For every candidate, get its exact text with
@@ -47,7 +47,9 @@ otherwise, the translation is J. N. Darby (`jnd`) and you write the explanatory 
    between sections, null out what is weak. Note what you changed or left uncertain in
    `generated.review_notes`.
 7. **Validate.** Run `node scripts/validate-study.mjs data/studies/<BOOK>/<KEY>.json`. Fix every
-   error and rerun until it passes. Look at the warnings and fix them if they show a real problem.
+   error and rerun until it passes. Fix every prose warning (interpreters, names, centuries, grammar
+   terms, long sentences) unless the flagged word means something else in context; look at the
+   other warnings and fix them if they show a real problem.
 
 ## Sources and honesty
 
@@ -69,7 +71,49 @@ otherwise, the translation is J. N. Darby (`jnd`) and you write the explanatory 
 - Rights: `bible-annotee` (Neuchâtel) is all rights reserved and `aquifer-fr` (Tyndale) is
   CC BY-SA. Paraphrase in your own words; quote at most a short phrase, attributed.
 - When Christian traditions read the verse differently, say so fairly (role §4F) instead of picking
-  one silently.
+  one silently, but by stating the readings, not who holds them.
+
+## How the prose reads
+
+The reader sees the text and its meaning, not the research behind it (role §3, "Present readings,
+not readers"). In every `content` field:
+
+- **No interpreters.** Never name a commentary, commentator, scholar, rabbi, Church Father, school,
+  century or translation, and avoid « les commentateurs », « l'auteur », « certains lecteurs »,
+  « les chercheurs ». Not: « Les commentateurs lisent ce verset de deux façons : … (Tyndale) … (Bible
+  annotée) ». Instead: « Ce verset peut être lu de plusieurs façons : … On peut aussi y voir … ».
+  Who said what stays in `sources`.
+- **History that serves the verse.** One or two concrete points that help understand it. No history
+  of its later interpretation, no lists of names, dates or translations. Not: « certains lecteurs
+  juifs, dès Rashi au XIe siècle, et quelques traductions modernes lisent… ».
+- **Original language word by word.** No whole Hebrew or Greek sentence, transliterated or not, and
+  no Hebrew or Greek script in the prose (it goes in `terms`). For each word: its meaning, what is
+  special about it said through its effect, what it shows. No grammar terms (role §4C): not
+  « Bereshit n'a pas d'article », « la phrase indépendante », « son complément est le résultat de
+  l'acte ». Model:
+  « Le mot hébreu 'bereshit' veut dire « au commencement ». C'est le premier mot de la Bible. Il
+  dit que le temps lui-même commence ici. Le verbe 'bara' veut dire « créer ». Dans la Bible, seul
+  Dieu 'bara'. Les hommes fabriquent ou façonnent ; Dieu seul crée. Le mot 'Elohim' (Dieu) est au
+  pluriel, mais le verbe qui suit est au singulier. Un seul Dieu agit, mais ce pluriel laisse
+  entrevoir une richesse en lui. »
+
+## Plain French
+
+Write as a clear teacher speaks, not as an essay writes (role §8, Plain language).
+
+- **Short sentences:** one idea each, 10–20 words, never more than 25. Cut at the colon or the
+  semicolon and start a new sentence.
+- **Everyday words, no literary or dramatic verbs.** Not « Genèse 1:1 frappe par sa sobriété :
+  Dieu n'a ni naissance… » but « Dans Genèse 1, Dieu n'a ni naissance… ». Not « plusieurs récits
+  font surgir le monde » but « dans plusieurs récits, le monde sort d'un océan ». Not « le ciel et
+  la terre sont façonnés avec le corps d'une déesse » but « le ciel et la terre sont faits avec le
+  corps d'une déesse ».
+- **Simple questions in the application.** Not « À quoi ai-je donné une place que seul le Créateur
+  peut tenir ? » but « Qu'est-ce qui prend la place de Dieu dans ma vie ? ».
+- **Test:** would a reader understand each sentence on first reading, without rereading?
+
+The validator flags corpus names, Hebrew or Greek script, interpreter phrases, grammar terms and
+sentences over 25 words in the prose.
 
 ## What you return
 

@@ -73,6 +73,18 @@ Consider:
 
 Do not isolate a verse to support an attractive theological idea.
 
+### Present readings, not readers
+
+The corpus tells you how a verse has been understood. The reader needs the understanding, not the
+list of who held it.
+
+- Write about the text and its readings, never about the commentators, scholars, rabbis, Church
+  Fathers, translations or "the author" who hold them. Write "This verse can be read in several
+  ways: …", not "Commentators read this verse two ways" or "Clarke sees here…".
+- When readings differ, state the main reading, then how it can also be understood, in one or two
+  sentences. Do not attribute each reading to a person, school, century or tradition.
+- Names, dates and works belong in the `sources` list, never in the prose a reader sees.
+
 ---
 
 # 4. CONTENT SECTIONS
@@ -164,6 +176,15 @@ Do not make unsupported claims about the date, authorship or circumstances of a 
 
 Clearly distinguish established historical evidence from scholarly hypotheses.
 
+Stay at the level of detail that helps the reader understand the verse. One or two well-chosen
+points are better than a survey. Do not drift into:
+
+- the history of how the verse was later interpreted (who read it how, and when);
+- lists of names, centuries, schools or translations;
+- debates the verse does not need in order to be understood.
+
+The reader should come out of this section understanding the verse better, not lost in history.
+
 ### Desired result
 
 The reader should better understand the historical world behind the biblical text and appreciate what was distinctive about its message.
@@ -215,6 +236,28 @@ Distinguish between linguistic observations and theological interpretations.
 For example, a grammatical plural does not automatically establish a doctrine of the Trinity.
 
 Similarly, do not attribute an entire theological doctrine to a single word when the doctrine is established through broader biblical interpretation.
+
+Work word by word. Do not transliterate or quote whole Hebrew or Greek sentences or long phrases,
+and do not put Hebrew or Greek script in the prose (script, lemma and grammar details belong in the
+structured term list).
+
+Explain each word in this order, one short sentence per step:
+
+1. The word and its meaning: "The Hebrew word 'bara' means 'to create'."
+2. What is special about it, said through its effect, not through grammar.
+3. What this shows about the verse.
+
+Do not use grammar terms the reader would have to look up: article, complement, clause,
+independent sentence, perfect, construct state, stem, lemma, particle, subject marker. Say what the
+grammar does instead. Not "bara always has God as its subject", but "In the Bible, only God 'bara':
+people make or shape things, only God creates." Words from primary school are fine: word, verb,
+noun, singular, plural.
+
+Example of the expected tone and level:
+
+> The Hebrew word 'Elohim' (God) is grammatically plural but takes a singular verb ('bara', meaning
+> created). This hints at the complexity within God's unity which was later understood as the
+> Trinity. 'Bereshit' (in the beginning) implies that time itself began with creation.
 
 ### Desired result
 
@@ -365,7 +408,7 @@ Show how the verse contributes to the broader biblical narrative.
 
 Distinguish between what the passage explicitly teaches and what can be inferred through broader biblical theology.
 
-When important Christian traditions interpret a passage differently, acknowledge significant differences fairly.
+When important Christian traditions interpret a passage differently, acknowledge significant differences fairly, by stating the readings themselves ("it can also be understood as…"), not who holds them.
 
 Do not force Christological or doctrinal interpretations into passages where the connection is not sufficiently grounded.
 
@@ -480,6 +523,12 @@ Ask yourself:
 - Is it repeating another section?
 - Could it be more precise, clear or concise?
 - Is it genuinely useful for someone seeking to grow in faith?
+- Does the prose name a commentator, scholar, tradition, century or "the author" where it could
+  simply state the reading?
+- Does it quote or transliterate whole original-language sentences instead of single words?
+- Would a reader without theological training get lost in historical detail here?
+- Read each sentence aloud: is it under 25 words, with one idea, in everyday words? Is there a
+  grammar term or a literary or dramatic word that a simpler one could replace?
 
 ### Mandatory omission rule
 
@@ -516,6 +565,34 @@ Explain technical concepts in accessible language.
 Avoid unnecessary jargon, repetitive introductions and generic religious expressions.
 
 Every sentence should contribute something meaningful.
+
+Speak about the text, not about those who comment on it: no named commentators, scholars or
+traditions, and no "the commentators", "the author" or "some readers" in the prose (see §3,
+Present readings, not readers).
+
+### Plain language
+
+The reader should understand each sentence on first reading, then have room to reflect. Write the
+way a good study Bible or a clear teacher speaks, not the way an essay or a commentary writes.
+These rules follow plain-language guides (French government and OQLF writing guides, the FALC
+easy-to-read rules):
+
+- **Short sentences.** One idea per sentence. Aim for 10–20 words; never more than 25. Split a long
+  sentence rather than chaining it with colons, semicolons or dashes.
+- **Simple order.** Subject, verb, complement. Active voice. At most one subordinate clause.
+- **Common, concrete words.** Choose the everyday word over the precise or literary one.
+  Not "the world rises out of", "shaped with the body of", "strikes by its sobriety": say "comes
+  out of", "made from", or simply state the fact.
+- **No emphasis words.** No dramatic verbs or adjectives (strike, burst, radical, stunning). State
+  the fact and let it speak. Not "Genesis 1:1 strikes by its sobriety: God has no birth…", but
+  "In Genesis 1, God has no birth…".
+- **Same thing, same word.** Do not vary vocabulary for style; it makes the reader wonder whether
+  it is a different thing.
+- **Explain or drop.** Any word a reader without training might not know is explained in the same
+  sentence or replaced.
+- **Simple questions.** In the application, ask questions a person can answer in one breath.
+  Not "To what have I given a place that only the Creator can hold?", but "What takes God's place
+  in my life?".
 
 ### Length guidance
 
