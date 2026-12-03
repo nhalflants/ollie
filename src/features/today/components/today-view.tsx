@@ -7,12 +7,10 @@ import { ThemedText } from "@/components/themed-text";
 import { activePlans, getPlan, usePlanStore } from "@/domains/plans";
 import { ActivePlanCard } from "@/features/discover/components/active-plan-card";
 import { layout, spacing, useColors } from "@/theme";
-import { useDailyReadingsLog } from "../hooks/use-daily-readings-log";
 import { otherPlansLabel } from "../utils";
 
 /** Today (F2): the most recent active plan (item 5) above the placeholder for the rest of the screen. */
 export function TodayView() {
-  useDailyReadingsLog();
   const colors = useColors();
   const progress = usePlanStore((s) => s.progress);
   const active = activePlans(progress, getPlan);
