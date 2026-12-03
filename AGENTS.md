@@ -60,6 +60,7 @@ Docs: https://docs.expo.dev/eas/index.md
 - `data/jnd.json` (8 MB): `{ meta, verses: [{ code, book, chapter, verse, text }] }`, French J. N. Darby, public domain, 31,167 verses. Load it with a streaming or one-shot JSON parser; don't paste it into context.
 - `data/aelf.json` (10 MB): same shape plus `short_code` and an optional `label`, French liturgical translation (© AELF, not public domain), 74 books, 35,479 verses. Built by `scripts/build-aelf.mjs`, whose header documents the numbering rules (Hebrew psalm numbers, lettered verses, verse 0). Same loading rule.
 - The app never reads those files: it reads `assets/bible/bible.db`, built from them by `npm run build:bible` (`scripts/build-bible-db.mjs`). Rebuild it after changing a source. Verse keys (`GEN.1.1`, `EST.4.17a`) are shared by every version; the rules are in `docs/superpowers/specs/2026-12-02-bible-database-design.md`.
+- Verse studies (`data/studies/<BOOK>/<KEY>.json`, written by the biblical-researcher agent) reach the app the same way: it reads `assets/study/study.db`, built by `npm run build:study` (`scripts/build-study-db.mjs`), which stops on any study `scripts/validate-study.mjs` rejects. Rebuild it after adding or changing studies; spec in `docs/superpowers/specs/2026-12-03-study-database-design.md`.
 
 ## Keeping docs current
 

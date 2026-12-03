@@ -47,6 +47,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "build:bible": "node scripts/build-bible-db.mjs",
+    "build:study": "node scripts/build-study-db.mjs",
     "build:aelf": "node scripts/build-aelf.mjs",
     "build:corpus": "node scripts/build-corpus.mjs",
     "validate:plans": "node scripts/validate-plans.mjs",

@@ -281,7 +281,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Behaviour:** sheet opens at 64% detent, drag to large. Switching chips keeps scroll position per chip. "Copy" and "Share" in the sheet header. Free-tier counter is per day, resets at local midnight; when exhausted, locked chips show the Oliva+ sheet (F14) with an honest message.
 
-**Content & data:** `study/{BOOK}.json`, pre-generated per verse for MVP books, reviewed. Not available verses show only Simply + Cross-refs with "Deeper study for this book is coming."
+**Content & data:** pre-generated per verse for MVP books, reviewed, and bundled in the read-only `assets/study/study.db` (built by `npm run build:study` from `data/studies/`; spec `docs/superpowers/specs/2026-12-03-study-database-design.md`). Each section keeps its confidence, so weak sections can be hidden. Cross-references store only their target and relationship: the quote comes from `bible.db` in the reader's current version. Not available verses show only Simply + Cross-refs with "Deeper study for this book is coming."
 
 **States:** loading (if fetched later from CDN) → skeleton lines 300 ms min; offline + not cached → "Study notes need a connection the first time. They'll be saved for offline after." + Retry.
 
@@ -520,7 +520,7 @@ Grouped list, `bg.app`:
 Non-UI requirements that apply to all features.
 
 - **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
-- **Storage:** Bible text in a read-only bundled SQLite file (`assets/bible/bible.db`, every translation, F11). SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search (enabled in `expo-sqlite`, unused so far). Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
+- **Storage:** Bible text in a read-only bundled SQLite file (`assets/bible/bible.db`, every translation, F11). Verse studies in a separate read-only `assets/study/study.db` (F5). SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search (enabled in `expo-sqlite`, unused so far). Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
 - **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Oliva servers.
 - **Online content adds, never blocks:** a screen renders the same without a network; fetched content is a side effect with a timeout, and a failure never shows an error where bundled content would do. First request: the dev-only daily-readings proof of concept on Today (F2); rules and open points in `docs/research/online-content-and-rss.md`.
 - **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
