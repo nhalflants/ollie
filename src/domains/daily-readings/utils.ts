@@ -298,3 +298,59 @@ export function readingVerses(reading: Reading, getChapter: (ref: ChapterRef) =>
   }
   return blocks;
 }
+
+/** `YYYY-MM-DD` in the device's time zone. */
+export function localDateKey(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** A date key as UTC midnight, for calendar arithmetic that no time zone can shift. */
+function keyToUtc(key: string): Date {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+
+function shiftKey(key: string, days: number): string {
+  const date = keyToUtc(key);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** The day of the month of the `nth` Sunday of a month (month 0-based). */
+function nthSunday(year: number, month: number, nth: number): number {
+  const firstWeekday = new Date(Date.UTC(year, month, 1)).getUTCDay();
+  return 1 + ((7 - firstWeekday) % 7) + 7 * (nth - 1);
+}
+
+/**
+ * The instant the feed starts showing `dateKey`: midnight US Pacific on that date. Pacific summer time runs from
+ * the second Sunday of March to the first Sunday of November, changing at 02:00, so midnight on both change days
+ * belongs to the earlier period.
+ */
+export function feedDayStart(dateKey: string): Date {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  const dayOfYear = (month: number, day: number) => Date.UTC(y, month, day);
+  const today = dayOfYear(m - 1, d);
+  const summer = today > dayOfYear(2, nthSunday(y, 2, 2)) && today <= dayOfYear(10, nthSunday(y, 10, 1));
+  return new Date(Date.UTC(y, m - 1, d, summer ? 7 : 8));
+}
+
+/** Which day the readings belong to, seen from the reader's `today` (`localDateKey`) at `now`. */
+export type ReadingsDay =
+  | { kind: "today" }
+  /** `nextAt`: when today's readings arrive, while that is still ahead; null once it has passed (the feed is late). */
+  | { kind: "yesterday"; nextAt: Date | null }
+  | { kind: "tomorrow" }
+  /** Older than yesterday: the feed has stopped updating. */
+  | { kind: "stale" };
+
+export function readingsDay(readingsDate: string, today: string, now: Date): ReadingsDay {
+  if (readingsDate === today) return { kind: "today" };
+  if (readingsDate === shiftKey(today, 1)) return { kind: "tomorrow" };
+  if (readingsDate === shiftKey(today, -1)) {
+    const nextAt = feedDayStart(today);
+    return { kind: "yesterday", nextAt: now < nextAt ? nextAt : null };
+  }
+  return { kind: "stale" };
+}

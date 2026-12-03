@@ -8,12 +8,15 @@ import type { Chapter, ChapterRef } from "@/domains/books";
 import type { DailyReadingsItem } from "./types.ts";
 import {
   buildDailyReadings,
+  feedDayStart,
   formatReadingReference,
   latestDailyReadings,
+  localDateKey,
   parseBibleReference,
   parseDailyReadingsFeed,
   parseReadingList,
   passageVerses,
+  readingsDay,
   readingVerses,
 } from "./utils.ts";
 
@@ -308,4 +311,55 @@ test("contiguous passages stay in one block", () => {
   const blocks = readingVerses(reading, chapters({ "MAT.7": 29 }));
   assert.equal(blocks.length, 1);
   assert.equal(blocks[0].length, 3);
+});
+
+// Which day the readings belong to. The feed's day starts at midnight US Pacific.
+
+test("the local date key ignores the time zone of the instant", () => {
+  assert.equal(localDateKey(new Date(2026, 11, 3, 23, 59)), "2026-12-03");
+  assert.equal(localDateKey(new Date(2026, 0, 1, 0, 0)), "2026-01-01");
+});
+
+test("the feed's day starts at midnight US Pacific, winter and summer", () => {
+  assert.equal(feedDayStart("2026-12-03").toISOString(), "2026-12-03T08:00:00.000Z");
+  assert.equal(feedDayStart("2026-07-01").toISOString(), "2026-07-01T07:00:00.000Z");
+});
+
+test("daylight-saving edges: midnight on the change day keeps the earlier offset", () => {
+  assert.equal(feedDayStart("2026-03-08").toISOString(), "2026-03-08T08:00:00.000Z");
+  assert.equal(feedDayStart("2026-03-09").toISOString(), "2026-03-09T07:00:00.000Z");
+  assert.equal(feedDayStart("2026-11-01").toISOString(), "2026-11-01T07:00:00.000Z");
+  assert.equal(feedDayStart("2026-11-02").toISOString(), "2026-11-02T08:00:00.000Z");
+});
+
+test("today's readings", () => {
+  assert.deepEqual(readingsDay("2026-12-03", "2026-12-03", new Date("2026-12-03T10:00:00Z")), { kind: "today" });
+});
+
+test("yesterday's readings before the change-over give the hour, after it give none", () => {
+  assert.deepEqual(readingsDay("2026-12-02", "2026-12-03", new Date("2026-12-03T07:30:00Z")), {
+    kind: "yesterday",
+    nextAt: new Date("2026-12-03T08:00:00Z"),
+  });
+  assert.deepEqual(readingsDay("2026-12-02", "2026-12-03", new Date("2026-12-03T08:30:00Z")), { kind: "yesterday", nextAt: null });
+});
+
+test("a Tokyo morning: yesterday's readings, today's arrive at 08:00 UTC", () => {
+  // 2026-12-03 10:00 in Tokyo is 2026-12-03T01:00Z; the feed is still on 2026-12-02.
+  assert.deepEqual(readingsDay("2026-12-02", "2026-12-03", new Date("2026-12-03T01:00:00Z")), {
+    kind: "yesterday",
+    nextAt: new Date("2026-12-03T08:00:00Z"),
+  });
+});
+
+test("tomorrow's and older readings", () => {
+  assert.deepEqual(readingsDay("2026-12-04", "2026-12-03", new Date("2026-12-03T10:00:00Z")), { kind: "tomorrow" });
+  assert.deepEqual(readingsDay("2026-12-01", "2026-12-03", new Date("2026-12-03T10:00:00Z")), { kind: "stale" });
+  assert.deepEqual(readingsDay("2026-11-30", "2026-12-01", new Date("2026-12-01T10:00:00Z")).kind, "yesterday");
+  assert.deepEqual(readingsDay("2026-11-29", "2026-12-01", new Date("2026-12-01T10:00:00Z")), { kind: "stale" });
+});
+
+test("yesterday across a month and a year", () => {
+  assert.equal(readingsDay("2026-11-30", "2026-12-01", new Date("2026-12-01T07:00:00Z")).kind, "yesterday");
+  assert.equal(readingsDay("2026-12-31", "2027-01-01", new Date("2027-01-01T07:00:00Z")).kind, "yesterday");
 });
