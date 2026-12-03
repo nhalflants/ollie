@@ -1,7 +1,7 @@
 ---
 title: Daily readings on Aujourd'hui — card and readings page (design)
 status: draft 2026-12-03, reviewed, awaiting approval
-updated: 2026-12-03
+updated: 2026-12-03 (card made one button)
 read-when: Before building or changing the daily readings card, the readings page, or anything in domains/daily-readings.
 related:
   - docs/research/online-content-and-rss.md # the feed, the proof of concept, the online rules
@@ -23,7 +23,7 @@ Many of Oliva's readers follow the Church's daily readings. The proof of concept
 ## Goals
 
 - **A readings card on Aujourd'hui:** the day's first reading (and second, when there is one) and the Gospel, as French references, under a date marker that makes clear which day the readings belong to.
-- **A readings page:** a tap opens one scrollable page with the day's readings in JND, verse by verse, opened at the part tapped.
+- **A readings page:** a tap on the card opens one scrollable page with the day's readings in JND, verse by verse.
 - **When it works, it's there; when it doesn't, nothing shows.** Offline, a failed fetch or an unreadable feed never puts an error on Aujourd'hui.
 - **A domain `domains/daily-readings`,** fetched with React Query, that a future notification can use without the UI.
 
@@ -65,12 +65,12 @@ Placed where the « Bientôt ici » placeholder is today (the placeholder goes),
 
 ```
 ┌────────────────────────────────────────┐
-│ ┌─────┐  LECTURES DU JOUR              │
+│ ┌─────┐  LECTURES DU JOUR            › │
 │ │ JEU │  Jeudi 3 décembre              │
 │ │  3  │                                │
 │ └─────┘                                │
-│ ▎1re lecture   Isaïe 26, 1-6         › │
-│ ▎Évangile      Matthieu 7, 21.24-27  › │
+│ ▎1re lecture   Isaïe 26, 1-6           │
+│ ▎Évangile      Matthieu 7, 21.24-27    │
 └────────────────────────────────────────┘
 ```
 
@@ -82,7 +82,8 @@ Placed where the « Bientôt ici » placeholder is today (the placeholder goes),
   - **After that hour** (the feed is late), there is no second line.
 - **Readings from tomorrow**, which only happens west of California or with a wrong device clock: outlined leaf, the eyebrow names the day, no caption.
 - **Readings older than yesterday:** no card, reported as an error. The feed has stopped updating, and its newest day could be weeks old (it keeps 28 days).
-- **Rows:** « 1re lecture », « 2e lecture » (when the feed has a "Reading 2") and « Évangile », each with a thin bar on the left, the reference, and a chevron when the row opens the page. On days with more readings (the Easter Vigil, Christmas Masses), the card shows only these three; the page shows them all.
+- **One button:** the whole card opens the readings page at the top, with one chevron at the end of the header. The rows don't open anything on their own: several rows with chevrons leading to the same page read as separate destinations. VoiceOver reads the card as one button: header, then each reading (« texte non disponible » after an incomplete one). When no reading can be opened, the card isn't a button and has no chevron.
+- **Rows:** « 1re lecture », « 2e lecture » (when the feed has a "Reading 2") and « Évangile », each with a thin bar on the left (accent when the text is available, hairline when not) and the reference. On days with more readings (the Easter Vigil, Christmas Masses), the card shows only these three; the page shows them all.
 - **References in French**, written the French liturgical way:
   - **Book name:** always **AELF's** name, the one French Catholics hear at Mass (« Isaïe », « Ézékiel », « Habaquc »), even though the page's text is Darby's. This applies to every book, including those JND lacks (« Sagesse »).
   - **Pieces of the same reading are merged** in reading order. Same chapter: « Matthieu 7, 21.24-27 ». Several chapters: « Isaïe 63, 16-17.19 ; 64, 2-7 ».
@@ -93,9 +94,10 @@ Placed where the « Bientôt ici » placeholder is today (the placeholder goes),
 
 | Case | Result |
 |---|---|
-| Every piece of a reading is read and fully in JND | Row with a chevron, opens the page at that reading |
-| A piece's book is missing from JND (Wisdom), or verses are missing (Revelation 1:14-22) | Row shown with its reference, muted, no chevron, not tappable. Reported. |
-| A piece's reference can't be read, other pieces can | The reading is **incomplete**: row shown with the pieces it could read, muted, no chevron. Reported. A shortened reading is never shown as complete. |
+| Every piece of a reading is read and fully in JND | Row with an accent bar; the card opens the page |
+| A piece's book is missing from JND (Wisdom), or verses are missing (Revelation 1:14-22) | Row shown with its reference, muted, hairline bar. Reported. |
+| A piece's reference can't be read, other pieces can | The reading is **incomplete**: row shown with the pieces it could read, muted, hairline bar. Reported. A shortened reading is never shown as complete. |
+| No row can be opened | Card shown, not a button, no chevron |
 | No piece of a reading can be read | Row hidden, reported |
 | No row left | No card |
 | Readings older than yesterday | No card, reported |
@@ -112,7 +114,7 @@ Shown only when no plan is active, until the verse-of-the-day card ships, at whi
 
 ## The readings page
 
-Route `src/app/(tabs)/today/readings.tsx`, pushed onto the Aujourd'hui stack (back button « Aujourd'hui »). A search parameter names the part to open at: `reading-1`, `reading-2` or `gospel`.
+Route `src/app/(tabs)/today/readings.tsx`, pushed onto the Aujourd'hui stack (back button « Aujourd'hui »). It always opens at the top.
 
 ```
 ‹ Aujourd'hui
@@ -128,7 +130,7 @@ Route `src/app/(tabs)/today/readings.tsx`, pushed onto the Aujourd'hui stack (ba
 ```
 
 - **Content:** every reading the feed gives, in order (1re lecture, 2e lecture…), then the Gospel, with no psalm. Each has a heading (label · French reference), then its verses from bible.db's JND.
-- **Verses:** each verse shows its label as a small number. Numbers are not interactive. Scripture uses the scripture typeface (EB Garamond) and tokens.
+- **Verses:** each verse shows its label as a small number (`verseNumber`). Numbers are not interactive. Scripture is EB Garamond 20/30 (`scriptureReading`): the card size (17) reads small and thin over whole passages. The verse number takes the paragraph's line height (design-system §2.2), or iOS crops the first line and squeezes the rest.
 - **Gaps** between pieces of one reading (verses 22–23 skipped) show as a centred « · · · ».
 - **Incomplete readings** (a book or verses missing from JND, or a piece that couldn't be read) keep their heading, with one muted line in place of the text: « Ce texte n'est pas dans la traduction Darby. » No partial text is shown.
 - **Data:** the page reads the same React Query query as the card, so it doesn't fetch again while the data is fresh. If the cache is empty, for example after the app was killed and the page restored, it fetches. If that fails, the page shows the date heading and one plain line, « Les lectures ne sont pas disponibles pour le moment. », rather than an error screen.
@@ -186,13 +188,14 @@ The proof of concept's changes are uncommitted on `feat/study-db`, which is unre
 
 ## Calls made in review (2026-12-03)
 
+After the first build (2026-12-03), decided by the user: the card is one button, the page opens at the top (jump pills were tried and removed), and the page's Scripture moves to 20/30 with the verse-number line-height fix.
+
 Decided by the user: yesterday's readings only, with the caption only before the change-over hour; AELF book names everywhere; the F2 no-scroll rule relaxed; the domain named `daily-readings`.
 
-Settled by the writer as builder calls (correct if wrong): a reading with any unreadable piece counts as incomplete; readings stay separate in the data and the route (`reading-1`, `reading-2`, `gospel`); the card shows at most the first reading, second reading and Gospel; verse letters are dropped from references; references use body UI type, not `label.ref`.
+Settled by the writer as builder calls (correct if wrong): a reading with any unreadable piece counts as incomplete; readings stay separate in the data (`reading-1`, `reading-2`, `gospel`); the card shows at most the first reading, second reading and Gospel; verse letters are dropped from references; references use body UI type, not `label.ref`.
 
 ## Left to the builder
 
 - Exact spacing, sizes and colour tokens for the leaf and rows, within the design system.
 - Wording of the reporting messages.
-- How the page scrolls to the tapped part (`ScrollView` with measured offsets, or a list with an initial index).
 - Whether "vers 9 h" uses `Intl` with a time zone or a fixed UTC offset table for US Pacific. If neither is reliable on Hermes, drop the caption's second line.

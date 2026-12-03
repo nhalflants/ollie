@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 import type { DailyReadings, Reading } from "@/domains/daily-readings";
 
-import { formatHour, longDate, otherPlansLabel, partIndex, readingParts, readingRows, readingsCardCopy } from "./utils.ts";
+import { formatHour, longDate, otherPlansLabel, readingParts, readingRows, readingsCardCopy, readingsCardLabel } from "./utils.ts";
 
 test("no other active plan means no link", () => {
   assert.equal(otherPlansLabel(0), null);
@@ -68,15 +68,24 @@ const readings = (rs: Reading[], gospel: Reading | null): DailyReadings => ({ da
 test("rows: first reading, second reading, Gospel; incomplete ones can't open", () => {
   const rows = readingRows(readings([reading("Isaïe 26, 1-6"), reading("Sagesse 3, 1-9", false)], reading("Matthieu 7, 21")));
   assert.deepEqual(rows, [
-    { part: "reading-1", label: "1re lecture", reference: "Isaïe 26, 1-6", openable: true },
-    { part: "reading-2", label: "2e lecture", reference: "Sagesse 3, 1-9", openable: false },
-    { part: "gospel", label: "Évangile", reference: "Matthieu 7, 21", openable: true },
+    { label: "1re lecture", reference: "Isaïe 26, 1-6", openable: true },
+    { label: "2e lecture", reference: "Sagesse 3, 1-9", openable: false },
+    { label: "Évangile", reference: "Matthieu 7, 21", openable: true },
   ]);
 });
 
 test("a third reading is left off the card", () => {
   const rows = readingRows(readings([reading("A"), reading("B"), reading("C")], null));
-  assert.deepEqual(rows.map((r) => r.part), ["reading-1", "reading-2"]);
+  assert.deepEqual(rows.map((r) => r.label), ["1re lecture", "2e lecture"]);
+});
+
+test("the card reads as one button: header, then each reading", () => {
+  const copy = readingsCardCopy("2026-12-03", { kind: "today" });
+  const rows = readingRows(readings([reading("Isaïe 26, 1-6"), reading("Sagesse 3, 1-9", false)], reading("Matthieu 7, 21")));
+  assert.equal(
+    readingsCardLabel(copy!, rows),
+    "Lectures du jour, Jeudi 3 décembre. 1re lecture, Isaïe 26, 1-6. 2e lecture, Sagesse 3, 1-9, texte non disponible. Évangile, Matthieu 7, 21",
+  );
 });
 
 // The readings page.
@@ -90,13 +99,6 @@ test("every reading then the Gospel, with French labels", () => {
 
 test("no Gospel means no Gospel part", () => {
   assert.deepEqual(readingParts(readings([reading("A")], null)).map((p) => p.part), ["reading-1"]);
-});
-
-test("an unknown or missing part opens at the top", () => {
-  const parts = [{ part: "reading-1" }, { part: "gospel" }];
-  assert.equal(partIndex(parts, "gospel"), 1);
-  assert.equal(partIndex(parts, "reading-2"), 0);
-  assert.equal(partIndex(parts, undefined), 0);
 });
 
 test("long date", () => {

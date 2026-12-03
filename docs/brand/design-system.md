@@ -78,6 +78,11 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 | `ui.caption`    | SF Pro      | 11 / 14                 | 600    | 0                    | Rail counts, tab labels                          |
 | `label.ref`     | SF Mono     | 11 / 14                 | 500    | +1.5 (14%) uppercase | Verse references                                 |
 | `label.eyebrow` | SF Mono     | 10 / 13                 | 500    | +1.4 uppercase       | Card eyebrows ("WORD STUDY · HEBREW")            |
+| `scripture.card` | EB Garamond | 17 / 24                | 400    | 0                    | Reflection prompts, verse previews on cards      |
+| `scripture.reading` | EB Garamond | 20 / 30             | 400    | 0                    | Passages read in full as running text (the day's readings) |
+| `verse.number`  | SF Pro      | 12 / inherits           | 600    | 0                    | Verse numbers inside running Scripture           |
+
+**Verse numbers inside running text never set their own line height.** On iOS a paragraph's line spacing comes from its first character, which is the verse number: a smaller line height there crops the first line and squeezes every line of the paragraph.
 
 ---
 

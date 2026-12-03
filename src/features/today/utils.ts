@@ -61,23 +61,27 @@ export function readingsCardCopy(date: string, day: ReadingsDay): ReadingsCardCo
   return { ...leaf, eyebrow: `Lectures de ${weekday} ${dayText} ${month}`, caption, isToday: false };
 }
 
-export type ReadingPart = "reading-1" | "reading-2" | "gospel";
-
 /** "1re lecture", "2e lecture", "3e lecture"… */
 export const readingLabel = (index: number) => (index === 0 ? "1re lecture" : `${index + 1}e lecture`);
 
+export type ReadingRow = { label: string; reference: string; openable: boolean };
+
 /** The card's rows: the first reading, the second reading (when there is one) and the Gospel. */
-export function readingRows(data: DailyReadings): { part: ReadingPart; label: string; reference: string; openable: boolean }[] {
+export function readingRows(data: DailyReadings): ReadingRow[] {
   const rows = data.readings.slice(0, 2).map((reading, index) => ({
-    part: `reading-${index + 1}` as ReadingPart,
     label: readingLabel(index),
     reference: reading.reference,
     openable: reading.complete,
   }));
-  if (data.gospel) {
-    rows.push({ part: "gospel", label: "Évangile", reference: data.gospel.reference, openable: data.gospel.complete });
-  }
+  if (data.gospel) rows.push({ label: "Évangile", reference: data.gospel.reference, openable: data.gospel.complete });
   return rows;
+}
+
+/** What VoiceOver reads for the whole card, which is one button: header, then each reading. */
+export function readingsCardLabel(copy: ReadingsCardCopy, rows: ReadingRow[]): string {
+  const header = copy.caption ? `${copy.eyebrow}, ${copy.caption}` : copy.eyebrow;
+  const readings = rows.map((row) => `${row.label}, ${row.reference}${row.openable ? "" : ", texte non disponible"}`);
+  return [header, ...readings].join(". ");
 }
 
 /** The readings page's sections: every reading the feed gives, then the Gospel. */
@@ -85,9 +89,4 @@ export function readingParts(data: DailyReadings): { part: string; label: string
   const parts = data.readings.map((reading, index) => ({ part: `reading-${index + 1}`, label: readingLabel(index), reading }));
   if (data.gospel) parts.push({ part: "gospel", label: "Évangile", reading: data.gospel });
   return parts;
-}
-
-/** The section to open at: the one named `part`, or the first. */
-export function partIndex(parts: { part: string }[], part: string | undefined): number {
-  return Math.max(0, parts.findIndex((p) => p.part === part));
 }

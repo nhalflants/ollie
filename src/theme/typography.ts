@@ -67,6 +67,13 @@ export const type = {
   },
   /** EB Garamond 17 — reflection prompts and verse previews on cards. */
   scriptureCard: { fontFamily: fonts.scripture, fontSize: 17, lineHeight: 24 },
+  /** EB Garamond 20 — passages read in full as running text (the day's readings page). */
+  scriptureReading: { fontFamily: fonts.scripture, fontSize: 20, lineHeight: 30 },
+  /**
+   * Verse number inside running Scripture. No line height on purpose: iOS takes a paragraph's line spacing from
+   * its first character, which is this number, so it must inherit the paragraph's line height.
+   */
+  verseNumber: { fontSize: 12, fontWeight: "600" },
 } as const satisfies Record<string, TextStyle>
 
 export type TypeVariant = keyof typeof type
