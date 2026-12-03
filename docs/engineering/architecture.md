@@ -1,7 +1,7 @@
 ---
 title: Code architecture
 status: active
-updated: 2026-12-02
+updated: 2026-12-03
 read-when: Before adding a file under src/, or moving one.
 related: [../README.md, ../../AGENTS.md]
 ---
@@ -18,7 +18,7 @@ src/
 ├── features/                areas of the app: a tab or a flow
 │   ├── discover/            Découvrir tab: plan shelves, shelf cards, the active plan card (F9, F16)
 │   ├── plan/                the plan page /plan/[id], plan reading /plan/[id]/read and the day-complete page (F16, F6)
-│   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card
+│   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card; hooks/ holds the dev-only daily-readings feed log
 │   └── read/                the verse feed (F3): VerseFeed (shared with plan reading) and Lire's BibleFeedView
 │       ├── components/      UI; the feature's top-level view is <name>-view.tsx
 │       │   ├── verse-feed.tsx       VerseFeed + ReadingSession: mode-agnostic, no plan code

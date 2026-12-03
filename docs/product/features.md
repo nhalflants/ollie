@@ -1,7 +1,7 @@
 ---
 title: Oliva — Product Features
 status: draft v1
-updated: 2026-12-02
+updated: 2026-12-03
 owner: product
 read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
 related:
@@ -143,6 +143,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - If the user hasn't read today, the Continue card's subtitle reads "Pick up where you left off" — never "You haven't read today".
 
 **States:** first day (no history): Continue card shows the start point from onboarding; week dots show only today as a ring.
+
+**Daily readings (proof of concept, development builds only):** each time Today gains focus, the app fetches Catholic Online's daily readings RSS feed and logs the newest day (date, title, link, translation, references). Nothing renders and a failure is only a log line; production builds never fetch it. Findings and the path to a real feature: `docs/research/online-content-and-rss.md`.
 
 **Analytics:** `today_viewed`, `votd_opened`, `votd_shared`, `continue_tapped`, `growth_opened_from_today`.
 
@@ -520,6 +522,7 @@ Non-UI requirements that apply to all features.
 - **Offline-first:** Bible text, scenes, highlights, VOTD calendar, MVP context cards and study notes for MVP books are bundled (~20–40 MB). Later content downloads in the background and is cached.
 - **Storage:** Bible text in a read-only bundled SQLite file (`assets/bible/bible.db`, every translation, F11). SwiftData (or SQLite) for progress, likes, bookmarks, reflections, streak history; SQLite FTS5 for search (enabled in `expo-sqlite`, unused so far). Optional sync via CloudKit private database (no Oliva-run server for user content in MVP).
 - **Backend (MVP):** static content CDN only (cards/study updates, VOTD updates). No user accounts on Oliva servers.
+- **Online content adds, never blocks:** a screen renders the same without a network; fetched content is a side effect with a timeout, and a failure never shows an error where bundled content would do. First request: the dev-only daily-readings proof of concept on Today (F2); rules and open points in `docs/research/online-content-and-rss.md`.
 - **Analytics:** first-party, privacy-preserving (e.g. TelemetryDeck or self-hosted), no IDFA, no third-party ad SDKs, App Tracking Transparency prompt never shown (we don't track). Events listed per feature; no verse text, query text or reflection text ever leaves the device.
 - **Privacy label target:** "Data Not Collected" or, at most, "Usage Data — not linked to you".
 - **Content safety:** all generated content passes a lint step (no first-person divine voice, no medical/pastoral directives, sources present) and human review before shipping.
