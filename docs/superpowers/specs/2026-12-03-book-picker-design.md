@@ -63,7 +63,7 @@ The pill in the Lire top bar ("Genèse 3 ⌄") does nothing yet. Readers need a 
 
 ## Left to the builder
 
-- **Data access:** a repository query for the version's books (code, name, testament, position, chapter count) from `books` + `chapters`. The book-finished check stays cheap. A chapter can only be finished if its read list has at least `verse_count` ids, so verse ids are loaded only for chapters that pass that test. Pure helpers (search normalisation and filter, book finished) live in `domains/books/utils.ts` with `node:test` tests.
+- **Data access:** a repository query for the version's books (code, name, testament, position, chapter count) from `books` + `chapters`. The book-finished check stays cheap. A chapter can only be finished if its read list has at least `verse_count` ids, so verse ids are loaded only for chapters that pass that test. The book-finished rule lives in `domains/books/utils.ts`, and search, sections and copy live in `features/books/utils.ts`, both with `node:test` tests. Verse ids are cached per version and chapter.
 - Where the list component lives: `src/features/books/` per `architecture.md`.
 - **Docs in the same change:** rewrite F7's layout to match this design, change F3's «&nbsp;Tap chapter pill&nbsp;» row, and add this spec to `docs/README.md`.
 - **Checks:** lint, typecheck, `npm test`, and a Simulator pass. The pass checks the sheet opens, search works, the push and back work, and the check shows on a finished book.

@@ -161,7 +161,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`), and **plan reading** (F16), which shows the same feed over a plan day's chapters. The feed is one component (`VerseFeed`) driven by a reading session: Lire's session covers the whole bundled Bible; a plan's covers day *d* and ends on the day-complete page (F6). Spec: `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.
 
-**Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (chapter pill, position pill) · `ProgressThread` (left) · `ActionRail` (right: J'aime, Reflect, Share, Study) · `TabBar`.
+**Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (book pill "Genèse 3", position pill) · `ProgressThread` (left) · `ActionRail` (right: J'aime, Reflect, Share, Study) · `TabBar`.
 
 **Behaviour:**
 

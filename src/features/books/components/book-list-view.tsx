@@ -1,5 +1,5 @@
 import { router, Stack } from "expo-router";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SectionList, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
@@ -36,19 +36,33 @@ export function BookListView() {
   const sections = useMemo(() => bookSections(books, query), [books, query]);
 
   // Opens on the book being read. Rows may not be measured yet on the first layout: retry a few frames later.
+  // Only the unfiltered list is scrolled: once the reader types, the sections (and indices) change, so retries stop.
   const scrollAttempts = useRef(0);
-  const scrollToCurrent = () => {
-    const location = bookLocation(sections, current);
-    if (location) listRef.current?.scrollToLocation({ ...location, animated: false, viewPosition: 0.3 });
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const location = query ? null : bookLocation(sections, current);
+  // Retries run later, so they read the latest location (null once a query narrows the list).
+  const latestLocation = useRef(location);
+  useEffect(() => {
+    latestLocation.current = location;
+  });
+  const scrollTo = (target: typeof location) => {
+    if (target) listRef.current?.scrollToLocation({ ...target, animated: false, viewPosition: 0.3 });
   };
   const scrollOnFirstLayout = () => {
     if (scrolled.current) return;
     scrolled.current = true;
-    scrollToCurrent();
+    scrollTo(location);
   };
   const retryScroll = () => {
-    if (scrollAttempts.current++ < MAX_SCROLL_RETRIES) setTimeout(scrollToCurrent, 50);
+    if (scrollAttempts.current++ >= MAX_SCROLL_RETRIES) return;
+    retryTimer.current = setTimeout(() => scrollTo(latestLocation.current), 50);
   };
+  useEffect(
+    () => () => {
+      if (retryTimer.current) clearTimeout(retryTimer.current);
+    },
+    [],
+  );
 
   return (
     <>

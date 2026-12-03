@@ -29,6 +29,8 @@ export function createBibleRepository(db: BibleDb): BibleRepository {
   const chapters = new Map<string, Chapter | null>();
   const names = new Map<VersionId, Map<string, string>>();
   const books = new Map<VersionId, BookSummary[]>();
+  // Verse ids per "version:ref": immutable and small, and the book picker asks for every finished chapter on open.
+  const ids = new Map<string, string[]>();
 
   const bookNames = (version: VersionId) => {
     let map = names.get(version);
@@ -107,13 +109,18 @@ export function createBibleRepository(db: BibleDb): BibleRepository {
     },
 
     verseIds(version, ref) {
+      const id = `${version}:${ref}`;
+      const cached = ids.get(id);
+      if (cached) return cached;
       const [book, n] = ref.split(".");
-      return db
+      const list = db
         .getAllSync<{ verse: number; suffix: string }>(
           "SELECT verse, suffix FROM verses WHERE version = ? AND book = ? AND chapter = ? ORDER BY verse, suffix",
           [version, book, Number(n)],
         )
         .map((r) => `${r.verse}${r.suffix}`);
+      ids.set(id, list);
+      return list;
     },
   };
 }

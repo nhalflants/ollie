@@ -34,7 +34,21 @@ export function Pill({
     </GlassSurface>
   );
 
-  if (!onPress) return body;
+  if (!onPress) {
+    // Not tappable, but it may still carry a label and VoiceOver actions (the feed's «Chapitre précédent»).
+    if (!accessibilityLabel && !accessibilityActions) return body;
+    return (
+      <View
+        accessible
+        accessibilityLabel={accessibilityLabel}
+        accessibilityHint={accessibilityHint}
+        accessibilityActions={accessibilityActions}
+        onAccessibilityAction={onAccessibilityAction}
+      >
+        {body}
+      </View>
+    );
+  }
   return (
     <PressableScale
       onPress={onPress}

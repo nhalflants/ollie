@@ -18,7 +18,7 @@ type TopBarProps = {
   onChooseBook?: () => void;
 };
 
-/** Feed top bar (design-system §7.5): chapter pill on the left, position pill on the right. */
+/** Feed top bar (design-system §7.5): book pill ("Genèse 3") on the left, position pill on the right. */
 export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose, onChooseBook }: TopBarProps) {
   const colors = useColors();
   return (

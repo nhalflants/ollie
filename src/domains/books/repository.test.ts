@@ -87,3 +87,8 @@ test("verseIds returns ids in reading order", () => {
   assert.deepEqual(repo.verseIds("aelf", "EST.4"), ["17", "17a", "17b"]);
   assert.deepEqual(repo.verseIds("jnd", "EST.4"), []);
 });
+
+test("verseIds returns the same array for the same chapter", () => {
+  const repo = createBibleRepository(fixture());
+  assert.equal(repo.verseIds("aelf", "EST.4"), repo.verseIds("aelf", "EST.4"));
+});
