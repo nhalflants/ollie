@@ -45,5 +45,17 @@ export type Chapter = {
   verses: Verse[];
 };
 
+export type Testament = "old" | "new";
+
+/** A book of one version, for the book picker (F7): its name, testament and chapters, in reading order. */
+export type BookSummary = {
+  code: BookCode;
+  /** The version's book name, e.g. "Genèse". */
+  name: string;
+  testament: Testament;
+  /** Chapter 0 exists (Esther in AELF). `verseCount` is how many verses the version has in it. */
+  chapters: { chapter: number; verseCount: number }[];
+};
+
 /** A parsed verse key. */
 export type VerseRef = { book: BookCode; chapter: number; id: string };

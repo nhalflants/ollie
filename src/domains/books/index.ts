@@ -5,19 +5,22 @@ export {
   DEFAULT_VERSION,
   VERSION_IDS,
   type BookCode,
+  type BookSummary,
   type Chapter,
   type ChapterRef,
   type Verse,
   type VerseKey,
   type VerseRef,
+  type Testament,
   type VersionId,
 } from "./types";
-export { bibleChapters, bookName, getChapter, registerBibleDatabase, type BibleDb } from "./repository";
+export { bibleChapters, bookList, bookName, getChapter, registerBibleDatabase, verseIds, type BibleDb } from "./repository";
 export { bookStore, useBookStore, type BookState } from "./store";
 export {
   chapterRef,
   countRead,
   formatReference,
+  isBookFinished,
   isChapterFinished,
   parseChapterRef,
   parseVerseKey,

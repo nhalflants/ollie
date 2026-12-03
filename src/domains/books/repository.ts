@@ -2,7 +2,7 @@
 // (bible-db.ts registers it). This is the only file that knows where the text comes from.
 // Queries are synchronous and fetch one chapter at a time (spec: docs/superpowers/specs/2026-12-02-bible-database-design.md).
 
-import type { BookCode, Chapter, ChapterRef, VerseKey, VersionId } from "./types.ts";
+import type { BookCode, BookSummary, Chapter, ChapterRef, Testament, VerseKey, VersionId } from "./types.ts";
 
 /** The part of an expo-sqlite SQLiteDatabase the repository uses (node:sqlite in tests). */
 export type BibleDb = { getAllSync<T>(source: string, params: (string | number)[]): T[] };
@@ -14,6 +14,10 @@ export type BibleRepository = {
   getChapter(version: VersionId, ref: ChapterRef): Chapter | null;
   /** The version's name for the book, or null when the version lacks it. */
   bookName(version: VersionId, code: BookCode): string | null;
+  /** Every book of the version in its book order, with its chapters ascending. */
+  bookList(version: VersionId): BookSummary[];
+  /** The chapter's verse ids in reading order ("17", "17a"), or [] when the version lacks it. */
+  verseIds(version: VersionId, ref: ChapterRef): string[];
 };
 
 /** Chapters kept in memory: the one on screen and its neighbours. */
@@ -24,6 +28,7 @@ type VerseRow = { verse: number; suffix: string; label: string | null; text: str
 export function createBibleRepository(db: BibleDb): BibleRepository {
   const chapters = new Map<string, Chapter | null>();
   const names = new Map<VersionId, Map<string, string>>();
+  const books = new Map<VersionId, BookSummary[]>();
 
   const bookNames = (version: VersionId) => {
     let map = names.get(version);
@@ -78,6 +83,38 @@ export function createBibleRepository(db: BibleDb): BibleRepository {
     bookName(version, code) {
       return bookNames(version).get(code) ?? null;
     },
+
+    bookList(version) {
+      const cached = books.get(version);
+      if (cached) return cached;
+      const rows = db.getAllSync<{ code: string; name: string; testament: Testament; chapter: number; verse_count: number }>(
+        `SELECT b.code, b.name, b.testament, c.chapter, c.verse_count FROM books b
+         JOIN chapters c ON c.version = b.version AND c.book = b.code
+         WHERE b.version = ? ORDER BY b.position, c.chapter`,
+        [version],
+      );
+      const list: BookSummary[] = [];
+      for (const r of rows) {
+        let book = list.at(-1);
+        if (book?.code !== r.code) {
+          book = { code: r.code as BookCode, name: r.name, testament: r.testament, chapters: [] };
+          list.push(book);
+        }
+        book.chapters.push({ chapter: r.chapter, verseCount: r.verse_count });
+      }
+      books.set(version, list);
+      return list;
+    },
+
+    verseIds(version, ref) {
+      const [book, n] = ref.split(".");
+      return db
+        .getAllSync<{ verse: number; suffix: string }>(
+          "SELECT verse, suffix FROM verses WHERE version = ? AND book = ? AND chapter = ? ORDER BY verse, suffix",
+          [version, book, Number(n)],
+        )
+        .map((r) => `${r.verse}${r.suffix}`);
+    },
   };
 }
 
@@ -96,3 +133,5 @@ function repository(): BibleRepository {
 export const bibleChapters: BibleRepository["bibleChapters"] = (version) => repository().bibleChapters(version);
 export const getChapter: BibleRepository["getChapter"] = (version, ref) => repository().getChapter(version, ref);
 export const bookName: BibleRepository["bookName"] = (version, code) => repository().bookName(version, code);
+export const bookList: BibleRepository["bookList"] = (version) => repository().bookList(version);
+export const verseIds: BibleRepository["verseIds"] = (version, ref) => repository().verseIds(version, ref);

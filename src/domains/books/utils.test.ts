@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { BOOK_CODES, type Verse } from "./types.ts";
+import { BOOK_CODES, type BookCode, type BookSummary, type ChapterRef, type Verse } from "./types.ts";
 import {
   formatReference,
+  isBookFinished,
   isChapterFinished,
   parseChapterRef,
   parseVerseKey,
@@ -74,4 +75,48 @@ test("resumeChapter keeps the resume verse, else the same book, else the start",
 
 test("BOOK_CODES lists every book of data/testaments.json in order", () => {
   assert.deepEqual([...BOOK_CODES], Object.keys(JSON.parse(readFileSync("data/testaments.json", "utf8"))));
+});
+
+const book = (code: BookCode, chapters: [number, number][]): BookSummary => ({
+  code,
+  name: code,
+  testament: "old",
+  chapters: chapters.map(([chapter, verseCount]) => ({ chapter, verseCount })),
+});
+
+/** A verseIdsOf stub over fixed ids, recording the chapters it was asked for. */
+function idsOf(ids: Record<string, string[]>) {
+  const calls: ChapterRef[] = [];
+  const fn = (ref: ChapterRef) => {
+    calls.push(ref);
+    return ids[ref] ?? [];
+  };
+  return { fn, calls };
+}
+
+const esther = book("EST", [[0, 1], [4, 3]]);
+const estherIds = { "EST.0": ["1"], "EST.4": ["17", "17a", "17b"] };
+
+test("isBookFinished is true when every chapter is read", () => {
+  assert.equal(isBookFinished(esther, { "EST.0": ["1"], "EST.4": ["17", "17a", "17b"] }, idsOf(estherIds).fn), true);
+});
+
+test("isBookFinished is false when a chapter is missing or partly read", () => {
+  assert.equal(isBookFinished(esther, { "EST.4": ["17", "17a", "17b"] }, idsOf(estherIds).fn), false);
+  assert.equal(isBookFinished(esther, { "EST.0": ["1"], "EST.4": ["17"] }, idsOf(estherIds).fn), false);
+});
+
+test("isBookFinished skips chapters whose read list is too short", () => {
+  const stub = idsOf(estherIds);
+  assert.equal(isBookFinished(esther, { "EST.4": ["17", "17a", "17b"] }, stub.fn), false);
+  assert.deepEqual(stub.calls, []);
+  isBookFinished(esther, { "EST.0": ["1"], "EST.4": ["17", "17a"] }, stub.fn);
+  assert.deepEqual(stub.calls, ["EST.0"]);
+});
+
+test("isBookFinished counts only this version's verses", () => {
+  const jnd = book("EST", [[4, 3]]);
+  const ids = idsOf({ "EST.4": ["17", "17b", "18"] }).fn;
+  assert.equal(isBookFinished(jnd, { "EST.4": ["17", "17a", "17b"] }, ids), false);
+  assert.equal(isBookFinished(jnd, { "EST.4": ["17", "17a", "17b", "18"] }, ids), true);
 });

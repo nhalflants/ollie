@@ -1,6 +1,6 @@
 // Books domain: pure helpers for verse keys and reading progress. No React, no storage.
 
-import { BOOK_CODES, type BookCode, type ChapterRef, type Verse, type VerseKey, type VerseRef } from "./types.ts";
+import { BOOK_CODES, type BookCode, type BookSummary, type ChapterRef, type Verse, type VerseKey, type VerseRef } from "./types.ts";
 
 const CHAPTER_REF = /^([A-Z0-9]{3})\.(\d+)$/;
 const VERSE_KEY = /^([A-Z0-9]{3})\.(\d+)\.(\d+[a-z]?)$/;
@@ -51,6 +51,23 @@ export function withVerseRead(read: string[] | undefined, id: string): string[] 
 export function isChapterFinished(read: string[] | undefined, ids: string[]): boolean {
   const done = new Set(read);
   return ids.every((id) => done.has(id));
+}
+
+/**
+ * A book is finished in a version when every chapter that version has is finished (book picker, F7).
+ * A chapter whose read list is shorter than its verse count can't be finished, so `verseIdsOf` (a query)
+ * only runs for chapters that pass that test.
+ */
+export function isBookFinished(
+  book: BookSummary,
+  read: Record<string, string[]>,
+  verseIdsOf: (ref: ChapterRef) => string[],
+): boolean {
+  return book.chapters.every(({ chapter, verseCount }) => {
+    const ref = chapterRef(book.code, chapter);
+    const ids = read[ref];
+    return (ids?.length ?? 0) >= verseCount && isChapterFinished(ids, verseIdsOf(ref));
+  });
 }
 
 /**
