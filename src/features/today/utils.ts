@@ -4,6 +4,10 @@
 
 import { XMLParser } from "fast-xml-parser";
 
+import type { BookCode, Chapter, ChapterRef, Verse } from "@/domains/books";
+
+import { FEED_BOOK_CODES } from "./constants.ts";
+
 /** The link under the card to the other active plans, or null when there are none. */
 export function otherPlansLabel(count: number): string | null {
   if (count <= 0) return null;
@@ -98,4 +102,128 @@ export function latestDailyReadings(items: DailyReadingsItem[]): DailyReadingsIt
     (latest, item) => (latest === null || item.date > latest.date ? item : latest),
     null,
   );
+}
+
+/** A verse position inside a book. */
+export type VersePosition = { chapter: number; verse: number };
+
+/** A passage in our book codes: `Isaiah 63:16-64:7` → ISA, 63:16 → 64:7 (both ends included). */
+export type BiblePassage = { book: BookCode; from: VersePosition; to: VersePosition };
+
+/** One reading of the day, ready to fetch from bible.db. `reference` is the feed's text ("Isaiah 26:1-6"). */
+export type DailyPassage = { reference: string } & BiblePassage;
+
+/** The day's first and second readings and its Gospel, each in reading order. */
+export type DailyReadings = {
+  date: string;
+  /** "Reading 1", then "Reading 2" on Sundays and feasts. */
+  reading: DailyPassage[];
+  gospel: DailyPassage[];
+};
+
+/** "The Proverbs" → "proverbs", "I Corinthians" → "1 corinthians". */
+function normalizeBookName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^the /, "")
+    .replace(/^(i{1,3}) /, (_, roman: string) => `${roman.length} `);
+}
+
+const REFERENCE_PATTERN = /^(.+?)\s+(\d+):(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?$/i;
+
+/**
+ * Reads a feed reference: "Isaiah 26:1-6", "Matthew 7:21", "Isaiah 63:16b-64:7". Verse letters are dropped
+ * (the whole verse is read). Returns null for an unknown book or any other shape, such as a list ("7:21, 24-27").
+ */
+export function parseBibleReference(reference: string): BiblePassage | null {
+  const match = REFERENCE_PATTERN.exec(reference.trim());
+  if (!match) return null;
+  const [, name, chapter, verse, toChapter, toVerse] = match;
+  const book = FEED_BOOK_CODES[normalizeBookName(name)];
+  if (!book) return null;
+
+  const from = { chapter: Number(chapter), verse: Number(verse) };
+  const to = { chapter: Number(toChapter ?? chapter), verse: Number(toVerse ?? verse) };
+  const backwards = to.chapter < from.chapter || (to.chapter === from.chapter && to.verse < from.verse);
+  return backwards ? null : { book, from, to };
+}
+
+const byPosition = (a: BiblePassage, b: BiblePassage) =>
+  a.from.chapter - b.from.chapter || a.from.verse - b.from.verse;
+
+type LabelledPassage = DailyPassage & { label: string };
+
+/**
+ * Sorts passages by label ("Reading 1" before "Reading 2"), then by book in feed order, then by position, and drops
+ * the label. The feed lists a reading's pieces backwards.
+ */
+function inReadingOrder(passages: LabelledPassage[]): DailyPassage[] {
+  const books = [...new Set(passages.map((p) => p.book))];
+  return [...passages]
+    .sort(
+      (a, b) =>
+        a.label.localeCompare(b.label, "en", { numeric: true }) ||
+        books.indexOf(a.book) - books.indexOf(b.book) ||
+        byPosition(a, b),
+    )
+    .map(({ label: _label, ...passage }) => passage);
+}
+
+/**
+ * The day's readings ("Reading 1", "Reading 2") and Gospel, parsed into passages. Psalms and other parts are left
+ * out. A reading or Gospel reference that can't be read is left out too, and passed to `onUnparsed` so the caller
+ * can report it.
+ */
+export function dailyReadings(
+  item: DailyReadingsItem,
+  onUnparsed: (ref: ReadingRef) => void = () => {},
+): DailyReadings {
+  const reading: LabelledPassage[] = [];
+  const gospel: LabelledPassage[] = [];
+
+  for (const ref of item.readings) {
+    const target = /^reading\b/i.test(ref.label) ? reading : /^gospel\b/i.test(ref.label) ? gospel : null;
+    if (!target) continue;
+    const passage = parseBibleReference(ref.reference);
+    if (passage) target.push({ label: ref.label, reference: ref.reference, ...passage });
+    else onUnparsed(ref);
+  }
+
+  return { date: item.date, reading: inReadingOrder(reading), gospel: inReadingOrder(gospel) };
+}
+
+/**
+ * A passage's verses, in reading order, from one Bible version (`getChapter` is the books domain's, bound to a
+ * version). `complete` is false when a chapter or a verse is missing: a book the version lacks (Wisdom in JND) or a
+ * range past the end of a chapter.
+ */
+export function passageVerses(
+  passage: BiblePassage,
+  getChapter: (ref: ChapterRef) => Chapter | null,
+): { verses: Verse[]; complete: boolean } {
+  const verses: Verse[] = [];
+  let complete = true;
+
+  for (let chapter = passage.from.chapter; chapter <= passage.to.chapter; chapter++) {
+    const content = getChapter(`${passage.book}.${chapter}`);
+    if (!content) {
+      complete = false;
+      continue;
+    }
+    const first = chapter === passage.from.chapter ? passage.from.verse : 1;
+    const last = chapter === passage.to.chapter ? passage.to.verse : Infinity;
+    const inRange = content.verses.filter((v) => {
+      const n = parseInt(v.id, 10);
+      return n >= first && n <= last;
+    });
+    verses.push(...inRange);
+
+    const found = new Set(inRange.map((v) => parseInt(v.id, 10)));
+    const end = Number.isFinite(last) ? last : first;
+    for (let n = first; n <= end; n++) if (!found.has(n)) complete = false;
+  }
+
+  return { verses, complete };
 }

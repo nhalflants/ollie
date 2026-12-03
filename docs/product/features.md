@@ -144,7 +144,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **States:** first day (no history): Continue card shows the start point from onboarding; week dots show only today as a ring.
 
-**Daily readings (proof of concept, development builds only):** each time Today gains focus, the app fetches Catholic Online's daily readings RSS feed and logs the newest day (date, title, link, translation, references). Nothing renders and a failure is only a log line; production builds never fetch it. Findings and the path to a real feature: `docs/research/online-content-and-rss.md`.
+**Daily readings (proof of concept, development builds only):** each time Today gains focus, the app fetches Catholic Online's daily readings RSS feed, turns the newest day into `{ date, reading, gospel }` passages in our book codes (the psalm is left out) and logs them with their JND text. Nothing renders and a failure is only a log line; production builds never fetch it. Findings and the path to a real feature: `docs/research/online-content-and-rss.md`.
 
 **Analytics:** `today_viewed`, `votd_opened`, `votd_shared`, `continue_tapped`, `growth_opened_from_today`.
 
