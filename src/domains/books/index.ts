@@ -18,6 +18,6 @@ export {
 export { chapterRef, isBookCode, parseChapterRef, parseVerseKey, verseKey, verseNumber } from "./keys";
 export { bibleChapters, bookList, bookName, getChapter, registerBibleDatabase, type BibleDb } from "./repository";
 export type { BookProgress, BookState, ReadingProgress } from "./progress";
-export { bookStore, useBookProgress, useBookStore, useChapterJumps, useReadingProgress } from "./store";
+export { bookStore, useBookName, useBookProgress, useBookStore, useChapterJumps, useReadingProgress } from "./store";
 export { formatReference, resumeChapter, verseIndex } from "./utils";
 export { BIBLE_DATABASE, initBibleDatabase } from "./bible-db";

@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, useWindowDimensions } from "react-native";
 
-import { activePlans, getPlan, planGroups, usePlanStore } from "@/domains/plans";
+import { planGroups, useActivePlans } from "@/domains/plans";
 import { layout, spacing, useColors } from "@/theme";
 import { ActivePlanCard } from "./active-plan-card";
 import { PlanShelf } from "./plan-shelf";
@@ -12,8 +12,7 @@ const NEXT_CARD_PEEK = 40;
 /** Découvrir (F9, F16): active plans first (« En cours »), then one shelf per plan group. */
 export function DiscoverView() {
   const colors = useColors();
-  const progress = usePlanStore((s) => s.progress);
-  const active = activePlans(progress, getPlan);
+  const active = useActivePlans();
   const activeIds = new Set(active.map(({ plan }) => plan.id));
   const fullWidth = useWindowDimensions().width - 2 * layout.screenMargin;
   const activeWidth = active.length > 1 ? fullWidth - NEXT_CARD_PEEK : fullWidth;

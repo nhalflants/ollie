@@ -1,15 +1,12 @@
-// Derived plan progress (features F16). Plans are self-paced: "today's reading" is the first
+// Derived plan progress and plan copy (features F16). Plans are self-paced: the current day is the first
 // day with an unfinished chapter, never a calendar day, so nothing falls behind.
 // Pure functions, so they also run in plain Node: verse keys come from the books domain's pure entry.
+// Screens read `planSummary` (where the reader is) and `planFacts` (what the plan is); the rest is for the store
+// and the plan-reading session.
 
 import { chapterRef, parseChapterRef, parseVerseKey, type BookCode } from "@/domains/books/keys";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types";
-
-/** Every chapter in the plan, in reading order, each listed once. */
-export function planChapters(plan: ReadingPlan): ChapterRef[] {
-  return [...new Set(plan.days.flat())];
-}
 
 /** The part of a plan's stored progress these functions need: chapters done since the start. */
 type Done = { done: Record<string, string> };
@@ -20,18 +17,6 @@ const isDayDone = (day: ChapterRef[], progress: Done) => day.every((ref) => ref 
 export function currentDay(plan: ReadingPlan, progress: Done): number | null {
   const index = plan.days.findIndex((day) => !isDayDone(day, progress));
   return index === -1 ? null : index + 1;
-}
-
-/** Days whose chapters are all done. Reading ahead counts. */
-export function completedDays(plan: ReadingPlan, progress: Done): number {
-  return plan.days.filter((day) => isDayDone(day, progress)).length;
-}
-
-/** The first unfinished chapter of the current day: where "Lire" opens. Null when finished. */
-export function nextChapter(plan: ReadingPlan, progress: Done): ChapterRef | null {
-  const day = currentDay(plan, progress);
-  if (day === null) return null;
-  return plan.days[day - 1].find((ref) => !(ref in progress.done)) ?? null;
 }
 
 /**
@@ -47,7 +32,7 @@ export function completeDay(plan: ReadingPlan, entry: PlanProgress, day: number,
   const done = { ...entry.done };
   for (const ref of missing) done[ref] = now;
   const next: PlanProgress = { ...entry, done, updatedAt: now };
-  if (isPlanComplete(plan, next)) next.finishedAt = now;
+  if (currentDay(plan, next) === null) next.finishedAt = now;
   return next;
 }
 
@@ -70,11 +55,6 @@ export function planDayStart(
   return { chapter: Math.max(0, unfinished), verse: null };
 }
 
-/** True when every chapter of the plan is done. */
-export function isPlanComplete(plan: ReadingPlan, progress: Done): boolean {
-  return currentDay(plan, progress) === null;
-}
-
 /** Where the reader is with a plan. Derived, never stored. */
 export type PlanStatus = "not-started" | "active" | "finished";
 
@@ -87,13 +67,7 @@ export type TreeStage = 1 | 2 | 3 | 4 | 5;
  */
 export function planStatus(plan: ReadingPlan, progress: PlanProgress | undefined): PlanStatus {
   if (!progress) return "not-started";
-  return progress.finishedAt || isPlanComplete(plan, progress) ? "finished" : "active";
-}
-
-/** Grows with the share of days done; "grown" only once the plan is finished. */
-export function treeStage(plan: ReadingPlan, progress: PlanProgress): TreeStage {
-  if (planStatus(plan, progress) === "finished") return 5;
-  return (1 + Math.min(3, Math.floor((completedDays(plan, progress) / plan.duration) * 4))) as TreeStage;
+  return progress.finishedAt || currentDay(plan, progress) === null ? "finished" : "active";
 }
 
 /**
@@ -115,36 +89,70 @@ export function activePlans(
   );
 }
 
-/** « 21 jours ». */
-export function formatPlanDuration(plan: ReadingPlan): string {
-  return `${plan.duration} ${plan.duration === 1 ? "jour" : "jours"}`;
+/** Where the reader is with a plan, ready to show (plan card, plan sheet, day-complete page). */
+export type PlanSummary = {
+  status: PlanStatus;
+  /** The current day; null unless the plan is active. */
+  day: number | null;
+  /** Days whose chapters are all done. Reading ahead counts. */
+  daysDone: number;
+  /** daysDone / duration, for the progress bar. */
+  fraction: number;
+  /** The plan tree's growth; null before the plan starts. "Grown" only once it is finished. */
+  stage: TreeStage | null;
+  /** « Jour 5 sur 21 », « Plan terminé », or null before the plan starts. */
+  dayLabel: string | null;
+  /** « Aujourd’hui : Jean 3 · 5 min », the current day's first unfinished chapter; null unless active. */
+  todayLabel: string | null;
+  /** « Jour 6 : Jean 5, Jean 6 », the current day's chapters; null unless active. */
+  currentDayLabel: string | null;
+};
+
+/** `bookName` gives a book's name in the version being read (useBookName). */
+export function planSummary(
+  plan: ReadingPlan,
+  progress: PlanProgress | undefined,
+  bookName: (code: BookCode) => string,
+): PlanSummary {
+  const status = planStatus(plan, progress);
+  const daysDone = progress ? plan.days.filter((d) => isDayDone(d, progress)).length : 0;
+  const day = status === "active" && progress ? currentDay(plan, progress) : null;
+  const chapters = (refs: ChapterRef[]) =>
+    refs
+      .map(parseChapterRef)
+      .filter((ref) => ref !== null)
+      .map((ref) => `${bookName(ref.book)} ${ref.chapter}`)
+      .join(", ");
+  const next = day !== null && progress ? plan.days[day - 1].find((ref) => !(ref in progress.done)) : undefined;
+  // Seed to flourishing with the share of days done; grown only once the plan is finished.
+  const growing = (1 + Math.min(3, Math.floor((daysDone / plan.duration) * 4))) as TreeStage;
+
+  return {
+    status,
+    day,
+    daysDone,
+    fraction: daysDone / plan.duration,
+    stage: status === "not-started" ? null : status === "finished" ? 5 : growing,
+    dayLabel: status === "finished" ? "Plan terminé" : day !== null ? `Jour ${day} sur ${plan.duration}` : null,
+    todayLabel: next ? `Aujourd’hui : ${chapters([next])} · ${plan.commitment} min` : null,
+    currentDayLabel: day !== null ? `Jour ${day} : ${chapters(plan.days[day - 1])}` : null,
+  };
 }
 
-/** « 5 min par jour ». */
-export function formatPlanCommitment(plan: ReadingPlan): string {
-  return `${plan.commitment} min par jour`;
-}
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** « 21 jours · 5 min par jour ». */
-export function formatPlanLength(plan: ReadingPlan): string {
-  return `${formatPlanDuration(plan)} · ${formatPlanCommitment(plan)}`;
-}
-
-/** A day's chapters for display: « Jean 5, Jean 6 ». `bookName` maps a book code to its name. */
-export function dayChapters(refs: ChapterRef[], bookName: (code: BookCode) => string): string {
-  return refs
-    .map((ref) => {
-      // The catalogue validator rejects malformed refs, so a skipped one can't happen in practice.
-      const parsed = parseChapterRef(ref);
-      return parsed ? `${bookName(parsed.book)} ${parsed.chapter}` : null;
-    })
-    .filter((label) => label !== null)
-    .join(", ");
-}
-
-/** VoiceOver label for a plan card: « Commencer par Jean, 21 jours, 5 minutes par jour ». */
-export function planAccessibilityLabel(plan: ReadingPlan): string {
-  const days = `${plan.duration} ${plan.duration === 1 ? "jour" : "jours"}`;
-  const minutes = `${plan.commitment} ${plan.commitment === 1 ? "minute" : "minutes"}`;
-  return `${plan.title}, ${days}, ${minutes} par jour`;
+/** What a plan is, whether or not it is started: its length and daily reading (shelf card, plan sheet). */
+export function planFacts(plan: ReadingPlan) {
+  const duration = plural(plan.duration, "jour", "jours");
+  const commitment = `${plan.commitment} min par jour`;
+  return {
+    /** « 21 jours » */
+    duration,
+    /** « 5 min par jour » */
+    commitment,
+    /** « 21 jours · 5 min par jour » */
+    length: `${duration} · ${commitment}`,
+    /** « Commencer par Jean, 21 jours, 5 minutes par jour », for VoiceOver. */
+    accessibilityLabel: `${plan.title}, ${duration}, ${plural(plan.commitment, "minute", "minutes")} par jour`,
+  };
 }

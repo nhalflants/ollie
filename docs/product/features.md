@@ -558,7 +558,7 @@ Non-UI requirements that apply to all features.
 - **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, or chapters missing from any Bible version (`scripts/bible-db/sources.mjs`): a plan must read the same in every version. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
 - **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress), `resume` (the plan's own last settled verse; never Lire's). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
 - **Status** (derived, `planStatus`): not started · active · finished. A plan whose days are all done counts as finished even without `finishedAt`.
-- **Plan tree** (derived, `treeStage`): each plan grows its own faceless tree, 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown, with `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`. It is not Oliva: Oliva stays the only character.
+- **Plan tree** (derived, `planSummary(…).stage`): each plan grows its own faceless tree, 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown, with `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`. It is not Oliva: Oliva stays the only character.
 
 **Behaviour:**
 - **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.

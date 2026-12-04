@@ -4,18 +4,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types.ts";
-import {
-  completeDay,
-  dayChapters,
-  formatPlanCommitment,
-  formatPlanDuration,
-  formatPlanLength,
-  planAccessibilityLabel,
-  planDayStart,
-  planStatus,
-  activePlans,
-  treeStage,
-} from "./utils.ts";
+import { activePlans, completeDay, planDayStart, planFacts, planStatus, planSummary } from "./utils.ts";
 
 const T0 = "2026-12-01T08:00:00.000Z";
 
@@ -50,27 +39,6 @@ describe("planStatus", () => {
   });
 });
 
-describe("treeStage", () => {
-  test("a 21-day plan moves through stages 1 to 4 as days are done", () => {
-    const expected: [number, number][] = [
-      [0, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3], [16, 4], [20, 4],
-    ];
-    for (const [days, stage] of expected) {
-      assert.equal(treeStage(plan, doneThrough(days)), stage, `${days} days done`);
-    }
-  });
-  test("a finished plan is grown", () => {
-    assert.equal(treeStage(plan, doneThrough(3, { finishedAt: T0 })), 5);
-  });
-  test("every day done without finishedAt is grown", () => {
-    assert.equal(treeStage(plan, doneThrough(21)), 5);
-  });
-  test("a 5-day plan", () => {
-    const short = makePlan("s", 5);
-    assert.deepEqual([0, 1, 2, 3, 4].map((n) => treeStage(short, doneThrough(n))), [1, 1, 2, 3, 4]);
-  });
-});
-
 describe("activePlans", () => {
   const catalogue = new Map(["a", "b", "c"].map((id) => [id, makePlan(id, 21)]));
   const lookup = (id: string) => catalogue.get(id);
@@ -90,43 +58,75 @@ describe("activePlans", () => {
   });
 });
 
-describe("formatPlanLength", () => {
-  test("plural days", () => {
-    assert.equal(formatPlanLength(plan), "21 jours · 5 min par jour");
-  });
-  test("a single day", () => {
-    assert.equal(formatPlanLength(makePlan("one", 1, 1)), "1 jour · 1 min par jour");
-  });
-});
-
-describe("formatPlanDuration", () => {
-  test("plural days", () => {
-    assert.equal(formatPlanDuration(plan), "21 jours");
-  });
-  test("a single day", () => {
-    assert.equal(formatPlanDuration(makePlan("one", 1, 1)), "1 jour");
-  });
-});
-
-describe("formatPlanCommitment", () => {
-  test("minutes per day", () => {
-    assert.equal(formatPlanCommitment(plan), "5 min par jour");
-  });
-});
-
-describe("dayChapters", () => {
+describe("planSummary", () => {
   const bookName = (code: string) => (code === "JHN" ? "Jean" : code);
-  test("one chapter", () => {
-    assert.equal(dayChapters(["JHN.3"], bookName), "Jean 3");
+  const summary = (progress?: PlanProgress, p: ReadingPlan = plan) => planSummary(p, progress, bookName);
+
+  test("before the plan starts: no day, no tree, no labels", () => {
+    assert.deepEqual(summary(undefined), {
+      status: "not-started",
+      day: null,
+      daysDone: 0,
+      fraction: 0,
+      stage: null,
+      dayLabel: null,
+      todayLabel: null,
+      currentDayLabel: null,
+    });
   });
-  test("several chapters", () => {
-    assert.equal(dayChapters(["JHN.5", "JHN.6"], bookName), "Jean 5, Jean 6");
+
+  test("an active plan shows its current day, today's chapter and the day's chapters", () => {
+    const s = summary(doneThrough(4));
+    assert.equal(s.status, "active");
+    assert.equal(s.day, 5);
+    assert.equal(s.daysDone, 4);
+    assert.equal(s.fraction, 4 / 21);
+    assert.equal(s.dayLabel, "Jour 5 sur 21");
+    assert.equal(s.todayLabel, "Aujourd’hui\u00a0: Jean 5 · 5 min");
+    assert.equal(s.currentDayLabel, "Jour 5 : Jean 5");
+  });
+
+  test("today's chapter is the current day's first unfinished one; the day label lists them all", () => {
+    const s = summary({ ...doneThrough(0), done: { "JHN.1": T0 } }, twoDay);
+    assert.equal(s.todayLabel, "Aujourd’hui\u00a0: Jean 2 · 5 min");
+    assert.equal(s.currentDayLabel, "Jour 1 : Jean 1, Jean 2");
+  });
+
+  test("a finished plan is grown, with no current day (never « Jour null »)", () => {
+    for (const progress of [doneThrough(4, { finishedAt: T0 }), doneThrough(21)]) {
+      const s = summary(progress);
+      assert.equal(s.status, "finished");
+      assert.equal(s.stage, 5);
+      assert.equal(s.dayLabel, "Plan terminé");
+      assert.equal(s.day, null);
+      assert.equal(s.todayLabel, null);
+      assert.equal(s.currentDayLabel, null);
+    }
+  });
+
+  test("the tree grows through stages 1 to 4 with the share of days done", () => {
+    const expected: [number, number][] = [
+      [0, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3], [16, 4], [20, 4],
+    ];
+    for (const [days, stage] of expected) assert.equal(summary(doneThrough(days)).stage, stage, `${days} days done`);
+    const short = makePlan("s", 5);
+    assert.deepEqual([0, 1, 2, 3, 4].map((n) => summary(doneThrough(n), short).stage), [1, 1, 2, 3, 4]);
   });
 });
 
-describe("planAccessibilityLabel", () => {
-  test("spells out the length for VoiceOver", () => {
-    assert.equal(planAccessibilityLabel(plan), "Commencer par Jean, 21 jours, 5 minutes par jour");
+describe("planFacts", () => {
+  test("length, daily reading and the VoiceOver label", () => {
+    assert.deepEqual(planFacts(plan), {
+      duration: "21 jours",
+      commitment: "5 min par jour",
+      length: "21 jours · 5 min par jour",
+      accessibilityLabel: "Commencer par Jean, 21 jours, 5 minutes par jour",
+    });
+  });
+  test("one day and one minute are singular", () => {
+    const facts = planFacts(makePlan("one", 1, 1));
+    assert.equal(facts.length, "1 jour · 1 min par jour");
+    assert.equal(facts.accessibilityLabel, "Commencer par Jean, 1 jour, 1 minute par jour");
   });
 });
 

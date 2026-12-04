@@ -12,16 +12,8 @@ import { PlanTree } from "@/components/plan-tree"
 import { PressableScale } from "@/components/pressable-scale"
 import { ProgressBar } from "@/components/progress-bar"
 import { ThemedText } from "@/components/themed-text"
-import { bookName, useBookStore, type BookCode } from "@/domains/books"
-import {
-  completedDays,
-  currentDay,
-  dayChapters,
-  nextChapter,
-  treeStage,
-  type PlanProgress,
-  type ReadingPlan,
-} from "@/domains/plans"
+import { useBookName } from "@/domains/books"
+import { planSummary, type PlanProgress, type ReadingPlan } from "@/domains/plans"
 import { radius, spacing, useColors } from "@/theme"
 
 const TREE_SIZE = 64
@@ -49,11 +41,10 @@ export function ActivePlanCard({
   style?: StyleProp<ViewStyle>
 }) {
   const colors = useColors()
-  const version = useBookStore((s) => s.version)
-  const name = (code: BookCode) => bookName(version, code) ?? code
-  const day = currentDay(plan, progress) ?? plan.duration
-  const next = nextChapter(plan, progress)
-  const dayLabel = `Jour ${day} sur ${plan.duration}`
+  const bookName = useBookName()
+  const summary = planSummary(plan, progress, bookName)
+  // Only active plans get this card, so the day label is always set.
+  const dayLabel = summary.dayLabel ?? ""
   const stacked = useWindowDimensions().fontScale > STACK_FONT_SCALE
 
   return (
@@ -70,17 +61,16 @@ export function ActivePlanCard({
             {dayLabel}
           </ThemedText>
           <ThemedText variant="uiTitle">{plan.title}</ThemedText>
-          {next ? (
+          {summary.todayLabel ? (
             <ThemedText color={colors.text.secondary}>
-              Aujourd’hui : {dayChapters([next], name)} · {plan.commitment}{" "}
-              min
+              {summary.todayLabel}
             </ThemedText>
           ) : null}
         </View>
-        <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
+        <PlanTree stage={summary.stage ?? 1} size={TREE_SIZE} />
       </View>
       <ProgressBar
-        value={completedDays(plan, progress) / plan.duration}
+        value={summary.fraction}
         accessibilityLabel={dayLabel}
       />
       <Button title="Continuer" onPress={() => readPlan(plan.id)} />

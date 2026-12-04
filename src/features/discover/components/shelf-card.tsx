@@ -5,12 +5,7 @@ import { StyleSheet, useWindowDimensions, View } from "react-native"
 import { PlanArtwork } from "@/components/plan-artwork"
 import { PressableScale } from "@/components/pressable-scale"
 import { ThemedText } from "@/components/themed-text"
-import {
-  formatPlanCommitment,
-  formatPlanDuration,
-  planAccessibilityLabel,
-  type ReadingPlan,
-} from "@/domains/plans"
+import { planFacts, type ReadingPlan } from "@/domains/plans"
 import { layout, radius, spacing, useColors } from "@/theme"
 
 const SHELF_CARD_WIDTH = 260
@@ -30,6 +25,7 @@ export function ShelfCard({
   active: boolean
 }) {
   const colors = useColors()
+  const facts = planFacts(plan)
   // Grow with Dynamic Type so long words never break mid-word, up to the screen's width.
   const { width: screenWidth, fontScale } = useWindowDimensions()
   const width = Math.min(
@@ -40,9 +36,7 @@ export function ShelfCard({
     <PressableScale
       accessibilityRole="button"
       accessibilityLabel={
-        active
-          ? `${planAccessibilityLabel(plan)}, en cours`
-          : planAccessibilityLabel(plan)
+        active ? `${facts.accessibilityLabel}, en cours` : facts.accessibilityLabel
       }
       onPress={() =>
         router.push({ pathname: "/plan/[id]", params: { id: plan.id } })
@@ -67,8 +61,8 @@ export function ShelfCard({
           {plan.caption}
         </ThemedText>
         <View style={styles.facts}>
-          <Fact icon="calendar" label={formatPlanDuration(plan)} />
-          <Fact icon="clock" label={formatPlanCommitment(plan)} />
+          <Fact icon="calendar" label={facts.duration} />
+          <Fact icon="clock" label={facts.commitment} />
         </View>
       </View>
     </PressableScale>

@@ -2,11 +2,12 @@
 // and reading the registered bible.db, plus the hooks components subscribe with. App-side only: tests use progress.ts.
 
 import "expo-sqlite/localStorage/install";
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import type { BookProgress, BookState, ReadingProgress } from "./progress";
 import { createReadingProgress } from "./progress";
-import { bookList, verseIds } from "./repository";
+import { bookList, bookName, verseIds } from "./repository";
+import type { BookCode } from "./types";
 
 /** The reader's progress. The repository is only queried after launch, once bible.db is registered. */
 export const bookStore = createReadingProgress({ storage: localStorage, repository: { bookList, verseIds } });
@@ -29,4 +30,10 @@ export function useReadingProgress(): ReadingProgress {
 /** One book's finished chapters and current chapter, or null for a code the version being read lacks (chapter page, F7). */
 export function useBookProgress(code: string): BookProgress | null {
   return useSyncExternalStore(bookStore.subscribe, () => bookStore.bookProgress(code));
+}
+
+/** A book's name in the version being read (« Genèse »), or its code when the version lacks it. */
+export function useBookName(): (code: BookCode) => string {
+  const version = useBookStore((s) => s.version);
+  return useCallback((code: BookCode) => bookName(version, code) ?? code, [version]);
 }

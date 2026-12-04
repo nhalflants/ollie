@@ -6,14 +6,12 @@ import { PlanArtwork } from "@/components/plan-artwork"
 import { PlanTree } from "@/components/plan-tree"
 import { ProgressBar } from "@/components/progress-bar"
 import { ThemedText } from "@/components/themed-text"
+import { useBookName } from "@/domains/books"
 import {
-  completedDays,
-  currentDay,
-  formatPlanLength,
   getPlan,
-  planStatus,
+  planFacts,
   planStore,
-  treeStage,
+  planSummary,
   usePlanStore,
 } from "@/domains/plans"
 import { layout, radius, spacing, useColors } from "@/theme"
@@ -42,6 +40,7 @@ export function PlanView({ id }: { id: string }) {
   const plan = getPlan(id)
   // The entry object is replaced on every change, so this re-renders when the plan moves on.
   const progress = usePlanStore((s) => s.progress[id])
+  const bookName = useBookName()
 
   if (!plan) {
     return (
@@ -55,14 +54,11 @@ export function PlanView({ id }: { id: string }) {
     )
   }
 
-  const status = planStatus(plan, progress)
-  const daysDone = progress ? completedDays(plan, progress) : 0
-  const today =
-    status === "active" && progress ? currentDay(plan, progress) : null
-  const progressLabel =
-    status === "finished"
-      ? "Plan terminé"
-      : `Jour ${today} sur ${plan.duration}`
+  const { status, stage, fraction, dayLabel } = planSummary(
+    plan,
+    progress,
+    bookName,
+  )
 
   const confirmLeave = () =>
     Alert.alert(
@@ -98,7 +94,7 @@ export function PlanView({ id }: { id: string }) {
           <ThemedText variant="displayL">{plan.title}</ThemedText>
           <ThemedText color={colors.text.secondary}>{plan.caption}</ThemedText>
           <ThemedText variant="uiCallout" color={colors.text.tertiary}>
-            {formatPlanLength(plan)}
+            {planFacts(plan).length}
           </ThemedText>
         </View>
 
@@ -106,17 +102,14 @@ export function PlanView({ id }: { id: string }) {
           <Button title="Commencer" onPress={() => planStore.start(plan.id)} />
         ) : null}
 
-        {progress && status !== "not-started" ? (
+        {stage !== null && dayLabel !== null ? (
           <View
             style={[styles.progress, { backgroundColor: colors.bg.surface }]}
           >
-            <PlanTree stage={treeStage(plan, progress)} size={TREE_SIZE} />
+            <PlanTree stage={stage} size={TREE_SIZE} />
             <View style={styles.progressText}>
-              <ThemedText variant="uiTitle">{progressLabel}</ThemedText>
-              <ProgressBar
-                value={daysDone / plan.duration}
-                accessibilityLabel={progressLabel}
-              />
+              <ThemedText variant="uiTitle">{dayLabel}</ThemedText>
+              <ProgressBar value={fraction} accessibilityLabel={dayLabel} />
             </View>
           </View>
         ) : null}

@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
 
 import { getPlan } from "./repository";
 import type { PlanProgress } from "./types";
-import { completeDay } from "./utils";
+import { activePlans, completeDay } from "./utils";
 
 const STORAGE_KEY = "oliva.plans.v1";
 
@@ -48,6 +48,16 @@ function subscribe(listener: () => void) {
 /** Subscribe to a slice of the plans state. The selector must return a primitive or a stable reference. */
 export function usePlanStore<T>(selector: (s: PlanState) => T): T {
   return useSyncExternalStore(subscribe, () => selector(state));
+}
+
+let active: { for: PlanState; value: ReturnType<typeof activePlans> } | null = null;
+
+/** Active plans, most recently updated first (Aujourd'hui, Découvrir). The same array until the plans state changes. */
+export function useActivePlans() {
+  return useSyncExternalStore(subscribe, () => {
+    if (active?.for !== state) active = { for: state, value: activePlans(state.progress, getPlan) };
+    return active.value;
+  });
 }
 
 export const planStore = {

@@ -7,7 +7,7 @@ import Animated, { LinearTransition } from "react-native-reanimated";
 import { Button } from "@/components/button";
 import { ThemedText } from "@/components/themed-text";
 import { DAILY_READINGS_QUERY_KEY } from "@/domains/daily-readings";
-import { activePlans, getPlan, usePlanStore } from "@/domains/plans";
+import { useActivePlans } from "@/domains/plans";
 import { ActivePlanCard } from "@/features/discover/components/active-plan-card";
 import { duration, easing, layout, spacing, useColors } from "@/theme";
 import { useRefreshOnFocus } from "../hooks/use-refresh-on-focus";
@@ -21,8 +21,7 @@ import { otherPlansLabel } from "../utils";
 export function TodayView() {
   const colors = useColors();
   const queryClient = useQueryClient();
-  const progress = usePlanStore((s) => s.progress);
-  const active = activePlans(progress, getPlan);
+  const active = useActivePlans();
   const latest = active[0];
   const othersLabel = otherPlansLabel(active.length - 1);
 
