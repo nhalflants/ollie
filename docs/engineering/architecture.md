@@ -35,7 +35,8 @@ src/
 │   │   ├── types.ts
 │   │   ├── repository.ts    the only file that knows where the text comes from: queries bible.db, one chapter at a time
 │   │   ├── bible-db.ts      app-side only: the bible.db asset, its copy and registration (never loaded by tests)
-│   │   ├── store.ts         persisted on device, key oliva.books.v1
+│   │   ├── progress.ts      reading progress (read verses, likes, resume point, version) and the "finished" rule; storage and text passed in, tested on node:sqlite
+│   │   ├── store.ts         app side: the progress instance on localStorage (key oliva.books.v1) and its React hooks
 │   │   └── utils.ts
 │   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
 ├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
@@ -69,4 +70,5 @@ On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`).
 
 - **books** is the domain (Bible text and the reader's progress through it). `src/data/bible/` keeps its name: it is the data set.
 - **version** is a Bible translation in `bible.db` (`jnd`, `aelf`). **Verse key** is a verse's address shared by every version (`EST.4.17a`); **verse id** is its last part (`17a`); **label** is what the reference shows. **Chapter ref** is a chapter's address shared by every version (`JHN.3`, `EST.0`): a verse key without its verse id.
+- A verse is **read** once its slide has stayed settled for `READ_DWELL_MS` (1.5 s), or when its chapter is marked read. A chapter is **finished** in a version when every verse that version has is read (verses only another version has don't count against it); a book is finished when all its chapters are.
 - **reading** stays a product word (reading plan, reading day) and a layout word (`readingTop`, `readingBottom`: the area between the bars). It is not a domain.

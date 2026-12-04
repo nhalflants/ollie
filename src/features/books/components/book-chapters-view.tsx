@@ -1,20 +1,11 @@
 import * as Haptics from "expo-haptics";
 import { router, Stack } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { ProgressBar } from "@/components/progress-bar";
 import { ThemedText } from "@/components/themed-text";
-import {
-  bookList,
-  bookStore,
-  chapterRef,
-  finishedChapters,
-  isBookCode,
-  parseVerseKey,
-  useBookStore,
-  verseIds,
-} from "@/domains/books";
+import { bookStore, chapterRef, useBookProgress } from "@/domains/books";
 import { layout, spacing, useColors } from "@/theme";
 
 import { chapterProgressLabel } from "../utils";
@@ -33,41 +24,25 @@ const closeSheet = () => router.dismissTo("/");
  */
 export function BookChaptersView({ code }: { code: string }) {
   const colors = useColors();
-  const version = useBookStore((s) => s.version);
-  const read = useBookStore((s) => s.read);
-  const resume = useBookStore((s) => s.resume);
+  const bookProgress = useBookProgress(code);
   const [width, setWidth] = useState(0);
 
-  const book = useMemo(
-    () => (isBookCode(code) ? bookList(version).find((b) => b.code === code) : undefined),
-    [code, version],
-  );
-  const finished = useMemo(
-    () => (book ? finishedChapters(book, read, (ref) => verseIds(version, ref)) : new Set<number>()),
-    [book, read, version],
-  );
+  if (!bookProgress) return <Stack.Screen options={{ title: "Livre" }} />;
 
-  if (!book) return <Stack.Screen options={{ title: "Livre" }} />;
-
-  // The chapter Lire is on, when its resume verse is in this book.
-  const at = resume ? parseVerseKey(resume) : null;
-  const current = at?.book === book.code ? at.chapter : null;
+  const { book, finishedChapters: finished, currentChapter: current } = bookProgress;
   const total = book.chapters.length;
   const progress = chapterProgressLabel(finished.size, total);
   const tileSize = width > 0 ? Math.floor((width - GAP * (COLUMNS - 1)) / COLUMNS) : 0;
 
   const open = (chapter: number) => {
-    if (chapter !== current) {
-      const ref = chapterRef(book.code, chapter);
-      bookStore.goToChapter(ref, verseIds(version, ref)[0]);
-    }
+    if (chapter !== current) bookStore.goToChapter(chapterRef(book.code, chapter));
     closeSheet();
   };
 
   const toggleRead = (chapter: number) => {
     const ref = chapterRef(book.code, chapter);
     if (finished.has(chapter)) bookStore.markChapterUnread(ref);
-    else bookStore.markChapterRead(ref, verseIds(version, ref));
+    else bookStore.markChapterRead(ref);
     Haptics.selectionAsync();
   };
 

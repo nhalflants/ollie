@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { bookStore, getChapter, type ChapterRef } from "@/domains/books";
+import { bookStore, type ChapterRef } from "@/domains/books";
 import { currentDay, getPlan, planDayStart, planStatus, planStore, usePlanStore, type ReadingPlan } from "@/domains/plans";
 import type { ReadingSession } from "@/features/read/components/verse-feed";
 
@@ -50,11 +50,7 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
     arrive: () => {
       planStore.completeDay(planId, day);
       // Marked with the verses of the version being read; verse keys are shared, so another version sees them too.
-      const { version } = bookStore.get();
-      for (const ref of plan.days[day - 1]) {
-        const chapter = getChapter(version, ref);
-        if (chapter) bookStore.markChapterRead(ref, chapter.verses.map((v) => v.id));
-      }
+      for (const ref of plan.days[day - 1]) bookStore.markChapterRead(ref);
     },
     readAhead: () => {
       const entry = planStore.get().progress[planId];

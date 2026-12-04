@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { SectionList, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { bookList, isBookFinished, parseVerseKey, useBookStore, verseIds } from "@/domains/books";
+import { bookList, useBookStore, useReadingProgress } from "@/domains/books";
 import { layout, spacing, useColors } from "@/theme";
 
 import { bookSections, noMatchMessage } from "../utils";
@@ -17,17 +17,10 @@ import { BookRow } from "./book-row";
 export function BookListView() {
   const colors = useColors();
   const version = useBookStore((s) => s.version);
-  const read = useBookStore((s) => s.read);
-  const resume = useBookStore((s) => s.resume);
+  const { finishedBooks, currentBook } = useReadingProgress();
   const [query, setQuery] = useState("");
 
-  const books = useMemo(() => bookList(version), [version]);
-  const finished = useMemo(
-    () => new Set(books.filter((b) => isBookFinished(b, read, (ref) => verseIds(version, ref))).map((b) => b.code)),
-    [books, read, version],
-  );
-  const current = (resume ? parseVerseKey(resume)?.book : null) ?? null;
-  const sections = useMemo(() => bookSections(books, query), [books, query]);
+  const sections = useMemo(() => bookSections(bookList(version), query), [version, query]);
 
   return (
     <>
@@ -59,8 +52,8 @@ export function BookListView() {
         renderItem={({ item }) => (
           <BookRow
             book={item}
-            finished={finished.has(item.code)}
-            current={item.code === current}
+            finished={finishedBooks.has(item.code)}
+            current={item.code === currentBook}
             onPress={() => router.push({ pathname: "/books/[book]", params: { book: item.code } })}
           />
         )}
