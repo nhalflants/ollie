@@ -6,6 +6,7 @@ import { test } from "node:test";
 
 import { BOOK_CODES, type BookCode, type BookSummary, type ChapterRef, type Verse } from "./types.ts";
 import {
+  finishedChapters,
   formatReference,
   isBookFinished,
   isChapterFinished,
@@ -15,6 +16,7 @@ import {
   verseIndex,
   verseKey,
   withVerseRead,
+  withoutChapter,
 } from "./utils.ts";
 
 const verses = (...ids: string[]): Verse[] =>
@@ -119,4 +121,20 @@ test("isBookFinished counts only this version's verses", () => {
   const ids = idsOf({ "EST.4": ["17", "17b", "18"] }).fn;
   assert.equal(isBookFinished(jnd, { "EST.4": ["17", "17a", "17b"] }, ids), false);
   assert.equal(isBookFinished(jnd, { "EST.4": ["17", "17a", "17b", "18"] }, ids), true);
+});
+
+test("finishedChapters lists the finished chapters, chapter 0 included", () => {
+  assert.deepEqual(finishedChapters(esther, { "EST.0": ["1"], "EST.4": ["17"] }, idsOf(estherIds).fn), new Set([0]));
+});
+
+test("finishedChapters counts only this version's verses", () => {
+  const stub = idsOf({ "EST.4": ["17", "17b", "18"] });
+  assert.deepEqual(finishedChapters(book("EST", [[4, 3]]), { "EST.4": ["17", "17a", "17b"] }, stub.fn), new Set());
+  assert.equal(stub.calls.length, 1);
+});
+
+test("withoutChapter removes one chapter and keeps the rest", () => {
+  const read = { "EST.4": ["1"], "GEN.1": ["1"] };
+  assert.deepEqual(withoutChapter(read, "EST.4"), { "GEN.1": ["1"] });
+  assert.equal(withoutChapter(read, "EXO.1"), read);
 });

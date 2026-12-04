@@ -15,10 +15,11 @@ export {
   type VersionId,
 } from "./types";
 export { bibleChapters, bookList, bookName, getChapter, registerBibleDatabase, verseIds, type BibleDb } from "./repository";
-export { bookStore, useBookStore, type BookState } from "./store";
+export { bookStore, useBookStore, useChapterJumps, type BookState } from "./store";
 export {
   chapterRef,
   countRead,
+  finishedChapters,
   formatReference,
   isBookFinished,
   isChapterFinished,
@@ -29,5 +30,6 @@ export {
   verseKey,
   verseNumber,
   withVerseRead,
+  withoutChapter,
 } from "./utils";
 export { BIBLE_DATABASE, initBibleDatabase } from "./bible-db";

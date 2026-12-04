@@ -53,21 +53,34 @@ export function isChapterFinished(read: string[] | undefined, ids: string[]): bo
   return ids.every((id) => done.has(id));
 }
 
+type ReadMap = Record<string, string[]>;
+type VerseIdsOf = (ref: ChapterRef) => string[];
+
 /**
- * A book is finished in a version when every chapter that version has is finished (book picker, F7).
- * A chapter whose read list is shorter than its verse count can't be finished, so `verseIdsOf` (a query)
- * only runs for chapters that pass that test.
+ * Whether one chapter of a book is finished in a version. A read list shorter than the verse count can't be
+ * complete, so `verseIdsOf` (a query) only runs for chapters that pass that test.
  */
-export function isBookFinished(
-  book: BookSummary,
-  read: Record<string, string[]>,
-  verseIdsOf: (ref: ChapterRef) => string[],
-): boolean {
-  return book.chapters.every(({ chapter, verseCount }) => {
-    const ref = chapterRef(book.code, chapter);
-    const ids = read[ref];
-    return (ids?.length ?? 0) >= verseCount && isChapterFinished(ids, verseIdsOf(ref));
-  });
+function chapterIsFinished(code: BookCode, chapter: BookSummary["chapters"][number], read: ReadMap, verseIdsOf: VerseIdsOf) {
+  const ref = chapterRef(code, chapter.chapter);
+  const ids = read[ref];
+  return (ids?.length ?? 0) >= chapter.verseCount && isChapterFinished(ids, verseIdsOf(ref));
+}
+
+/** A book is finished in a version when every chapter that version has is finished (book picker, F7). */
+export function isBookFinished(book: BookSummary, read: ReadMap, verseIdsOf: VerseIdsOf): boolean {
+  return book.chapters.every((c) => chapterIsFinished(book.code, c, read, verseIdsOf));
+}
+
+/** The numbers of the book's chapters finished in this version (chapter page, F7). */
+export function finishedChapters(book: BookSummary, read: ReadMap, verseIdsOf: VerseIdsOf): Set<number> {
+  return new Set(book.chapters.filter((c) => chapterIsFinished(book.code, c, read, verseIdsOf)).map((c) => c.chapter));
+}
+
+/** The read lists without one chapter (mark as unread); the same object when it has none. */
+export function withoutChapter(read: ReadMap, ref: ChapterRef): ReadMap {
+  if (!(ref in read)) return read;
+  const { [ref]: _removed, ...rest } = read;
+  return rest;
 }
 
 /**

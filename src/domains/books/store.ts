@@ -9,7 +9,7 @@ import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
 import { DEFAULT_VERSION, VERSION_IDS, type ChapterRef, type VersionId } from "./types";
-import { isChapterFinished, withVerseRead } from "./utils";
+import { isChapterFinished, withoutChapter, withVerseRead } from "./utils";
 
 const STORAGE_KEY = "oliva.books.v1";
 
@@ -46,6 +46,8 @@ function load(): BookState {
 
 let state = load();
 const listeners = new Set<() => void>();
+/** Chapters opened from the book picker this session (not persisted): Lire remounts its feed when it changes. */
+let jumps = 0;
 
 function update(next: BookState) {
   state = next;
@@ -56,6 +58,11 @@ function update(next: BookState) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+/** Counts chapters opened from the book picker; Lire keys its feed on it to reopen at the resume point. */
+export function useChapterJumps(): number {
+  return useSyncExternalStore(subscribe, () => jumps);
 }
 
 /** Subscribe to a slice of the books state. The selector must return a primitive or a stable reference. */
@@ -77,6 +84,18 @@ export const bookStore = {
     const before = state.read[ref];
     if (isChapterFinished(before, ids)) return;
     update({ ...state, read: { ...state.read, [ref]: [...new Set([...(before ?? []), ...ids])] } });
+  },
+
+  /** Clears the chapter's read verses (chapter page, F7), in every version. Likes and the resume point stay. */
+  markChapterUnread(ref: ChapterRef) {
+    const read = withoutChapter(state.read, ref);
+    if (read !== state.read) update({ ...state, read });
+  },
+
+  /** Opens Lire on a chapter picked in the book picker: moves the resume point and asks Lire to reopen there. */
+  goToChapter(ref: ChapterRef, firstVerseId: string) {
+    jumps += 1;
+    update({ ...state, resume: `${ref}.${firstVerseId}` });
   },
 
   /** Returns the new like state. */
