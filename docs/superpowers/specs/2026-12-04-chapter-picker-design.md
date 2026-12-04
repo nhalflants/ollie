@@ -1,6 +1,6 @@
 ---
 title: Chapter page in the book picker (design)
-status: draft 2026-12-04, awaiting approval
+status: approved 2026-12-04, built
 updated: 2026-12-04
 read-when: Before building or changing the chapter page (/books/[book]), marking chapters read or unread, or jumping Lire to a chapter.
 related:
@@ -55,6 +55,7 @@ The book picker ends on a placeholder. This step finishes F7: the reader sees a 
 - The check uses the primary colour (`accent.primary`, gold).
 - Mark read / unread through a long-press native menu.
 - Jump by reopening the feed. Context menu, with the action sheet as fallback.
+- *Built:* the fallback was used. An `@expo/ui` `ContextMenu` around the tile never opened on the Simulator: the React Native `Pressable` inside `RNHostView` took the long-press as a tap. The tile now opens `ActionSheetIOS` on long-press («&nbsp;Chapitre {n}&nbsp;», the action, «&nbsp;Annuler&nbsp;»). Lire's jump closes the sheet with `router.dismissTo("/")`.
 
 ## My calls (correct anything)
 

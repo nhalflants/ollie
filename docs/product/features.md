@@ -176,7 +176,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Tap **Share** | Share card editor (F10) |
 | Tap **Study** | Study sheet (F5) |
 | Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
-| Tap book pill | Book picker (F7). In plan reading the pill does nothing. |
+| Tap book pill | Book picker (F7): pick a book, then a chapter, and Lire reopens on that chapter. In plan reading the pill does nothing. |
 | Firm pull up on the last verse of a chapter | «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1, across bundled books (Genèse 50 → Jean 1). A light pull or a flick bounces; the last bundled chapter only bounces. In plan reading, the day's last verse leads to the day-complete page (F6) with a normal swipe. *(Changed 2026-12-01: Lire no longer has a chapter-end page.)* |
 | Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (in plan reading, only within the day) |
 
@@ -199,8 +199,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Implementation status (2026-11-30, Genesis only):**
 - Built: paging feed on the light/dark background (scenes parked), one Dynamic Type verse size with internal scroll for long verses, verse reveal, top bar, progress thread with scrub preview, action rail (J'aime works; Reflect/Share/Study are visual only), double-tap to like + heart animation + haptic, tap to hide chrome (incl. tab bar), 1.5 s read rule, resume point, one chapter per feed with the «&nbsp;On continue avec&nbsp;» / «&nbsp;Retour à&nbsp;» title cards, reading across every book of the version (66 in JND), the shared session-driven `VerseFeed` used by Lire and plan reading.
-- Built 2026-12-03: the book pill opens the book picker sheet (F7).
-- Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, choosing a chapter (F7), study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
+- Built 2026-12-03/04: the book pill opens the book picker sheet, and picking a chapter reopens Lire there (F7).
+- Not yet: the selection haptic on verse settle and its "Feel each verse" setting (removed for now; returns with Settings, F13), context cards (F4), the Book intro slide, study sheet (F5), Reflect sheet, share (F10), pause nudge, detour mode, highlighted words, scenes, VoiceOver "Verses" rotor, deep links.
 
 **Content & data:**
 - Bible text from a bundled read-only SQLite file, `assets/bible/bible.db` (see F11), queried one chapter at a time. Built by `scripts/build-bible-db.mjs` from `data/jnd.json` (French J. N. Darby, 31,167 verses) and `data/aelf.json`.
@@ -331,7 +331,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Entry points:** book pill in the Read top bar (Lire only); later Discover → "All books".
 
-**Spec:** `docs/superpowers/specs/2026-12-03-book-picker-design.md`. *(Changed 2026-12-03: a single list with two testament sections replaces the segmented control, genre groups and per-book progress bars, and a book opens its own chapter screen instead of a grid inside the list.)*
+**Specs:** `docs/superpowers/specs/2026-12-03-book-picker-design.md` (book list), `docs/superpowers/specs/2026-12-04-chapter-picker-design.md` (chapter page). *(Changed 2026-12-03: a single list with two testament sections replaces the segmented control, genre groups and per-book progress bars, and a book opens its own chapter screen instead of a grid inside the list.)*
 
 **Layout:** a form sheet at full height titled «&nbsp;Livres&nbsp;», with a close button and a native search bar («&nbsp;Rechercher un livre&nbsp;»).
 - One scrolling list of the version's books in canonical order (66 in Darby, 74 in AELF), under two section headers: «&nbsp;Ancien Testament&nbsp;», «&nbsp;Nouveau Testament&nbsp;».
@@ -342,11 +342,16 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Behaviour:**
 - A book is **finished** when every chapter the version has is finished (F3 rule), including chapters finished in a reading plan. Nothing new is stored.
 - Tapping a book pushes its **chapter screen** inside the sheet (`/books/[book]`), titled with the book's name and with a back button.
-- *Built 2026-12-03:* the chapter screen is a placeholder («&nbsp;Le choix du chapitre arrive bientôt.&nbsp;»).
-- *Next:* a chapter grid on that screen (finished = filled + check, partially read = partial ring, current = gold ring). Tapping a chapter jumps the feed to verse 1, or to the first unread verse with a choice: "Start at verse 1" / "Continue at verse 12". Long-press a chapter → "Mark as read" / "Mark as unread".
+- **Chapter page:**
+  - At the top, the book's progress: «&nbsp;{n} / {total} chapitres lus&nbsp;» with a progress bar.
+  - Then a compact grid, 5 square tiles per row, numbers in tabular figures. A finished chapter gets a small gold check (`accent.primary`) in its corner. Unread and partly read chapters show only their number. The chapter Lire is on is filled with `text.primary`, with its number in `bg.app`.
+- **Tap a chapter:** the sheet closes and Lire reopens on that chapter's first verse; the resume point moves there. A tap on the current chapter only closes the sheet. *(Decided 2026-12-04: no "continue at verse 12" choice.)*
+- **Long-press a chapter:** a native action sheet, titled «&nbsp;Chapitre {n}&nbsp;», with «&nbsp;Marquer comme lu&nbsp;» (or «&nbsp;Marquer comme non lu&nbsp;» on a finished chapter) and «&nbsp;Annuler&nbsp;».
+  - Marking read sets every verse of the chapter read in this version. Marking unread clears the chapter's read verses. Likes and the resume point are untouched.
+  - VoiceOver offers the same action as a custom action on the tile.
 
 **Acceptance criteria:**
-- [ ] Any chapter reachable in ≤ 3 taps from Read.
+- [x] Any chapter reachable in ≤ 3 taps from Read (pill → book → chapter).
 - [ ] Progress state matches F3 reading rules exactly.
 - [x] Books in canonical order, by testament, with chapter counts and a check on finished books.
 - [x] Search is accent-insensitive.
