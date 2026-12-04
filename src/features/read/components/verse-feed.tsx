@@ -42,10 +42,10 @@ type VerseFeedProps = {
   session: ReadingSession;
   /** Space kept free under the reading area, above the bottom safe area (tab bar in Lire). */
   bottomClearance: number;
-  /** Plan reading: a close button in the top bar. */
-  onClose?: () => void;
   /** Lire: the book pill opens the book picker (F7). */
   onChooseBook?: () => void;
+  /** Space for a native header action over the top bar (plan reading). */
+  headerRightClearance?: number;
 };
 
 /** The chapter at `index` in the session, in the version being read. */
@@ -67,7 +67,7 @@ function sessionChapter(chapters: ChapterRef[], index: number, version: VersionI
  * Within a chapter, one position drives everything: `index`, the slide the pager came to rest on.
  * It sets the top bar, rail and reveal, and starts the session's resume point and read timer.
  */
-export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: VerseFeedProps) {
+export function VerseFeed({ session, bottomClearance, onChooseBook, headerRightClearance }: VerseFeedProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const listRef = useRef<FlatList<FeedItem>>(null);
@@ -236,8 +236,8 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
             chapter={chapter}
             position={onEnd ? null : `${currentVerse} / ${verseTexts.length}`}
             onPreviousChapter={hasPrevious ? () => changeChapter("back") : undefined}
-            onClose={onClose}
             onChooseBook={onChooseBook}
+            rightClearance={headerRightClearance}
           />
         </ChromeFade>
 

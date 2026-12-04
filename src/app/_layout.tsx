@@ -108,6 +108,11 @@ export default function RootLayout() {
                 name="plan/[id]/read"
                 options={{
                   presentation: "fullScreenModal",
+                  headerShown: true,
+                  headerTransparent: true,
+                  headerShadowVisible: false,
+                  headerBackVisible: false,
+                  title: "",
                   contentStyle: {
                     backgroundColor: (scheme === "dark" ? dark : light).bg.app,
                   },

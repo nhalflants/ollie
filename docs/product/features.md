@@ -176,7 +176,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 | Tap **Share** | Share card editor (F10) |
 | Tap **Study** | Study sheet (F5) |
 | Drag **ProgressThread** | Scrub within chapter with verse preview bubble |
-| Tap book pill | Book picker (F7): pick a book, then a chapter, and Lire reopens on that chapter. In plan reading the pill does nothing. |
+| Tap book pill | Book picker (F7): pick a book, then a chapter, and Lire reopens on that chapter. In plan reading the chapter label is static, with no picker chevron or chapter selection. |
 | Firm pull up on the last verse of a chapter | «&nbsp;On continue avec&nbsp;» title card → the next chapter's verse 1, across bundled books (Genèse 50 → Jean 1). A light pull or a flick bounces; the last bundled chapter only bounces. In plan reading, the day's last verse leads to the day-complete page (F6) with a normal swipe. *(Changed 2026-12-01: Lire no longer has a chapter-end page.)* |
 | Firm pull down on the first verse of a chapter | «&nbsp;Retour à&nbsp;» title card → the last verse of the previous chapter (in plan reading, only within the day) |
 
@@ -549,6 +549,8 @@ Non-UI requirements that apply to all features.
 **Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
 
 **Entry points:** plan shelves in Découvrir (F9) and the plan card in Today (F2, item 5) open the plan sheet (`/plan/[id]`, a form sheet with no list of days). « Continuer la lecture » on the sheet, and « Continuer » on the active plan card, open **plan reading** (`/plan/[id]/read`): the verse feed (F3) full screen over the current day's chapters, ending on the day-complete page (F6).
+
+**Plan reading header:** keep the same book/chapter and verse-position pills as Lire, on one line. The book/chapter pill is a static label without the picker chevron; there is no chapter selector in a plan. A native close button sits at the right edge of that line, above the feed, and stays available when feed chrome is hidden. The position pill leaves room for it. The verse area and progress thread keep their existing vertical positions.
 
 **Content & data:**
 - **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.

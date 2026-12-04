@@ -1,7 +1,7 @@
 ---
 title: Plan reading — one verse feed, two entry points
 status: built 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-04
 read-when: Before changing the verse feed, the plan reading path, the day-complete page, or how reading counts toward plans.
 related:
   - docs/product/features.md # F3 Read, F6 Chapter end, F16 Reading plans
@@ -88,8 +88,8 @@ export function VerseFeed(props: {
   session: ReadingSession;
   /** Space under the reading area: tab bar clearance in Lire, safe area only in the plan modal. */
   bottomClearance: number;
-  /** Plan reading: close button in the top bar. */
-  onClose?: () => void;
+  /** Plan reading: space for the native close button over the top bar. */
+  headerRightClearance?: number;
 }): JSX.Element;
 ```
 
@@ -159,7 +159,7 @@ export function VerseFeed(props: {
 
 ## Left to the builder
 
-- Exact top-bar treatment in plan mode (close button placement, whether a «&nbsp;Jour d&nbsp;» label shows), within design-system §5.2.
+- Plan top bar (resolved 2026-12-04): use the same book/chapter and position pills as Lire, on one row. The chapter label has no picker chevron and cannot open chapter selection. An Expo Router native close button overlays the row at the right; the position pill reserves its hit target and a gap. The button remains available when the feed chrome is hidden. No «&nbsp;Jour d&nbsp;» label is added.
 - Where the grown tree sits on the final-day screen (Oliva stays in the ring; the tree is not a character).
 - Whether read-ahead remounts the feed behind a title card or cross-fades.
 

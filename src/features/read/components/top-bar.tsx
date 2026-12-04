@@ -12,14 +12,14 @@ type TopBarProps = {
   position: string | null;
   /** VoiceOver action «Chapitre précédent» (the visual way back is a pull down on verse 1). */
   onPreviousChapter?: () => void;
-  /** Plan reading: a close button on the right. */
-  onClose?: () => void;
   /** Lire: the book pill opens the book picker (F7). Without it the pill is not pressable (plan reading). */
   onChooseBook?: () => void;
+  /** Space for an overlaid native header action. */
+  rightClearance?: number;
 };
 
 /** Feed top bar (design-system §7.5): book pill ("Genèse 3") on the left, position pill on the right. */
-export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose, onChooseBook }: TopBarProps) {
+export function TopBar({ bookName, chapter, position, onPreviousChapter, onChooseBook, rightClearance = 0 }: TopBarProps) {
   const colors = useColors();
   return (
     <View
@@ -28,6 +28,7 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose
         justifyContent: "space-between",
         alignItems: "center",
         paddingHorizontal: layout.screenMargin,
+        paddingRight: layout.screenMargin + rightClearance,
         gap: spacing.sm,
       }}
     >
@@ -41,9 +42,8 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose
         onPress={onChooseBook}
       >
         <ThemedText variant="uiCallout" maxFontSizeMultiplier={1.4}>{`${bookName} ${chapter}`}</ThemedText>
-        <SymbolView name="chevron.down" size={10} weight="semibold" tintColor={colors.text.primary} />
+        {onChooseBook ? <SymbolView name="chevron.down" size={10} weight="semibold" tintColor={colors.text.primary} /> : null}
       </Pill>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
       {position ? (
         <Pill>
           <ThemedText
@@ -56,12 +56,6 @@ export function TopBar({ bookName, chapter, position, onPreviousChapter, onClose
           </ThemedText>
         </Pill>
       ) : null}
-      {onClose ? (
-        <Pill accessibilityLabel="Fermer" onPress={onClose}>
-          <SymbolView name="xmark" size={12} weight="semibold" tintColor={colors.text.primary} />
-        </Pill>
-      ) : null}
-      </View>
     </View>
   );
 }
