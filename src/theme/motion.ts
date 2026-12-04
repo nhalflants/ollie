@@ -1,7 +1,6 @@
 // Motion tokens from docs/brand/design-system.md §8, translated to Reanimated 4.
 // SwiftUI springs (response, dampingFraction) map to Reanimated's (duration, dampingRatio).
-
-import { Easing } from "react-native-reanimated";
+// Plain numbers with no imports, so pure code (and `npm test`) can import "@/theme/motion"; curves are in easing.ts.
 
 export const spring = {
   /** Like icon only. */
@@ -14,11 +13,6 @@ export const duration = {
   reveal: 320,
   revealStagger: 80,
   ring: 900,
-} as const;
-
-export const easing = {
-  /** Entering / exiting: verse reveal, chrome, press. */
-  out: Easing.bezier(0.23, 1, 0.32, 1),
 } as const;
 
 /** A verse counts as read after its slide has been settled on screen this long (features F3). */

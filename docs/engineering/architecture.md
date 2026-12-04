@@ -26,18 +26,17 @@ src/
 │       │   └── bible-feed-view.tsx
 │       ├── hooks/           use-*.ts
 │       ├── stores/          state shared inside the feature (*-store.ts)
-│       ├── utils.ts         pure functions, no React (one file per feature)
+│       ├── utils.ts         pure functions, no React (one file per feature): the feed, the chapter cursor, pull and transition rules
 │       └── constants.ts
 ├── domains/                 shared models, data access and state; no UI
 │   ├── books/               Bible text, verse keys, reading progress, likes, the version being read
 │   │   ├── index.ts         public API
-│   │   ├── keys.ts          verse keys and chapter refs: pure, the second public entry (@/domains/books/keys)
+│   │   ├── keys.ts          verse keys and chapter refs (parse, build, where reading opens, the reference label): pure, the second public entry (@/domains/books/keys)
 │   │   ├── types.ts
 │   │   ├── repository.ts    the only file that knows where the text comes from: queries bible.db, one chapter at a time
 │   │   ├── bible-db.ts      app-side only: the bible.db asset, its copy and registration (never loaded by tests)
 │   │   ├── progress.ts      reading progress (read verses, likes, resume point, version) and the "finished" rule; storage and text passed in, tested on node:sqlite
-│   │   ├── store.ts         app side: the progress instance on localStorage (key oliva.books.v1) and its React hooks
-│   │   └── utils.ts
+│   │   └── store.ts         app side: the progress instance on localStorage (key oliva.books.v1) and its React hooks
 │   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
 ├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
@@ -60,7 +59,7 @@ assets/bible/bible.db        the read-only Bible database, built by `npm run bui
 7. **`-view` suffix only for a feature's top-level view** (`bible-feed-view.tsx`, `BibleFeedView`). Other components have plain names.
 8. **A component that grows private parts becomes a folder:** `components/day-complete-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
 9. **One `utils.ts` per feature** for our own pure helpers (formatting, copy, rules), tested in `utils.test.ts` beside it; no `utils/` folder. **`lib/`** (when needed) holds setup and wrappers around third-party SDKs such as analytics or notifications.
-10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`. `@/` resolves in tests too (`scripts/test-alias.mjs`, loaded with `node --import`).
+10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`. `@/` resolves in tests too (`scripts/test-alias.mjs`, loaded with `node --import`). Pure code imports `@/theme/motion`, not `@/theme`, whose index loads React Native.
 
 ## Storage keys
 

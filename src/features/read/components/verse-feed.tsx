@@ -10,7 +10,7 @@ import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
 import { chromeStore, useChromeVisible } from "../stores/chrome-store";
-import { buildChapterFeed, lastVerseIndex, releaseIntent, startPosition, type Direction, type FeedItem } from "../utils";
+import { openCursor, releaseIntent, turnCursor, type Direction, type FeedItem, type FeedSource } from "../utils";
 import { ActionRail } from "./action-rail";
 import { ChapterTitleCard } from "./chapter-title-card";
 import { ChromeFade } from "./chrome-fade";
@@ -79,26 +79,22 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
 
   const { chapters } = session;
   const hasEnd = session.end !== undefined;
-  const feedFor = (index: number) =>
-    buildChapterFeed(sessionChapter(chapters, index, version), hasEnd && index === chapters.length - 1);
-
-  // The chapter on screen (an index into the session) and the slide its list opens on (changes only with a chapter swap).
-  const [position, setPosition] = useState(() => {
-    const chapter = Math.min(Math.max(0, session.start.chapter), chapters.length - 1);
-    return { chapter, index: startPosition(feedFor(chapter), session.start.verse) };
-  });
-  const current = sessionChapter(chapters, position.chapter, version);
-  const { ref, chapter, bookName } = current;
-  const feed = useMemo(
-    () => buildChapterFeed(current, hasEnd && position.chapter === chapters.length - 1),
-    [current, hasEnd, position.chapter, chapters.length],
+  const source = useMemo<FeedSource>(
+    () => ({ count: chapters.length, hasEnd, chapterAt: (i) => sessionChapter(chapters, i, version) }),
+    [chapters, hasEnd, version],
   );
+
+  // Where the feed is: the chapter on screen, its slides, and the slide the pager rests on (`index`).
+  const [cursor, setCursor] = useState(() => openCursor(source, session.start));
+  const { feed, settled: index } = cursor;
+  const settleOn = (target: number) => setCursor((c) => (c.settled === target ? c : { ...c, settled: target }));
+  const current = source.chapterAt(cursor.chapter);
+  const { ref, chapter, bookName } = current;
   // The progress thread works by position: texts for its preview, labels for its bubble.
   const verseTexts = useMemo(() => current.verses.map((v) => v.text), [current]);
   const verseLabels = useMemo(() => current.verses.map((v) => v.label), [current]);
 
   const [height, setHeight] = useState(0);
-  const [index, setIndex] = useState(position.index);
   // Verses revealed once are shown without animation afterwards (§8.2). Created once, never replaced.
   const [revealed] = useState(() => new Set<string>());
   const [card, setCard] = useState({ eyebrow: "", title: "" });
@@ -109,8 +105,7 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
   const item = feed.items[index] ?? feed.items[0];
   const currentVerse = item.type === "verse" ? item.position : verseTexts.length;
   const onEnd = item.type === "end";
-  const hasPrevious = position.chapter > 0;
-  const hasNext = position.chapter < chapters.length - 1;
+  const hasPrevious = cursor.chapter > 0;
 
   // The verse and the end page stay between the top bar and the bottom bar (or the bottom edge).
   const readingTop = insets.top + TOP_BAR_OFFSET + PILL_HEIGHT + spacing.lg;
@@ -133,7 +128,7 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
   const jumpTo = (target: number, animated: boolean) => {
     listRef.current?.scrollToIndex({ index: target, animated });
     // A jump without animation has no momentum event: settle right away.
-    if (!animated) setIndex(target);
+    if (!animated) settleOn(target);
   };
 
   const toggleLike = (key: string) => {
@@ -146,31 +141,25 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
 
   /** Fade to the title card, swap the chapter while hidden, fade back in. */
   const changeChapter = (to: Direction) => {
-    const targetIndex = position.chapter + (to === "forward" ? 1 : -1);
-    if (targetIndex < 0 || targetIndex >= chapters.length || transition.busy) return;
-    const target = sessionChapter(chapters, targetIndex, version);
+    const next = transition.busy ? null : turnCursor(source, cursor, to);
+    if (!next) return;
+    const target = source.chapterAt(next.chapter);
     const eyebrow = to === "forward" ? "On continue avec" : "Retour à";
     const title = `${target.bookName} ${target.chapter}`;
     setCard({ eyebrow, title });
     AccessibilityInfo.announceForAccessibility(`${eyebrow} ${title}`);
     transition.run(to, () => {
-      const nextFeed = feedFor(targetIndex);
-      // Forward opens on verse 1 (it reveals); back lands on the last verse, shown as already read.
-      const startIndex = to === "forward" ? 0 : lastVerseIndex(nextFeed);
-      if (to === "back") revealed.add(nextFeed.items[startIndex].key);
-      setPosition({ chapter: targetIndex, index: startIndex });
-      setIndex(startIndex);
+      // Back lands on the last verse, shown as already read.
+      if (to === "back") revealed.add(next.feed.items[next.opening].key);
+      setCursor(next);
     });
   };
 
   // A firm pull at either end of the chapter changes chapter; a light pull or a flick only bounces.
   const onScrollEndDrag = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const intent = releaseIntent({
+    const intent = releaseIntent(source, cursor, {
       offsetY: e.nativeEvent.contentOffset.y,
-      maxOffsetY: (feed.items.length - 1) * height,
-      hasPrev: index === 0 && hasPrevious,
-      // The end page is reached with a normal swipe and never pulls forward.
-      hasNext: !onEnd && index === feed.items.length - 1 && hasNext,
+      pageHeight: height,
       busy: transition.busy,
     });
     if (intent) changeChapter(intent);
@@ -216,7 +205,7 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
             renderItem={renderItem}
             extraData={{ index, likes, height, colors, holding: transition.holding, end: session.end }}
             getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
-            initialScrollIndex={position.index}
+            initialScrollIndex={cursor.opening}
             pagingEnabled
             decelerationRate="fast"
             showsVerticalScrollIndicator={false}
@@ -226,7 +215,7 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
             maxToRenderPerBatch={3}
             windowSize={5}
             onScrollEndDrag={onScrollEndDrag}
-            onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.y / height))}
+            onMomentumScrollEnd={(e) => settleOn(Math.round(e.nativeEvent.contentOffset.y / height))}
             onScrollToIndexFailed={({ index: target }) =>
               listRef.current?.scrollToOffset({ offset: target * height, animated: false })
             }
