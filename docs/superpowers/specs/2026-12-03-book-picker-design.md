@@ -24,7 +24,7 @@ The pill in the Lire top bar ("Genèse 3 ⌄") does nothing yet. Readers need a 
 - **One scrolling list with two sections:** «&nbsp;Ancien Testament&nbsp;», «&nbsp;Nouveau Testament&nbsp;». Each row shows the book name and its chapter count, for example «&nbsp;50 chapitres&nbsp;» or «&nbsp;1 chapitre&nbsp;».
 - **Search:** filters books by name.
 - **Read mark:** a book is marked read when every one of its chapters is finished.
-- **Every book is tappable.** A tap pushes a chapter screen inside the sheet. For now that screen is a placeholder.
+- **Every book is tappable.** A tap pushes a chapter screen inside the sheet. For now that screen is a placeholder. *(Superseded 2026-12-04: the chapter page is specified in `2026-12-04-chapter-picker-design.md`.)*
 
 ## Non-goals (this step)
 
@@ -58,7 +58,7 @@ The pill in the Lire top bar ("Genèse 3 ⌄") does nothing yet. Readers need a 
 - **Search:** case-, accent- and space-insensitive "contains" on the book name. «&nbsp;genese&nbsp;» finds Genèse, «&nbsp;1co&nbsp;» finds 1 Corinthiens. Sections with no match hide. With no result at all: «&nbsp;Aucun livre ne correspond à «&nbsp;{query}&nbsp;».&nbsp;» Abbreviations like «&nbsp;jn&nbsp;» wait for F9's reference table.
 - **Sheet chrome:** the title «&nbsp;Livres&nbsp;», the native close button (`Stack.Toolbar`, as in the plan sheet), the large detent only (`sheetAllowedDetents: [1]`, because search needs the height), `bg.sheet` background. The search placeholder is «&nbsp;Rechercher un livre&nbsp;».
 - **Rows:** book name in `ui.body` / `text.primary`. The count in `ui.callout` / `text.secondary`, tabular numerals. Section headers in `ui.title`. Native-style rows of at least 44 pt with hairline separators. Section headers don't stick, so they don't pile up under the glass header.
-- **Chapter screen (placeholder):** the header title is the book name, with a back button to the list. The body reads «&nbsp;Le choix du chapitre arrive bientôt.&nbsp;» The route takes the book code (`/books/GEN`).
+- **Chapter screen (placeholder, superseded by `2026-12-04-chapter-picker-design.md`):** the header title is the book name, with a back button to the list. The body reads «&nbsp;Le choix du chapitre arrive bientôt.&nbsp;» The route takes the book code (`/books/GEN`).
 - **Top bar pill:** opens `/books` in Lire only. The accessibility hint becomes «&nbsp;Choisir un livre&nbsp;». In plan reading the pill stays inert.
 
 ## Left to the builder

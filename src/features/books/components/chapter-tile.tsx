@@ -57,7 +57,15 @@ export function ChapterTile({ chapter, size, finished, current, onPress, onToggl
         },
       ]}
     >
-      <ThemedText variant="uiTitle" color={current ? colors.bg.app : colors.text.primary} style={styles.number}>
+      {/* «150» must stay on one line at the largest text sizes: shrink to fit the tile instead of wrapping. */}
+      <ThemedText
+        variant="uiTitle"
+        color={current ? colors.bg.app : colors.text.primary}
+        style={styles.number}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.5}
+      >
         {chapter}
       </ThemedText>
       {finished ? (
@@ -76,6 +84,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  number: { fontVariant: ["tabular-nums"] },
+  number: { fontVariant: ["tabular-nums"], paddingHorizontal: 4 },
   check: { position: "absolute", top: spacing.xs + 2, right: spacing.xs + 2 },
 });

@@ -347,7 +347,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
   - Then a compact grid, 5 square tiles per row, numbers in tabular figures. A finished chapter gets a small gold check (`accent.primary`) in its corner. Unread and partly read chapters show only their number. The chapter Lire is on is filled with `text.primary`, with its number in `bg.app`.
 - **Tap a chapter:** the sheet closes and Lire reopens on that chapter's first verse; the resume point moves there. A tap on the current chapter only closes the sheet. *(Decided 2026-12-04: no "continue at verse 12" choice.)*
 - **Long-press a chapter:** a native action sheet, titled «&nbsp;Chapitre {n}&nbsp;», with «&nbsp;Marquer comme lu&nbsp;» (or «&nbsp;Marquer comme non lu&nbsp;» on a finished chapter) and «&nbsp;Annuler&nbsp;».
-  - Marking read sets every verse of the chapter read in this version. Marking unread clears the chapter's read verses. Likes and the resume point are untouched.
+  - Marking read sets every verse of the chapter read in this version. Marking unread clears the chapter's read verses, in every version. Likes and the resume point are untouched.
   - VoiceOver offers the same action as a custom action on the tile.
 
 **Acceptance criteria:**
