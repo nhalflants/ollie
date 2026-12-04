@@ -3,7 +3,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { createReadingProgress, STORAGE_KEY, type ProgressRepository, type ProgressStorage } from "./progress.ts";
+import {
+  createReadingProgress,
+  RESUME_STORAGE_KEY,
+  STORAGE_KEY,
+  type ProgressRepository,
+  type ProgressStorage,
+} from "./progress.ts";
 import { createBibleRepository } from "./repository.ts";
 import { fixture } from "./test-fixtures.ts";
 import type { ChapterRef, VersionId } from "./types.ts";
@@ -11,12 +17,17 @@ import type { ChapterRef, VersionId } from "./types.ts";
 // The fixture's verses: JND DAN 3 has 23 and 91 (shown as 24), AELF DAN 3 has 24; AELF has EST 0 (1a) and
 // EST 4 (17, 17a, 17b), JND has no Esther.
 
-function memoryStorage(saved?: string): ProgressStorage & { saved(): string | undefined } {
+/** Storage in memory, optionally holding saved progress, that counts the writes to each key. */
+function memoryStorage(saved?: string): ProgressStorage & { writes: Map<string, number> } {
   const items = new Map<string, string>(saved === undefined ? [] : [[STORAGE_KEY, saved]]);
+  const writes = new Map<string, number>();
   return {
     getItem: (key) => items.get(key) ?? null,
-    setItem: (key, value) => void items.set(key, value),
-    saved: () => items.get(STORAGE_KEY),
+    setItem: (key, value) => {
+      items.set(key, value);
+      writes.set(key, (writes.get(key) ?? 0) + 1);
+    },
+    writes,
   };
 }
 
@@ -59,12 +70,12 @@ test("marking a chapter read finishes it in this version only", () => {
 test("marking a chapter unread clears it in every version and keeps likes and the resume point", () => {
   const progress = progressIn("aelf");
   progress.markChapterRead("DAN.3");
-  progress.toggleLike("DAN.3.24");
+  progress.toggleLike("DAN.3.24", new Date("2026-12-04T08:00:00Z"));
   progress.setResume("DAN.3.24");
   progress.markChapterUnread("DAN.3");
 
   assert.deepEqual(progress.get().read, {});
-  assert.deepEqual(progress.get().likes, { "DAN.3.24": true });
+  assert.deepEqual(progress.get().likes, { "DAN.3.24": "2026-12-04T08:00:00.000Z" });
   assert.equal(progress.get().resume, "DAN.3.24");
 });
 
@@ -140,24 +151,68 @@ test("writes that change nothing don't save or notify", () => {
   assert.equal(notified, 0);
 });
 
+test("a like records when it was made, and unliking forgets it", () => {
+  const progress = progressIn("aelf");
+  assert.equal(progress.toggleLike("EST.4.17", new Date("2026-12-04T08:00:00Z")), true);
+  assert.equal(progress.toggleLike("EST.4.17a", new Date("2026-12-04T09:00:00Z")), true);
+  assert.deepEqual(progress.get().likes, {
+    "EST.4.17": "2026-12-04T08:00:00.000Z",
+    "EST.4.17a": "2026-12-04T09:00:00.000Z",
+  });
+
+  // Liking again after unliking takes the new time.
+  assert.equal(progress.toggleLike("EST.4.17"), false);
+  assert.deepEqual(Object.keys(progress.get().likes), ["EST.4.17a"]);
+  progress.toggleLike("EST.4.17", new Date("2026-12-04T10:00:00Z"));
+  assert.equal(progress.get().likes["EST.4.17"], "2026-12-04T10:00:00.000Z");
+});
+
 test("progress is saved and loaded again", () => {
   const storage = memoryStorage();
   const first = createReadingProgress({ storage, repository: countingRepository().repository });
   first.setVersion("aelf");
   first.markChapterRead("EST.0");
   first.toggleLike("EST.0.1a");
+  first.setResume("EST.0.1a");
 
   const second = createReadingProgress({ storage, repository: countingRepository().repository });
   assert.deepEqual(second.get(), first.get());
 });
 
+test("moving the resume point saves only its own key, and reading saves only the progress key", () => {
+  const storage = memoryStorage();
+  const progress = createReadingProgress({ storage, repository: countingRepository().repository });
+  progress.setVersion("aelf");
+  storage.writes.clear();
+
+  progress.setResume("EST.4.17");
+  progress.goToChapter("EST.0");
+  assert.deepEqual(Object.fromEntries(storage.writes), { [RESUME_STORAGE_KEY]: 2 });
+
+  storage.writes.clear();
+  progress.markVerseRead("EST.4", "17");
+  progress.toggleLike("EST.4.17");
+  assert.deepEqual(Object.fromEntries(storage.writes), { [STORAGE_KEY]: 2 });
+});
+
+test("the progress key doesn't hold the resume point", () => {
+  const storage = memoryStorage(JSON.stringify({ resume: "GEN.1.1" }));
+  const progress = createReadingProgress({ storage, repository: countingRepository().repository });
+  assert.equal(progress.get().resume, null);
+
+  progress.setResume("EST.4.17");
+  progress.markVerseRead("EST.4", "17");
+  assert.equal(storage.getItem(RESUME_STORAGE_KEY), "EST.4.17");
+  assert.equal("resume" in JSON.parse(storage.getItem(STORAGE_KEY) ?? "{}"), false);
+});
+
 test("an unknown saved version or unreadable data falls back to the defaults", () => {
   const unknown = createReadingProgress({
-    storage: memoryStorage(JSON.stringify({ version: "kjv", likes: { "GEN.1.1": true } })),
+    storage: memoryStorage(JSON.stringify({ version: "kjv", likes: { "GEN.1.1": "2026-12-04T08:00:00.000Z" } })),
     repository: countingRepository().repository,
   });
   assert.equal(unknown.get().version, "jnd");
-  assert.deepEqual(unknown.get().likes, { "GEN.1.1": true });
+  assert.deepEqual(unknown.get().likes, { "GEN.1.1": "2026-12-04T08:00:00.000Z" });
 
   const broken = createReadingProgress({ storage: memoryStorage("{"), repository: countingRepository().repository });
   assert.deepEqual(broken.get(), { read: {}, likes: {}, resume: null, version: "jnd" });

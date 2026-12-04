@@ -181,7 +181,7 @@ export function VerseFeed({ session, bottomClearance, onChooseBook, headerRightC
         readingBottom={readingBottom}
         active={active}
         revealed={revealed.has(slide.key)}
-        liked={likes[slide.key] === true}
+        liked={slide.key in likes}
         onRevealed={(key) => revealed.add(key)}
         onLike={toggleLike}
         onToggleChrome={chromeStore.toggle}
@@ -258,7 +258,7 @@ export function VerseFeed({ session, bottomClearance, onChooseBook, headerRightC
               edge="right"
               style={{ position: "absolute", right: spacing.xs, bottom: readingBottom }}
             >
-              <ActionRail liked={likes[item.key] === true} onLike={() => toggleLike(item.key)} />
+              <ActionRail liked={item.key in likes} onLike={() => toggleLike(item.key)} />
             </ChromeFade>
           </>
         ) : null}

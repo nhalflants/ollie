@@ -3,17 +3,24 @@
 // Every address is a shared verse key or chapter ref, so likes, progress and the resume point survive a version switch
 // (spec 2026-12-02-bible-database-design). Callers speak in chapters; this module looks up each version's verses.
 // Pure: storage and the Bible text are passed in, so `npm test` runs it on node:sqlite (store.ts makes the app's one).
+// The resume point has its own key: it moves on every settled verse, and saving it must not rewrite every verse read.
 
 import { chapterRef, isBookCode, parseVerseKey, verseKey } from "./keys.ts";
 import { DEFAULT_VERSION, VERSION_IDS, type BookCode, type BookSummary, type ChapterRef, type VersionId } from "./types.ts";
 
+/** Read verses, likes and the version: everything but the resume point. */
 export const STORAGE_KEY = "oliva.books.v1";
+/** The resume point alone, as the plain verse key "GEN.1.3". */
+export const RESUME_STORAGE_KEY = "oliva.books.resume.v1";
 
 export type BookState = {
   /** Verse ids read per chapter, keyed "EST.4": ["1", "2", "17a"]. Not a bitset: lettered verses don't fit one. */
   read: Record<string, string[]>;
-  /** Private likes (no counts in MVP), keyed by verse key "GEN.1.3". Shared across versions. */
-  likes: Record<string, true>;
+  /**
+   * Private likes (no counts in MVP): verse key "GEN.1.3" → when it was liked, an ISO time. Shared across versions.
+   * The time orders the J'aime list (F9), newest first.
+   */
+  likes: Record<string, string>;
   /** Last settled verse key, "GEN.1.3". */
   resume: string | null;
   /** The Bible version being read. */
@@ -49,14 +56,24 @@ const DEFAULT_STATE: BookState = { read: {}, likes: {}, resume: null, version: D
 
 /** Saved data merged over the defaults, so a new field needs no new storage key. */
 function load(storage: ProgressStorage): BookState {
+  const resume = storage.getItem(RESUME_STORAGE_KEY) || null;
   try {
     const raw = storage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
-    const merged = { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<BookState>) };
+    if (!raw) return { ...DEFAULT_STATE, resume };
+    const merged = { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<BookState>), resume };
     if (!(VERSION_IDS as readonly string[]).includes(merged.version)) merged.version = DEFAULT_VERSION;
     return merged;
   } catch {
-    return DEFAULT_STATE;
+    return { ...DEFAULT_STATE, resume };
+  }
+}
+
+/** Saves the keys whose part of the state changed. The two are independent: neither has to be saved with the other. */
+function save(storage: ProgressStorage, before: BookState, next: BookState) {
+  if (next.resume !== before.resume) storage.setItem(RESUME_STORAGE_KEY, next.resume ?? "");
+  if (next.read !== before.read || next.likes !== before.likes || next.version !== before.version) {
+    const { resume: _resume, ...saved } = next;
+    storage.setItem(STORAGE_KEY, JSON.stringify(saved));
   }
 }
 
@@ -67,8 +84,8 @@ export function createReadingProgress({ storage, repository }: { storage: Progre
   let jumps = 0;
 
   function update(next: BookState) {
+    save(storage, state, next);
     state = next;
-    storage.setItem(STORAGE_KEY, JSON.stringify(state));
     listeners.forEach((listener) => listener());
   }
 
@@ -168,10 +185,10 @@ export function createReadingProgress({ storage, repository }: { storage: Progre
     },
 
     /** Returns the new like state. */
-    toggleLike(key: string): boolean {
+    toggleLike(key: string, at = new Date()): boolean {
       const likes = { ...state.likes };
-      const on = !likes[key];
-      if (on) likes[key] = true;
+      const on = !(key in likes);
+      if (on) likes[key] = at.toISOString();
       else delete likes[key];
       update({ ...state, likes });
       return on;

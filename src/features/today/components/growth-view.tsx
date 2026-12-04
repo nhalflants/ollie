@@ -11,7 +11,12 @@ import {
 import { PlantGrowth } from "@/components/plant-growth"
 import { ThemedText } from "@/components/themed-text"
 import { useReadingProgress } from "@/domains/books"
-import { growthStage, shiftDay, summarizeStreak, useStreakState } from "@/domains/streak"
+import {
+  growthStage,
+  shiftDay,
+  summarizeStreak,
+  useStreakState,
+} from "@/domains/streak"
 import { layout, radius, spacing, useColors } from "@/theme"
 import { useReadingClock } from "../hooks/use-reading-clock"
 

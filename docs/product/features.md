@@ -190,7 +190,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
 - A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule counts for chapter progress, the future reading map (F7) and chapters-finished statistics; the reading-day metric uses F8's five-verse rule. A plan day completed on its day-complete page also marks its chapters finished (F16).
 - Reading in Lire **never** counts toward a reading plan (F16).
-- Progress is stored per verse on device: per chapter, the ids of the verses read (`"EST.4" → ["1", "17a"]`). Verse keys are shared by every version, so progress, likes and the resume point survive a version switch; a chapter is finished in a version when every verse that version has is read (spec 2026-12-02-bible-database-design).
+- Progress is stored per verse on device: per chapter, the ids of the verses read (`"EST.4" → ["1", "17a"]`). Likes are stored as verse key → the time it was liked. Verse keys are shared by every version, so progress, likes and the resume point survive a version switch; a chapter is finished in a version when every verse that version has is read (spec 2026-12-02-bible-database-design).
 
 **Pacing:**
 - Poetry books (`dusk` scene) get a 10% slower reveal and slightly larger line height (+2 pt), to slow the thumb.
@@ -397,7 +397,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 1. **Search field** (sticky): "Search a word, verse or reference".
 2. **Reading plans** (built, F16) — the starting points. Two kinds of card. First an **« En cours »** shelf of **active plan cards**, one per active plan (newest first), shown only when one is active: eyebrow « JOUR 5 SUR 21 », title, « Aujourd’hui : Jean 5 · 5 min », progress bar, the plan's Oliva and « Continuer ». With several, each card leaves the next one peeking. Then one shelf per plan group (eyebrow `label`, heading `title`) of **shelf cards**, which show only facts about the plan, never progress: artwork (fallback: the plan's grown Oliva on `bg.inset`), title, caption, then « 21 jours » (calendar icon) and « 5 min par jour » (clock icon). An active plan's shelf card gets a small check in the artwork's top-right corner. Shelf cards widen with Dynamic Type so words never break. Every card opens the plan sheet. These shelves replace the earlier "Start here" cards ("Meet Jesus — Gospel of John" is the `start-with-john` plan); the other starting points become plans in the catalogue. Personalising the order by onboarding reasons is still to do.
 3. **Topics** — chips opening curated verse collections in the feed: Peace · Hope · Forgiveness · Strength · Love · Grief · Gratitude · Anxiety · Purpose. (Collections play as a feed with a "Collection: Peace · 4 of 15" top bar and a short end page.)
-4. **Saved** — segmented: **J'aime** (verses you liked) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
+4. **Saved** — segmented: **J'aime** (verses you liked, newest first) · **Bookmarks** (verses and context cards) · **Reflections** (from Reflect, newest first, with reference). Each item opens in detour mode.
 5. **All books** → Chapter picker (F7).
 
 **Search behaviour:**

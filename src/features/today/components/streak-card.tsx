@@ -86,6 +86,7 @@ export function StreakCard() {
                     : colors.bg.inset,
                   borderColor:
                     today && !done ? colors.accent.primary : "transparent",
+                  borderWidth: today && !done ? 3 : 0,
                 },
               ]}
             >
