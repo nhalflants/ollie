@@ -1,7 +1,7 @@
 ---
 title: Daily readings on Aujourd'hui — card and readings page (design)
 status: draft 2026-12-03, reviewed, awaiting approval
-updated: 2026-12-03 (card made one button)
+updated: 2026-12-04 (compact contents card)
 read-when: Before building or changing the daily readings card, the readings page, or anything in domains/daily-readings.
 related:
   - docs/research/online-content-and-rss.md # the feed, the proof of concept, the online rules
@@ -65,38 +65,37 @@ Placed where the « Bientôt ici » placeholder is today (the placeholder goes),
 
 ```
 ┌────────────────────────────────────────┐
-│ ┌─────┐  LECTURES DU JOUR            › │
-│ │ JEU │  Jeudi 3 décembre              │
-│ │  3  │                                │
-│ └─────┘                                │
-│ ▎1re lecture   Isaïe 26, 1-6           │
-│ ▎Évangile      Matthieu 7, 21.24-27    │
+│ Lectures du jour                    ›  │
+│ Jeudi 3 décembre                       │
+│                                        │
+│ 1re lecture   Isaïe 26, 1-6             │
+│ Évangile      Matthieu 7, 21.24-27      │
 └────────────────────────────────────────┘
 ```
 
-- **Date marker:** a calendar leaf with the short weekday and day number of the **readings' date** (the feed's date, not the device's). The pattern comes from 5 Minute Journal's Today on Mobbin.
-- **Readings' date equals the reader's local date:** the leaf is filled with the accent colour. The eyebrow reads « LECTURES DU JOUR » and the caption gives the full date.
-- **Readings from yesterday** (the reader's local date minus one): the leaf is outlined, not filled.
-  - The eyebrow names the day: « LECTURES DE MERCREDI 2 DÉCEMBRE ».
+- **Compact contents card:** one surface, a sentence-case heading, a text date and plain reading rows. No calendar tile, accent bars, separate row backgrounds or row controls.
+- **Readings' date equals the reader's local date:** the heading reads « Lectures du jour » and the caption gives the full **readings' date** (the feed's date, not the device's).
+- **Readings from yesterday** (the reader's local date minus one):
+  - The heading names the day: « Lectures de mercredi 2 décembre ».
   - **Before the feed's change-over hour,** the caption adds « Celles d'aujourd'hui arrivent vers 9 h ». The time is the reader's local time at midnight US Pacific.
   - **After that hour** (the feed is late), there is no second line.
-- **Readings from tomorrow**, which only happens west of California or with a wrong device clock: outlined leaf, the eyebrow names the day, no caption.
+- **Readings from tomorrow**, which only happens west of California or with a wrong device clock: the heading names the day, no caption.
 - **Readings older than yesterday:** no card, reported as an error. The feed has stopped updating, and its newest day could be weeks old (it keeps 28 days).
-- **One button:** the whole card opens the readings page at the top, with one chevron at the end of the header. The rows don't open anything on their own: several rows with chevrons leading to the same page read as separate destinations. VoiceOver reads the card as one button: header, then each reading (« texte non disponible » after an incomplete one). When no reading can be opened, the card isn't a button and has no chevron.
-- **Rows:** « 1re lecture », « 2e lecture » (when the feed has a "Reading 2") and « Évangile », each with a thin bar on the left (accent when the text is available, hairline when not) and the reference. On days with more readings (the Easter Vigil, Christmas Masses), the card shows only these three; the page shows them all.
+- **One button:** the whole card opens the readings page at the top, with one subtle chevron at the upper right to signal navigation. The chevron is decorative, not a separate button or VoiceOver element. The rows don't open anything on their own. VoiceOver reads the card as one button: header, then each reading (« texte non disponible » after an incomplete one). When no reading can be opened, the card isn't a button and has no chevron.
+- **Rows:** « 1re lecture », « 2e lecture » (when the feed has a "Reading 2") and « Évangile », each with its label beside its reference. Labels share a column that scales with Dynamic Type; references wrap without truncation. Above a font scale of 1.5, each label stacks above its reference. On days with more readings (the Easter Vigil, Christmas Masses), the card shows only these three; the page shows them all.
 - **References in French**, written the French liturgical way:
   - **Book name:** always **AELF's** name, the one French Catholics hear at Mass (« Isaïe », « Ézékiel », « Habaquc »), even though the page's text is Darby's. This applies to every book, including those JND lacks (« Sagesse »).
   - **Pieces of the same reading are merged** in reading order. Same chapter: « Matthieu 7, 21.24-27 ». Several chapters: « Isaïe 63, 16-17.19 ; 64, 2-7 ».
   - **Verse letters are dropped** ("16b" shows as 16), because the page shows the whole verse.
-- **Type and colour:** semantic tokens only (design-system). Row labels and references use body UI type, not `label.ref`, which is uppercase SF Mono for tags.
+- **Type and colour:** semantic tokens only (design-system). Heading: `uiTitle`; date and row labels: `uiCallout`; references: `uiBody`. Labels use `text.secondary`, available references `text.primary`; unavailable rows use `text.tertiary`. No gold is used in the card.
 
 **When rows and the card show**
 
 | Case | Result |
 |---|---|
-| Every piece of a reading is read and fully in JND | Row with an accent bar; the card opens the page |
-| A piece's book is missing from JND (Wisdom), or verses are missing (Revelation 1:14-22) | Row shown with its reference, muted, hairline bar. Reported. |
-| A piece's reference can't be read, other pieces can | The reading is **incomplete**: row shown with the pieces it could read, muted, hairline bar. Reported. A shortened reading is never shown as complete. |
+| Every piece of a reading is read and fully in JND | Plain row with its reference; the card opens the page |
+| A piece's book is missing from JND (Wisdom), or verses are missing (Revelation 1:14-22) | Row shown with its reference, muted. Reported. |
+| A piece's reference can't be read, other pieces can | The reading is **incomplete**: row shown with the pieces it could read, muted. Reported. A shortened reading is never shown as complete. |
 | No row can be opened | Card shown, not a button, no chevron |
 | No piece of a reading can be read | Row hidden, reported |
 | No row left | No card |
@@ -196,6 +195,6 @@ Settled by the writer as builder calls (correct if wrong): a reading with any un
 
 ## Left to the builder
 
-- Exact spacing, sizes and colour tokens for the leaf and rows, within the design system.
+- Exact spacing and label-column width for the compact rows, within the design system.
 - Wording of the reporting messages.
 - Whether "vers 9 h" uses `Intl` with a time zone or a fixed UTC offset table for US Pacific. If neither is reliable on Hermes, drop the caption's second line.

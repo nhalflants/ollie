@@ -23,20 +23,15 @@ test("several other plans are plural", () => {
 
 test("today's readings", () => {
   assert.deepEqual(readingsCardCopy("2026-12-03", { kind: "today" }), {
-    leafWeekday: "JEU",
-    leafDay: "3",
     eyebrow: "Lectures du jour",
     caption: "Jeudi 3 décembre",
-    isToday: true,
   });
 });
 
 test("yesterday's readings before the change-over", () => {
   const copy = readingsCardCopy("2026-12-02", { kind: "yesterday", nextAt: new Date(2026, 11, 3, 9, 0) });
-  assert.equal(copy?.leafWeekday, "MER");
   assert.equal(copy?.eyebrow, "Lectures de mercredi 2 décembre");
   assert.equal(copy?.caption, "Celles d’aujourd’hui arrivent vers 9 h");
-  assert.equal(copy?.isToday, false);
 });
 
 test("yesterday after the change-over and tomorrow have no caption", () => {
@@ -44,12 +39,10 @@ test("yesterday after the change-over and tomorrow have no caption", () => {
   const tomorrow = readingsCardCopy("2026-12-04", { kind: "tomorrow" });
   assert.equal(tomorrow?.eyebrow, "Lectures de vendredi 4 décembre");
   assert.equal(tomorrow?.caption, null);
-  assert.equal(tomorrow?.isToday, false);
 });
 
 test("the first of the month reads « 1er »", () => {
   assert.equal(readingsCardCopy("2026-11-01", { kind: "today" })?.caption, "Dimanche 1er novembre");
-  assert.equal(readingsCardCopy("2026-11-01", { kind: "today" })?.leafDay, "1");
 });
 
 test("stale readings have no card", () => {

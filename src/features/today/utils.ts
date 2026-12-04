@@ -38,27 +38,20 @@ export function formatHour(date: Date): string {
 }
 
 export type ReadingsCardCopy = {
-  /** "JEU" */
-  leafWeekday: string;
-  /** "3" */
-  leafDay: string;
-  /** Sentence case; `labelEyebrow` upper-cases it on screen. */
+  /** Sentence-case card heading. */
   eyebrow: string;
   caption: string | null;
-  /** Filled leaf when true, outlined otherwise. */
-  isToday: boolean;
 };
 
-/** The card's date leaf and header for readings of `date`, or null when they are too old to show. */
+/** The card's heading and date caption, or null when the readings are too old to show. */
 export function readingsCardCopy(date: string, day: ReadingsDay): ReadingsCardCopy | null {
   if (day.kind === "stale") return null;
-  const { weekday, day: dayNumber, dayText, month } = frenchDate(date);
-  const leaf = { leafWeekday: weekday.slice(0, 3).toUpperCase(), leafDay: String(dayNumber) };
+  const { weekday, dayText, month } = frenchDate(date);
   if (day.kind === "today") {
-    return { ...leaf, eyebrow: "Lectures du jour", caption: longDate(date), isToday: true };
+    return { eyebrow: "Lectures du jour", caption: longDate(date) };
   }
   const caption = day.kind === "yesterday" && day.nextAt ? `Celles d’aujourd’hui arrivent vers ${formatHour(day.nextAt)}` : null;
-  return { ...leaf, eyebrow: `Lectures de ${weekday} ${dayText} ${month}`, caption, isToday: false };
+  return { eyebrow: `Lectures de ${weekday} ${dayText} ${month}`, caption };
 }
 
 /** "1re lecture", "2e lecture", "3e lecture"… */

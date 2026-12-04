@@ -26,7 +26,7 @@ export function TodayView() {
   const othersLabel = otherPlansLabel(active.length - 1);
 
   // In state, not `new Date()` in render: React Compiler would keep the first render's time. Refreshed on focus
-  // and on pull, so the readings' date leaf stays true after midnight.
+  // and on pull, so the readings' displayed date stays true after midnight.
   const [now, setNow] = useState(() => new Date());
   const [refreshing, setRefreshing] = useState(false);
 

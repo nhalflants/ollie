@@ -1,7 +1,7 @@
 ---
 title: Oliva — Product Features
 status: draft v1
-updated: 2026-12-03
+updated: 2026-12-04
 owner: product
 read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
 related:
@@ -144,12 +144,12 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **States:** first day (no history): Continue card shows the start point from onboarding; week dots show only today as a ring.
 
-**Daily readings (proof of concept, development builds only):** each time Today gains focus, the app fetches Catholic Online's daily readings RSS feed, turns the newest day into `{ date, reading, gospel }` passages in our book codes (the psalm is left out) and logs them with their JND text. Nothing renders and a failure is only a log line; production builds never fetch it. Findings and the path to a real feature: `docs/research/online-content-and-rss.md`.
+**Daily readings (built):** between the plan card and « Reprendre la lecture », a compact card shows « Lectures du jour », the readings' date and the first reading, second reading when present, and Gospel. Each label sits beside its French reference; large Dynamic Type stacks labels above references. No calendar tile or gold bars. The whole card opens one scrollable readings page, with one subtle chevron in the header; the rows are informational. Unavailable readings are muted; when none can open, the card has no action or chevron. Loading or a failed fetch shows no card. Yesterday's and tomorrow's readings name their actual date. The daily-readings spec defines date handling, fetching and the page: `docs/superpowers/specs/2026-12-03-daily-readings-design.md`. Today may scroll to accommodate the cards and larger text.
 
 **Analytics:** `today_viewed`, `votd_opened`, `votd_shared`, `continue_tapped`, `growth_opened_from_today`.
 
 **Acceptance criteria:**
-- [ ] The whole screen fits without scrolling on iPhone SE (3rd gen) at default text size.
+- [ ] Today allows scrolling when the plan and daily-readings cards or larger text need more space.
 - [ ] Verse of the day renders offline and changes at local midnight.
 - [ ] Opening VOTD from Today and swiping back via the pill returns to the exact previous resume verse.
 
@@ -189,7 +189,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Reading progress rules:**
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
-- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule is what counts for Today, the future reading map (F7) and the north-star metric. A plan day completed on its day-complete page also marks its chapters finished (F16).
+- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule counts for chapter progress, the future reading map (F7) and chapters-finished statistics; the reading-day metric uses F8's five-verse rule. A plan day completed on its day-complete page also marks its chapters finished (F16).
 - Reading in Lire **never** counts toward a reading plan (F16).
 - Progress is stored per verse on device: per chapter, the ids of the verses read (`"EST.4" → ["1", "17a"]`). Verse keys are shared by every version, so progress, likes and the resume point survive a version switch; a chapter is finished in a version when every verse that version has is read (spec 2026-12-02-bible-database-design).
 
@@ -365,25 +365,24 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Entry points:** Today header tree and week row.
 
 **Rules:**
-- A **reading day** = at least 1 chapter finished (F3 definition) **or** 10 verses read, in the user's local day (05:00–04:59 to respect late readers).
-- **Daily bread** = consecutive reading days, where **one rest day per calendar week** (Mon–Sun) is automatically forgiven. The user can optionally pin their rest day (default: Sunday-agnostic, the first missed day of the week).
-- Missing more than the rest day **pauses** the count: the number resets to 0 for the *current* run, but the tree **never loses leaves**, and "Longest run" and "Total days in the Word" are kept and shown with equal prominence.
-- No paid freezes, ever.
+- A **reading day** = five distinct verse keys encountered in the user's local day (05:00–04:59 to respect late readers). A verse is encountered when its slide stays settled on screen for at least 1.5 s (F3); scrubbing past it does not count. Encounters in Lire and plan reading combine toward the same five verses. Rereading a verse on a later day counts again, but seeing the same key twice in one day counts once. Opening the app, completing a plan day, or manually marking a chapter read does not itself add verse encounters. Other verse feeds, such as a future random-verse feed, can contribute when they record the same settled-verse encounter.
+- **Daily bread** = strict consecutive reading days, with no forgiven days or freezes.
+- Missing a reading day ends the current run: the number resets to 0, but the tree **never loses leaves**, and "Longest run" and "Total days in the Word" are kept and shown with equal prominence.
 
 **Growth screen layout (`olive` scene):**
 1. Eyebrow "DAILY BREAD" + `StreakNumber` + "days in the Word".
 2. Oliva at its current growth stage (design-system §11), the newest leaf highlighted on first open after reading.
 3. Psalm 1:3 caption.
-4. `WeekDots` for the current week (done / rest / today / upcoming).
+4. `WeekDots` for the current week (done / today / upcoming).
 5. Stats row: Total days in the Word · Chapters finished · Books finished · Longest run.
-6. Info card: "Sabbath rest is built in. One day a week off never breaks your daily bread."
+6. Info card: "Every day in the Word stays with you. Your tree keeps growing when you return."
 7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or likes.
 
 **Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §11.3), so it can never go back; each finished chapter highlights a new leaf (max one per day).
 
 **Copy examples:** "23 days in the Word." · "Welcome back. Oliva kept every leaf." · Milestone: "30 days. Like a tree planted by the rivers of water."
 
-**Analytics:** `growth_viewed`, `reading_day_recorded{type}`, `rest_day_applied`, `run_paused{length}`, `milestone_reached{id}`.
+**Analytics:** `growth_viewed`, `reading_day_recorded{type}`, `run_ended{length}`, `milestone_reached{id}`.
 
 **Acceptance criteria:**
 - [ ] No string anywhere in the app uses loss framing (lint list in foundations §4).
@@ -491,7 +490,7 @@ Grouped list, `bg.app`:
 
 - **Bible:** translation, compare translations, about this translation (rights/attribution).
 - **Reading:** text size (also follows Dynamic Type), "Feel each verse" (selection haptic), page sound, day-complete chime, highlighted key words on/off, pause nudge on/off, start my day on Today.
-- **Daily bread:** reminder time / off, pin my rest day.
+- **Daily bread:** reminder time / off.
 - **Oliva+:** status, manage subscription (system sheet), restore purchases.
 - **Account (optional):** Sign in with Apple for sync across devices (iCloud/CloudKit private DB); sign out; delete account and data.
 - **Privacy:** "What we collect" plain-language page; analytics opt-out toggle; export my data (reflections, saved, progress as JSON/Markdown); erase all local data (two-step confirmation).

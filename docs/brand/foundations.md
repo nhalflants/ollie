@@ -1,7 +1,7 @@
 ---
 title: Oliva — Brand Foundations
 status: draft v2
-updated: 2026-12-01
+updated: 2026-12-04
 owner: product
 read-when: Before writing any copy, making a product decision, or designing a feature. This is the "why" behind everything else.
 related:
@@ -53,7 +53,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 
 ### What success looks like
 
-- **North-star metric:** *days per week with at least one finished chapter* (a "reading day"). Not minutes in the app.
+- **North-star metric:** *reading days per week* — days with at least five distinct verses encountered in Lire or plan reading. Not minutes in the app.
 - Supporting metrics: day-7 and day-30 retention, chapters finished per session, % of plan sessions ending on a day-complete page (natural stop) vs. app backgrounding mid-day, shares per 100 readers.
 - Anti-metrics we watch and do **not** optimise: total session length, late-night sessions over 30 minutes, notification opens driven by loss-aversion copy.
 
@@ -92,7 +92,7 @@ The reference app *Scroll The Bible* (see `docs/research/scroll-the-bible-teardo
 | Variable reward | Scenes + context cards every ~8 verses | Rewards are always content (learning), never points or loot. |
 | Goal gradient | Progress thread, chapter ring | Progress never resets or goes backwards. |
 | Closure / Zeigarnik | Day-complete page at the end of a plan day + one-line «&nbsp;À suivre&nbsp;» teaser | Moving on is always a choice (a button, or in Lire a firm pull to the next chapter), never automatic; stopping is simply leaving, with no guilt copy. |
-| Commitment & consistency | Daily Bread streak | Sabbath rest built in; no paid freezes; no loss-shaming. |
+| Commitment & consistency | Daily Bread streak | Consecutive reading days; no freezes or loss-shaming. |
 | Social proof (V1.1) | Like counts, friends reading | Small private groups only; no public leaderboards. |
 
 ---
@@ -162,7 +162,6 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 |---|---|---|
 | **Like** | The verse reaction; labelled «&nbsp;J'aime&nbsp;» in the UI. | Yes |
 | **Daily bread** | The daily reading streak. | Yes |
-| **Sabbath rest** | The automatic weekly rest day that keeps the streak. | Yes |
 | **Scene** | A feed background matched to the text. | Internal only |
 | **Context card** | A teaching card inserted between verses. | Internal; UI labels are the card type ("Word study", "Did you know"). |
 | **Oliva** | The app, and its sprout companion that grows into a young olive tree. | Yes ("Oliva") |
