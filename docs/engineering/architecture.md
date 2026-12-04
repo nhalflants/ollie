@@ -69,6 +69,7 @@ On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`).
 
 - **books** is the domain (Bible text and the reader's progress through it). `src/data/bible/` keeps its name: it is the data set.
 - **version** is a Bible translation in `bible.db` (`jnd`, `aelf`). **Verse key** is a verse's address shared by every version (`EST.4.17a`); **verse id** is its last part (`17a`); **label** is what the reference shows. **Chapter ref** is a chapter's address shared by every version (`JHN.3`, `EST.0`): a verse key without its verse id.
+- The **chrome** is the controls over the verse feed (top bar, progress thread, action rail and the tab bar), hidden and shown together by tapping a verse. The feed that hides it shows it again when it unmounts.
 - A verse is **read** once its slide has stayed settled for `READ_DWELL_MS` (1.5 s), or when its chapter is marked read. A chapter is **finished** in a version when every verse that version has is read (verses only another version has don't count against it); a book is finished when all its chapters are.
 - An **active plan** is started and not finished; several can run at once. Its **current day** is the first day with an unfinished chapter, never a calendar day: plans are self-paced, so nothing falls behind.
 - **reading** stays a product word (reading plan, reading day) and a layout word (`readingTop`, `readingBottom`: the area between the bars). It is not a domain.

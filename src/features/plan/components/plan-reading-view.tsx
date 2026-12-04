@@ -6,7 +6,6 @@ import { useCelebrationSheet } from "@/components/oliva/celebration";
 import { useBookName } from "@/domains/books";
 import { planSummary, usePlanStore } from "@/domains/plans";
 import { VerseFeed, type EndSlideProps } from "@/features/read/components/verse-feed";
-import { chromeStore } from "@/features/read/stores/chrome-store";
 import { spacing, useColors } from "@/theme";
 import { OLIVA_SIZE } from "../constants";
 import { usePlanDaySession } from "../hooks/use-plan-day-session";
@@ -24,8 +23,6 @@ export function PlanReadingView({ id }: { id: string }) {
   // Days whose page has played this session: a second arrival shows its final state.
   const [played] = useState(() => new Set<number>());
 
-  // The chrome store is shared with Lire's tab bar: never leave it hidden behind the modal.
-  useEffect(() => () => chromeStore.show(), []);
   useEffect(() => {
     if (!reading) close();
   }, [reading]);
@@ -47,11 +44,7 @@ export function PlanReadingView({ id }: { id: string }) {
       next={next}
       onArrive={arrive}
       onDone={close}
-      onReadAhead={() => {
-        // The next day opens with its top bar (and close button) visible, even if the chrome was hidden.
-        chromeStore.show();
-        readAhead();
-      }}
+      onReadAhead={readAhead}
       played={played.has(day)}
       onPlayed={() => played.add(day)}
       sheet={sheet}

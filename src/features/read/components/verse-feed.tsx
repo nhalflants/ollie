@@ -101,6 +101,9 @@ export function VerseFeed({ session, bottomClearance, onClose, onChooseBook }: V
 
   const chromeVisible = useChromeVisible();
   const likes = useBookStore((s) => s.likes);
+  // The feed hides the chrome, so the feed shows it again when it goes: the store is shared with the tab bar,
+  // which must never stay hidden after plan reading closes or a new day's feed replaces this one.
+  useEffect(() => () => chromeStore.show(), []);
 
   const item = feed.items[index] ?? feed.items[0];
   const currentVerse = item.type === "verse" ? item.position : verseTexts.length;
