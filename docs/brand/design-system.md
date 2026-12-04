@@ -10,7 +10,6 @@ related:
   - docs/research/redesign-report/index.html # visual mockups of the key screens
   - docs/brand/assets/oliva-art-direction.webp # Oliva character art direction
   - assets/images/oliva/ # Oliva cutouts (transparent PNG)
-  - assets/images/streak/ # Growth streak flame (transparent PNG)
 platform: iOS 17+ (SwiftUI), iPhone first; iPad later
 ---
 
@@ -25,7 +24,6 @@ Contents
 3. [Motion](#8-motion)
 4. [Haptics](#9-haptics)
 5. [Oliva static artwork](#5-oliva-static-artwork)
-6. [Streak flame artwork](#6-streak-flame-artwork)
 
 ## 1. Color
 
@@ -56,33 +54,33 @@ Components use **only** semantic tokens. Light/dark values (both modes are built
 
 ### 2.1 Typefaces
 
-| Role                    | Typeface                                                        | Why                                                                                          | License                        |
-| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ |
-| **Scripture**           | EB Garamond (Regular, Italic, Medium)                           | Book typography of printed Bibles; excellent at large sizes; full Latin incl. French accents | SIL OFL — bundle               |
-| **Display**             | Fraunces (opsz 9–144, 500 / 650)                                | Warm, characterful serif for headings and moments (day complete, title cards, streak numbers) | SIL OFL — bundle               |
-| **UI**                  | SF Pro (system)                                                 | Native feel, Dynamic Type, legibility at small sizes                                         | Apple system font              |
-| **Labels / references** | SF Mono                                                         | Verse references and small uppercase labels ("PSALM 23:1")                                   | Apple system font              |
-| **Original languages**  | SBL Hebrew / SBL Greek, or Noto Serif Hebrew / Noto Serif Greek | Correct RTL Hebrew with vowel points; polytonic Greek                                        | Check SBL licence; Noto is OFL |
+| Role                    | Typeface                                                        | Why                                                                                           | License                        |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------ |
+| **Scripture**           | EB Garamond (Regular, Italic, Medium)                           | Book typography of printed Bibles; excellent at large sizes; full Latin incl. French accents  | SIL OFL — bundle               |
+| **Display**             | Gilda (opsz 9–144, 500 / 650)                                   | Warm, characterful serif for headings and moments (day complete, title cards, streak numbers) | SIL OFL — bundle               |
+| **UI**                  | SF Pro (system)                                                 | Native feel, Dynamic Type, legibility at small sizes                                          | Apple system font              |
+| **Labels / references** | SF Mono                                                         | Verse references and small uppercase labels ("PSALM 23:1")                                    | Apple system font              |
+| **Original languages**  | SBL Hebrew / SBL Greek, or Noto Serif Hebrew / Noto Serif Greek | Correct RTL Hebrew with vowel points; polytonic Greek                                         | Check SBL licence; Noto is OFL |
 
 The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro and SF Mono.
 
 ### 2.2 Type scale
 
-| Style           | Font        | Size / line height (pt) | Weight | Tracking             | Use                                              |
-| --------------- | ----------- | ----------------------- | ------ | -------------------- | ------------------------------------------------ |
-| `verse`         | EB Garamond | 24 / 33                 | 400    | 0                    | Every verse in the feed                          |
-| `display.xl`    | Fraunces    | 44 / 46                 | 650    | -0.5                 | Streak number, milestones                        |
-| `display.l`     | Fraunces    | 30 / 34                 | 500    | -0.2                 | Day-complete and title-card titles, screen titles |
-| `display.m`     | Fraunces    | 22 / 27                 | 500    | 0                    | Card titles, onboarding headlines                |
-| `ui.title`      | SF Pro      | 17 / 22                 | 600    | 0                    | Sheet titles, list headers                       |
-| `ui.body`       | SF Pro      | 15 / 21                 | 400    | 0                    | Body text, study notes                           |
-| `ui.callout`    | SF Pro      | 13 / 18                 | 500    | 0                    | Pills, chips, secondary text                     |
-| `ui.caption`    | SF Pro      | 11 / 14                 | 600    | 0                    | Rail counts, tab labels                          |
-| `label.ref`     | SF Mono     | 11 / 14                 | 500    | +1.5 (14%) uppercase | Verse references                                 |
-| `label.eyebrow` | SF Mono     | 10 / 13                 | 500    | +1.4 uppercase       | Card eyebrows ("WORD STUDY · HEBREW")            |
-| `scripture.card` | EB Garamond | 17 / 24                | 400    | 0                    | Reflection prompts, verse previews on cards      |
-| `scripture.reading` | EB Garamond | 20 / 30             | 400    | 0                    | Passages read in full as running text (the day's readings) |
-| `verse.number`  | SF Pro      | 12 / inherits           | 600    | 0                    | Verse numbers inside running Scripture           |
+| Style               | Font        | Size / line height (pt) | Weight | Tracking             | Use                                                        |
+| ------------------- | ----------- | ----------------------- | ------ | -------------------- | ---------------------------------------------------------- |
+| `verse`             | EB Garamond | 24 / 33                 | 400    | 0                    | Every verse in the feed                                    |
+| `display.xl`        | Gilda       | 44 / 46                 | 650    | -0.5                 | Streak number, milestones                                  |
+| `display.l`         | Gilda       | 30 / 34                 | 500    | -0.2                 | Day-complete and title-card titles, screen titles          |
+| `display.m`         | Gilda       | 22 / 27                 | 500    | 0                    | Card titles, onboarding headlines                          |
+| `ui.title`          | SF Pro      | 17 / 22                 | 600    | 0                    | Sheet titles, list headers                                 |
+| `ui.body`           | SF Pro      | 15 / 21                 | 400    | 0                    | Body text, study notes                                     |
+| `ui.callout`        | SF Pro      | 13 / 18                 | 500    | 0                    | Pills, chips, secondary text                               |
+| `ui.caption`        | SF Pro      | 11 / 14                 | 600    | 0                    | Rail counts, tab labels                                    |
+| `label.ref`         | SF Mono     | 11 / 14                 | 500    | +1.5 (14%) uppercase | Verse references                                           |
+| `label.eyebrow`     | SF Mono     | 10 / 13                 | 500    | +1.4 uppercase       | Card eyebrows ("WORD STUDY · HEBREW")                      |
+| `scripture.card`    | EB Garamond | 17 / 24                 | 400    | 0                    | Reflection prompts, verse previews on cards                |
+| `scripture.reading` | EB Garamond | 20 / 30                 | 400    | 0                    | Passages read in full as running text (the day's readings) |
+| `verse.number`      | SF Pro      | 12 / inherits           | 600    | 0                    | Verse numbers inside running Scripture                     |
 
 **Verse numbers inside running text never set their own line height.** On iOS a paragraph's line spacing comes from its first character, which is the verse number: a smaller line height there crops the first line and squeezes every line of the paragraph.
 
@@ -117,14 +115,14 @@ The HTML mockups use Public Sans and JetBrains Mono as web stand-ins for SF Pro 
 
 Gentle, not cartoonish: Oliva moves like a plant in a light breeze, not like a bouncing mascot.
 
-| Token             | Spec                                                                                                                                                                                             | Use                                                                                                                                                                        |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `oliva.breathe`   | scale 1 → 1.015 → 1, `easeInOut`, 4 s loop                                                                                                                                                       | Idle, whenever Oliva is on screen                                                                                                                                          |
-| `oliva.sway`      | rotate ±2° from the soil (anchor bottom center), `easeInOut`, 3.5 s loop                                                                                                                         | Idle leaves / whole figure                                                                                                                                                 |
-| `oliva.blink`     | eyes closed 120 ms, every 4–7 s (random)                                                                                                                                                         | Idle (needs layered art)                                                                                                                                                   |
-| `oliva.greet`     | rise 4 pt + scale 1 → 1.04 → 1 with `spring.soft`                                                                                                                                                | Arriving on Today, onboarding                                                                                                                                              |
+| Token             | Spec                                                                                                                                                                                             | Use                                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oliva.breathe`   | scale 1 → 1.015 → 1, `easeInOut`, 4 s loop                                                                                                                                                       | Idle, whenever Oliva is on screen                                                                                                                                           |
+| `oliva.sway`      | rotate ±2° from the soil (anchor bottom center), `easeInOut`, 3.5 s loop                                                                                                                         | Idle leaves / whole figure                                                                                                                                                  |
+| `oliva.blink`     | eyes closed 120 ms, every 4–7 s (random)                                                                                                                                                         | Idle (needs layered art)                                                                                                                                                    |
+| `oliva.greet`     | rise 4 pt + scale 1 → 1.04 → 1 with `spring.soft`                                                                                                                                                | Arriving on Today, onboarding                                                                                                                                               |
 | `oliva.celebrate` | 24 sprite frames at 24 fps (1 s): anticipation → one rise to the jump apex, leaves open, fixed soil, no particles; hold the last frame, no landing or loop. Canvas ~170 pt keeps the hop ≤ 8 pt. | Day complete (inside the ring, 120 pt, from the 512 px sheet), milestones; once, never looping. Asset and playback details: [`oliva-celebration.md`](oliva-celebration.md). |
-| `oliva.grow`      | cross-fade + scale from soil 0.92 → 1 over `ease.grow` (1200 ms)                                                                                                                                 | Moving to the next growth stage                                                                                                                                            |
+| `oliva.grow`      | cross-fade + scale from soil 0.92 → 1 over `ease.grow` (1200 ms)                                                                                                                                 | Moving to the next growth stage                                                                                                                                             |
 
 Rules: squash/stretch at most 3%; no spins, shakes, wobbles, or fast loops; idle motion pauses after 2 cycles when the screen is static for more than 10 s; at most one Oliva animation running at a time; celebrations never repeat on revisits. Pair `oliva.celebrate` with the day-complete success haptic, never with sound unless the day-complete chime is on.
 
@@ -136,14 +134,14 @@ All movement is replaced with opacity cross-fades of ≤ 200 ms. No parallax, no
 
 ## 4. Haptics
 
-| Event                                      | Generator                                                                     | Default                                        |
-| ------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------- |
+| Event                                      | Generator                                                                     | Default                                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Verse change (settle)                      | `UISelectionFeedbackGenerator`                                                | **On**, toggle in Settings ("Feel each verse"). Not built yet: arrives with Settings (F13) |
-| Scrubbing past a verse                     | `selectionChanged`                                                            | On                                             |
-| Like                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                             |
-| Long-press opens study                     | `.rigid`, intensity 0.5                                                       | On                                             |
-| Day complete (as Oliva celebrates)         | `UINotificationFeedbackGenerator(.success)`                                   | On                                             |
-| Milestone (7, 30, 100 days; book finished) | custom `CHHapticPattern`: three soft taps, 120 ms apart, decreasing intensity | On                                             |
+| Scrubbing past a verse                     | `selectionChanged`                                                            | On                                                                                         |
+| Like                                       | `UIImpactFeedbackGenerator(.soft)`, intensity 0.7                             | On                                                                                         |
+| Long-press opens study                     | `.rigid`, intensity 0.5                                                       | On                                                                                         |
+| Day complete (as Oliva celebrates)         | `UINotificationFeedbackGenerator(.success)`                                   | On                                                                                         |
+| Milestone (7, 30, 100 days; book finished) | custom `CHHapticPattern`: three soft taps, 120 ms apart, decreasing intensity | On                                                                                         |
 
 Never use `.error` or `.warning` haptics for anything other than real errors.
 
@@ -157,8 +155,4 @@ Character soil baselines are at 190 pt, with a maximum 180 pt artwork extent. Le
 
 ### 5.1 Reading-day growth stages
 
-Oliva's stage comes from total qualified reading days, not the current streak. The stage never moves backward: 0 days uses `oliva-growth-1-seed`, 1–6 days `oliva-growth-2-sprout`, 7–29 days `oliva-growth-3-seedling`, 30–99 days `oliva-growth-4-oliva`, and 100 or more days `oliva-growth-5-grown`. The small Today card frames each painting to keep the seed legible; the Growth page can show the full 200 pt canvas.
-
-## 6. Streak flame artwork
-
-The Growth streak hero uses one flame illustration, separate from Oliva. Its transparent 200 pt square canvas is exported as `assets/images/streak/streak-flame.png` (200 × 200), `streak-flame@2x.png` (400 × 400), and `streak-flame@3x.png` (600 × 600). The 1254 × 1254 source and generation prompt are in `output/imagegen/streak-flame/`. The flame is decorative, has no face or badge, and does not replace Oliva as the app's character.
+Oliva's stage comes from total qualified reading days, not the current streak. The stage never moves backward: 0 days uses `oliva-growth-1-seed`, 1–6 days `oliva-growth-2-sprout`, 7–29 days `oliva-growth-3-seedling`, 30–99 days `oliva-growth-4-oliva`, and 100 or more days `oliva-growth-5-grown`. The Today card and Growth hero frame each painting to keep the seed legible at their respective sizes.

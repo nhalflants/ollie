@@ -12,10 +12,11 @@ import { ActivePlanCard } from "@/features/discover/components/active-plan-card"
 import { duration, easing, layout, spacing, useColors } from "@/theme";
 import { useRefreshOnFocus } from "../hooks/use-refresh-on-focus";
 import { DailyReadingsCard } from "./daily-readings-card";
+import { StreakCard } from "./streak-card";
 import { otherPlansLabel } from "../utils";
 
 /**
- * Today (F2): the most recent active plan (item 5), then the day's readings when the feed works
+ * Today (F2): the habit card first, the most recent active plan, then the day's readings when the feed works
  * (spec 2026-12-03-daily-readings-design). Pull down to fetch the readings again.
  */
 export function TodayView() {
@@ -51,6 +52,7 @@ export function TodayView() {
       contentContainerStyle={{ padding: layout.screenMargin, gap: spacing.lg }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     >
+      <StreakCard />
       {latest ? <ActivePlanCard plan={latest.plan} progress={latest.progress} /> : null}
       {othersLabel ? (
         <Pressable

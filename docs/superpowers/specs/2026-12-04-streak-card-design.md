@@ -1,6 +1,6 @@
 ---
 title: Daily bread card and Growth page (design)
-status: draft, awaiting user review
+status: implemented
 updated: 2026-12-04
 read-when: Before building or changing the reading-day streak, the top card on Aujourd'hui, or the Growth page.
 related:
@@ -8,7 +8,7 @@ related:
   - docs/brand/design-system.md
   - docs/product/features.md
   - docs/engineering/architecture.md
-  - assets/images/streak/
+  - assets/images/oliva/
 ---
 
 # Daily bread card and Growth page
@@ -17,7 +17,7 @@ related:
 
 The first content on Aujourd'hui is a compact, tappable streak card. It combines the current run, today's five-verse progress, a small Oliva, and the current week's days. It draws on [Insight Timer's compact streak card](https://mobbin.com/screens/059e3d86-ddb6-498c-b0cc-33afba20b190?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp). Tapping anywhere on it opens Growth as a modal. Growth draws on [BitePal's large streak and calendar](https://mobbin.com/screens/c6961180-60fb-450b-88af-27755cdfd567?utm_source=chatgpt&utm_medium=ai-assistant&utm_source_platform=mcp), without its share control, saver card or badge.
 
-The small visible label is « Ta série ».
+The compact card shows the streak and today's progress together beside a small Oliva, followed by five progress marks and the week row.
 
 ## Reading-day measurement
 
@@ -31,19 +31,19 @@ The small visible label is « Ta série ».
 ## Aujourd'hui card
 
 - First scrollable element below the native Aujourd'hui header, above the plan, daily readings and future verse-of-the-day cards. The card uses `bg.surface`, semantic text and accent tokens, and the app's normal card radius and spacing.
-- Top: small « Ta série » label; large Fraunces number and « jour de suite » / « jours de suite »; a small image of Oliva's current growth stage (design-system §5.1) on the right. Frame the small image so the seed remains legible. At zero, show « 0 jour de suite » without any special message about a gap.
-- Middle: five quiet short marks for the distinct encounters today. Before five, the label is « Aujourd’hui · {n} verset(s) sur 5 lu(s) », with proper French singular at one. At five, all marks are filled and the label becomes exactly « Un moment dans la Parole aujourd’hui ». The marks remain filled if more verses are read.
-- Bottom: seven weekday circles for the current Monday–Sunday week. Qualified days are filled, future days are quiet, and today has a distinct outline until it qualifies. A day after midnight but before 05:00 still belongs to the previous reading-day key.
+- Top: the streak in `uiTitle` and today's progress in secondary text beside a small image of Oliva's current growth stage (design-system §5.1). Frame the small image so the seed remains legible. At zero, show « 0 jour de suite » without any special message about a gap.
+- Middle: five quiet short marks for the distinct encounters today. Before five, the progress text is « Aujourd’hui · {n} verset(s) sur 5 lu(s) », with proper French singular at one. At five, all marks are filled and the text becomes exactly « Un moment dans la Parole aujourd’hui ». The marks remain filled if more verses are read.
+- Bottom: seven circles for the current Monday–Sunday week. Each unfinished day shows its weekday initial inside the circle; a qualified day shows a check instead. Qualified days are filled, future days are quiet, and today has a distinct outline until it qualifies. A day after midnight but before 05:00 still belongs to the previous reading-day key.
 - The entire card is one button opening Growth. There is no nested reading button or share action. The existing active-plan card or resume control below remains the route into Scripture.
 - Dynamic Type may stack Oliva below the streak text. The five marks and week circles stay distinguishable by shape and accessible labels. VoiceOver reads the current run, today's count or completed state, and « Voir ta croissance » as one card action.
 
 ## Growth page
 
 - Presented modally from the Today card. The standard iOS close control is at the top right. Dismissing returns to the same Today scroll position.
-- Hero: large current-run number and « jour(s) de suite » on the left, the decorative streak flame on the right. The flame is a transparent raster asset at `assets/images/streak/`, prepared at 200, 400 and 600 px for a 200 pt canvas. It has no accessibility announcement of its own.
+- Hero: large current-run number and « jour(s) de suite » on the left, Oliva at her stage based on total reading days on the right. The existing `OlivaGrowth` component keeps the seed legible and has no separate accessibility announcement.
 - A rounded `bg.surface` month calendar follows. It shows the displayed month, previous/next controls, weekday headings, dates, completed reading days, and today's distinct state. The user can browse past months; dates are informational and cannot be marked retroactively. Next-month navigation stops at the current month.
-- Below the calendar, preserve the existing Growth meaning: Oliva at her stage based on total reading days, Psalm 1:3 caption, total days in the Word, chapters finished, books finished, best run, and the milestone list. This content can scroll. There is no saver card, saver badge, share button, or extra copy after a gap.
-- All text uses the project's French voice and semantic design tokens. The flame remains decorative; no fire animation or loss effect plays when the run ends.
+- Below the calendar, show total days in the Word, chapters finished, books finished, best run, and the milestone list. This content can scroll. There is no separate Oliva panel, saver card, saver badge, share button, or extra copy after a gap.
+- All text uses the project's French voice and semantic design tokens. No loss effect plays when the run ends.
 
 ## States and checks
 

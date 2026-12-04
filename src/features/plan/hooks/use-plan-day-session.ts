@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { bookStore, type ChapterRef } from "@/domains/books";
+import { bookStore, verseKey, type ChapterRef } from "@/domains/books";
+import { streakStore } from "@/domains/streak";
 import { currentDay, getPlan, planDayStart, planStatus, planStore, usePlanStore, type ReadingPlan } from "@/domains/plans";
 import type { ReadingSession } from "@/features/read/components/verse-feed";
 
@@ -36,7 +37,10 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
       chapters: plan?.days[day - 1] ?? [],
       start,
       onSettle: (key: string) => planStore.setResume(planId, key),
-      onVerseRead: (ref: ChapterRef, id: string) => bookStore.markVerseRead(ref, id),
+      onVerseRead: (ref: ChapterRef, id: string) => {
+        bookStore.markVerseRead(ref, id);
+        streakStore.recordEncounter(verseKey(ref, id));
+      },
     }),
     [plan, day, start, planId],
   );

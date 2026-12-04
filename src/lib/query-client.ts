@@ -14,10 +14,13 @@ export const queryClient = new QueryClient({
   queryCache: new QueryCache({ onError: (error, query) => reportError(`query ${query.queryKey.join("/")}`, error) }),
 });
 
-onlineManager.setEventListener((setOnline) => {
-  const subscription = addNetworkStateListener((state) => setOnline(state.isConnected !== false));
-  return () => subscription.remove();
-});
+// Expo Router also imports this module while rendering web routes in Node, where expo-network cannot observe window.
+if (Platform.OS !== "web" || typeof window !== "undefined") {
+  onlineManager.setEventListener((setOnline) => {
+    const subscription = addNetworkStateListener((state) => setOnline(state.isConnected !== false));
+    return () => subscription.remove();
+  });
+}
 
 function onAppStateChange(status: AppStateStatus) {
   if (Platform.OS !== "web") focusManager.setFocused(status === "active");

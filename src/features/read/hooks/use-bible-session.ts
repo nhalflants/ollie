@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 
 import { bibleChapters, bookStore, resumeChapter, type ChapterRef, type VersionId } from "@/domains/books";
+import { verseKey } from "@/domains/books";
+import { streakStore } from "@/domains/streak";
 import type { ReadingSession } from "../components/verse-feed";
 
 /**
@@ -18,7 +20,10 @@ export function useBibleSession(version: VersionId): ReadingSession {
       chapters,
       start,
       onSettle: (key: string) => bookStore.setResume(key),
-      onVerseRead: (ref: ChapterRef, id: string) => bookStore.markVerseRead(ref, id),
+      onVerseRead: (ref: ChapterRef, id: string) => {
+        bookStore.markVerseRead(ref, id);
+        streakStore.recordEncounter(verseKey(ref, id));
+      },
     }),
     [chapters, start],
   );

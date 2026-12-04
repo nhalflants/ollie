@@ -132,7 +132,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Layout (top → bottom), `bg.app`:**
 1. **Native header** — Aujourd'hui title, date + liturgical season when relevant (`ui.caption`), gear → Settings (F13). No large greeting or separate Oliva; the habit card is the first content below the header.
-2. **Daily bread card** (F8) — the main element at the top: « Ta série », large « {n} jours de suite », small Oliva at the current growth stage, five quiet marks labelled « Aujourd’hui · {n} versets sur 5 lus » until the fifth distinct verse, then « Un moment dans la Parole aujourd’hui ». A seven-day row sits at the bottom. The whole card opens Growth; there is no special message after a gap. Design: `docs/superpowers/specs/2026-12-04-streak-card-design.md`.
+2. **Daily bread card** (F8) — the main element at the top: « {n} jours de suite » and today's verse progress beside a small Oliva at the current growth stage; five quiet marks fill as verses count. After the fifth distinct verse, the progress text becomes « Un moment dans la Parole aujourd’hui ». A seven-day row sits at the bottom: weekday initials inside unfinished circles become checks when the day qualifies. The whole card opens Growth; there is no special message after a gap. Design: `docs/superpowers/specs/2026-12-04-streak-card-design.md`.
 3. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
 4. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens plan reading (`/plan/[id]/read`) directly; tapping the card itself opens the plan sheet. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
@@ -370,9 +370,9 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Growth screen layout** (modal, inspired by BitePal's streak page; details in the streak-card spec):
 1. Native iOS close control in the top-right; no share button.
-2. Large current streak number and « jours de suite » beside the decorative flame illustration (`assets/images/streak/`).
+2. Large current streak number and « jours de suite » beside Oliva at her growth stage (design-system §5.1).
 3. Month calendar in a rounded surface, with read days and today marked distinctly; previous and next month controls.
-4. Oliva at her current growth stage (design-system §5.1), with Psalm 1:3 caption, then the stats Total days in the Word · Chapters finished · Books finished · Longest run and the milestones list. This content scrolls below the calendar; there is no streak-saver card or badge.
+4. Stats for Total days in the Word · Chapters finished · Books finished · Longest run, then the milestones list. This content scrolls below the calendar; there is no separate Oliva panel, streak-saver card or badge.
 
 **Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §5.1), so it can never go back; each newly qualified reading day highlights a new leaf (max one per day).
 

@@ -32,6 +32,7 @@ export type ProgressRepository = {
 /** The whole Bible, in the version being read (book picker). */
 export type ReadingProgress = {
   finishedBooks: ReadonlySet<BookCode>;
+  finishedChapterCount: number;
   /** The book of the resume verse. */
   currentBook: BookCode | null;
 };
@@ -108,14 +109,15 @@ export function createReadingProgress({ storage, repository }: { storage: Progre
     /** Finished books and the current book, in the version being read. */
     readingProgress(): ReadingProgress {
       if (summary?.for !== state) {
-        const finishedBooks = new Set(
-          repository
-            .bookList(state.version)
-            .filter((book) => finishedChapters(book).size === book.chapters.length)
-            .map((book) => book.code),
-        );
+        const finishedBooks = new Set<BookCode>();
+        let finishedChapterCount = 0;
+        for (const book of repository.bookList(state.version)) {
+          const completed = finishedChapters(book).size;
+          finishedChapterCount += completed;
+          if (completed === book.chapters.length) finishedBooks.add(book.code);
+        }
         const currentBook = state.resume ? (parseVerseKey(state.resume)?.book ?? null) : null;
-        summary = { for: state, value: { finishedBooks, currentBook } };
+        summary = { for: state, value: { finishedBooks, finishedChapterCount, currentBook } };
       }
       return summary.value;
     },

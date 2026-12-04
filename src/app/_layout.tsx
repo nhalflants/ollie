@@ -76,6 +76,17 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen
+                name="growth"
+                options={{
+                  presentation: "modal",
+                  headerShown: true,
+                  headerTransparent: true,
+                  headerShadowVisible: false,
+                  title: "",
+                  contentStyle: { backgroundColor: (scheme === "dark" ? dark : light).bg.app },
+                }}
+              />
+              <Stack.Screen
                 name="plan/[id]/index"
                 options={{
                   presentation: "formSheet",

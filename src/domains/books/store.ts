@@ -10,7 +10,10 @@ import { bookList, bookName, verseIds } from "./repository";
 import type { BookCode } from "./types";
 
 /** The reader's progress. The repository is only queried after launch, once bible.db is registered. */
-export const bookStore = createReadingProgress({ storage: localStorage, repository: { bookList, verseIds } });
+const storage = typeof localStorage === "undefined"
+  ? { getItem: () => null, setItem: () => {} }
+  : localStorage;
+export const bookStore = createReadingProgress({ storage, repository: { bookList, verseIds } });
 
 /** Subscribe to a slice of the books state. The selector must return a primitive or a stable reference. */
 export function useBookStore<T>(selector: (s: BookState) => T): T {

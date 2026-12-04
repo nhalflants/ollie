@@ -19,7 +19,7 @@ src/
 │   ├── books/               the book picker sheet /books and a book's chapter screen /books/[book] (F7)
 │   ├── discover/            Découvrir tab: plan shelves, shelf cards, the active plan card (F9, F16)
 │   ├── plan/                the plan page /plan/[id], plan reading /plan/[id]/read and the day-complete page (F16, F6)
-│   ├── today/               Aujourd'hui tab (F2); shows discover's active plan card; hooks/ holds the dev-only daily-readings feed log
+│   ├── today/               Aujourd'hui tab (F2), the streak card and Growth modal (F8); shows discover's active plan card
 │   └── read/                the verse feed (F3): VerseFeed (shared with plan reading) and Lire's BibleFeedView
 │       ├── components/      UI; the feature's top-level view is <name>-view.tsx
 │       │   ├── verse-feed.tsx       VerseFeed + ReadingSession: mode-agnostic, no plan code
@@ -37,7 +37,8 @@ src/
 │   │   ├── bible-db.ts      app-side only: the bible.db asset, its copy and registration (never loaded by tests)
 │   │   ├── progress.ts      reading progress (read verses, likes, resume point, version) and the "finished" rule; storage and text passed in, tested on node:sqlite
 │   │   └── store.ts         app side: the progress instance on localStorage (key oliva.books.v1) and its React hooks
-│   └── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
+│   ├── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
+│   └── streak/              five-verse reading-day history (F8): pure day arithmetic and app store, key oliva.streak.v1
 ├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
 ├── theme/                   design tokens (docs/brand/design-system.md)
@@ -63,7 +64,7 @@ assets/bible/bible.db        the read-only Bible database, built by `npm run bui
 
 ## Storage keys
 
-On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`). Loading merges saved data with defaults, so adding a field needs no new version. Bump the version only when the shape of saved data changes after launch, and migrate the old key when you do.
+On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`, `oliva.streak.v1`). Loading merges saved data with defaults, so adding a field needs no new version. Bump the version only when the shape of saved data changes after launch, and migrate the old key when you do. The streak store records up to five canonical verse keys per local 05:00–04:59 reading day. Both Lire and plan reading add encounters only after the shared feed's 1.5-second dwell; manual chapter marking does not.
 
 ## Words
 
