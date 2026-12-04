@@ -5,7 +5,16 @@ import { test } from "node:test";
 
 import type { BookCode, BookSummary, Testament } from "@/domains/books";
 
-import { bookSections, chapterCountLabel, noMatchMessage, normalizeBookQuery } from "./utils.ts";
+import {
+  bookSections,
+  chapterCountLabel,
+  chapterProgressLabel,
+  chapterTileLabel,
+  currentChapterIn,
+  markActionLabel,
+  noMatchMessage,
+  normalizeBookQuery,
+} from "./utils.ts";
 
 const book = (code: BookCode, name: string, testament: Testament): BookSummary => ({
   code,
@@ -62,4 +71,26 @@ test("no match gives no sections", () => {
 test("chapterCountLabel", () => {
   assert.equal(chapterCountLabel(1), "1 chapitre");
   assert.equal(chapterCountLabel(50), "50 chapitres");
+});
+
+test("chapterProgressLabel counts chapters read", () => {
+  assert.equal(chapterProgressLabel(12, 50), "12 / 50 chapitres lus");
+  assert.equal(chapterProgressLabel(50, 50), "50 / 50 chapitres lus");
+});
+
+test("chapterTileLabel adds read and current", () => {
+  assert.equal(chapterTileLabel(3, true, true), "Chapitre 3, lu, en cours de lecture");
+  assert.equal(chapterTileLabel(0, false, false), "Chapitre 0");
+});
+
+test("markActionLabel offers the opposite of the chapter's state", () => {
+  assert.equal(markActionLabel(false), "Marquer comme lu");
+  assert.equal(markActionLabel(true), "Marquer comme non lu");
+});
+
+test("currentChapterIn reads the resume chapter of this book only", () => {
+  assert.equal(currentChapterIn("GEN", "GEN.5.3"), 5);
+  assert.equal(currentChapterIn("GEN", "EXO.1.1"), null);
+  assert.equal(currentChapterIn("GEN", null), null);
+  assert.equal(currentChapterIn("EST", "EST.0.1a"), 0);
 });
