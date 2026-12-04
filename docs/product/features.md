@@ -336,7 +336,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Layout:** a form sheet at full height titled «&nbsp;Livres&nbsp;», with a close button and a native search bar («&nbsp;Rechercher un livre&nbsp;»).
 - One scrolling list of the version's books in canonical order (66 in Darby, 74 in AELF), under two section headers: «&nbsp;Ancien Testament&nbsp;», «&nbsp;Nouveau Testament&nbsp;».
 - Each row shows the book name, the chapter count («&nbsp;50 chapitres&nbsp;») and a green check (`checkmark.circle.fill`, `state.success`) when the book is finished. There is no partial progress on a row.
-- The book being read has a small gold dot and a semibold name. The sheet opens scrolled to it.
+- The book being read has a small gold dot and a semibold name. *(The sheet opened scrolled to it until 2026-12-04; removed.)*
 - Search filters by book name, ignoring case, accents and spaces («&nbsp;genese&nbsp;» finds Genèse, «&nbsp;1co&nbsp;» finds 1 Corinthiens). A section with no match hides. With no match at all: «&nbsp;Aucun livre ne correspond à «&nbsp;{query}&nbsp;».&nbsp;»
 
 **Behaviour:**

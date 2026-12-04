@@ -5,7 +5,7 @@ import { test } from "node:test";
 
 import type { BookCode, BookSummary, Testament } from "@/domains/books";
 
-import { bookLocation, bookSections, chapterCountLabel, noMatchMessage, normalizeBookQuery } from "./utils.ts";
+import { bookSections, chapterCountLabel, noMatchMessage, normalizeBookQuery } from "./utils.ts";
 
 const book = (code: BookCode, name: string, testament: Testament): BookSummary => ({
   code,
@@ -57,13 +57,6 @@ test("a search matching one testament drops the other section", () => {
 test("no match gives no sections", () => {
   assert.deepEqual(bookSections(books, "xyz"), []);
   assert.equal(noMatchMessage(" xyz "), "Aucun livre ne correspond à « xyz ».");
-});
-
-test("bookLocation finds the current book or returns null", () => {
-  const sections = bookSections(books, "");
-  assert.deepEqual(bookLocation(sections, "1JN"), { sectionIndex: 1, itemIndex: 3 });
-  assert.equal(bookLocation(sections, "TOB"), null);
-  assert.equal(bookLocation(sections, null), null);
 });
 
 test("chapterCountLabel", () => {
