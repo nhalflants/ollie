@@ -126,23 +126,22 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 ## F2 Today
 
-**Purpose:** a calm, one-screen daily home: today's verse, where you left off, your growth. Nothing to scroll.
+**Purpose:** a calm daily home: your reading habit first, then today's verse and where you left off. It scrolls when the cards or text need space.
 
 **Entry points:** Today tab; tapping the daily notification (opens Today, then the verse of the day on tap).
 
 **Layout (top → bottom), `bg.app`:**
-1. **Header** — date + liturgical season when relevant (`ui.caption`, e.g. "Monday, 30 Nov · Advent"), greeting (`display.m`: "Good morning" / "Good afternoon" / "Good evening"). Right: mini Oliva (30 pt, current growth stage) → Growth (F8); gear → Settings (F13).
-2. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
-3. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
-4. **This week** — `WeekDots` row with today's state and "23 days in the Word" (taps through to Growth).
+1. **Native header** — Aujourd'hui title, date + liturgical season when relevant (`ui.caption`), gear → Settings (F13). No large greeting or separate Oliva; the habit card is the first content below the header.
+2. **Daily bread card** (F8) — the main element at the top: « Ta série », large « {n} jours de suite », small Oliva at the current growth stage, five quiet marks labelled « Aujourd’hui · {n} versets sur 5 lus » until the fifth distinct verse, then « Un moment dans la Parole aujourd’hui ». A seven-day row sits at the bottom. The whole card opens Growth; there is no special message after a gap. Design: `docs/superpowers/specs/2026-12-04-streak-card-design.md`.
+3. **Verse of the day card** — scene-backed card (scene of that verse), verse in EB Garamond 17, reference. Tap → opens Read at that verse in a **detour** (a "Back to {resume point}" pill appears in Read). Long-press → share card (F10).
+4. **Continue reading** — "{Book} {Ch} · verse {v} of {n}" + `ProgressRing` (mini). Tap → Read at resume point.
 5. *(1.1)* **Plan card** (built, F16) — shown when a plan is active: the active plan with the newest `updatedAt`, as an `ActivePlanCard` (the same card as Découvrir's « En cours » shelf). Eyebrow « JOUR 5 SUR 21 », plan title, next chapter and « · 5 min », progress bar, the plan's tree (64 pt; stacked under the text at large Dynamic Type sizes) and « Continuer », which opens plan reading (`/plan/[id]/read`) directly; tapping the card itself opens the plan sheet. Below it, « 1 autre plan » / « N autres plans » switches to Découvrir. No card, and no nudge to start one, when no plan is active. While it shows, « Reprendre la lecture » is the secondary button (one primary per screen). The Group card comes with reading groups.
 
 **Behaviour:**
 - Verse of the day is the same for all users on a given date (editorial calendar, 366 entries, follows church seasons: Advent, Christmas, Lent, Holy Week, Easter, Pentecost). Bundled, so it works offline.
-- Greeting changes at 05:00 / 12:00 / 18:00 local.
 - If the user hasn't read today, the Continue card's subtitle reads "Pick up where you left off" — never "You haven't read today".
 
-**States:** first day (no history): Continue card shows the start point from onboarding; week dots show only today as a ring.
+**States:** first day (no history): Continue card shows the start point from onboarding; the streak card shows zero days, zero of five verses and only today outlined in the week row.
 
 **Daily readings (built):** between the plan card and « Reprendre la lecture », a compact card shows « Lectures du jour », the readings' date and the first reading, second reading when present, and Gospel. Each label sits beside its French reference; large Dynamic Type stacks labels above references. No calendar tile or gold bars. The whole card opens one scrollable readings page, with one subtle chevron in the header; the rows are informational. Unavailable readings are muted; when none can open, the card has no action or chevron. Loading or a failed fetch shows no card. Yesterday's and tomorrow's readings name their actual date. The daily-readings spec defines date handling, fetching and the page: `docs/superpowers/specs/2026-12-03-daily-readings-design.md`. Today may scroll to accommodate the cards and larger text.
 
@@ -362,25 +361,22 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** a habit loop with grace. Show consistency and growth without guilt.
 
-**Entry points:** Today header tree and week row.
+**Entry points:** the Daily bread card at the top of Today.
 
 **Rules:**
 - A **reading day** = five distinct verse keys encountered in the user's local day (05:00–04:59 to respect late readers). A verse is encountered when its slide stays settled on screen for at least 1.5 s (F3); scrubbing past it does not count. Encounters in Lire and plan reading combine toward the same five verses. Rereading a verse on a later day counts again, but seeing the same key twice in one day counts once. Opening the app, completing a plan day, or manually marking a chapter read does not itself add verse encounters. Other verse feeds, such as a future random-verse feed, can contribute when they record the same settled-verse encounter.
 - **Daily bread** = strict consecutive reading days, with no forgiven days or freezes.
 - Missing a reading day ends the current run: the number resets to 0, but the tree **never loses leaves**, and "Longest run" and "Total days in the Word" are kept and shown with equal prominence.
 
-**Growth screen layout (`olive` scene):**
-1. Eyebrow "DAILY BREAD" + `StreakNumber` + "days in the Word".
-2. Oliva at its current growth stage (design-system §11), the newest leaf highlighted on first open after reading.
-3. Psalm 1:3 caption.
-4. `WeekDots` for the current week (done / today / upcoming).
-5. Stats row: Total days in the Word · Chapters finished · Books finished · Longest run.
-6. Info card: "Every day in the Word stays with you. Your tree keeps growing when you return."
-7. Milestones list (7, 30, 100, 365 days; first book; Gospels complete; whole New Testament; whole Bible) — achieved ones in full color, upcoming ones outlined. No badges for minutes or likes.
+**Growth screen layout** (modal, inspired by BitePal's streak page; details in the streak-card spec):
+1. Native iOS close control in the top-right; no share button.
+2. Large current streak number and « jours de suite » beside the decorative flame illustration (`assets/images/streak/`).
+3. Month calendar in a rounded surface, with read days and today marked distinctly; previous and next month controls.
+4. Oliva at her current growth stage (design-system §5.1), with Psalm 1:3 caption, then the stats Total days in the Word · Chapters finished · Books finished · Longest run and the milestones list. This content scrolls below the calendar; there is no streak-saver card or badge.
 
-**Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §11.3), so it can never go back; each finished chapter highlights a new leaf (max one per day).
+**Growth:** Oliva's stage comes from total days in the Word (thresholds in design-system §5.1), so it can never go back; each newly qualified reading day highlights a new leaf (max one per day).
 
-**Copy examples:** "23 days in the Word." · "Welcome back. Oliva kept every leaf." · Milestone: "30 days. Like a tree planted by the rivers of water."
+**Copy examples:** « 3 jours de suite » · « Aujourd’hui · 2 versets sur 5 lus » · « Un moment dans la Parole aujourd’hui ». A gap adds no special copy.
 
 **Analytics:** `growth_viewed`, `reading_day_recorded{type}`, `run_ended{length}`, `milestone_reached{id}`.
 

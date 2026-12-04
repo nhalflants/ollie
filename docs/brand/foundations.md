@@ -161,7 +161,7 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 | Term | Meaning | Use in UI? |
 |---|---|---|
 | **Like** | The verse reaction; labelled «&nbsp;J'aime&nbsp;» in the UI. | Yes |
-| **Daily bread** | The daily reading streak. | Yes |
+| **Daily bread** | The daily reading streak. | Labelled « Ta série » in the French UI |
 | **Scene** | A feed background matched to the text. | Internal only |
 | **Context card** | A teaching card inserted between verses. | Internal; UI labels are the card type ("Word study", "Did you know"). |
 | **Oliva** | The app, and its sprout companion that grows into a young olive tree. | Yes ("Oliva") |
@@ -202,7 +202,7 @@ Oliva is a small watercolor sprout: a pale-yellow bulb with a little face, three
 | Moment | Expression / pose | Asset |
 |---|---|---|
 | Onboarding, welcome | Happy (front) | `oliva-hero.png` |
-| Today header, Growth screen (F8) | Current growth stage | `oliva-growth-*.png` |
+| Today streak card, Growth screen (F8) | Current growth stage | `oliva-growth-*.png` |
 | First chapter, milestones (the day-complete page uses the celebration sprite) | Excited / celebrating | `oliva-excited.png`, `oliva-well-done.png` |
 | First context card, new book | Curious | `oliva-curious.png` |
 | "I'm done for today", night, rest day | Peaceful | `oliva-peaceful.png` |

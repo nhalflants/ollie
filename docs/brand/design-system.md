@@ -1,7 +1,7 @@
 ---
 title: Oliva — Design System
 status: draft v2
-updated: 2026-12-01
+updated: 2026-12-04
 owner: design
 read-when: Before building or changing any screen, component, animation, haptic or sound. Single source of truth for how Oliva looks, moves and sounds.
 related:
@@ -10,12 +10,13 @@ related:
   - docs/research/redesign-report/index.html # visual mockups of the key screens
   - docs/brand/assets/oliva-art-direction.webp # Oliva character art direction
   - assets/images/oliva/ # Oliva cutouts (transparent PNG)
+  - assets/images/streak/ # Growth streak flame (transparent PNG)
 platform: iOS 17+ (SwiftUI), iPhone first; iPad later
 ---
 
 # Oliva — Design System
 
-Beside that quiet UI lives one warm, hand-painted element: **Oliva**, a soft watercolor sprout with a little face, expressive leaves and a patch of soil (§11). The UI stays calm and typographic; Oliva brings the warmth and joy, never the noise.
+Beside that quiet UI lives one warm, hand-painted element: **Oliva**, a soft watercolor sprout with a little face, expressive leaves and a patch of soil (§5). The UI stays calm and typographic; Oliva brings the warmth and joy, never the noise.
 
 Contents
 
@@ -24,6 +25,7 @@ Contents
 3. [Motion](#8-motion)
 4. [Haptics](#9-haptics)
 5. [Oliva static artwork](#5-oliva-static-artwork)
+6. [Streak flame artwork](#6-streak-flame-artwork)
 
 ## 1. Color
 
@@ -152,3 +154,11 @@ The 18 unique static Oliva drawings use **200 pt transparent square canvases**. 
 Keep the permanent masters in [`assets/oliva-masters/`](assets/oliva-masters/), alongside generated white sources, exact prompts, legacy layout references and a fingerprint manifest. These reference files stay outside the app's runtime image directory. The folder's [`README.md`](assets/oliva-masters/README.md) documents storage, cleanup and export. Rebuild runtime images with `python3 scripts/build-oliva-static.py`; prepare a newly generated master with `python3 scripts/prepare-oliva-master.py oliva-name` (Pillow + NumPy for cleanup).
 
 Character soil baselines are at 190 pt, with a maximum 180 pt artwork extent. Legacy measurements preserve relative growth-stage sizes and each pose's available content box; individual redraw proportions are preserved. The wordmark is centered. Redraws can change fine contours and pigment details; the old hero cutout's accidental lettering is omitted. Export manifests, validation, light/dark previews and the download ZIP live in `output/imagegen/oliva-static-200pt/`. The celebration atlases keep their separate geometry and are unchanged by this exporter.
+
+### 5.1 Reading-day growth stages
+
+Oliva's stage comes from total qualified reading days, not the current streak. The stage never moves backward: 0 days uses `oliva-growth-1-seed`, 1–6 days `oliva-growth-2-sprout`, 7–29 days `oliva-growth-3-seedling`, 30–99 days `oliva-growth-4-oliva`, and 100 or more days `oliva-growth-5-grown`. The small Today card frames each painting to keep the seed legible; the Growth page can show the full 200 pt canvas.
+
+## 6. Streak flame artwork
+
+The Growth streak hero uses one flame illustration, separate from Oliva. Its transparent 200 pt square canvas is exported as `assets/images/streak/streak-flame.png` (200 × 200), `streak-flame@2x.png` (400 × 400), and `streak-flame@3x.png` (600 × 600). The 1254 × 1254 source and generation prompt are in `output/imagegen/streak-flame/`. The flame is decorative, has no face or badge, and does not replace Oliva as the app's character.
