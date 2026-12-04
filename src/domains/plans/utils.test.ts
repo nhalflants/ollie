@@ -4,7 +4,35 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types.ts";
-import { activePlans, completeDay, planDayStart, planFacts, planStatus, planSummary } from "./utils.ts";
+import { activePlans, completeDay, currentDay, planDayStart, planFacts, planStatus, planSummary } from "./utils.ts";
+
+const ranges: ReadingPlan = {
+  id: "ranges", title: "Ranges", caption: "", description: "", image: "", duration: 2, commitment: 3,
+  days: [[{ chapter: "JHN.3", from: "1", to: "5" }], [{ chapter: "JHN.3", from: "16", to: "21" }, "PSA.23"]],
+};
+
+test("range completion is isolated within a chapter and retains existing chapter progress", () => {
+  const entry: PlanProgress = { startedAt: "T0", updatedAt: "T0", done: { "JHN.3": "old" }, finishedAt: null, resume: null };
+  assert.equal(currentDay(ranges, entry), 1);
+  const first = completeDay(ranges, entry, 1, "T1");
+  assert.equal(currentDay(ranges, first), 2);
+  assert.equal(first.done["JHN.3:1-5"], "T1");
+  assert.equal(first.done["JHN.3:16-21"], undefined);
+  assert.equal(first.done["JHN.3"], "old");
+  assert.equal(completeDay(ranges, first, 1, "T2"), first);
+  const finished = completeDay(ranges, first, 2, "T2");
+  assert.equal(finished.finishedAt, "T2");
+  assert.equal(finished.done["PSA.23"], "T2");
+  assert.equal(planSummary(ranges, first, (b) => b).currentDayLabel, "Jour 2 : JHN 3:16–21, PSA 23");
+});
+
+test("resume picks the correct separated range of the same chapter, or the first unfinished assignment", () => {
+  const plan: ReadingPlan = { ...ranges, duration: 1, days: [[...ranges.days[0], ...ranges.days[1]]] };
+  const entry: PlanProgress = { startedAt: "T0", updatedAt: "T0", done: {}, finishedAt: null, resume: "JHN.3.18" };
+  assert.deepEqual(planDayStart(plan, entry, 1), { chapter: 1, verse: "18" });
+  assert.deepEqual(planDayStart(plan, { ...entry, resume: "JHN.3.10" }, 1), { chapter: 0, verse: null });
+  assert.deepEqual(planDayStart(plan, { ...entry, resume: "JHN.3.30", done: { "JHN.3:1-5": "T1" } }, 1), { chapter: 1, verse: null });
+});
 
 const T0 = "2026-12-01T08:00:00.000Z";
 

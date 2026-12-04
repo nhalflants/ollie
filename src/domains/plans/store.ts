@@ -2,7 +2,7 @@
 // domains/books/store.ts: persisted with the expo-sqlite localStorage polyfill, read with `usePlanStore`.
 //
 // Progress is its own record, never a view of the Bible read masks: only this plan's reading moves it
-// (a day completes when its day-complete page is reached), and Lire never does. Keyed by chapter,
+// (a day completes when its day-complete page is reached), and Lire never does. Keyed by assignment (whole chapter or exact range),
 // so progress stays valid if a content update rearranges a plan's days.
 
 import "expo-sqlite/localStorage/install";
@@ -80,7 +80,7 @@ export const planStore = {
   },
 
   /**
-   * The reader arrived on day `day`'s day-complete page in this plan's reading: the day's chapters are done.
+   * The reader arrived on day `day`'s day-complete page in this plan's reading: the day's assignments are done.
    * Only this plan moves; reading in Lire never calls this (spec 2026-12-01-plan-reading).
    */
   completeDay(planId: string, day: number) {

@@ -37,5 +37,93 @@
         ]
       }
     ]
+  },
+  {
+    "id": "topics-and-seasons",
+    "label": "Short and focused",
+    "title": "Topic and Seasons",
+    "plans": [
+      {
+        "id": "comfort-in-grief",
+        "image": "",
+        "title": "Comfort in grief",
+        "caption": "De courtes lectures pour les jours de deuil",
+        "description": "Quand tu traverses un deuil, les mots peuvent manquer. Pendant dix jours, prends un moment avec les Psaumes, les paroles de Jésus et les lettres des apôtres. Ces courts passages laissent une place à la peine, à la prière et à l’espérance. Lis à ton rythme, avec ce que tu portes aujourd’hui.",
+        "duration": 10,
+        "commitment": 3,
+        "days": [
+          [
+            {
+              "chapter": "PSA.34",
+              "from": "16",
+              "to": "23"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.32",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "LAM.3",
+              "from": "19",
+              "to": "33"
+            }
+          ],
+          [
+            {
+              "chapter": "JHN.11",
+              "from": "7",
+              "to": "36"
+            }
+          ],
+          [
+            {
+              "chapter": "2CO.1",
+              "from": "3",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.121",
+              "from": "1",
+              "to": "8"
+            }
+          ],
+          [
+            {
+              "chapter": "1TH.4",
+              "from": "13",
+              "to": "18"
+            }
+          ],
+          [
+            {
+              "chapter": "2CO.4",
+              "from": "7",
+              "to": "18"
+            }
+          ],
+          [
+            {
+              "chapter": "1CO.15",
+              "from": "50",
+              "to": "58"
+            }
+          ],
+          [
+            {
+              "chapter": "REV.21",
+              "from": "1",
+              "to": "7"
+            }
+          ]
+        ]
+      }
+    ]
   }
 ]

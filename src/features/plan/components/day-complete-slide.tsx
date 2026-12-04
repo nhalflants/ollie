@@ -254,7 +254,7 @@ export function DayCompleteSlide(props: DayCompleteSlideProps) {
             <ThemedText variant="uiCallout" color={colors.text.secondary}>
               Prends le temps de respirer.
             </ThemedText>
-            <ThemedText variant="scriptureCard">Qu’est-ce qui t’a marqué dans ce chapitre ?</ThemedText>
+            <ThemedText variant="scriptureCard">Qu’est-ce qui t’a marqué dans cette lecture ?</ThemedText>
           </GlassSurface>
         </Animated.View>
 

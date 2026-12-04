@@ -138,7 +138,7 @@ These are commitments. Any feature, experiment or growth idea that breaks one of
 | Onboarding | Welcoming, light | "Welcome. Let's start with one verse." |
 | Feed chrome | Almost silent | "Genesis 1 · 3 of 31" |
 | Study sheet | Clear, teacherly, humble | "Many scholars read *rāpâ* as 'let go'." |
-| Day complete | Gentle, reflective | «&nbsp;Prends le temps de respirer. Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;» |
+| Day complete | Gentle, reflective | «&nbsp;Prends le temps de respirer. Qu’est-ce qui t’a marqué dans cette lecture ?&nbsp;» |
 | Streak | Encouraging, never anxious | "23 days in the Word. Oliva is growing." |
 | Missed days | Gracious | "Welcome back. Pick up where you left off." |
 | Notifications | An invitation | "Psalm 23 is waiting for you." |

@@ -23,19 +23,18 @@ const COMMITMENT_TOLERANCE = 0.5;
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const REF = /^([A-Z0-9]{3})\.(\d+)$/;
 
-// Chapters of each version, keyed "JHN.1".
-const chaptersBySource = SOURCES.map(({ id, file }) => ({
-  id,
-  file,
-  chapters: new Set(JSON.parse(readFileSync(join(root, file), "utf8")).verses.map((v) => `${v.code}.${v.chapter}`)),
-}));
+const VERSE_ID = /^(0|[1-9]\d*)[a-z]?$/;
 
-// Words per chapter, keyed "JHN.1", from the JND text.
-const words = new Map();
-for (const v of JSON.parse(readFileSync(join(root, "data/jnd.json"), "utf8")).verses) {
-  const key = `${v.code}.${v.chapter}`;
-  words.set(key, (words.get(key) ?? 0) + (v.text ?? "").split(/\s+/).filter(Boolean).length);
-}
+// Keep source order: endpoints and lettered verses are resolved exactly as in the database.
+const chaptersBySource = SOURCES.map(({ id, file }) => {
+  const chapters = new Map();
+  for (const verse of JSON.parse(readFileSync(join(root, file), "utf8")).verses) {
+    const ref = `${verse.code}.${verse.chapter}`;
+    if (!chapters.has(ref)) chapters.set(ref, []);
+    chapters.get(ref).push(verse);
+  }
+  return { id, file, chapters };
+});
 
 const errors = [];
 const warnings = [];
@@ -74,7 +73,7 @@ for (const [g, group] of (Array.isArray(groups) ? groups : []).entries()) {
     if (!isPositiveInt(plan?.duration)) errors.push(`${at}: "duration" must be a positive whole number of days.`);
     if (!isPositiveInt(plan?.commitment)) errors.push(`${at}: "commitment" must be a positive whole number of minutes.`);
     if (!Array.isArray(plan?.days)) {
-      errors.push(`${at}: "days" must be an array of chapter lists.`);
+      errors.push(`${at}: "days" must be an array of passage lists.`);
       continue;
     }
     if (plan.days.length !== plan.duration) {
@@ -87,18 +86,35 @@ for (const [g, group] of (Array.isArray(groups) ? groups : []).entries()) {
         errors.push(`${at}: day ${d + 1} is empty.`);
         continue;
       }
-      for (const ref of day) {
-        const match = REF.exec(ref);
-        if (!match) {
-          errors.push(`${at}: day ${d + 1}: "${ref}" is not a chapter ref like "JHN.1".`);
+      for (const passage of day) {
+        const range = typeof passage !== "string";
+        const ref = range ? passage?.chapter : passage;
+        const where = `${at}: day ${d + 1}`;
+        if (typeof ref !== "string" || !REF.test(ref) || (range && (
+          !passage || Array.isArray(passage) ||
+          typeof passage.from !== "string" || !VERSE_ID.test(passage.from) ||
+          typeof passage.to !== "string" || !VERSE_ID.test(passage.to)
+        ))) {
+          errors.push(`${where}: invalid passage ${JSON.stringify(passage)}; use a chapter ref or {chapter, from, to}.`);
           continue;
         }
-        const missing = chaptersBySource.filter((source) => !source.chapters.has(ref));
-        if (missing.length > 0) {
-          for (const source of missing) errors.push(`${at}: day ${d + 1}: ${ref} doesn't exist in ${source.id} (${source.file}).`);
-          continue;
+        for (const source of chaptersBySource) {
+          const verses = source.chapters.get(ref);
+          if (!verses) {
+            errors.push(`${where}: ${ref} doesn't exist in ${source.id} (${source.file}).`);
+            continue;
+          }
+          const from = range ? verses.findIndex((v) => String(v.verse) === passage.from) : 0;
+          const to = range ? verses.findIndex((v) => String(v.verse) === passage.to) : verses.length - 1;
+          if (from < 0 || to < from) {
+            errors.push(`${where}: invalid or reversed bounds for ${ref} in ${source.id}: ${passage.from}–${passage.to}.`);
+            continue;
+          }
+          if (source.id === "jnd") {
+            planWords += verses.slice(from, to + 1).reduce((sum, v) =>
+              sum + (v.text ?? "").split(/\s+/).filter(Boolean).length, 0);
+          }
         }
-        planWords += words.get(ref);
       }
     }
 

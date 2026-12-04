@@ -1,7 +1,7 @@
 // Reading plans (features F16): the catalogue schema. Plans live in groups of similar plans
 // ("shelves"), bundled in src/data/plans/plan-groups.json and checked by scripts/validate-plans.mjs.
 
-import type { ChapterRef } from "@/domains/books";
+import type { ChapterRef, ReadingPassage } from "@/domains/books";
 
 /** Re-exported for plan code: the chapter address type lives in the books domain. */
 export type { ChapterRef };
@@ -24,8 +24,8 @@ export type ReadingPlan = {
   duration: number;
   /** Expected minutes of reading per day. */
   commitment: number;
-  /** days[d - 1] lists the chapters to read on day d, in reading order. Never empty. */
-  days: ChapterRef[][];
+  /** days[d - 1] lists the passages to read on day d, in reading order. Never empty. */
+  days: ReadingPassage[][];
 };
 
 export type PlanGroup = {
@@ -42,9 +42,9 @@ export type PlanGroup = {
 export type PlanProgress = {
   /** ISO timestamp. */
   startedAt: string;
-  /** Chapters of this plan finished since it started: "JHN.1" → ISO timestamp. */
+  /** Assignments finished since this plan started: "JHN.1" or "JHN.11:7-36" → ISO timestamp. */
   done: Record<string, string>;
-  /** ISO timestamp, set when the last chapter is done. */
+  /** ISO timestamp, set when the last assignment is done. */
   finishedAt: string | null;
   /** Last start or progress. Orders active plans and picks the plan shown in Today. */
   updatedAt: string;

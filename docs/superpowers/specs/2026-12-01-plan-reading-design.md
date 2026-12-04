@@ -48,6 +48,10 @@ day-complete celebration (the current chapter-end page, renamed and moved).
 - **The active plan card's «&nbsp;Continuer&nbsp;»** (Today and Découvrir) opens plan reading directly. Tapping the card itself
   still opens the plan sheet.
 
+## Verse-range extension (2026-12-04)
+
+The implemented [verse-range design](2026-12-04-plan-verse-ranges-design.md) supersedes chapter-only assumptions below. Sessions now expose `passages: ReadingPassage[]`, each a chapter string or `{ chapter, from, to }` with inclusive string verse IDs. The feed loads and exposes only selected verses. Resume must fall within the selection; range-aware labels include the bounds. Plan completion keys are assignments, retaining existing chapter keys while adding distinct range keys. Arriving on the end page marks only assigned verses read in the Bible record, never the rest of a partial chapter. The prompt says « dans cette lecture ». Lire still supplies whole chapters.
+
 ## Approaches considered
 
 | | Approach | Trade-off | |

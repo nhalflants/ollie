@@ -3,9 +3,38 @@
 // The domain's second public entry, `@/domains/books/keys`: pure, no storage, no database, so pure files and
 // `npm test` can import it at runtime. App code gets the same functions from `@/domains/books`.
 
-import { BOOK_CODES, type BookCode, type ChapterRef, type Verse, type VerseKey, type VerseRef } from "./types.ts";
+import { BOOK_CODES, type BookCode, type Chapter, type ChapterRef, type ReadingPassage, type Verse, type VerseKey, type VerseRef } from "./types.ts";
 
-export { BOOK_CODES, type BookCode, type ChapterRef, type VerseKey, type VerseRef };
+export { BOOK_CODES, type BookCode, type ChapterRef, type ReadingPassage, type VerseKey, type VerseRef };
+
+export const passageChapter = (passage: ReadingPassage): ChapterRef => typeof passage === "string" ? passage : passage.chapter;
+
+/** Whole chapters retain their saved completion keys. Ranges never complete other ranges in that chapter. */
+export const passageKey = (passage: ReadingPassage): string => typeof passage === "string"
+  ? passage
+  : `${passage.chapter}:${passage.from}-${passage.to}`;
+
+/** Canonical ID order, including 17 before 17a before 17b, and 9 before 10. */
+function compareVerseIds(a: string, b: string): number {
+  return parseInt(a, 10) - parseInt(b, 10) || a.localeCompare(b, "en");
+}
+
+export function passageContains(passage: ReadingPassage, key: string): boolean {
+  const verse = parseVerseKey(key);
+  if (!verse || chapterRef(verse.book, verse.chapter) !== passageChapter(passage)) return false;
+  return typeof passage === "string" ||
+    (compareVerseIds(verse.id, passage.from) >= 0 && compareVerseIds(verse.id, passage.to) <= 0);
+}
+
+/** Select in repository order; invalid bounds must never silently open a whole chapter. */
+export function selectPassage(chapter: Chapter, passage: ReadingPassage): Chapter {
+  if (chapter.ref !== passageChapter(passage)) throw new Error("Passage chapter mismatch");
+  if (typeof passage === "string") return chapter;
+  const from = chapter.verses.findIndex((v) => v.id === passage.from);
+  const to = chapter.verses.findIndex((v) => v.id === passage.to);
+  if (from < 0 || to < from) throw new Error(`Invalid passage ${passageKey(passage)}`);
+  return { ...chapter, verses: chapter.verses.slice(from, to + 1) };
+}
 
 const CHAPTER_REF = /^([A-Z0-9]{3})\.(\d+)$/;
 const VERSE_KEY = /^([A-Z0-9]{3})\.(\d+)\.(\d+[a-z]?)$/;

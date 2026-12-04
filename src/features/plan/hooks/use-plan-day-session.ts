@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { bookStore, verseKey, type ChapterRef } from "@/domains/books";
+import { bookStore, getChapter, passageChapter, selectPassage, verseKey, type ChapterRef } from "@/domains/books";
 import { streakStore } from "@/domains/streak";
 import { currentDay, getPlan, planDayStart, planStatus, planStore, usePlanStore, type ReadingPlan } from "@/domains/plans";
 import type { ReadingSession } from "@/features/read/components/verse-feed";
@@ -9,14 +9,14 @@ export type PlanDaySession = {
   plan: ReadingPlan;
   day: number;
   session: Omit<ReadingSession, "end">;
-  /** The reader is on the day-complete page: the day is done for this plan, and its chapters in the Bible record. */
+  /** The reader is on the day-complete page: the day is done for this plan, and its selected verses in the Bible record. */
   arrive(): void;
   /** « Lire le jour suivant »: move on to the plan's current day (the one after the day just completed). */
   readAhead(): void;
 };
 
 /**
- * A plan day's reading session (F16, spec 2026-12-01-plan-reading): day d's chapters, from the plan's own resume point.
+ * A plan day's reading session (F16, spec 2026-12-01-plan-reading): day d's passages, from the plan's own resume point.
  * Only this plan's progress moves, never another plan's or Lire's resume point. Null when the plan is missing or not active.
  */
 export function usePlanDaySession(planId: string): PlanDaySession | null {
@@ -34,7 +34,7 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
 
   const session = useMemo<Omit<ReadingSession, "end">>(
     () => ({
-      chapters: plan?.days[day - 1] ?? [],
+      passages: plan?.days[day - 1] ?? [],
       start,
       onSettle: (key: string) => planStore.setResume(planId, key),
       onVerseRead: (ref: ChapterRef, id: string) => {
@@ -54,7 +54,14 @@ export function usePlanDaySession(planId: string): PlanDaySession | null {
     arrive: () => {
       planStore.completeDay(planId, day);
       // Marked with the verses of the version being read; verse keys are shared, so another version sees them too.
-      for (const ref of plan.days[day - 1]) bookStore.markChapterRead(ref);
+      const version = bookStore.get().version;
+      for (const passage of plan.days[day - 1]) {
+        const ref = passageChapter(passage);
+        const chapter = getChapter(version, ref);
+        if (!chapter) throw new Error(`Unknown chapter ${ref}`);
+        const selected = selectPassage(chapter, passage);
+        bookStore.markVersesRead(ref, selected.verses.map((verse) => verse.id));
+      }
     },
     readAhead: () => {
       const entry = planStore.get().progress[planId];

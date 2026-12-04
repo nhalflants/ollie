@@ -20,6 +20,9 @@ export const DEFAULT_VERSION: VersionId = "jnd";
 /** A chapter address, written "JHN.1". Chapter 0 exists (Esther in AELF). */
 export type ChapterRef = `${BookCode}.${number}`;
 
+/** A whole chapter or an inclusive selection within it, in canonical verse IDs. */
+export type ReadingPassage = ChapterRef | { chapter: ChapterRef; from: string; to: string };
+
 /**
  * A verse key, shared by every version: "GEN.1.1", "EST.4.17a". Likes, read progress and resume points use it.
  * The part after the second dot is the verse id ("1", "17a").

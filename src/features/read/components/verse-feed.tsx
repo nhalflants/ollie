@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 
 import { PILL_HEIGHT } from "@/components/pill";
-import { bookStore, getChapter, useBookStore, type Chapter, type ChapterRef, type VersionId } from "@/domains/books";
+import { bookStore, getChapter, passageChapter, selectPassage, useBookStore, type Chapter, type ChapterRef, type ReadingPassage, type VersionId } from "@/domains/books";
 import { READ_DWELL_MS, spacing, useColors } from "@/theme";
 import { TOP_BAR_OFFSET } from "../constants";
 import { useChapterTransition } from "../hooks/use-chapter-transition";
@@ -26,9 +26,9 @@ export type EndSlideProps = { active: boolean; height: number; readingTop: numbe
  * about where it was opened from: Lire (useBibleSession) and a plan day (usePlanDaySession) each build a session.
  */
 export type ReadingSession = {
-  /** In reading order. Lire: every bundled chapter. A plan: day d's chapters. */
-  chapters: ChapterRef[];
-  /** Where the feed opens: `chapter` is an index into `chapters`, `verse` a verse id ("17a"), null for the first verse. */
+  /** In reading order. Lire: every bundled chapter. A plan: day d's whole chapters or verse ranges. */
+  passages: ReadingPassage[];
+  /** Where the feed opens: `chapter` is an index into `passages`, `verse` a verse id ("17a"), null for the first verse. */
   start: { chapter: number; verse: string | null };
   /** A verse slide has settled: the resume point. */
   onSettle(verseKey: string): void;
@@ -48,12 +48,13 @@ type VerseFeedProps = {
   headerRightClearance?: number;
 };
 
-/** The chapter at `index` in the session, in the version being read. */
-function sessionChapter(chapters: ChapterRef[], index: number, version: VersionId): Chapter {
-  const ref = chapters[index];
+/** The selected chapter verses at `index` in the session, in the version being read. */
+function sessionChapter(passages: ReadingPassage[], index: number, version: VersionId): Chapter {
+  const passage = passages[index];
+  const ref = passageChapter(passage);
   const chapter = getChapter(version, ref);
   if (!chapter) throw new Error(`Unknown chapter ${ref}`);
-  return chapter;
+  return selectPassage(chapter, passage);
 }
 
 /**
@@ -77,11 +78,11 @@ export function VerseFeed({ session, bottomClearance, onChooseBook, headerRightC
   const markRead = useEffectEvent((ref: ChapterRef, id: string) => session.onVerseRead(ref, id));
   const version = useBookStore((s) => s.version);
 
-  const { chapters } = session;
+  const { passages } = session;
   const hasEnd = session.end !== undefined;
   const source = useMemo<FeedSource>(
-    () => ({ count: chapters.length, hasEnd, chapterAt: (i) => sessionChapter(chapters, i, version) }),
-    [chapters, hasEnd, version],
+    () => ({ count: passages.length, hasEnd, chapterAt: (i) => sessionChapter(passages, i, version) }),
+    [passages, hasEnd, version],
   );
 
   // Where the feed is: the chapter on screen, its slides, and the slide the pager rests on (`index`).

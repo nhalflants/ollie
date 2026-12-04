@@ -17,7 +17,7 @@ export function useBibleSession(version: VersionId): ReadingSession {
   const [start] = useState(() => resumeChapter(chapters, bookStore.get().resume));
   return useMemo(
     () => ({
-      chapters,
+      passages: chapters,
       start,
       onSettle: (key: string) => bookStore.setResume(key),
       onVerseRead: (ref: ChapterRef, id: string) => {

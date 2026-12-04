@@ -14,6 +14,21 @@ import { createBibleRepository } from "./repository.ts";
 import { fixture } from "./test-fixtures.ts";
 import type { ChapterRef, VersionId } from "./types.ts";
 
+test("completing selected verses merges once, preserves other reads, and leaves the chapter partial", () => {
+  const storage = memoryStorage();
+  const progress = progressIn("aelf", storage);
+  progress.markVerseRead("EST.4", "17");
+  storage.writes.clear();
+  progress.markVersesRead("EST.4", ["17a", "17a"]);
+  assert.deepEqual(progress.get().read["EST.4"], ["17", "17a"]);
+  assert.equal(progress.bookProgress("EST")?.finishedChapters.has(4), false);
+  assert.equal(storage.writes.get(STORAGE_KEY), 1);
+  progress.markVersesRead("EST.4", ["17a"]);
+  assert.equal(storage.writes.get(STORAGE_KEY), 1);
+  progress.markVersesRead("EST.4", ["17b"]);
+  assert.equal(progress.bookProgress("EST")?.finishedChapters.has(4), true);
+});
+
 // The fixture's verses: JND DAN 3 has 23 and 91 (shown as 24), AELF DAN 3 has 24; AELF has EST 0 (1a) and
 // EST 4 (17, 17a, 17b), JND has no Esther.
 

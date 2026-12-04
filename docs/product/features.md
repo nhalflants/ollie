@@ -72,7 +72,7 @@ Tab bar (floating glass)
 
 Root stack (over the tabs)
 ├── Plan sheet       F16  — /plan/[id], form sheet
-└── Plan reading     F16  — /plan/[id]/read, full screen: the verse feed over day d's chapters
+└── Plan reading     F16  — /plan/[id]/read, full screen: the verse feed over day d's passages
      └── Day complete  F6 (end of the day's reading)
 Modal / pushed
 ├── Onboarding       F1   (first launch only)
@@ -158,7 +158,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** the core experience. The whole Bible as a full-screen vertical feed, one verse per screen, on scenes that follow the text.
 
-**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`), and **plan reading** (F16), which shows the same feed over a plan day's chapters. The feed is one component (`VerseFeed`) driven by a reading session: Lire's session covers the whole bundled Bible; a plan's covers day *d* and ends on the day-complete page (F6). Spec: `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.
+**Entry points:** Read tab (default), Continue card, VOTD, search results, reference chips, widgets, deep links (`oliva://read/JHN.3.16`), and **plan reading** (F16), which shows the same feed over a plan day's passages. The feed is one component (`VerseFeed`) driven by a reading session: Lire's session covers the whole bundled Bible; a plan's covers day *d* and ends on the day-complete page (F6). Spec: `docs/superpowers/specs/2026-12-01-plan-reading-design.md`.
 
 **Layout:** see design-system §5.2. `VerseSlide` stack · `TopBar` (book pill "Genèse 3", position pill) · `ProgressThread` (left) · `ActionRail` (right: J'aime, Reflect, Share, Study) · `TabBar`.
 
@@ -188,7 +188,7 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Reading progress rules:**
 - A verse counts as **read** when its slide has been settled on screen ≥ 1.5 s (or passed by scrubbing does *not* count).
-- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule counts for chapter progress, the future reading map (F7) and chapters-finished statistics; the reading-day metric uses F8's five-verse rule. A plan day completed on its day-complete page also marks its chapters finished (F16).
+- A chapter counts as **finished** when **all** of its verses (every verse with text) are read. *(Changed 2026-11-30; previously "≥ 80% read and the chapter end reached".)* This rule counts for chapter progress, the future reading map (F7) and chapters-finished statistics; the reading-day metric uses F8's five-verse rule. A plan day completed on its day-complete page also marks its assigned verses read (F16); a partial chapter stays unfinished until all its verses are read.
 - Reading in Lire **never** counts toward a reading plan (F16).
 - Progress is stored per verse on device: per chapter, the ids of the verses read (`"EST.4" → ["1", "17a"]`). Likes are stored as verse key → the time it was liked. Verse keys are shared by every version, so progress, likes and the resume point survive a version switch; a chapter is finished in a version when every verse that version has is read (spec 2026-12-02-bible-database-design).
 
@@ -300,14 +300,14 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Purpose:** closure, a moment to reflect, and a genuine stopping point at the end of a plan day. The anti-doomscroll moment.
 
-**Entry points:** in plan reading (F16), swiping past the last verse of the day's last chapter. Never shown in Lire, going backwards or when scrubbing.
+**Entry points:** in plan reading (F16), swiping past the last verse of the day's last passage. Never shown in Lire, going backwards or when scrubbing.
 
 **Layout:** `DayCompleteSlide` (`src/features/plan/components/day-complete-slide.tsx`, design-system §7.8): ring with Oliva inside → «&nbsp;Jour {d} terminé&nbsp;» → `{plan title}` → prompt card → one-line «&nbsp;À suivre&nbsp;» teaser → primary button **Terminé** → quiet link **Lire le jour suivant**. Exploration of the original page: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
 
 **Behaviour:**
 - The page arrives nearly empty: the ring draws, Oliva plays her celebration once (1 s sprite, design-system §8.3) with the success haptic, and the title fades in with her; then the card, the teaser and the buttons follow (design-system §8.2). Optional chime (§10).
-- **Arriving completes the day** for that plan: every chapter of day *d* counts as done, even if some verses were passed quickly, and is marked finished in the Bible record (F3). Only the plan being read moves (F16).
-- **Prompt, text only:** «&nbsp;Prends le temps de respirer.&nbsp;» / «&nbsp;Qu’est-ce qui t’a marqué dans ce chapitre ?&nbsp;». No text field: the page invites a pause, it asks for nothing.
+- **Arriving completes the day** for that plan: every assignment of day *d* counts as done, even if some verses were passed quickly. Only its assigned verses are marked read in the Bible record (F3), so a partial range does not finish the rest of the chapter. Only the plan being read moves (F16).
+- **Prompt, text only:** «&nbsp;Prends le temps de respirer.&nbsp;» / «&nbsp;Qu’est-ce qui t’a marqué dans cette lecture ?&nbsp;». No text field: the page invites a pause, it asks for nothing.
 - **Up next:** «&nbsp;À suivre · Jour {n} : {chapters}&nbsp;» on one line.
 - **Ways forward:** «&nbsp;Terminé&nbsp;» closes plan reading and returns to where it was opened (plan sheet, Aujourd’hui or Découvrir). «&nbsp;Lire le jour suivant&nbsp;» opens the next day for readers who want to read ahead (self-paced, F16). The page never auto-advances.
 - **Last day:** eyebrow «&nbsp;Plan terminé&nbsp;», the plan's grown Oliva (stage 5) under the title, no teaser and no read-ahead link.
@@ -544,26 +544,28 @@ Non-UI requirements that apply to all features.
 
 **Purpose:** let the reader commit to a short daily reading and finish one part of the Bible in a few days, weeks or months. Plans sit on shelves of similar plans, like a library.
 
-**Entry points:** plan shelves in Découvrir (F9) and the plan card in Today (F2, item 5) open the plan sheet (`/plan/[id]`, a form sheet with no list of days). « Continuer la lecture » on the sheet, and « Continuer » on the active plan card, open **plan reading** (`/plan/[id]/read`): the verse feed (F3) full screen over the current day's chapters, ending on the day-complete page (F6).
+**Entry points:** plan shelves in Découvrir (F9) and the plan card in Today (F2, item 5) open the plan sheet (`/plan/[id]`, a form sheet with no list of days). « Continuer la lecture » on the sheet, and « Continuer » on the active plan card, open **plan reading** (`/plan/[id]/read`): the verse feed (F3) full screen over the current day's passages, ending on the day-complete page (F6).
 
 **Plan reading header:** keep the same book/chapter and verse-position pills as Lire, on one line. The book/chapter pill is a static label without the picker chevron; there is no chapter selector in a plan. A native close button sits at the right edge of that line, above the feed, and stays available when feed chrome is hidden. The position pill leaves room for it. The verse area and progress thread keep their existing vertical positions.
 
 **Content & data:**
-- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French only, using *tu*.
+- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French by default, using *tu*. The explicitly requested shelf names “Short and focused” / “Topic and Seasons” and plan title “Comfort in grief” are English.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
-- **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists the chapters for day *d*, e.g. `[["JHN.1"], ["JHN.2"]]`; uneven days are allowed).
-- **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, or chapters missing from any Bible version (`scripts/bible-db/sources.mjs`): a plan must read the same in every version. It warns when `commitment` is more than 50% off the estimate (words per day ÷ 200 words per minute). Run it after every catalogue change.
-- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (chapter → time finished), `finishedAt`, `updatedAt` (last start or progress), `resume` (the plan's own last settled verse; never Lire's). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
+- **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists ordered passages for day *d*: a chapter string such as `"JHN.1"` or an inclusive range such as `{ "chapter": "JHN.11", "from": "7", "to": "36" }`. Whole chapters and multiple ranges from the same or different books can be mixed; verse IDs are strings to support lettered verses).
+- **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, malformed or reversed range bounds, or chapters/endpoints missing from any Bible version (`scripts/bible-db/sources.mjs`): a plan must read the same in every version. It warns when `commitment` is more than 50% off the estimate (selected words per day ÷ 200 words per minute). Run it after every catalogue change.
+- **Progress:** `src/domains/plans/store.ts`, on device, key `oliva.plans.v1`. Per started plan: `startedAt`, `done` (assignment key → time finished; `JHN.1` for a whole chapter, `JHN.11:7-36` for a range), `finishedAt`, `updatedAt` (last start or progress), `resume` (the plan's own last settled verse; never Lire's). Several plans can be active at once; the active plan with the newest `updatedAt` is the one Today shows.
 - **Status** (derived, `planStatus`): not started · active · finished. A plan whose days are all done counts as finished even without `finishedAt`.
 - **Plan's Oliva** (derived, `planSummary(…).stage`): each plan grows its own Oliva, 1 seed · 2 sprout · 3 seedling · 4 Oliva · 5 grown, with `stage = finished ? 5 : completedDays = 0 ? 1 : 2 + min(2, floor(completedDays / duration × 3))`. A 21-day plan sprouts after its first day done, is a seedling from 7, Oliva from 14, and grown only once finished. Drawn with `PlantGrowth`, the same paintings as the reader's own Oliva (design-system §5.1).
 
 **Behaviour:**
-- **Self-paced.** Today's reading is the first day with an unfinished chapter (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
-- **When a day counts:** when the reader arrives on its day-complete page (F6) in that plan's reading. Every chapter of the day is then done for that plan, and only that plan, even if another active plan has the same chapters. *(Changed 2026-12-01: previously any finished chapter, read anywhere, counted for every active plan.)*
-- **Lire never counts toward a plan.** One way only: a completed plan day marks its chapters finished in the Bible record (F3); nothing read in Lire changes a plan's `done`.
-- **Resume:** plan reading reopens on the plan's own last verse when it is in the current day, otherwise on the day's first unfinished chapter. It never moves Lire's resume point.
-- Progress is kept per chapter, not per day, so it stays valid if a content update rearranges a plan's days.
+- **Self-paced.** Today's reading is the first day with an unfinished assignment (`currentDay` in `src/domains/plans/utils.ts`), never a calendar day. Nothing falls behind and there is no catch-up list. Reading ahead counts.
+- **When a day counts:** when the reader arrives on its day-complete page (F6) in that plan's reading. Every assignment of the day is then done for that plan, and only that plan, even if another active plan has the same chapters. *(Changed 2026-12-01: previously any finished chapter, read anywhere, counted for every active plan.)*
+- **Lire never counts toward a plan.** One way only: a completed plan day marks only its assigned verses read in the Bible record (F3); nothing read in Lire changes a plan's `done`.
+- **Resume:** plan reading reopens on the plan's own last verse when it is in the current day, otherwise on the day's first unfinished passage. It never moves Lire's resume point.
+- Progress is kept per assignment (whole chapter or exact range), not per day, so it stays valid if a content update rearranges a plan's days.
 - **Leaving** a plan drops its progress; there is no "abandoned" state. **Starting again** a finished or active plan restarts it from day 1.
+
+**Verse-range catalogue (2026-12-04):** the “Short and focused” / “Topic and Seasons” shelf includes “Comfort in grief”, 10 days, 3 min/day. Day 1 uses `PSA.34.16–23` to match English Psalm 34:15–22. Full assignments, numbering and compatibility rules: [`2026-12-04-plan-verse-ranges-design.md`](../superpowers/specs/2026-12-04-plan-verse-ranges-design.md). Existing whole-chapter saved progress stays valid. Identical repeated assignments share completion; distinct ranges have separate keys.
 
 **States:** not started · in progress (day *n* of *duration*) · finished · restarted.
 

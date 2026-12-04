@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Chapter, ChapterRef } from "@/domains/books";
-import { verseKey } from "@/domains/books/keys";
+import { passageChapter, selectPassage, verseKey, type ReadingPassage } from "@/domains/books/keys";
 import { chapterMotion } from "@/theme/motion";
 
 import { openCursor, releaseIntent, transitionTimeline, turnCursor, type FeedSource } from "./utils.ts";
@@ -25,6 +25,30 @@ function chapter(n: number, ...ids: string[]): Chapter {
 const chapters = [chapter(1, "1", "2", "3"), chapter(2, "1", "2"), chapter(3, "17", "17a", "18")];
 const source = (hasEnd = false): FeedSource => ({ count: chapters.length, hasEnd, chapterAt: (i) => chapters[i] });
 const keys = (cursor: { feed: { items: { key: string }[] } }) => cursor.feed.items.map((item) => item.key);
+
+test("range sessions page and scrub only selected verses, cross books, and end at the final bound", () => {
+  const passages: ReadingPassage[] = [
+    { chapter: "JHN.3", from: "17", to: "17a" },
+    { chapter: "JHN.3", from: "18", to: "18" },
+    { chapter: "PSA.23", from: "2", to: "3" },
+  ];
+  const psalm: Chapter = { ...chapter(1, "1", "2", "3", "4"), ref: "PSA.23", book: "PSA", chapter: 23 };
+  psalm.verses = psalm.verses.map((verse) => ({ ...verse, key: verseKey("PSA.23", verse.id) }));
+  const selection: FeedSource = {
+    count: passages.length, hasEnd: true,
+    chapterAt: (i) => selectPassage(passageChapter(passages[i]) === "PSA.23" ? psalm : chapters[2], passages[i]),
+  };
+  const first = openCursor(selection, { chapter: 0, verse: null });
+  assert.deepEqual(keys(first), ["JHN.3.17", "JHN.3.17a"]);
+  assert.deepEqual(first.feed.items.map((v) => v.type === "verse" ? v.position : null), [1, 2]);
+  const second = turnCursor(selection, first, "forward")!;
+  assert.deepEqual(keys(second), ["JHN.3.18"]);
+  const last = turnCursor(selection, second, "forward")!;
+  assert.deepEqual(keys(last), ["PSA.23.2", "PSA.23.3", "PSA.23.end"]);
+  assert.equal(turnCursor(selection, last, "forward"), null);
+  assert.deepEqual(keys(turnCursor(selection, last, "back")!), ["JHN.3.18"]);
+  assert.equal(turnCursor(selection, first, "back"), null);
+});
 
 test("the feed opens on the start verse, settled there", () => {
   const cursor = openCursor(source(), { chapter: 2, verse: "17a" });

@@ -160,6 +160,14 @@ export function createReadingProgress({ storage, repository }: { storage: Progre
       update({ ...state, read: { ...state.read, [ref]: [...(before ?? []), id] } });
     },
 
+    /** Merge a completed passage in one write, preserving read verses outside the selection. */
+    markVersesRead(ref: ChapterRef, ids: string[]) {
+      const before = state.read[ref] ?? [];
+      const merged = [...new Set([...before, ...ids])];
+      if (merged.length === before.length) return;
+      update({ ...state, read: { ...state.read, [ref]: merged } });
+    },
+
     /** Marks every verse of the chapter in the version being read (chapter page, a completed plan day). */
     markChapterRead(ref: ChapterRef) {
       const ids = repository.verseIds(state.version, ref);
