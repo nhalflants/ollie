@@ -1,34 +1,8 @@
-// Books domain: pure helpers for verse keys and reading progress. No React, no storage.
+// Books domain: pure helpers for reading progress and references. No React, no storage.
+// Verse keys and chapter refs are parsed and built in keys.ts.
 
-import { BOOK_CODES, type BookCode, type BookSummary, type ChapterRef, type Verse, type VerseKey, type VerseRef } from "./types.ts";
-
-const CHAPTER_REF = /^([A-Z0-9]{3})\.(\d+)$/;
-const VERSE_KEY = /^([A-Z0-9]{3})\.(\d+)\.(\d+[a-z]?)$/;
-
-const isBookCode = (code: string): code is BookCode => (BOOK_CODES as readonly string[]).includes(code);
-
-/** The chapter's ref, typed. */
-export const chapterRef = (book: BookCode, chapter: number) => `${book}.${chapter}` as ChapterRef;
-
-/** "JHN.3" → { book: "JHN", chapter: 3 }, or null for an unknown book or a malformed ref. */
-export function parseChapterRef(ref: string): { book: BookCode; chapter: number } | null {
-  const match = CHAPTER_REF.exec(ref);
-  if (!match || !isBookCode(match[1])) return null;
-  return { book: match[1], chapter: Number(match[2]) };
-}
-
-/** ("EST.4", "17a") → "EST.4.17a". */
-export const verseKey = (ref: ChapterRef, id: string) => `${ref}.${id}` as VerseKey;
-
-/** "EST.4.17a" → { book: "EST", chapter: 4, id: "17a" }, or null. */
-export function parseVerseKey(key: string): VerseRef | null {
-  const match = VERSE_KEY.exec(key);
-  if (!match || !isBookCode(match[1])) return null;
-  return { book: match[1], chapter: Number(match[2]), id: match[3] };
-}
-
-/** The verse number of an id: "17a" → 17. */
-export const verseNumber = (id: string) => parseInt(id, 10);
+import { chapterRef, parseVerseKey, verseNumber } from "./keys.ts";
+import type { BookCode, BookSummary, ChapterRef, Verse } from "./types.ts";
 
 /** "ESTHER 4:17a" — the reference label under a verse (design-system §4.3). */
 export function formatReference(bookName: string, chapter: number, label: string) {

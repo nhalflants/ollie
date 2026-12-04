@@ -1,20 +1,17 @@
 /// <reference types="node" />
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { BOOK_CODES, type BookCode, type BookSummary, type ChapterRef, type Verse } from "./types.ts";
+import { verseKey } from "./keys.ts";
+import type { BookCode, BookSummary, ChapterRef, Verse } from "./types.ts";
 import {
   finishedChapters,
   formatReference,
   isBookFinished,
   isChapterFinished,
-  parseChapterRef,
-  parseVerseKey,
   resumeChapter,
   verseIndex,
-  verseKey,
   withVerseRead,
   withoutChapter,
 } from "./utils.ts";
@@ -22,25 +19,7 @@ import {
 const verses = (...ids: string[]): Verse[] =>
   ids.map((id) => ({ key: verseKey("PSA.3", id), id, label: id, text: "texte" }));
 
-test("parseVerseKey reads plain and lettered keys", () => {
-  assert.deepEqual(parseVerseKey("EST.4.17a"), { book: "EST", chapter: 4, id: "17a" });
-  assert.deepEqual(parseVerseKey("GEN.1.1"), { book: "GEN", chapter: 1, id: "1" });
-});
-
-test("parseVerseKey rejects malformed keys and unknown books", () => {
-  for (const key of ["GEN.1", "XYZ.1.1", "GEN.1.17ab", "GEN.1.a"]) assert.equal(parseVerseKey(key), null, key);
-});
-
-test("parseChapterRef accepts chapter 0", () => {
-  assert.deepEqual(parseChapterRef("EST.0"), { book: "EST", chapter: 0 });
-});
-
-test("parseChapterRef rejects unknown books and malformed refs", () => {
-  for (const ref of ["XYZ.1", "JHN", "JHN.-1", "JHN.1.2"]) assert.equal(parseChapterRef(ref), null, ref);
-});
-
-test("verseKey and formatReference use the verse id and label", () => {
-  assert.equal(verseKey("EST.4", "17a"), "EST.4.17a");
+test("formatReference upper-cases the book name and shows the label", () => {
   assert.equal(formatReference("Esther", 4, "17a"), "ESTHER 4:17a");
 });
 
@@ -73,10 +52,6 @@ test("resumeChapter keeps the resume verse, else the same book, else the start",
   assert.deepEqual(resumeChapter(["EST.1", "EST.2"], "EST.0.1a"), { chapter: 0, verse: null });
   assert.deepEqual(resumeChapter(["GEN.1"], "TOB.1.1"), { chapter: 0, verse: null });
   assert.deepEqual(resumeChapter(["GEN.1"], null), { chapter: 0, verse: null });
-});
-
-test("BOOK_CODES lists every book of data/testaments.json in order", () => {
-  assert.deepEqual([...BOOK_CODES], Object.keys(JSON.parse(readFileSync("data/testaments.json", "utf8"))));
 });
 
 const book = (code: BookCode, chapters: [number, number][]): BookSummary => ({

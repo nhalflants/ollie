@@ -50,7 +50,7 @@ export function ActivePlanCard({
 }) {
   const colors = useColors()
   const version = useBookStore((s) => s.version)
-  const name = (code: string) => bookName(version, code as BookCode) ?? code
+  const name = (code: BookCode) => bookName(version, code) ?? code
   const day = currentDay(plan, progress) ?? plan.duration
   const next = nextChapter(plan, progress)
   const dayLabel = `Jour ${day} sur ${plan.duration}`

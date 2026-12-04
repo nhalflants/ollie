@@ -16,7 +16,7 @@ test("parseKey reads verses, ranges and chapters", () => {
   assert.deepEqual(parseKey("GEN.1.1"), { book: "GEN", chapter: 1, from: 1, to: 1 });
   assert.deepEqual(parseKey("1CO.13.4-7"), { book: "1CO", chapter: 13, from: 4, to: 7 });
   assert.deepEqual(parseKey("PSA.23"), { book: "PSA", chapter: 23, from: null, to: null });
-  assert.throws(() => parseKey("Gen 1:1"), /Not a verse key/);
+  assert.throws(() => parseKey("Gen 1:1"), /Not a range key/);
   assert.throws(() => parseKey("GEN.1.5-2"), /backwards/);
 });
 

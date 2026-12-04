@@ -6,18 +6,18 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { ProgressBar } from "@/components/progress-bar";
 import { ThemedText } from "@/components/themed-text";
 import {
-  BOOK_CODES,
   bookList,
   bookStore,
   chapterRef,
   finishedChapters,
+  isBookCode,
+  parseVerseKey,
   useBookStore,
   verseIds,
-  type BookCode,
 } from "@/domains/books";
 import { layout, spacing, useColors } from "@/theme";
 
-import { chapterProgressLabel, currentChapterIn } from "../utils";
+import { chapterProgressLabel } from "../utils";
 import { ChapterTile } from "./chapter-tile";
 
 const COLUMNS = 5;
@@ -25,8 +25,6 @@ const GAP = spacing.sm;
 
 /** Closes the book picker sheet from inside its nested stack, back to Lire. */
 const closeSheet = () => router.dismissTo("/");
-
-const isBookCode = (code: string): code is BookCode => (BOOK_CODES as readonly string[]).includes(code);
 
 /**
  * A book's chapter page, /books/[book], pushed inside the book picker sheet (F7, spec 2026-12-04-chapter-picker-design):
@@ -51,7 +49,9 @@ export function BookChaptersView({ code }: { code: string }) {
 
   if (!book) return <Stack.Screen options={{ title: "Livre" }} />;
 
-  const current = currentChapterIn(book.code, resume);
+  // The chapter Lire is on, when its resume verse is in this book.
+  const at = resume ? parseVerseKey(resume) : null;
+  const current = at?.book === book.code ? at.chapter : null;
   const total = book.chapters.length;
   const progress = chapterProgressLabel(finished.size, total);
   const tileSize = width > 0 ? Math.floor((width - GAP * (COLUMNS - 1)) / COLUMNS) : 0;

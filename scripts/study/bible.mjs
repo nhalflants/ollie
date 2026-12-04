@@ -13,10 +13,10 @@ export const CORPUS = join(ROOT, "data", "corpus");
 
 const KEY = /^([1-3]?[A-Z]{2,3})\.(\d+)(?:\.(\d+)(?:-(\d+))?)?$/;
 
-/** Parses a verse key. Returns { book, chapter, from, to } (from/to null for a whole chapter) or throws. */
+/** Parses a range key (one verse, a range, or a whole chapter). Returns { book, chapter, from, to } (from/to null for a whole chapter) or throws. */
 export function parseKey(key) {
   const m = KEY.exec(String(key).trim());
-  if (!m) throw new Error(`Not a verse key: "${key}" (expected e.g. GEN.1.1, GEN.1.1-3 or GEN.1)`);
+  if (!m) throw new Error(`Not a range key: "${key}" (expected e.g. GEN.1.1, GEN.1.1-3 or GEN.1)`);
   const [, book, chapter, from, to] = m;
   const f = from === undefined ? null : Number(from);
   const t = to === undefined ? f : Number(to);

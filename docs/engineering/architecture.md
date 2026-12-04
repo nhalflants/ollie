@@ -1,7 +1,7 @@
 ---
 title: Code architecture
 status: active
-updated: 2026-12-03
+updated: 2026-12-04
 read-when: Before adding a file under src/, or moving one.
 related: [../README.md, ../../AGENTS.md]
 ---
@@ -31,6 +31,7 @@ src/
 ├── domains/                 shared models, data access and state; no UI
 │   ├── books/               Bible text, verse keys, reading progress, likes, the version being read
 │   │   ├── index.ts         public API
+│   │   ├── keys.ts          verse keys and chapter refs: pure, the second public entry (@/domains/books/keys)
 │   │   ├── types.ts
 │   │   ├── repository.ts    the only file that knows where the text comes from: queries bible.db, one chapter at a time
 │   │   ├── bible-db.ts      app-side only: the bible.db asset, its copy and registration (never loaded by tests)
@@ -52,12 +53,13 @@ assets/bible/bible.db        the read-only Bible database, built by `npm run bui
 3. **A domain is a concept several features share** (books, plans). A domain has the same files every time: `types.ts`, `repository.ts`, `store.ts`, `utils.ts`, and only the ones it needs.
 4. **Start local, promote when shared.** New code goes in the feature that uses it. When a second feature needs it, move it to `domains/` (model, data or state) or `components/` (UI).
 5. **`index.ts` only for domains.** Outside a domain, import `@/domains/books`, never `@/domains/books/store`. Inside, files import each other with relative paths so the index never creates a cycle. Features have no `index.ts`: routes import the exact file. Indexes list named exports, never `export *`.
+   One exception: the books index loads the store and the database, so **pure code (anything `npm test` loads) imports runtime values from `@/domains/books/keys`**, the domain's pure entry for verse keys and chapter refs. Type-only imports may still use the index: they are erased. A pure file that imports the index at runtime fails `npm test`, which is the check.
 6. **Inside a feature, import with relative paths** (`../utils`). Use `@/` for anything outside it.
    A feature may import another feature's component when that feature owns it and exposes it for reuse: plan → read's `VerseFeed` (with `ReadingSession`), today → discover's `ActivePlanCard`. The owning feature stays free of the importer's logic (the feed never imports `@/domains/plans`).
 7. **`-view` suffix only for a feature's top-level view** (`bible-feed-view.tsx`, `BibleFeedView`). Other components have plain names.
 8. **A component that grows private parts becomes a folder:** `components/day-complete-slide/index.tsx` with its parts beside it. Never nest more than two levels inside a feature.
 9. **One `utils.ts` per feature** for our own pure helpers (formatting, copy, rules), tested in `utils.test.ts` beside it; no `utils/` folder. **`lib/`** (when needed) holds setup and wrappers around third-party SDKs such as analytics or notifications.
-10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`.
+10. **Naming:** kebab-case files, `use-*` hooks, `*-store` stores in features, `StyleSheet.create` at the bottom of the component file, tests next to the file they test (`utils.test.ts`). Tests run with `npm test` (Node's built-in runner): they cover pure files only, import the file with its `.ts` extension and start with `/// <reference types="node" />`. `@/` resolves in tests too (`scripts/test-alias.mjs`, loaded with `node --import`).
 
 ## Storage keys
 
@@ -66,5 +68,5 @@ On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`).
 ## Words
 
 - **books** is the domain (Bible text and the reader's progress through it). `src/data/bible/` keeps its name: it is the data set.
-- **version** is a Bible translation in `bible.db` (`jnd`, `aelf`). **Verse key** is a verse's address shared by every version (`EST.4.17a`); **verse id** is its last part (`17a`); **label** is what the reference shows.
+- **version** is a Bible translation in `bible.db` (`jnd`, `aelf`). **Verse key** is a verse's address shared by every version (`EST.4.17a`); **verse id** is its last part (`17a`); **label** is what the reference shows. **Chapter ref** is a chapter's address shared by every version (`JHN.3`, `EST.0`): a verse key without its verse id.
 - **reading** stays a product word (reading plan, reading day) and a layout word (`readingTop`, `readingBottom`: the area between the bars). It is not a domain.

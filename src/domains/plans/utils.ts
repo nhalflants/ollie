@@ -1,6 +1,8 @@
 // Derived plan progress (features F16). Plans are self-paced: "today's reading" is the first
 // day with an unfinished chapter, never a calendar day, so nothing falls behind.
-// Pure functions with type-only imports, so they also run in plain Node.
+// Pure functions, so they also run in plain Node: verse keys come from the books domain's pure entry.
+
+import { chapterRef, parseChapterRef, parseVerseKey, type BookCode } from "@/domains/books/keys";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types";
 
@@ -49,9 +51,6 @@ export function completeDay(plan: ReadingPlan, entry: PlanProgress, day: number,
   return next;
 }
 
-/** A verse id in a verse key: "17", "17a" (spec 2026-12-02-bible-database-design). */
-const VERSE_ID = /^\d+[a-z]?$/;
-
 /**
  * Where a plan day's reading opens: `chapter` is an index into plan.days[day - 1], `verse` a verse id.
  * The plan's own resume point when it is in that day, otherwise the day's first unfinished chapter on its first verse (null).
@@ -62,10 +61,10 @@ export function planDayStart(
   day: number,
 ): { chapter: number; verse: string | null } {
   const refs = plan.days[day - 1] ?? [];
-  if (progress.resume) {
-    const [book, chapter, id, ...rest] = progress.resume.split(".");
-    const index = refs.findIndex((ref) => ref === `${book}.${chapter}`);
-    if (index !== -1 && rest.length === 0 && VERSE_ID.test(id ?? "")) return { chapter: index, verse: id };
+  const resume = progress.resume ? parseVerseKey(progress.resume) : null;
+  if (resume) {
+    const index = refs.indexOf(chapterRef(resume.book, resume.chapter));
+    if (index !== -1) return { chapter: index, verse: resume.id };
   }
   const unfinished = refs.findIndex((ref) => !(ref in progress.done));
   return { chapter: Math.max(0, unfinished), verse: null };
@@ -132,12 +131,14 @@ export function formatPlanLength(plan: ReadingPlan): string {
 }
 
 /** A day's chapters for display: « Jean 5, Jean 6 ». `bookName` maps a book code to its name. */
-export function dayChapters(refs: string[], bookName: (code: string) => string): string {
+export function dayChapters(refs: ChapterRef[], bookName: (code: BookCode) => string): string {
   return refs
     .map((ref) => {
-      const [code, chapter] = ref.split(".");
-      return `${bookName(code)} ${chapter}`;
+      // The catalogue validator rejects malformed refs, so a skipped one can't happen in practice.
+      const parsed = parseChapterRef(ref);
+      return parsed ? `${bookName(parsed.book)} ${parsed.chapter}` : null;
     })
+    .filter((label) => label !== null)
     .join(", ");
 }
 

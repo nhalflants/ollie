@@ -14,21 +14,18 @@ export {
   type Testament,
   type VersionId,
 } from "./types";
+// Pure code (anything `npm test` loads) imports these from "@/domains/books/keys" instead: this index loads the store.
+export { chapterRef, isBookCode, parseChapterRef, parseVerseKey, verseKey, verseNumber } from "./keys";
 export { bibleChapters, bookList, bookName, getChapter, registerBibleDatabase, verseIds, type BibleDb } from "./repository";
 export { bookStore, useBookStore, useChapterJumps, type BookState } from "./store";
 export {
-  chapterRef,
   countRead,
   finishedChapters,
   formatReference,
   isBookFinished,
   isChapterFinished,
-  parseChapterRef,
-  parseVerseKey,
   resumeChapter,
   verseIndex,
-  verseKey,
-  verseNumber,
   withVerseRead,
   withoutChapter,
 } from "./utils";

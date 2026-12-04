@@ -19,7 +19,7 @@ export function PlanReadingView({ id }: { id: string }) {
   const colors = useColors();
   const reading = usePlanDaySession(id);
   const version = useBookStore((s) => s.version);
-  const name = (code: string) => bookName(version, code as BookCode) ?? code;
+  const name = (code: BookCode) => bookName(version, code) ?? code;
   const progress = usePlanStore((s) => s.progress[id]);
   const sheet = useCelebrationSheet(OLIVA_SIZE);
   // Days whose page has played this session: a second arrival shows its final state.

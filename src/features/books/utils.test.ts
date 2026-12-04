@@ -10,7 +10,6 @@ import {
   chapterCountLabel,
   chapterProgressLabel,
   chapterTileLabel,
-  currentChapterIn,
   markActionLabel,
   noMatchMessage,
   normalizeBookQuery,
@@ -86,11 +85,4 @@ test("chapterTileLabel adds read and current", () => {
 test("markActionLabel offers the opposite of the chapter's state", () => {
   assert.equal(markActionLabel(false), "Marquer comme lu");
   assert.equal(markActionLabel(true), "Marquer comme non lu");
-});
-
-test("currentChapterIn reads the resume chapter of this book only", () => {
-  assert.equal(currentChapterIn("GEN", "GEN.5.3"), 5);
-  assert.equal(currentChapterIn("GEN", "EXO.1.1"), null);
-  assert.equal(currentChapterIn("GEN", null), null);
-  assert.equal(currentChapterIn("EST", "EST.0.1a"), 0);
 });

@@ -53,6 +53,7 @@ Oliva is an iOS app for reading the Bible one verse at a time in a full-screen v
 | [`superpowers/specs/2026-12-04-chapter-picker-design.md`](superpowers/specs/2026-12-04-chapter-picker-design.md) | Design for the chapter page in the book picker (F7): book progress, a compact grid with a gold check on finished chapters, the current chapter filled, a tap that reopens Lire on the chapter, a long-press action sheet to mark a chapter read or unread. From the 2026-12-04 brainstorm. | Before changing the chapter page, marking chapters read or unread, or how Lire jumps to a chapter. |
 | [`superpowers/plans/2026-12-04-chapter-picker.md`](superpowers/plans/2026-12-04-chapter-picker.md) | Implementation plan for the chapter page: finished chapters and "go to chapter" in the books domain, copy helpers, Lire's jump, the grid, docs. | Before building or reviewing that work. |
 | [`../src/data/plans/plan-groups.json`](../src/data/plans/plan-groups.json) · [`../scripts/validate-plans.mjs`](../scripts/validate-plans.mjs) | Reading-plan catalogue (groups of plans, French) and its validator (`npm run validate:plans`). Schema in features F16. Pure plan helpers are tested with `npm test` (Node's built-in runner, `*.test.ts` next to the file). | When adding or editing reading plans. |
+| [`../scripts/test-alias.mjs`](../scripts/test-alias.mjs) | Resolves the app's `@/` alias under `npm test` (a Node resolve hook loaded with `--import`), so pure files and tests can import `@/domains/books/keys` at runtime. | When a test can't resolve an `@/` import. |
 
 ## Source of truth
 
