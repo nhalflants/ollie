@@ -3,7 +3,7 @@ import { Alert, ScrollView, StyleSheet, View } from "react-native"
 
 import { Button } from "@/components/button"
 import { PlanArtwork } from "@/components/plan-artwork"
-import { PlanTree } from "@/components/plan-tree"
+import { PlantGrowth } from "@/components/plant-growth"
 import { ProgressBar } from "@/components/progress-bar"
 import { ThemedText } from "@/components/themed-text"
 import { useBookName } from "@/domains/books"
@@ -106,7 +106,7 @@ export function PlanView({ id }: { id: string }) {
           <View
             style={[styles.progress, { backgroundColor: colors.bg.surface }]}
           >
-            <PlanTree stage={stage} size={TREE_SIZE} />
+            <PlantGrowth stage={stage} size={TREE_SIZE} />
             <View style={styles.progressText}>
               <ThemedText variant="uiTitle">{dayLabel}</ThemedText>
               <ProgressBar value={fraction} accessibilityLabel={dayLabel} />

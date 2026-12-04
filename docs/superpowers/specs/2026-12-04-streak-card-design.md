@@ -21,7 +21,7 @@ The compact card shows the streak and today's progress together beside a small O
 
 ## Reading-day measurement
 
-- The user's local reading day runs from 05:00 to 04:59. An encounter is recorded when a verse slide in Lire or plan reading has been settled for 1.5 seconds, using F3's existing dwell signal. Scrubbing past a verse does not count.
+- The user's reading day is the current local calendar day, from midnight to midnight. An encounter is recorded when a verse slide in Lire or plan reading has been settled for 1.5 seconds, using F3's existing dwell signal. Scrubbing past a verse does not count.
 - Five distinct canonical verse keys encountered in the same reading day qualify it. The two feeds combine toward five. The same key counts once per day, even across plans or translations. Rereading the key on a later day can count again.
 - The day becomes qualified when the fifth distinct encounter is recorded. Opening the app, opening a reading screen, arriving at a plan's day-complete page, or manually marking a chapter read does not add encounters. The liturgical readings page on Aujourd'hui is outside this measurement because its text is not presented as settled verse slides.
 - Later verse feeds, including random Bible verse cards, can contribute only when they use the same encounter rule and canonical verse keys.
@@ -33,14 +33,14 @@ The compact card shows the streak and today's progress together beside a small O
 - First scrollable element below the native Aujourd'hui header, above the plan, daily readings and future verse-of-the-day cards. The card uses `bg.surface`, semantic text and accent tokens, and the app's normal card radius and spacing.
 - Top: the streak in `uiTitle` and today's progress in secondary text beside a small image of Oliva's current growth stage (design-system §5.1). Frame the small image so the seed remains legible. At zero, show « 0 jour de suite » without any special message about a gap.
 - Middle: five quiet short marks for the distinct encounters today. Before five, the progress text is « Aujourd’hui · {n} verset(s) sur 5 lu(s) », with proper French singular at one. At five, all marks are filled and the text becomes exactly « Un moment dans la Parole aujourd’hui ». The marks remain filled if more verses are read.
-- Bottom: seven circles for the current Monday–Sunday week. Each unfinished day shows its weekday initial inside the circle; a qualified day shows a check instead. Qualified days are filled, future days are quiet, and today has a distinct outline until it qualifies. A day after midnight but before 05:00 still belongs to the previous reading-day key.
+- Bottom: seven circles for the current Monday–Sunday week. Each unfinished day shows its weekday initial inside the circle; a qualified day shows a check instead. Qualified days are filled, future days are quiet, and today has a distinct outline until it qualifies. The current day changes at local midnight.
 - The entire card is one button opening Growth. There is no nested reading button or share action. The existing active-plan card or resume control below remains the route into Scripture.
 - Dynamic Type may stack Oliva below the streak text. The five marks and week circles stay distinguishable by shape and accessible labels. VoiceOver reads the current run, today's count or completed state, and « Voir ta croissance » as one card action.
 
 ## Growth page
 
 - Presented modally from the Today card. The standard iOS close control is at the top right. Dismissing returns to the same Today scroll position.
-- Hero: large current-run number and « jour(s) de suite » on the left, Oliva at her stage based on total reading days on the right. The existing `OlivaGrowth` component keeps the seed legible and has no separate accessibility announcement.
+- Hero: large current-run number and « jour(s) de suite » on the left, Oliva at her stage based on total reading days on the right. The shared `PlantGrowth` component (stage from `growthStage(totalDays)`) keeps the seed legible and has no separate accessibility announcement.
 - A rounded `bg.surface` month calendar follows. It shows the displayed month, previous/next controls, weekday headings, dates, completed reading days, and today's distinct state. The user can browse past months; dates are informational and cannot be marked retroactively. Next-month navigation stops at the current month.
 - Below the calendar, show total days in the Word, chapters finished, books finished, best run, and the milestone list. This content can scroll. There is no separate Oliva panel, saver card, saver badge, share button, or extra copy after a gap.
 - All text uses the project's French voice and semantic design tokens. No loss effect plays when the run ends.
@@ -50,4 +50,4 @@ The compact card shows the streak and today's progress together beside a small O
 - First use and after a gap: zero-day run, zero to four of five verses today, empty or historical week circles, no gap-specific message. A gap does not change totals, best run or Oliva's stage.
 - Before the fifth encounter: the Today card updates one mark and the count per distinct key. On the fifth: the card changes to the completed copy, today's week circle fills, and the run updates once. Further encounters do not increase the run again.
 - Growth and Today derive from the same local history and update when either screen regains focus after reading. Both work offline. Corrupt or unavailable history shows the first-use state without changing the Bible's saved progress.
-- Verify the five-verse threshold, rereads on another day, duplicate keys from both feeds, manual chapter marks, the 05:00 boundary, a missed day, month navigation, time-zone changes and DST. Check small iPhones, large Dynamic Type, VoiceOver, light and dark modes, and reduced motion.
+- Verify the five-verse threshold, rereads on another day, duplicate keys from both feeds, manual chapter marks, the local midnight boundary, a missed day, month navigation, time-zone changes and DST. Check small iPhones, large Dynamic Type, VoiceOver, light and dark modes, and reduced motion.

@@ -8,7 +8,7 @@ import {
 } from "react-native"
 
 import { Button } from "@/components/button"
-import { PlanTree } from "@/components/plan-tree"
+import { PlantGrowth } from "@/components/plant-growth"
 import { PressableScale } from "@/components/pressable-scale"
 import { ProgressBar } from "@/components/progress-bar"
 import { ThemedText } from "@/components/themed-text"
@@ -17,7 +17,7 @@ import { planSummary, type PlanProgress, type ReadingPlan } from "@/domains/plan
 import { radius, spacing, useColors } from "@/theme"
 
 const TREE_SIZE = 64
-/** Above this Dynamic Type scale the tree moves under the text, so the title keeps the full width. */
+/** Above this Dynamic Type scale Oliva moves under the text, so the title keeps the full width. */
 const STACK_FONT_SCALE = 1.5
 
 const openPlan = (id: string) =>
@@ -28,7 +28,7 @@ const readPlan = (id: string) =>
   router.push({ pathname: "/plan/[id]/read", params: { id } })
 
 /**
- * An active plan (Waking Up pattern): the day, the next chapter, progress and the plan's tree.
+ * An active plan (Waking Up pattern): the day, the next chapter, progress and the plan's Oliva.
  * Used on Découvrir's « En cours » shelf and, for the most recent plan, on Aujourd'hui.
  */
 export function ActivePlanCard({
@@ -67,7 +67,7 @@ export function ActivePlanCard({
             </ThemedText>
           ) : null}
         </View>
-        <PlanTree stage={summary.stage ?? 1} size={TREE_SIZE} />
+        <PlantGrowth stage={summary.stage ?? 1} size={TREE_SIZE} />
       </View>
       <ProgressBar
         value={summary.fraction}

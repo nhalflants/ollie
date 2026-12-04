@@ -5,10 +5,9 @@ export const VERSES_PER_DAY = 5;
 export type StreakState = { days: Record<string, string[]> };
 export type StreakStorage = { getItem(key: string): string | null; setItem(key: string, value: string): void };
 
-/** Local civil date fixed at the encounter, with the reading day turning at 05:00. */
+/** Local calendar date fixed at the encounter. */
 export function readingDayKey(at: Date): string {
-  const day = new Date(at.getFullYear(), at.getMonth(), at.getDate() - (at.getHours() < 5 ? 1 : 0), 12);
-  return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+  return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
 }
 
 /** Calendar arithmetic in UTC avoids DST changes between adjacent civil dates. */
@@ -23,6 +22,17 @@ export function weekKeys(today: string): string[] {
   const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
   const monday = shiftDay(today, -(weekday + 6) % 7);
   return Array.from({ length: 7 }, (_, index) => shiftDay(monday, index));
+}
+
+/**
+ * A growing Oliva's stage: 1 seed · 2 sprout · 3 seedling · 4 Oliva · 5 grown. Shared by every Oliva:
+ * the reader's own (total reading days, below) and each reading plan's (planSummary).
+ */
+export type GrowthStage = 1 | 2 | 3 | 4 | 5;
+
+/** The reader's Oliva, from total qualified reading days (design-system §5.1). It never moves backward. */
+export function growthStage(totalDays: number): GrowthStage {
+  return totalDays >= 100 ? 5 : totalDays >= 30 ? 4 : totalDays >= 7 ? 3 : totalDays >= 1 ? 2 : 1;
 }
 
 export type StreakSummary = {

@@ -1,11 +1,11 @@
 ---
 title: Reading plans — Discover shelves, plan sheet, Today card (design)
 status: built 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-04
 read-when: Before building or changing the plan shelves in Discover, the plan sheet or the plan card in Today.
 related:
   - docs/product/features.md # F2 Today, F9 Discover, F16 Reading plans
-  - docs/brand/foundations.md # grace not guilt, One Oliva, voice
+  - docs/brand/foundations.md # grace not guilt, an Oliva for every seed planted, voice
   - docs/brand/design-system.md # tokens, Oliva static artwork
   - docs/superpowers/plans/2026-12-01-reading-plans.md # the data layer this builds on
   - docs/research/mobbin-references.md # where the patterns come from
@@ -38,14 +38,14 @@ The Bible feels too big to read like an ordinary book from start to finish. Read
 
 - Anything that makes the reader feel **behind**: no "missed", "late" or "catch up", no calendar dates for plan days, no red states. Plans are self-paced (F16).
 - **Duolingo-style game pieces**: locks, chests, XP, trophies. Future days are just quieter, never locked.
-- A **second Oliva**. The plan tree has no face and no expressions. Oliva stays the only character (foundations §5).
+- *(Reversed 2026-12-04.)* This spec first ruled out a second Oliva. Each plan now grows its own Oliva (foundations §5, "An Oliva for every seed planted").
 - **Childish path maps** with a character standing on the current step (the Ahead pattern was considered and rejected).
 
 ## Approaches considered
 
 | Question | Options | Chosen | Why |
 |---|---|---|---|
-| How Oliva shows growth through a plan | A. A path Oliva walks, with a lasting olive added when you finish · **B. Each plan grows its own sprout** · C. No visual per plan | **B**, as faceless trees | B gives the strongest "growing" feeling. Drawing the trees with no face keeps Oliva the only character, and lets the trees later gather into an orchard, one per path. |
+| How Oliva shows growth through a plan | A. A path Oliva walks, with a lasting olive added when you finish · **B. Each plan grows its own sprout** · C. No visual per plan | **B**, first as faceless trees, since 2026-12-04 as the plan's own Oliva | B gives the strongest "growing" feeling, and lets the plants later gather into an orchard, one per path. |
 | Where plans live | One Discover screen for everything · **Shelves in Découvrir + active plan in Aujourd'hui** | **Split** | Découvrir is for finding (Bloom pattern); Aujourd'hui is for coming back (Waking Up's "Day 1 of 28" card). |
 | Which active plan Today shows | **The most recent** · A swipeable card for each plan | **Most recent** | Calmer, one thing to do. The others stay one tap away. |
 | How a plan keeps its place | Share the single Bible bookmark · **Its own progress** | **Its own** | The plan's `done` map is already its bookmark at chapter level (`nextChapter()`), separate from `bookStore.resume`. A verse-level bookmark comes with the feed work. |
@@ -57,9 +57,9 @@ The Bible feels too big to read like an ordinary book from start to finish. Read
 - **Active plans** (`activePlans`): entries with `finishedAt === null` whose plan still exists in the catalogue, newest `updatedAt` first. The first one is the plan shown in Today.
 - **Plan status** (derived, never stored): not started (no entry) · active (`finishedAt` null) · finished (`finishedAt` set).
 - **Current day / progress:** `currentDay()`, `completedDays()`, `nextChapter()` from `src/domains/plans/utils.ts`.
-- **Tree stage** (derived): 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown.
-  `stage = finished ? 5 : 1 + min(3, floor(completedDays / duration × 4))`.
-  A 21-day plan is a seed for days 0–5, a sprout for 6–10, a seedling for 11–15, flourishing for 16–20, and grown at the end. The tree only reaches "grown" when the plan is finished.
+- **Growth stage** (derived): 1 seed · 2 sprout · 3 seedling · 4 Oliva · 5 grown.
+  `stage = finished ? 5 : completedDays = 0 ? 1 : 2 + min(2, floor(completedDays / duration × 3))`.
+  A 21-day plan is a seed at 0 days done, a sprout for 1–6, a seedling for 7–13, Oliva for 14–20, and grown at the end. It only reaches "grown" when the plan is finished. *(Changed 2026-12-04: it used to stay a seed for the first quarter of the plan, so nothing seemed to grow in the first week.)*
 
 ## Screens
 
@@ -115,12 +115,11 @@ The current placeholder stays, and the **plan card** is added above it when a pl
 - « N autres plans » (singular: « 1 autre plan ») appears when more than one plan is active. It switches to the Découvrir tab.
 - With no active plan, the card isn't shown. Today doesn't push the reader to start a plan.
 
-## Tree art
+## Growth art
 
-- The plan tree uses the five **faceless** growth paintings that already exist: `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-flourishing`, `-5-flourishing` (the one with the gold sparkle means finished).
-- `oliva-growth-4-oliva` (it has a face) and `oliva-growth-5-grown` (Oliva's back view) are **not** used for plans.
-- **Cropped and centred.** The paintings share a square canvas with the soil near the bottom, so the stages line up when shown at full size; the seed fills only about 38 % × 27 % of it. `PlanTree` crops each stage to its own drawing (`src/components/plan-tree-frame.ts`, measured bounds) and centres it, filling 60 % of the box for the seed up to 100 % for the grown stage, so growth still shows in size but even the seed is legible at 56 pt.
-- These paintings are sprouts, not trees. Real olive-tree art for plans is future work. The component takes a stage number, so swapping the art later changes no logic.
+- *(Changed 2026-12-04.)* Each plan's Oliva uses the same growth paintings as the reader's own: `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-oliva`, `-5-grown`, drawn by the shared `PlantGrowth` component. The faceless `-4-flourishing` and `-5-flourishing` paintings are no longer used.
+- **Cropped and centred.** The paintings share a square canvas with the soil near the bottom, so the stages line up when shown at full size; the seed fills only about 38 % × 27 % of it. `PlantGrowth` crops each painting to its own drawing (`src/components/plant-growth-frame.ts`, bounds measured per image) and centres it, filling 60 % of the box for the seed up to 100 % for the grown stage, so growth still shows in size but even the seed is legible at 56 pt (design-system §5.1).
+- The component takes a stage number, so swapping the art later changes no logic.
 - Shown with `expo-image`, decorative (hidden from VoiceOver). The text around it gives the progress.
 
 ## Accessibility

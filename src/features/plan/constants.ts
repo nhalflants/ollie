@@ -6,5 +6,5 @@ export const OLIVA_SIZE = 120;
 /** Display titles follow Dynamic Type up to this factor (same cap as the feed's titles). */
 export const TITLE_MAX_SCALE = 1.6;
 
-/** The grown plan tree on a plan's last day. */
+/** The plan's grown Oliva on its last day. */
 export const FINISHED_TREE_SIZE = 64;

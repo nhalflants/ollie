@@ -23,10 +23,10 @@ related:
 ## Global Constraints
 
 - **The feed is not touched.** No change under `src/features/read/`. There is no reading button on the plan page.
-- **Copy is French, *tu*.** Never "behind", "missed", "late", "en retard", "rattraper" or "manqué". No calendar dates for plan days, nothing shown in red, and no locks on future days.
+- **Copy is French, _tu_.** Never "behind", "missed", "late", "en retard", "rattraper" or "manqué". No calendar dates for plan days, nothing shown in red, and no locks on future days.
 - **Semantic tokens only** (`useColors()`, `spacing`, `radius`, `type`). Never hard-code a color.
 - **Imports flow** `app → features → domains / components → theme`. Components never import from features or domains. Outside a domain, import `@/domains/plans`, never its files.
-- **The plan tree** uses only `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-flourishing` and `-5-flourishing`. Never use `oliva-growth-4-oliva` or `oliva-growth-5-grown`.
+- **The plan tree** uses only `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-flourishing` and `-5-flourishing`.
 - **Exact copy:**
   - card meta: « 21 jours · 5 min par jour » / « Jour 5 sur 21 » / « Terminé »
   - plan page: « Plan terminé », « Commencer », « Quitter ce plan », « Recommencer »
@@ -50,12 +50,14 @@ related:
 ### Task 1: Plan domain — `updatedAt`, status, tree stage, running plans, tests
 
 **Files:**
+
 - Modify: `package.json` (scripts), `tsconfig.json` (compilerOptions)
 - Modify: `src/domains/plans/types.ts`, `src/domains/plans/store.ts`, `src/domains/plans/utils.ts`, `src/domains/plans/index.ts`
 - Test: `src/domains/plans/utils.test.ts`
 - Docs: `docs/product/features.md` (F16), `docs/README.md` (plan-groups row)
 
 **Interfaces:**
+
 - Produces, from `@/domains/plans`:
   - `type PlanProgress = { startedAt: string; done: Record<string, string>; finishedAt: string | null; updatedAt: string }`. It moves to `types.ts`, and `store.ts` re-exports nothing new.
   - `type PlanStatus = "not-started" | "running" | "finished"`
@@ -69,12 +71,10 @@ related:
   - Existing exports stay: `currentDay`, `completedDays`, `nextChapter`, `isPlanComplete`, `planChapters`, `planStore`, `usePlanStore`, `getPlan`, `planGroups`.
 
 - [ ] **Step 1: Set up the test runner**
-
   - In `package.json`, add the script `"test": "node --test --experimental-strip-types \"src/**/*.test.ts\""`.
   - In `tsconfig.json` `compilerOptions`, add `"allowImportingTsExtensions": true`. Tests import `./utils.ts` with the extension, as Node requires, and this is valid because Expo's base config sets `noEmit`.
 
 - [ ] **Step 2: Write the failing tests** in `src/domains/plans/utils.test.ts`
-
   - Use `node:test` and `node:assert/strict`.
   - Import from `./utils.ts`. `utils.ts` keeps type-only imports so it runs in plain Node.
   - Build a fixture plan inline, not from the JSON: `id "p"`, `duration 21`, `commitment 5`, `days` = `JHN.1` … `JHN.21`, one chapter a day. Add a helper `doneThrough(n)` that marks `JHN.1`…`JHN.n` done.
@@ -110,7 +110,6 @@ related:
   Expected: FAIL, with `planStatus` (and the others) not exported.
 
 - [ ] **Step 4: Implement**
-
   - Move `PlanProgress` into `types.ts`, with `touchedAt` renamed to `updatedAt` and the same doc comment.
   - Add `PlanStatus`, `TreeStage` and the six functions to `utils.ts`:
     - `planStatus` returns `"finished"` when `finishedAt` is set or `isPlanComplete` is true.
@@ -128,7 +127,6 @@ related:
   Expected: all tests pass, and the other three commands report no errors.
 
 - [ ] **Step 6: Update the docs**
-
   - F16: `updatedAt` in the Progress bullet; tree stages and their formula; entry points marked as designed, with a link to the spec.
   - `docs/README.md`: mention `npm test` in the plan-groups row (the spec and plan rows already exist).
 
@@ -139,9 +137,11 @@ related:
 ### Task 2: Shared UI — PlanTree, PlanArtwork, ProgressBar
 
 **Files:**
+
 - Create: `src/components/plan-tree.tsx`, `src/components/plan-artwork.tsx`, `src/components/progress-bar.tsx`
 
 **Interfaces:**
+
 - Consumes: nothing from domains. These are product-free components that take plain props.
 - Produces:
   - `PlanTree({ stage, size }: { stage: 1 | 2 | 3 | 4 | 5; size: number })`
@@ -172,6 +172,7 @@ related:
 ### Task 3: Plan page
 
 **Files:**
+
 - Create: `src/app/plan/[id].tsx` (route; renders `PlanView`)
 - Modify: `src/app/_layout.tsx`
 - Create: `src/features/plan/components/plan-view.tsx`, `src/features/plan/components/day-list.tsx`, `src/features/plan/utils/day-label.ts`
@@ -179,6 +180,7 @@ related:
 - Docs: `docs/engineering/architecture.md` (add `features/plan`, `features/discover`, `features/today` to the layout tree)
 
 **Interfaces:**
+
 - Consumes:
   - Task 1: `getPlan`, `usePlanStore`, `planStore.start`, `planStore.leave`, `planStatus`, `treeStage`, `currentDay`, `completedDays`, `formatPlanLength`, `dayChapters`
   - Task 2: `PlanTree`, `PlanArtwork`, `ProgressBar`
@@ -200,7 +202,6 @@ related:
   Expected: FAIL, because `day-label.ts` doesn't exist.
 
 - [ ] **Step 3: Implement `day-label.ts`, then the page**
-
   - Root layout: add `<Stack.Screen name="plan/[id]" options={{ headerShown: true, headerTransparent: true, title: "", headerBackButtonDisplayMode: "minimal" }} />`.
   - `PlanView({ id }: { id: string })` reads the plan's entry with `usePlanStore((s) => s.progress[id])`. That returns a stable reference, so the page re-renders when the entry changes (Review Focus 4).
   - Layout and states exactly as in the spec's "Plan page" section:
@@ -226,7 +227,6 @@ related:
   Remove the temporary push afterwards.
 
 - [ ] **Step 6: Update the architecture doc and commit**
-
   - `architecture.md`: add the three feature folders to the layout tree.
   - Commit message: `feat(plans): add plan page`
 
@@ -235,12 +235,14 @@ related:
 ### Task 4: Découvrir shelves
 
 **Files:**
+
 - Modify: `src/app/(tabs)/discover/index.tsx` (renders `DiscoverView`)
 - Create: `src/features/discover/components/discover-view.tsx`, `plan-shelf.tsx`, `plan-card.tsx`, `src/features/discover/utils/plan-meta.ts`
 - Test: `src/features/discover/utils/plan-meta.test.ts`
 - Docs: `docs/product/features.md` F9
 
 **Interfaces:**
+
 - Consumes: Task 1 (`planGroups`, `getPlan`, `usePlanStore`, `runningPlans`, `planStatus`, `currentDay`, `formatPlanLength`), Task 2 (`PlanArtwork`), Task 3 (the route `/plan/[id]`)
 - Produces:
   - `planMeta(plan: ReadingPlan, progress: PlanProgress | undefined): string`
@@ -261,7 +263,6 @@ related:
   Expected: FAIL, because `plan-meta.ts` doesn't exist.
 
 - [ ] **Step 3: Implement**
-
   - `DiscoverView`:
     - The « En cours » shelf comes first, only when `runningPlans(...)` is non-empty.
     - Then one `PlanShelf` per group, with `label` as the eyebrow and `title` as the heading.
@@ -278,14 +279,12 @@ related:
   Expected: all pass.
 
 - [ ] **Step 5: Check in the Simulator**
-
   - With no plan started: one shelf, « Pour les nouveaux lecteurs » / « Recommandé pour débuter », with the John card showing « 21 jours · 5 min par jour ».
   - Start the plan from its page and go back: « En cours » appears, and both cards show « Jour 1 sur 21 ».
   - At the AX5 text size, the titles wrap and are never cut off (Review Focus 5).
   - In dark mode, the fallback panel is readable.
 
 - [ ] **Step 6: Update F9 and commit**
-
   - F9: the plan shelves replace "Start here" as Découvrir's starting points; the « En cours » shelf.
   - Commit message: `feat(plans): show plan shelves in Discover`
 
@@ -294,19 +293,20 @@ related:
 ### Task 5: Aujourd'hui plan card
 
 **Files:**
+
 - Modify: `src/app/(tabs)/today/index.tsx` (renders `TodayView`)
 - Create: `src/features/today/components/today-view.tsx`, `active-plan-card.tsx`, `src/features/today/utils/plan-card-labels.ts`
 - Test: `src/features/today/utils/plan-card-labels.test.ts`
 - Docs: `docs/product/features.md` F2 item 5
 
 **Interfaces:**
+
 - Consumes: Task 1 (`runningPlans`, `getPlan`, `usePlanStore`, `currentDay`, `completedDays`, `nextChapter`, `treeStage`, `dayChapters`), Task 2 (`PlanTree`, `ProgressBar`), Task 3 (`/plan/[id]`)
 - Produces:
   - `otherPlansLabel(count: number): string | null`
   - `dayEyebrow(day: number, duration: number): string`
 
 - [ ] **Step 1: Write the failing tests** in `plan-card-labels.test.ts`
-
   - `otherPlansLabel`: 0 → `null`, 1 → `"1 autre plan"`, 2 → `"2 autres plans"`
   - `dayEyebrow(5, 21)` → `"JOUR 5 SUR 21"`
 
@@ -316,7 +316,6 @@ related:
   Expected: FAIL, because `plan-card-labels.ts` doesn't exist.
 
 - [ ] **Step 3: Implement**
-
   - `TodayView` keeps the current placeholder card and « Reprendre la lecture » button.
   - It adds `ActivePlanCard` above them when `runningPlans(...)[0]` exists, and renders nothing for plans otherwise.
   - `ActivePlanCard`, laid out as in the spec sketch:
@@ -333,7 +332,6 @@ related:
   Expected: all pass.
 
 - [ ] **Step 5: Check in the Simulator**
-
   - With no plan: no card.
   - Start John: the card shows « JOUR 1 SUR 21 », « Jean 1 · 5 min » and the seed.
   - Start a second plan (temporarily add a 2-day test plan to the JSON; don't commit it): the most recently started plan is shown, with « 1 autre plan » opening Découvrir.
@@ -341,6 +339,5 @@ related:
   - AX5 check (Review Focus 5).
 
 - [ ] **Step 6: Update F2 and commit**
-
   - F2 item 5: the plan card as built.
   - Commit message: `feat(plans): show the active plan in Today`

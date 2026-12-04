@@ -5,6 +5,7 @@
 // and the plan-reading session.
 
 import { chapterRef, parseChapterRef, parseVerseKey, type BookCode } from "@/domains/books/keys";
+import type { GrowthStage } from "@/domains/streak";
 
 import type { ChapterRef, PlanProgress, ReadingPlan } from "./types";
 
@@ -58,9 +59,6 @@ export function planDayStart(
 /** Where the reader is with a plan. Derived, never stored. */
 export type PlanStatus = "not-started" | "active" | "finished";
 
-/** The plan tree's growth: 1 seed · 2 sprout · 3 seedling · 4 flourishing · 5 grown. */
-export type TreeStage = 1 | 2 | 3 | 4 | 5;
-
 /**
  * Finished when `finishedAt` is set or every day is done: a content update can shorten a plan
  * the reader had already read to the end, and it must never show "Jour null".
@@ -98,8 +96,8 @@ export type PlanSummary = {
   daysDone: number;
   /** daysDone / duration, for the progress bar. */
   fraction: number;
-  /** The plan tree's growth; null before the plan starts. "Grown" only once it is finished. */
-  stage: TreeStage | null;
+  /** The plan's Oliva; null before the plan starts. A sprout once a day is done, grown only once it is finished. */
+  stage: GrowthStage | null;
   /** « Jour 5 sur 21 », « Plan terminé », or null before the plan starts. */
   dayLabel: string | null;
   /** « Aujourd’hui : Jean 3 · 5 min », the current day's first unfinished chapter; null unless active. */
@@ -124,8 +122,8 @@ export function planSummary(
       .map((ref) => `${bookName(ref.book)} ${ref.chapter}`)
       .join(", ");
   const next = day !== null && progress ? plan.days[day - 1].find((ref) => !(ref in progress.done)) : undefined;
-  // Seed to flourishing with the share of days done; grown only once the plan is finished.
-  const growing = (1 + Math.min(3, Math.floor((daysDone / plan.duration) * 4))) as TreeStage;
+  // A seed until the first day is done, then sprout, seedling and Oliva over thirds of the plan; grown only once finished.
+  const growing: GrowthStage = daysDone === 0 ? 1 : ((2 + Math.min(2, Math.floor((daysDone / plan.duration) * 3))) as GrowthStage);
 
   return {
     status,

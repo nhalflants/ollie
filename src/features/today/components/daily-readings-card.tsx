@@ -1,18 +1,22 @@
-import { router } from "expo-router";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
-import Animated, { FadeIn } from "react-native-reanimated";
+import { router } from "expo-router"
+import { StyleSheet, useWindowDimensions, View } from "react-native"
+import Animated, { FadeIn } from "react-native-reanimated"
 
-import { Card } from "@/components/card";
-import { PressableScale } from "@/components/pressable-scale";
-import { ThemedText } from "@/components/themed-text";
-import { localDateKey, readingsDay, useDailyReadings } from "@/domains/daily-readings";
-import { duration, easing, spacing, useColors } from "@/theme";
-import { readingRows, readingsCardCopy, readingsCardLabel } from "../utils";
+import { Card } from "@/components/card"
+import { PressableScale } from "@/components/pressable-scale"
+import { ThemedText } from "@/components/themed-text"
+import {
+  localDateKey,
+  readingsDay,
+  useDailyReadings,
+} from "@/domains/daily-readings"
+import { duration, easing, spacing, useColors } from "@/theme"
+import { readingRows, readingsCardCopy, readingsCardLabel } from "../utils"
 
 /** Align the short reading labels; scale the column with Dynamic Type. */
-const LABEL_WIDTH = 76;
+const LABEL_WIDTH = 76
 /** Match the Today plan card's accessibility layout breakpoint. */
-const STACK_FONT_SCALE = 1.5;
+const STACK_FONT_SCALE = 1.5
 
 /**
  * Today's readings and Gospel (F2, spec 2026-12-03-daily-readings-design). Shows only when the feed worked and the
@@ -23,25 +27,26 @@ const STACK_FONT_SCALE = 1.5;
  * reading can be opened, the card isn't a button.
  */
 export function DailyReadingsCard({ now }: { now: Date }) {
-  const colors = useColors();
-  const { fontScale } = useWindowDimensions();
-  const stacked = fontScale > STACK_FONT_SCALE;
-  const { data } = useDailyReadings();
-  if (!data) return null;
+  const colors = useColors()
+  const { fontScale } = useWindowDimensions()
+  const stacked = fontScale > STACK_FONT_SCALE
+  const { data } = useDailyReadings()
+  if (!data) return null
 
-  const copy = readingsCardCopy(data.date, readingsDay(data.date, localDateKey(now), now));
-  const rows = readingRows(data);
-  if (!copy || rows.length === 0) return null;
-  const openable = rows.some((row) => row.openable);
-  const label = readingsCardLabel(copy, rows);
+  const copy = readingsCardCopy(
+    data.date,
+    readingsDay(data.date, localDateKey(now), now),
+  )
+  const rows = readingRows(data)
+  if (!copy || rows.length === 0) return null
+  const openable = rows.some((row) => row.openable)
+  const label = readingsCardLabel(copy, rows)
 
   const card = (
     <Card>
       <View style={styles.header}>
         <View style={styles.headerText}>
-          <ThemedText variant="uiTitle">
-            {copy.eyebrow}
-          </ThemedText>
+          <ThemedText variant="uiTitle">{copy.eyebrow}</ThemedText>
           {copy.caption ? (
             <ThemedText variant="uiCallout" color={colors.text.secondary}>
               {copy.caption}
@@ -49,7 +54,11 @@ export function DailyReadingsCard({ now }: { now: Date }) {
           ) : null}
         </View>
         {openable ? (
-          <ThemedText accessible={false} variant="uiTitle" color={colors.text.tertiary}>
+          <ThemedText
+            accessible={false}
+            variant="uiTitle"
+            color={colors.text.tertiary}
+          >
             ›
           </ThemedText>
         ) : null}
@@ -57,11 +66,20 @@ export function DailyReadingsCard({ now }: { now: Date }) {
 
       <View style={styles.readings}>
         {rows.map((row) => (
-          <View key={row.label} style={stacked ? styles.rowStacked : styles.row}>
+          <View
+            key={row.label}
+            style={stacked ? styles.rowStacked : styles.row}
+          >
             <ThemedText
               variant="uiCallout"
-              color={row.openable ? colors.text.secondary : colors.text.tertiary}
-              style={stacked ? undefined : { width: LABEL_WIDTH * Math.max(1, fontScale) }}
+              color={
+                row.openable ? colors.text.secondary : colors.text.tertiary
+              }
+              style={
+                stacked
+                  ? undefined
+                  : { width: LABEL_WIDTH * Math.max(1, fontScale) }
+              }
             >
               {row.label}
             </ThemedText>
@@ -75,12 +93,18 @@ export function DailyReadingsCard({ now }: { now: Date }) {
         ))}
       </View>
     </Card>
-  );
+  )
 
   return (
-    <Animated.View entering={FadeIn.duration(duration.reveal).easing(easing.out)}>
+    <Animated.View
+      entering={FadeIn.duration(duration.reveal).easing(easing.out)}
+    >
       {openable ? (
-        <PressableScale accessibilityRole="button" accessibilityLabel={label} onPress={() => router.push("/today/readings")}>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          onPress={() => router.push("/today/readings")}
+        >
           {card}
         </PressableScale>
       ) : (
@@ -89,14 +113,19 @@ export function DailyReadingsCard({ now }: { now: Date }) {
         </View>
       )}
     </Animated.View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: "row", alignItems: "flex-start", gap: spacing.md, marginBottom: spacing.xs },
+  header: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: spacing.md,
+    marginBottom: spacing.xs,
+  },
   headerText: { flex: 1, gap: spacing.xs },
   readings: { gap: spacing.sm },
   row: { flexDirection: "row", alignItems: "baseline", gap: spacing.md },
   rowStacked: { gap: spacing.xs },
   reference: { flex: 1 },
-});
+})

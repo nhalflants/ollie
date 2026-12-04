@@ -2,16 +2,17 @@ import { router } from "expo-router"
 import { SymbolView } from "expo-symbols"
 import { StyleSheet, useWindowDimensions, View } from "react-native"
 
+import { PlantGrowth } from "@/components/plant-growth"
 import { PressableScale } from "@/components/pressable-scale"
 import { ThemedText } from "@/components/themed-text"
 import {
+  growthStage,
   summarizeStreak,
   useStreakState,
   VERSES_PER_DAY,
 } from "@/domains/streak"
 import { radius, spacing, useColors } from "@/theme"
 import { useReadingClock } from "../hooks/use-reading-clock"
-import { OlivaGrowth } from "./oliva-growth"
 
 const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"]
 
@@ -52,7 +53,7 @@ export function StreakCard() {
 
           <ThemedText color={colors.text.secondary}>{progress}</ThemedText>
         </View>
-        <OlivaGrowth days={summary.totalDays} size={72} />
+        <PlantGrowth stage={growthStage(summary.totalDays)} size={72} />
       </View>
       <View style={styles.marks} accessible={false}>
         {Array.from({ length: VERSES_PER_DAY }, (_, index) => (

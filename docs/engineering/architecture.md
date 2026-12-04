@@ -39,7 +39,7 @@ src/
 │   │   └── store.ts         app side: the progress instance on localStorage (key oliva.books.v1) and its React hooks
 │   ├── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
 │   └── streak/              five-verse reading-day history (F8): pure day arithmetic and app store, key oliva.streak.v1
-├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlanTree, ProgressBar…)
+├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlantGrowth, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
 ├── theme/                   design tokens (docs/brand/design-system.md)
 └── data/                    bundled JSON: bible/bible-db.json (bible.db's copied name), plans/
@@ -64,7 +64,7 @@ assets/bible/bible.db        the read-only Bible database, built by `npm run bui
 
 ## Storage keys
 
-On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`, `oliva.streak.v1`). Loading merges saved data with defaults, so adding a field needs no new version. Bump the version only when the shape of saved data changes after launch, and migrate the old key when you do. The streak store records up to five canonical verse keys per local 05:00–04:59 reading day. Both Lire and plan reading add encounters only after the shared feed's 1.5-second dwell; manual chapter marking does not.
+On-device stores use `oliva.<domain>.v<n>` (`oliva.books.v1`, `oliva.plans.v1`, `oliva.streak.v1`). Loading merges saved data with defaults, so adding a field needs no new version. Bump the version only when the shape of saved data changes after launch, and migrate the old key when you do. The streak store records up to five canonical verse keys per local calendar day, resetting at midnight. Both Lire and plan reading add encounters only after the shared feed's 1.5-second dwell; manual chapter marking does not.
 
 ## Words
 

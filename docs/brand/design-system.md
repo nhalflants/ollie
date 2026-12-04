@@ -155,4 +155,9 @@ Character soil baselines are at 190 pt, with a maximum 180 pt artwork extent. Le
 
 ### 5.1 Reading-day growth stages
 
-Oliva's stage comes from total qualified reading days, not the current streak. The stage never moves backward: 0 days uses `oliva-growth-1-seed`, 1–6 days `oliva-growth-2-sprout`, 7–29 days `oliva-growth-3-seedling`, 30–99 days `oliva-growth-4-oliva`, and 100 or more days `oliva-growth-5-grown`. The Today card and Growth hero frame each painting to keep the seed legible at their respective sizes.
+Every growing Oliva uses the same five paintings: `oliva-growth-1-seed`, `-2-sprout`, `-3-seedling`, `-4-oliva`, `-5-grown`. They are drawn by `PlantGrowth` (`src/components/plant-growth.tsx`), which takes a stage, never the progress behind it.
+
+- **The reader's Oliva** (`growthStage` in `src/domains/streak`) comes from total qualified reading days, not the current streak, and never moves backward: 0 days is a seed, 1–6 days a sprout, 7–29 days a seedling, 30–99 days Oliva, and 100 or more days grown.
+- **A plan's Oliva** (`planSummary(…).stage` in `src/domains/plans`) is a seed until the first day is done, then a sprout, a seedling and Oliva over thirds of the plan, and grown only once the plan is finished. A 21-day plan is a seed at 0 days done, a sprout at 1–6, a seedling at 7–13, Oliva at 14–20, and grown at the end.
+
+**Framing.** The paintings share a square canvas with the soil near the bottom, so at small sizes the seed is a speck. `PlantGrowth` crops each painting to its own drawn area (`TREE_BOUNDS` in `src/components/plant-growth-frame.ts`, measured on each @3x PNG as the box of pixels with alpha > 16) and centres it. The drawing's longer side then fills a share of the box that rises with the stage (`TREE_FILL`: 60 % for the seed up to 100 % for grown), so the seed stays legible and growth still shows in size. Re-measure a stage's bounds whenever its painting changes.

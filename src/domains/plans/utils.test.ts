@@ -62,7 +62,7 @@ describe("planSummary", () => {
   const bookName = (code: string) => (code === "JHN" ? "Jean" : code);
   const summary = (progress?: PlanProgress, p: ReadingPlan = plan) => planSummary(p, progress, bookName);
 
-  test("before the plan starts: no day, no tree, no labels", () => {
+  test("before the plan starts: no day, no Oliva stage, no labels", () => {
     assert.deepEqual(summary(undefined), {
       status: "not-started",
       day: null,
@@ -104,13 +104,13 @@ describe("planSummary", () => {
     }
   });
 
-  test("the tree grows through stages 1 to 4 with the share of days done", () => {
+  test("the plan's Oliva sprouts on the first day done, then grows over thirds of the plan", () => {
     const expected: [number, number][] = [
-      [0, 1], [5, 1], [6, 2], [10, 2], [11, 3], [15, 3], [16, 4], [20, 4],
+      [0, 1], [1, 2], [6, 2], [7, 3], [13, 3], [14, 4], [20, 4],
     ];
     for (const [days, stage] of expected) assert.equal(summary(doneThrough(days)).stage, stage, `${days} days done`);
     const short = makePlan("s", 5);
-    assert.deepEqual([0, 1, 2, 3, 4].map((n) => summary(doneThrough(n), short).stage), [1, 1, 2, 3, 4]);
+    assert.deepEqual([0, 1, 2, 3, 4].map((n) => summary(doneThrough(n), short).stage), [1, 2, 3, 3, 4]);
   });
 });
 

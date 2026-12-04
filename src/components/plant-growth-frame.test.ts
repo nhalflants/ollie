@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { TREE_BOUNDS, TREE_FILL, treeFrame } from "./plan-tree-frame.ts";
+import { TREE_BOUNDS, TREE_FILL, treeFrame } from "./plant-growth-frame.ts";
 
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-6;
 

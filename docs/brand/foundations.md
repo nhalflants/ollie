@@ -195,7 +195,7 @@ Oliva is a small watercolor sprout: a pale-yellow bulb with a little face, three
 - **Oliva never appears on a verse slide** or over Scripture text, so it can't clash with grief, judgment or the cross. It lives around the reading, not inside it.
 - **Oliva is never sad because of the user.** Missed days, broken runs or skipped chapters never change its mood. "A bit sad" is reserved for the app's own failures (offline, an error) — empathy, not blame.
 - **Oliva is not a pet to feed.** It grows from reading, it never gets hungry, sick or lonely.
-- **One Oliva.** No costumes, seasonal skins or merch-style variants in MVP; it is a symbol, not a collectible.
+- **An Oliva for every seed planted.** Each step or commitment the reader makes in growing in faith is like planting a seed, so several Olivas can grow at once: the reader's own (total reading days) and one per reading plan. They all share the same growth paintings, seed to grown (design-system §5.1). Still no costumes, seasonal skins or merch-style variants in MVP; Oliva is a symbol, not a collectible.
 
 ### Where Oliva appears
 
@@ -203,6 +203,7 @@ Oliva is a small watercolor sprout: a pale-yellow bulb with a little face, three
 |---|---|---|
 | Onboarding, welcome | Happy (front) | `oliva-hero.png` |
 | Today streak card, Growth screen (F8) | Current growth stage | `oliva-growth-*.png` |
+| Plan card, plan sheet, plan artwork fallback, final day of a plan (F16) | The plan's growth stage (grown when finished) | `oliva-growth-*.png` |
 | First chapter, milestones (the day-complete page uses the celebration sprite) | Excited / celebrating | `oliva-excited.png`, `oliva-well-done.png` |
 | First context card, new book | Curious | `oliva-curious.png` |
 | "I'm done for today", night, rest day | Peaceful | `oliva-peaceful.png` |

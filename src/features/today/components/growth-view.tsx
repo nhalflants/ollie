@@ -8,12 +8,12 @@ import {
   View,
 } from "react-native"
 
+import { PlantGrowth } from "@/components/plant-growth"
 import { ThemedText } from "@/components/themed-text"
 import { useReadingProgress } from "@/domains/books"
-import { shiftDay, summarizeStreak, useStreakState } from "@/domains/streak"
+import { growthStage, shiftDay, summarizeStreak, useStreakState } from "@/domains/streak"
 import { layout, radius, spacing, useColors } from "@/theme"
 import { useReadingClock } from "../hooks/use-reading-clock"
-import { OlivaGrowth } from "./oliva-growth"
 
 const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"]
 
@@ -205,7 +205,7 @@ export function GrowthView() {
               {summary.currentRun === 1 ? "jour de suite" : "jours de suite"}
             </ThemedText>
           </View>
-          <OlivaGrowth days={summary.totalDays} size={120} />
+          <PlantGrowth stage={growthStage(summary.totalDays)} size={120} />
         </View>
         <MonthCalendar
           today={summary.today}

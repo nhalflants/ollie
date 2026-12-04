@@ -37,7 +37,7 @@ day-complete celebration (the current chapter-end page, renamed and moved).
   Closure row in the psychology table) and F6.
 - **After day *d*:** primary «&nbsp;Terminé&nbsp;» closes the plan reading and returns to where it was opened. A quiet secondary
   «&nbsp;Lire le jour suivant&nbsp;» continues for readers who want to read ahead.
-- **Final day:** the same screen and celebration, with plan-finished copy and the fully grown plan tree.
+- **Final day:** the same screen and celebration, with plan-finished copy and the plan's fully grown Oliva.
 - **Structure: approach A.** A mode-agnostic `VerseFeed` driven by a *reading session*.
 - **Plans track chapters, not verses.** Arriving on the day-complete slide marks every chapter of day *d* as done for that
   plan. A plan stores only its `done` chapters (plus its own resume point).
@@ -123,7 +123,7 @@ export function VerseFeed(props: {
   Props: `{ planTitle, day, duration, finished, tree, next: string | null, onDone, onReadAhead, active, played, onPlayed, sheet, height, readingTop, readingBottom }`.
   Copy (proposed): eyebrow «&nbsp;Jour {d} terminé&nbsp;» · title `{plan.title}` · the existing prompt card ·
   «&nbsp;À suivre · Jour {d+1} : {dayChapters}&nbsp;» · primary «&nbsp;Terminé&nbsp;» · secondary «&nbsp;Lire le jour suivant&nbsp;».
-  Final day: eyebrow «&nbsp;Plan terminé&nbsp;», grown `PlanTree`, no teaser, no read-ahead link.
+  Final day: eyebrow «&nbsp;Plan terminé&nbsp;», grown `PlantGrowth` (the plan's Oliva), no teaser, no read-ahead link.
 - `useCelebrationSheet(OLIVA_SIZE)` preloading moves from the feed to `PlanReadingView`. `OLIVA_SIZE` moves to plan constants.
 
 ### Plan progress (domains/plans)

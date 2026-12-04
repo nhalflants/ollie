@@ -17,7 +17,7 @@ import type { ImageRef } from "expo-image";
 
 import { Button } from "@/components/button";
 import { GlassSurface } from "@/components/glass-surface";
-import { PlanTree } from "@/components/plan-tree";
+import { PlantGrowth } from "@/components/plant-growth";
 import { ThemedText } from "@/components/themed-text";
 import { CELEBRATION_ATLAS, CELEBRATION_IMAGE, CELEBRATION_MS } from "@/components/oliva/celebration";
 import { SpriteSheet } from "@/components/sprite-sheet";
@@ -42,7 +42,7 @@ const KEEP = ReduceMotion.Never;
 export type DayCompleteSlideProps = EndSlideProps & {
   planTitle: string;
   day: number;
-  /** The plan's last day is done: « Plan terminé », the grown tree, no read-ahead. */
+  /** The plan's last day is done: « Plan terminé », the grown Oliva, no read-ahead. */
   finished: boolean;
   /** « Jour 2 : Jean 2 », the day after this one; null on the last day. */
   next: string | null;
@@ -242,7 +242,7 @@ export function DayCompleteSlide(props: DayCompleteSlideProps) {
             >
               {planTitle}
             </ThemedText>
-            {finished ? <PlanTree stage={5} size={FINISHED_TREE_SIZE} /> : null}
+            {finished ? <PlantGrowth stage={5} size={FINISHED_TREE_SIZE} /> : null}
           </Animated.View>
         </View>
 
