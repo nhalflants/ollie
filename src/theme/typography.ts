@@ -29,18 +29,16 @@ export const type = {
    */
   verse: { fontFamily: fonts.scripture, fontSize: 24, lineHeight: 33 },
   displayXl: {
-    fontFamily: fonts.display,
     fontSize: 44,
     lineHeight: 46,
     letterSpacing: -0.5,
   },
   displayL: {
-    fontFamily: fonts.display,
     fontSize: 30,
     lineHeight: 34,
     letterSpacing: -0.2,
   },
-  displayM: { fontFamily: fonts.display, fontSize: 22, lineHeight: 27 },
+  displayM: { fontSize: 22, lineHeight: 27 },
   uiTitle: { fontSize: 17, lineHeight: 22, fontWeight: "600" },
   uiBody: { fontSize: 15, lineHeight: 21, fontWeight: "400" },
   uiCallout: { fontSize: 13, lineHeight: 18, fontWeight: "500" },

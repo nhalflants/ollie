@@ -40,13 +40,13 @@
   },
   {
     "id": "topics-and-seasons",
-    "label": "Short and focused",
-    "title": "Topic and Seasons",
+    "label": "Courts et ciblés",
+    "title": "Thèmes et saisons",
     "plans": [
       {
         "id": "comfort-in-grief",
         "image": "",
-        "title": "Comfort in grief",
+        "title": "Du réconfort dans le deuil",
         "caption": "De courtes lectures pour les jours de deuil",
         "description": "Quand tu traverses un deuil, les mots peuvent manquer. Pendant dix jours, prends un moment avec les Psaumes, les paroles de Jésus et les lettres des apôtres. Ces courts passages laissent une place à la peine, à la prière et à l’espérance. Lis à ton rythme, avec ce que tu portes aujourd’hui.",
         "duration": 10,
@@ -120,6 +120,425 @@
               "chapter": "REV.21",
               "from": "1",
               "to": "7"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "fruit-of-the-spirit",
+        "image": "",
+        "title": "Le fruit de l’Esprit",
+        "caption": "L’amour, la joie et la paix au quotidien",
+        "description": "Pendant dix jours, explore ce que la Bible dit de l’amour, de la joie, de la paix et des autres fruits de l’Esprit. Ces courts passages t’invitent à réfléchir à ta façon de vivre, dans tes relations et tes choix du quotidien. Prends quelques minutes pour lire et laisser ces paroles faire leur chemin.",
+        "duration": 10,
+        "commitment": 3,
+        "days": [
+          [
+            {
+              "chapter": "GAL.5",
+              "from": "16",
+              "to": "26"
+            }
+          ],
+          [
+            {
+              "chapter": "1CO.13",
+              "from": "1",
+              "to": "13"
+            }
+          ],
+          [
+            {
+              "chapter": "JHN.15",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "ROM.5",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "COL.3",
+              "from": "12",
+              "to": "17"
+            }
+          ],
+          [
+            {
+              "chapter": "EPH.4",
+              "from": "25",
+              "to": "32"
+            }
+          ],
+          [
+            {
+              "chapter": "ROM.12",
+              "from": "9",
+              "to": "21"
+            }
+          ],
+          [
+            {
+              "chapter": "LUK.16",
+              "from": "10",
+              "to": "13"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.11",
+              "from": "25",
+              "to": "30"
+            }
+          ],
+          [
+            {
+              "chapter": "1CO.9",
+              "from": "24",
+              "to": "27"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "learning-to-pray",
+        "image": "",
+        "title": "Apprendre à prier",
+        "caption": "Dix lectures pour trouver tes mots",
+        "description": "Tu ne sais pas toujours quoi dire à Dieu ? Pendant dix jours, découvre des prières de la Bible et les paroles de Jésus sur la prière. Tu y trouveras des mots pour demander, remercier, te confier et revenir vers lui. Lis à ton rythme, puis prends un moment pour lui parler avec tes propres mots.",
+        "duration": 10,
+        "commitment": 3,
+        "days": [
+          [
+            {
+              "chapter": "MAT.6",
+              "from": "5",
+              "to": "15"
+            }
+          ],
+          [
+            {
+              "chapter": "LUK.11",
+              "from": "1",
+              "to": "13"
+            }
+          ],
+          [
+            {
+              "chapter": "1SA.1",
+              "from": "9",
+              "to": "20"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.51",
+              "from": "3",
+              "to": "19"
+            }
+          ],
+          [
+            {
+              "chapter": "NEH.1",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.13",
+              "from": "2",
+              "to": "6"
+            }
+          ],
+          [
+            {
+              "chapter": "DAN.9",
+              "from": "1",
+              "to": "19"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.26",
+              "from": "36",
+              "to": "46"
+            }
+          ],
+          [
+            {
+              "chapter": "JHN.17",
+              "from": "1",
+              "to": "26"
+            }
+          ],
+          [
+            {
+              "chapter": "EPH.3",
+              "from": "14",
+              "to": "21"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "holy-week",
+        "image": "",
+        "title": "La semaine sainte",
+        "caption": "De l’entrée à Jérusalem au matin de Pâques",
+        "description": "En huit lectures, suis les derniers jours de Jésus : son entrée à Jérusalem, ses paroles, le dernier repas, sa prière, sa mort et le matin de la résurrection. Avance un jour à la fois.",
+        "duration": 8,
+        "commitment": 4,
+        "days": [
+          [
+            {
+              "chapter": "MRK.11",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "MRK.11",
+              "from": "12",
+              "to": "15"
+            }
+          ],
+          [
+            {
+              "chapter": "MRK.12",
+              "from": "28",
+              "to": "44"
+            }
+          ],
+          [
+            {
+              "chapter": "MRK.14",
+              "from": "1",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "LUK.22",
+              "from": "7",
+              "to": "23"
+            }
+          ],
+          [
+            {
+              "chapter": "MRK.14",
+              "from": "32",
+              "to": "52"
+            }
+          ],
+          [
+            {
+              "chapter": "LUK.23",
+              "from": "26",
+              "to": "49"
+            }
+          ],
+          [
+            {
+              "chapter": "JHN.20",
+              "from": "1",
+              "to": "18"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "peace-for-anxious-hearts",
+        "image": "",
+        "title": "La paix pour les cœurs inquiets",
+        "caption": "Des paroles de confiance, jour après jour",
+        "description": "Quand l’inquiétude prend de la place, ces lectures t’invitent à reprendre souffle. Parcours des promesses de Dieu, la venue de Jésus et des paroles de confiance dans toute la Bible. Prends quelques minutes chaque jour pour lire, prier et avancer à ton rythme.",
+        "duration": 17,
+        "commitment": 3,
+        "days": [
+          [
+            {
+              "chapter": "GEN.3",
+              "from": "1",
+              "to": "15"
+            }
+          ],
+          [
+            {
+              "chapter": "GAL.4",
+              "from": "4",
+              "to": "7"
+            }
+          ],
+          [
+            {
+              "chapter": "DEU.18",
+              "from": "15",
+              "to": "19"
+            }
+          ],
+          [
+            {
+              "chapter": "ACT.3",
+              "from": "17",
+              "to": "26"
+            }
+          ],
+          [
+            {
+              "chapter": "2SA.7",
+              "from": "8",
+              "to": "17"
+            }
+          ],
+          [
+            {
+              "chapter": "LUK.1",
+              "from": "26",
+              "to": "38"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.1",
+              "from": "18",
+              "to": "25"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.23",
+              "from": "1",
+              "to": "6"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.6",
+              "from": "25",
+              "to": "34"
+            }
+          ],
+          [
+            {
+              "chapter": "PHP.4",
+              "from": "4",
+              "to": "9"
+            }
+          ],
+          [
+            {
+              "chapter": "ISA.41",
+              "from": "8",
+              "to": "13"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.46",
+              "from": "2",
+              "to": "12"
+            }
+          ],
+          [
+            {
+              "chapter": "JHN.14",
+              "from": "1",
+              "to": "27"
+            }
+          ],
+          [
+            {
+              "chapter": "1PE.5",
+              "from": "6",
+              "to": "11"
+            }
+          ],
+          [
+            {
+              "chapter": "PSA.139",
+              "from": "1",
+              "to": "18"
+            }
+          ],
+          [
+            {
+              "chapter": "ISA.43",
+              "from": "1",
+              "to": "7"
+            }
+          ],
+          [
+            {
+              "chapter": "ROM.8",
+              "from": "28",
+              "to": "39"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "sermon-on-the-mount",
+        "image": "",
+        "title": "Le sermon sur la montagne",
+        "caption": "Les paroles de Jésus, un passage à la fois",
+        "description": "Pendant sept jours, lis le sermon de Jésus dans Matthieu 5 à 7, des Béatitudes à la maison bâtie sur le roc. Avance un passage à la fois et prends le temps de réfléchir à ces paroles et à la place qu’elles peuvent prendre dans ta vie.",
+        "duration": 7,
+        "commitment": 3,
+        "days": [
+          [
+            {
+              "chapter": "MAT.5",
+              "from": "1",
+              "to": "12"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.5",
+              "from": "13",
+              "to": "26"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.5",
+              "from": "27",
+              "to": "48"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.6",
+              "from": "1",
+              "to": "18"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.6",
+              "from": "19",
+              "to": "34"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.7",
+              "from": "1",
+              "to": "14"
+            }
+          ],
+          [
+            {
+              "chapter": "MAT.7",
+              "from": "15",
+              "to": "29"
             }
           ]
         ]

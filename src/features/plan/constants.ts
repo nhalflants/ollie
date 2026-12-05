@@ -1,6 +1,6 @@
 // Constants of the Plan feature: the day-complete page (design-system §7.8).
 
-/** Oliva's celebration plays at 120 pt inside the day-complete ring (§7.8). */
+/** Oliva's celebration sprite plays at 120 pt on the day-complete slide. */
 export const OLIVA_SIZE = 120;
 
 /** Display titles follow Dynamic Type up to this factor (same cap as the feed's titles). */

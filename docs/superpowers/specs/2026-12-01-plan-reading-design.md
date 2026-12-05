@@ -1,7 +1,7 @@
 ---
 title: Plan reading — one verse feed, two entry points
 status: built 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-05
 read-when: Before changing the verse feed, the plan reading path, the day-complete page, or how reading counts toward plans.
 related:
   - docs/product/features.md # F3 Read, F6 Chapter end, F16 Reading plans
@@ -35,8 +35,8 @@ day-complete celebration (the current chapter-end page, renamed and moved).
 - **No end page in Lire.** Past a chapter's last verse, a firm pull plays «&nbsp;On continue avec&nbsp;» → the next chapter.
   The celebration belongs only to plans. This changes foundations §3 (commitment 3, "Every chapter has an end", and the
   Closure row in the psychology table) and F6.
-- **After day *d*:** primary «&nbsp;Terminé&nbsp;» closes the plan reading and returns to where it was opened. A quiet secondary
-  «&nbsp;Lire le jour suivant&nbsp;» continues for readers who want to read ahead.
+- **After day *d*:** full-width primary «&nbsp;Terminé&nbsp;» closes the plan reading and returns to where it was opened. A full-width secondary
+  «&nbsp;Continuer la lecture&nbsp;» continues for readers who want to read ahead.
 - **Final day:** the same screen and celebration, with plan-finished copy and the plan's fully grown Oliva.
 - **Structure: approach A.** A mode-agnostic `VerseFeed` driven by a *reading session*.
 - **Plans track chapters, not verses.** Arriving on the day-complete slide marks every chapter of day *d* as done for that
@@ -51,6 +51,10 @@ day-complete celebration (the current chapter-end page, renamed and moved).
 ## Verse-range extension (2026-12-04)
 
 The implemented [verse-range design](2026-12-04-plan-verse-ranges-design.md) supersedes chapter-only assumptions below. Sessions now expose `passages: ReadingPassage[]`, each a chapter string or `{ chapter, from, to }` with inclusive string verse IDs. The feed loads and exposes only selected verses. Resume must fall within the selection; range-aware labels include the bounds. Plan completion keys are assignments, retaining existing chapter keys while adding distinct range keys. Arriving on the end page marks only assigned verses read in the Bible record, never the rest of a partial chapter. The prompt says « dans cette lecture ». Lire still supplies whole chapters.
+
+## Day-complete presentation (2026-12-05)
+
+The slide shows a static happy Oliva (`oliva-happy-2`), with no surrounding ring. *(Changed 2026-12-05: was the celebration sprite.)* The plan title is followed by «&nbsp;La lecture du jour est terminée&nbsp;» (or «&nbsp;Plan terminé&nbsp;» on the final day). The reflection question is plain text, with no glass card. The teaser and full-width primary «&nbsp;Terminé&nbsp;» and secondary «&nbsp;Continuer la lecture&nbsp;» buttons sit at the bottom of the slide; the secondary button is absent on the final day. Oliva and the title are in place as the slide comes in; on arrival the prompt and actions fade in. Reduce Motion uses opacity only. The once-per-session fade and haptic rules remain.
 
 ## Approaches considered
 
@@ -122,13 +126,10 @@ export function VerseFeed(props: {
   - `end` renders `DayCompleteSlide`. When it becomes active (first arrival): `planStore.completeDay(planId, day)` and
     `bookStore.markChapterRead(ref, verses)` for each of the day's chapters.
   - `onReadAhead` sets `day` to the new `currentDay` (now *d*+1) and remounts the feed for it (keyed by day).
-- **`DayCompleteSlide`** (`features/plan/components/day-complete-slide.tsx`) is moved from `chapter-end-slide.tsx`. It keeps the
-  ring → Oliva celebration → title → prompt card → buttons choreography, the Reduce Motion handling, the once-per-arrival rule and the haptic.
-  Props: `{ planTitle, day, duration, finished, tree, next: string | null, onDone, onReadAhead, active, played, onPlayed, sheet, height, readingTop, readingBottom }`.
-  Copy (proposed): eyebrow «&nbsp;Jour {d} terminé&nbsp;» · title `{plan.title}` · the existing prompt card ·
-  «&nbsp;À suivre · Jour {d+1} : {dayChapters}&nbsp;» · primary «&nbsp;Terminé&nbsp;» · secondary «&nbsp;Lire le jour suivant&nbsp;».
-  Final day: eyebrow «&nbsp;Plan terminé&nbsp;», grown `PlantGrowth` (the plan's Oliva), no teaser, no read-ahead link.
-- `useCelebrationSheet(OLIVA_SIZE)` preloading moves from the feed to `PlanReadingView`. `OLIVA_SIZE` moves to plan constants.
+- **`DayCompleteSlide`** (`features/plan/components/day-complete-slide.tsx`) is moved from `chapter-end-slide.tsx`. Its current presentation is described in the 2026-12-05 section above.
+  Props: `{ planTitle, finished, next: string | null, onArrive, onDone, onReadAhead, active, played, onPlayed, sheet, height, readingTop, readingBottom }`.
+  Final day: status «&nbsp;Plan terminé&nbsp;», grown `PlantGrowth` (the plan's Oliva), no teaser or read-ahead button.
+- `OLIVA_SIZE` moves to plan constants. *(The `useCelebrationSheet` preloading was removed with the sprite, 2026-12-05.)*
 
 ### Plan progress (domains/plans)
 
@@ -175,6 +176,6 @@ export function VerseFeed(props: {
   2. Plan: Continuer la lecture → John 1 v1, no tab bar. Swipe quickly to the end → day-complete plays once with haptic;
      «&nbsp;Terminé&nbsp;» returns to the sheet showing day 2, and John 1 shows as finished in the Bible record.
      From Today, the card's «&nbsp;Continuer&nbsp;» opens the reading directly and «&nbsp;Terminé&nbsp;» returns to Today.
-  3. «&nbsp;Lire le jour suivant&nbsp;» opens day 2; Lire's resume point hasn't moved.
+  3. «&nbsp;Continuer la lecture&nbsp;» opens day 2; Lire's resume point hasn't moved.
   4. Leave the plan mid-chapter and reopen: resumes on the plan's own verse.
   5. Reduce Motion on: fades only, Oliva on her last frame.

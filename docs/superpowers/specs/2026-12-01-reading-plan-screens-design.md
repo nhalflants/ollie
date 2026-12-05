@@ -88,7 +88,7 @@ Top to bottom:
 4. **Progress block**, active and finished only, kept compact: the plan's tree at its stage (58 pt), « Jour 5 sur 21 » (finished: « Plan terminé »), and a progress bar (`completedDays / duration`, `accent.primary` on `thread.track`).
 5. Active only: primary « Continuer la lecture ». It does nothing yet; it will open the plan's reading once that is built.
 6. Description.
-7. **Actions:**
+7. **Actions:** the wrapper renders only for active or finished plans, so an unstarted plan has one normal section gap between « Commencer » and the description.
    - Active: secondary « Quitter ce plan ». It opens a confirmation: « Quitter ce plan ? » / « Ta progression repartira du jour 1 si tu le recommences. » with « Quitter » and « Annuler ».
    - Finished: secondary « Recommencer », confirmed with « Recommencer depuis le jour 1 ? ».
 

@@ -1,7 +1,7 @@
 import type { Stack } from "expo-router/stack"
 import type { ComponentProps } from "react"
 
-import { fonts, useColors } from "@/theme"
+import { useColors } from "@/theme"
 
 type StackScreenOptions = NonNullable<
   ComponentProps<typeof Stack>["screenOptions"]
@@ -19,7 +19,7 @@ export function useLargeTitleStackOptions(): StackScreenOptions {
     headerTitleStyle: { color: colors.text.primary },
     headerLargeTitleStyle: {
       color: colors.text.primary,
-      fontFamily: fonts.display,
+      // fontFamily: fonts.display,
     },
     headerBackButtonDisplayMode: "minimal",
     contentStyle: { backgroundColor: colors.bg.app },

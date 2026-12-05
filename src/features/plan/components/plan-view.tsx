@@ -93,7 +93,7 @@ export function PlanView({ id }: { id: string }) {
         <View style={styles.heading}>
           <ThemedText variant="displayL">{plan.title}</ThemedText>
           <ThemedText color={colors.text.secondary}>{plan.caption}</ThemedText>
-          <ThemedText variant="uiCallout" color={colors.text.tertiary}>
+          <ThemedText color={colors.text.tertiary}>
             {planFacts(plan).length}
           </ThemedText>
         </View>
@@ -114,33 +114,35 @@ export function PlanView({ id }: { id: string }) {
           </View>
         ) : null}
 
-        <View style={styles.actions}>
-          {status === "active" ? (
-            <Button
-              title="Continuer la lecture"
-              onPress={() =>
-                router.push({
-                  pathname: "/plan/[id]/read",
-                  params: { id: plan.id },
-                })
-              }
-            />
-          ) : null}
-          {status === "active" ? (
-            <Button
-              title="Quitter ce plan"
-              variant="secondary"
-              onPress={confirmLeave}
-            />
-          ) : null}
-          {status === "finished" ? (
-            <Button
-              title="Recommencer"
-              variant="secondary"
-              onPress={confirmRestart}
-            />
-          ) : null}
-        </View>
+        {status === "active" || status === "finished" ? (
+          <View style={styles.actions}>
+            {status === "active" ? (
+              <Button
+                title="Continuer la lecture"
+                onPress={() =>
+                  router.push({
+                    pathname: "/plan/[id]/read",
+                    params: { id: plan.id },
+                  })
+                }
+              />
+            ) : null}
+            {status === "active" ? (
+              <Button
+                title="Quitter ce plan"
+                variant="secondary"
+                onPress={confirmLeave}
+              />
+            ) : null}
+            {status === "finished" ? (
+              <Button
+                title="Recommencer"
+                variant="secondary"
+                onPress={confirmRestart}
+              />
+            ) : null}
+          </View>
+        ) : null}
 
         <ThemedText>{plan.description}</ThemedText>
       </ScrollView>

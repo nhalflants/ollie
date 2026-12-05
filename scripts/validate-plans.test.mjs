@@ -43,13 +43,13 @@ test("plan validator accepts mixed assignments and rejects invalid range shapes 
   }
 });
 
-test("Comfort in grief retains all ten approved assignments and English group names", () => {
+test("Du réconfort dans le deuil retains all ten approved assignments with French catalogue copy", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../src/data/plans/plan-groups.json", import.meta.url), "utf8"));
   const group = catalogue.find((group) => group.id === "topics-and-seasons");
-  assert.equal(group.label, "Short and focused");
-  assert.equal(group.title, "Topic and Seasons");
+  assert.equal(group.label, "Courts et ciblés");
+  assert.equal(group.title, "Thèmes et saisons");
   const plan = group.plans.find((plan) => plan.id === "comfort-in-grief");
-  assert.equal(plan.title, "Comfort in grief");
+  assert.equal(plan.title, "Du réconfort dans le deuil");
   assert.equal(plan.duration, 10);
   assert.equal(plan.commitment, 3);
   assert.deepEqual(plan.days.map(([p]) => `${p.chapter}:${p.from}-${p.to}`), [

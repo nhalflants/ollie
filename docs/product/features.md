@@ -1,7 +1,7 @@
 ---
 title: Oliva — Product Features
 status: draft v1
-updated: 2026-12-04
+updated: 2026-12-05
 owner: product
 read-when: Before implementing, estimating or testing any feature. Describes what the app does, screen by screen. MVP is specified in detail; post-MVP is a roadmap for discussion.
 related:
@@ -302,15 +302,15 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 
 **Entry points:** in plan reading (F16), swiping past the last verse of the day's last passage. Never shown in Lire, going backwards or when scrubbing.
 
-**Layout:** `DayCompleteSlide` (`src/features/plan/components/day-complete-slide.tsx`, design-system §7.8): ring with Oliva inside → «&nbsp;Jour {d} terminé&nbsp;» → `{plan title}` → prompt card → one-line «&nbsp;À suivre&nbsp;» teaser → primary button **Terminé** → quiet link **Lire le jour suivant**. Exploration of the original page: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
+**Layout:** `DayCompleteSlide` (`src/features/plan/components/day-complete-slide.tsx`, design-system §7.8): happy Oliva (static `oliva-happy-2`) → `{plan title}` → «&nbsp;La lecture du jour est terminée&nbsp;» → reflection question as plain text → one-line «&nbsp;À suivre&nbsp;» teaser → full-width primary **Terminé** and full-width secondary **Continuer la lecture** buttons anchored at the bottom. Exploration of the original page: [`research/chapter-end/index.html`](../research/chapter-end/index.html).
 
 **Behaviour:**
-- The page arrives nearly empty: the ring draws, Oliva plays her celebration once (1 s sprite, design-system §8.3) with the success haptic, and the title fades in with her; then the card, the teaser and the buttons follow (design-system §8.2). Optional chime (§10).
+- Oliva and the title are already in place as the page slides in. On arrival the success haptic plays and the question, teaser and buttons fade in, 80 ms apart (design-system §8.2). Optional chime (§10). *(Changed 2026-12-05: the celebration sprite is removed.)*
 - **Arriving completes the day** for that plan: every assignment of day *d* counts as done, even if some verses were passed quickly. Only its assigned verses are marked read in the Bible record (F3), so a partial range does not finish the rest of the chapter. Only the plan being read moves (F16).
-- **Prompt, text only:** «&nbsp;Prends le temps de respirer.&nbsp;» / «&nbsp;Qu’est-ce qui t’a marqué dans cette lecture ?&nbsp;». No text field: the page invites a pause, it asks for nothing.
+- **Prompt, text only:** «&nbsp;Qu’est-ce qui t’a marqué dans cette lecture ?&nbsp;». No card or text field: the page invites a pause, it asks for nothing.
 - **Up next:** «&nbsp;À suivre · Jour {n} : {chapters}&nbsp;» on one line.
-- **Ways forward:** «&nbsp;Terminé&nbsp;» closes plan reading and returns to where it was opened (plan sheet, Aujourd’hui or Découvrir). «&nbsp;Lire le jour suivant&nbsp;» opens the next day for readers who want to read ahead (self-paced, F16). The page never auto-advances.
-- **Last day:** eyebrow «&nbsp;Plan terminé&nbsp;», the plan's grown Oliva (stage 5) under the title, no teaser and no read-ahead link.
+- **Ways forward:** «&nbsp;Terminé&nbsp;» closes plan reading and returns to where it was opened (plan sheet, Aujourd’hui or Découvrir). «&nbsp;Continuer la lecture&nbsp;» opens the next day for readers who want to read ahead (self-paced, F16). The page never auto-advances.
+- **Last day:** status «&nbsp;Plan terminé&nbsp;», the plan's grown Oliva (stage 5) under the title, no teaser or read-ahead button.
 - Coming back to the same page in a session shows its final state at once: no replay, no second haptic.
 
 **Analytics:** `day_complete_viewed{plan,day}`, `day_complete_done{plan,day}`, `day_complete_read_ahead{plan,day}`, `day_complete_backgrounded{plan,day}`.
@@ -318,8 +318,8 @@ Then: transition into Read at the chosen verse, with a one-time coach overlay (3
 **Acceptance criteria:**
 - [x] Never shown in Lire, when navigating backwards or scrubbing.
 - [x] Never auto-advances: moving on needs a button.
-- [x] The celebration plays once per arrival and never loops; a revisit shows the final state.
-- [x] Reduce Motion: fades only, Oliva on her last frame without playing.
+- [x] The haptic and fades play once per session; a revisit shows the final state.
+- [x] Reduce Motion: fades only, no rise.
 - [x] Arriving twice doesn't change the plan's progress again.
 
 ---
@@ -549,7 +549,7 @@ Non-UI requirements that apply to all features.
 **Plan reading header:** keep the same book/chapter and verse-position pills as Lire, on one line. The book/chapter pill is a static label without the picker chevron; there is no chapter selector in a plan. A native close button sits at the right edge of that line, above the feed, and stays available when feed chrome is hidden. The position pill leaves room for it. The verse area and progress thread keep their existing vertical positions.
 
 **Content & data:**
-- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French by default, using *tu*. The explicitly requested shelf names “Short and focused” / “Topic and Seasons” and plan title “Comfort in grief” are English.
+- **Catalogue:** `src/data/plans/plan-groups.json`, bundled (works offline, F15), typed in `src/domains/plans/types.ts`, loaded by `src/domains/plans/repository.ts`. French, using *tu*. The topic shelf uses “Courts et ciblés” / “Thèmes et saisons”.
 - **Group** (a shelf): `id` (stable slug), `label` (eyebrow, e.g. «&nbsp;Pour les nouveaux lecteurs&nbsp;»), `title` (heading, e.g. «&nbsp;Recommandé pour débuter&nbsp;»), `plans`. A plan belongs to exactly one group; plan ids are unique across groups.
 - **Plan:** `id` (stable slug, used in storage and analytics, never renamed), `image` (key; `""` until art exists, the UI then shows a fallback scene), `title`, `caption` (short hook on the card), `description` (detail page), `duration` (days), `commitment` (minutes per day), `days` (`days[d - 1]` lists ordered passages for day *d*: a chapter string such as `"JHN.1"` or an inclusive range such as `{ "chapter": "JHN.11", "from": "7", "to": "36" }`. Whole chapters and multiple ranges from the same or different books can be mixed; verse IDs are strings to support lettered verses).
 - **Validation:** `npm run validate:plans` fails on duplicate or non-kebab-case ids, missing text, `duration ≠ days.length`, empty days, malformed or reversed range bounds, or chapters/endpoints missing from any Bible version (`scripts/bible-db/sources.mjs`): a plan must read the same in every version. It warns when `commitment` is more than 50% off the estimate (selected words per day ÷ 200 words per minute). Run it after every catalogue change.
@@ -565,7 +565,11 @@ Non-UI requirements that apply to all features.
 - Progress is kept per assignment (whole chapter or exact range), not per day, so it stays valid if a content update rearranges a plan's days.
 - **Leaving** a plan drops its progress; there is no "abandoned" state. **Starting again** a finished or active plan restarts it from day 1.
 
-**Verse-range catalogue (2026-12-04):** the “Short and focused” / “Topic and Seasons” shelf includes “Comfort in grief”, 10 days, 3 min/day. Day 1 uses `PSA.34.16–23` to match English Psalm 34:15–22. Full assignments, numbering and compatibility rules: [`2026-12-04-plan-verse-ranges-design.md`](../superpowers/specs/2026-12-04-plan-verse-ranges-design.md). Existing whole-chapter saved progress stays valid. Identical repeated assignments share completion; distinct ranges have separate keys.
+**Verse-range catalogue (2026-12-04):** the “Courts et ciblés” / “Thèmes et saisons” shelf includes “Du réconfort dans le deuil”, 10 days, 3 min/day. Day 1 uses `PSA.34.16–23` to match English Psalm 34:15–22. Full assignments, numbering and compatibility rules: [`2026-12-04-plan-verse-ranges-design.md`](../superpowers/specs/2026-12-04-plan-verse-ranges-design.md). The same shelf also includes “Le fruit de l’Esprit” (`fruit-of-the-spirit`), 10 days, 3 min/day, with one supplied passage per day in order; every verse number matches both JND and AELF without adjustment. Existing whole-chapter saved progress stays valid. Identical repeated assignments share completion; distinct ranges have separate keys.
+
+**Added 2026-12-05:** “Apprendre à prier” (`learning-to-pray`), 10 days at 3 min/day, and “La semaine sainte” (`holy-week`), 8 days at 4 min/day, join the same shelf. Each day contains one passage in the supplied order. Psalm 51:1–17 maps to `PSA.51.3–19` because the heading takes two verses; Psalm 13:1–6 maps to `PSA.13.2–6` because the heading takes verse 1 and the final two English verses share verse 6 in both bundled versions. All other references retain their numbers. See the [verse-range design](../superpowers/specs/2026-12-04-plan-verse-ranges-design.md) for all assignments.
+
+**Also added 2026-12-05:** “La paix pour les cœurs inquiets” (`peace-for-anxious-hearts`), 17 days at 3 min/day, and “Le sermon sur la montagne” (`sermon-on-the-mount`), 7 days at 3 min/day. They keep the supplied passage order with one passage per day. English Psalm 46:1–11 maps to `PSA.46.2–12` because its heading occupies verse 1; Psalm 23:1–6 and Psalm 139:1–18 map directly. All assignments are listed in the [verse-range design](../superpowers/specs/2026-12-04-plan-verse-ranges-design.md).
 
 **States:** not started · in progress (day *n* of *duration*) · finished · restarted.
 

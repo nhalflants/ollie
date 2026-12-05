@@ -39,7 +39,7 @@ src/
 │   │   └── store.ts         app side: the progress instance on localStorage (keys oliva.books.v1 and oliva.books.resume.v1) and its React hooks
 │   ├── plans/               reading plans (F16): catalogue and progress, key oliva.plans.v1
 │   └── streak/              five-verse reading-day history (F8): pure day arithmetic and app store, key oliva.streak.v1
-├── components/              shared UI with no product logic (Button, Pill, SpriteSheet, PlantGrowth, ProgressBar…)
+├── components/              shared UI with no product logic (Button, Pill, PlantGrowth, ProgressBar…)
 │   └── oliva/               the Oliva character: assets and hooks built on shared components
 ├── theme/                   design tokens (docs/brand/design-system.md)
 └── data/                    bundled JSON: bible/bible-db.json (bible.db's copied name), plans/

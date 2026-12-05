@@ -2,12 +2,10 @@ import { router, Stack } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
-import { useCelebrationSheet } from "@/components/oliva/celebration";
 import { useBookName } from "@/domains/books";
 import { planSummary, usePlanStore } from "@/domains/plans";
 import { VerseFeed, type EndSlideProps } from "@/features/read/components/verse-feed";
 import { layout, spacing, useColors } from "@/theme";
-import { OLIVA_SIZE } from "../constants";
 import { usePlanDaySession } from "../hooks/use-plan-day-session";
 import { DayCompleteSlide } from "./day-complete-slide";
 
@@ -19,7 +17,6 @@ export function PlanReadingView({ id }: { id: string }) {
   const reading = usePlanDaySession(id);
   const bookName = useBookName();
   const progress = usePlanStore((s) => s.progress[id]);
-  const sheet = useCelebrationSheet(OLIVA_SIZE);
   // Days whose page has played this session: a second arrival shows its final state.
   const [played] = useState(() => new Set<number>());
 
@@ -39,7 +36,6 @@ export function PlanReadingView({ id }: { id: string }) {
     <DayCompleteSlide
       {...p}
       planTitle={plan.title}
-      day={day}
       finished={finished}
       next={next}
       onArrive={arrive}
@@ -47,7 +43,6 @@ export function PlanReadingView({ id }: { id: string }) {
       onReadAhead={readAhead}
       played={played.has(day)}
       onPlayed={() => played.add(day)}
-      sheet={sheet}
     />
   );
 
